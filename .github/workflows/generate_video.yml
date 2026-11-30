@@ -39,7 +39,11 @@ concurrency:
 
 jobs:
   generate-and-post:
-    runs-on: ubuntu-latest
+    # Pinned (2026-11-30, user-approved): ubuntu-latest moved to 26.04, which
+    # ships no Python 3.9 build, so setup-python failed before the pipeline
+    # ran. 24.04 is the image posting last worked on; the pipeline stays on
+    # 3.9 deliberately. Bump this only together with the Python version.
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
