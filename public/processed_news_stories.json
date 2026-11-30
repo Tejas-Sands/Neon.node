@@ -2757,5 +2757,18 @@
   ],
   "ts": 1792765595,
   "session": "gh-94af8c"
+ },
+ {
+  "id": "50689903",
+  "title": "TrojanMaxxing: One-shotting VLM backdoors with weight-space programming",
+  "norm": "trojanmaxxing one shotting vlm backdoors with weight space programming",
+  "subject_norm": "trojanmaxxing vlm backdoors",
+  "entities": [
+   "trojanmaxxing",
+   "one-shotting",
+   "vlm"
+  ],
+  "ts": 1796060341,
+  "session": "gh-2b61ca"
  }
 ]
