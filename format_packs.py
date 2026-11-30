@@ -25,7 +25,8 @@ Pack fields:
                "question" (quiz), "number-or-payoff".
   brief        extra grounded data the pack needs from the topic engine:
                None, "quiz" ({question/options/answer}), "series" (ranked
-               numeric series). Brief planning lands with each pack.
+               numeric series), "people" (a curated people_types.py episode —
+               needs no article). Brief planning lands with each pack.
   scenes       (lo, hi) scene-count guidance for prompts/revision notes.
 """
 
@@ -82,6 +83,19 @@ FORMAT_PACKS = {
         "hook": "question",
         "brief": "quiz",
         "scenes": (4, 5),
+    },
+    # "A rare kind of person is both X and Y": a curated virtue + lovable-flaw
+    # episode that ends on a send-it-to-them ask. NOT news — the copy comes
+    # verbatim from people_types.py (hand-written, invents nothing), so the
+    # brief is always available and the post-processor always rebuilds.
+    "people-types": {
+        "band": (16.0, 32.0),
+        "broll": "all",
+        "outro": False,
+        "loop_ending": True,
+        "hook": "statement",
+        "brief": "people",
+        "scenes": (5, 5),
     },
 }
 
@@ -165,6 +179,20 @@ RULES:
 - Values verbatim from the SERIES — never rounded, never estimated.
 - No follow/subscribe ask anywhere; the video ends the instant the payoff lands.
 - Every scene gets a "searchQuery" (concrete tech visual) and a "videoQuery"."""
+    if pack_name == "people-types":
+        return f"""Create a short character-sketch reel in the series "{brief['series']}" about one type of person: {title}
+
+THE SCRIPT (already written - copy every line EXACTLY, change nothing):
+- Scene 1: type "hero". "title" = "{brief['type_name']}". "text" = "{brief['hook_text']}". "voiceover" = "{brief['hook_vo']}"
+- Scene 2: type "split". "text" = "{brief['virtue_label']}". "voiceover" = "{brief['virtue_vo']}"
+- Scene 3: type "split". "text" = "{brief['flaw_label']}". "voiceover" = "{brief['flaw_vo']}"
+- Scene 4: type "split". "text" = "{brief['compare_label']}". "voiceover" = "{brief['compare_vo']}"
+- Scene 5: type "cta". "title" = "{brief['closer_title']}". "text" = "{brief['closer_text']}". "ctaText" = "{brief['closer_cta']}". "voiceover" = "{brief['closer_vo']}"
+
+RULES:
+- Exactly 5 scenes, in this order. Do not add facts, numbers, names of real people, or a follow/subscribe ask.
+- Pick a warm, friendly theme (not cyberpunk, not a tech HUD).
+- Every scene gets a "searchQuery" and a "videoQuery" showing everyday people, never technology: scenes 1, 2, 5 "{brief['virtue_query']}"; scenes 3, 4 "{brief['flaw_query']}"."""
     raise ValueError(f"no pack prompt builder for {pack_name!r}")
 
 

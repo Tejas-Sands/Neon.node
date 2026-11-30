@@ -3031,6 +3031,60 @@ const FollowChip: React.FC<{
   );
 };
 
+// ---------------------------------------------------------------------------
+// SeriesChip — the recurring series name on the opening seconds, so episodes
+// read as one show with the sound off. Frame 0 is the published cover and a
+// cover does not animate: the chip is fully present at frame 0 (no entrance)
+// and only fades OUT. Same slot and brand chrome as FollowChip, which runs
+// mid-video, so the two never share a frame. One non-wrapping line (Pain
+// Point 6 holds by construction).
+// ---------------------------------------------------------------------------
+const SERIES_CHIP_LIFE = 84;
+const SeriesChip: React.FC<{ label: string; accent: string }> = ({ label, accent }) => {
+  const frame = useCurrentFrame();
+  if (frame > SERIES_CHIP_LIFE) return null;
+  const exit = interpolate(frame, [SERIES_CHIP_LIFE - 12, SERIES_CHIP_LIFE], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: "11%",
+        left: 0,
+        right: 0,
+        display: "flex",
+        justifyContent: "center",
+        zIndex: 95,
+        pointerEvents: "none",
+        opacity: exit,
+      }}
+    >
+      <div
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 10,
+          whiteSpace: "nowrap",
+          padding: "10px 20px",
+          borderRadius: 999,
+          background: "rgba(10, 12, 18, 0.72)",
+          border: `1.5px solid ${accent}`,
+          fontFamily: BRAND.family,
+          fontWeight: BRAND.chromeWeight,
+          fontSize: 24,
+          letterSpacing: 3,
+          color: "#ffffff",
+        }}
+      >
+        <span style={{ width: 8, height: 8, borderRadius: 4, background: accent, flexShrink: 0 }} />
+        <span>{label}</span>
+      </div>
+    </div>
+  );
+};
+
 export const Main = ({ scenes, theme, pipeline, voiceoverUrl, subtitles }: z.infer<typeof CompositionProps>) => {
   const { fps, width, height } = useVideoConfig();
   const currentFrame = useCurrentFrame();
@@ -3081,6 +3135,7 @@ export const Main = ({ scenes, theme, pipeline, voiceoverUrl, subtitles }: z.inf
   // so every loop treatment below is dead code unless the pack asked for it.
   const loopEnding = theme?.loopEnding === true;
   const followHandle = theme?.followHandle ?? "";
+  const seriesLabel = (theme?.seriesLabel ?? "").trim().slice(0, 28);
 
   // Derive the per-video "look" from the seed. This is the single source of
   // the big, perceptible variety between videos (background treatment, chrome,
@@ -3440,6 +3495,7 @@ export const Main = ({ scenes, theme, pipeline, voiceoverUrl, subtitles }: z.inf
       {/* The single follow-ask on loop-ending packs (no outro card exists).
           Placed at the start of a mid-video scene — never the hook, never
           the payoff — so the ask rides attention without costing the end. */}
+      {seriesLabel && <SeriesChip label={seriesLabel} accent={activeTheme.primaryColor} />}
       {loopEnding && followHandle && scenes.length >= 3 && (
         <FollowChip
           handle={followHandle}

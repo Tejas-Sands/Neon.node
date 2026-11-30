@@ -224,6 +224,18 @@ jobs:
           # Explicit pitch Variables still take precedence.
           echo "VOICEOVER_PITCH=${{ vars.VOICEOVER_PITCH || '' }}" >> "$GITHUB_ENV"
           echo "RETENTION_V2=${{ vars.RETENTION_V2 || 'true' }}" >> "$GITHUB_ENV"
+          # Share pass (2026-11-30): people-types pack in the rotation, send
+          # closer on news scripts, series chip, winner remakes. All ON; set
+          # the Variable to 'false' to switch one off.
+          echo "PEOPLE_PACK=${{ vars.PEOPLE_PACK || 'true' }}" >> "$GITHUB_ENV"
+          echo "SHARE_CLOSER=${{ vars.SHARE_CLOSER || 'true' }}" >> "$GITHUB_ENV"
+          echo "SERIES_CHIP=${{ vars.SERIES_CHIP || 'true' }}" >> "$GITHUB_ENV"
+          echo "REMAKE_WINNERS=${{ vars.REMAKE_WINNERS || 'true' }}" >> "$GITHUB_ENV"
+          # Trial Reels (user-approved 2026-11-30): OFF unless the Variable is
+          # set to 'true'. A trial reel goes to non-followers only and
+          # graduates per IG_TRIAL_GRADUATION (SS_PERFORMANCE or MANUAL).
+          echo "IG_TRIAL_REELS=${{ vars.IG_TRIAL_REELS || 'false' }}" >> "$GITHUB_ENV"
+          echo "IG_TRIAL_GRADUATION=${{ vars.IG_TRIAL_GRADUATION || 'SS_PERFORMANCE' }}" >> "$GITHUB_ENV"
           # Style-epoch drift: the channel's style center shifts subtly every
           # STYLE_DRIFT_DAYS (anti template-fatigue). STYLE_DRIFT=false or
           # STYLE_DRIFT_DAYS to retune; epoch 0 = today's exact behavior.

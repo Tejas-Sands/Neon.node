@@ -78,7 +78,7 @@ import time
 import random
 import threading
 import requests
-from growth_strategy import audience_directive, growth_metadata, prefer_audience_candidates, active_strategy
+from growth_strategy import audience_directive, growth_metadata, prefer_audience_candidates, active_strategy, classify_topic
 from editorial_evidence import verified_excerpt, excerpt_matches, news_alert
 from retention import RetentionError, repair_targets, preserves_claim
 from fastapi import FastAPI, HTTPException, BackgroundTasks, Security, Depends, Query
@@ -325,6 +325,7 @@ REQUIRE_VOICEOVER = os.environ.get("REQUIRE_VOICEOVER", "1").strip().lower() not
 # contract, b-roll mode and ending mode per video. resolve_pack(None) is the
 # legacy pack, which every consumer treats as bit-for-bit today's behavior.
 from format_packs import LEGACY_PACK, resolve_pack, runtime_revision_notes
+from people_types import PEOPLE_PACK, people_scenes
 
 # TTS provider seam (tts_providers.py): TTS_PROVIDER=kokoro routes synthesis
 # to the Kokoro-82M worker under a side Python >=3.10 interpreter; default
@@ -3289,6 +3290,15 @@ def apply_pack_postprocess(parsed_script: dict, pack_cfg: dict,
         base.update(kw)
         return base
 
+    if brief.get("kind") == "people":
+        # The episode is hand-written copy from people_types.py, so it is
+        # ALWAYS installed verbatim: the model's draft only ever contributed
+        # the theme. Nothing here is invented at run time.
+        parsed_script["scenes"] = people_scenes(brief)
+        print(f"[{session_id}] People-types episode installed from the curated brief: "
+              f"{brief.get('type_name')}")
+        return
+
     if brief.get("kind") == "quiz":
         options = [str(o) for o in brief["options"]]
         answer = options[brief["answer_index"]]
@@ -3378,6 +3388,29 @@ def apply_pack_postprocess(parsed_script: dict, pack_cfg: dict,
         lead_val = ("%g" % leader["value"]) + (f" {unit}" if unit else "")
         reveal.setdefault("secondaryText", lead_val)
         return
+
+
+SERIES_LABELS = {
+    "protect-yourself": "STAY SAFE",
+    "daily-life": "EVERYDAY TECH",
+    "world-explained": "WORLD EXPLAINED",
+}
+
+
+def series_label_for(pack_name: str, pack_brief, topic_meta) -> str:
+    """Series name for the opening chip, or "" when the video belongs to no
+    series. People-types carries its own label; news maps the everyday growth
+    pillar of the topic title. Pure and read-only."""
+    if pack_name == PEOPLE_PACK and isinstance(pack_brief, dict):
+        return str(pack_brief.get("series") or "")
+    title = str((topic_meta or {}).get("title") or "")
+    if not title:
+        return ""
+    try:
+        pillar = classify_topic(title).get("pillar")
+    except Exception:
+        return ""
+    return SERIES_LABELS.get(pillar, "")
 
 
 def _script_vagueness_reasons(script: dict, source_prompt: str = "",
@@ -3831,6 +3864,17 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
     # optional in zod). The legacy pack writes NOTHING, so legacy props — and
     # therefore legacy renders — stay byte-identical. Render-side pack skins
     # and the FollowChip key off these fields.
+    # Series chip (2026-11-30): a recurring series name on the opening
+    # seconds makes episodes recognisable as one show with the sound off.
+    # Backend-set from the curated pack label or the growth pillar of the
+    # TRUSTED topic title — never LLM-authored. No pillar = no chip: a
+    # connection is never invented. Auto channels only; kill: SERIES_CHIP=false.
+    if is_auto_channel and os.environ.get("SERIES_CHIP", "true").strip().lower() == "true":
+        _series_label = series_label_for(
+            pack_cfg["name"], getattr(req, "pack_brief", None), req.topic_meta)
+        if _series_label:
+            parsed_script["theme"]["seriesLabel"] = _series_label
+
     if pack_cfg["name"] != LEGACY_PACK:
         parsed_script["theme"]["formatPack"] = pack_cfg["name"]
         parsed_script["theme"]["followHandle"] = os.environ.get(
@@ -4504,7 +4548,11 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
     overlay_type = parsed_script["theme"].get("overlayType", "clean")
     # The broader audience needs imagery from the subject's own domain.
     # Factual jobs still have a neutral fallback above when sourcing fails.
-    is_tech_channel = session_id.startswith(TECH_SESSION_PREFIXES) and active_strategy() != "everyday-v1"
+    is_tech_channel = (session_id.startswith(TECH_SESSION_PREFIXES)
+                       and active_strategy() != "everyday-v1"
+                       # People-types episodes show everyday people; a tech
+                       # anchor term would put server racks behind them.
+                       and pack_cfg["name"] != PEOPLE_PACK)
 
     for idx, scene in enumerate(parsed_script["scenes"]):
         raw_search_query = scene.get("searchQuery") or req.prompt
@@ -4593,7 +4641,7 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
         # ALLOWED_* sync (same 2-sync contract as correctIndex). A news
         # account that shows its source reads as a publication, not a bot.
         is_source_scene = (idx == 1 and scene.get("type") == "split"
-                           and pack_cfg["name"] not in ("quiz-reveal", "data-rankings")
+                           and pack_cfg["name"] not in ("quiz-reveal", "data-rankings", PEOPLE_PACK)
                            and excerpt_matches(scene.get("text"), (req.topic_meta or {}).get("source_excerpt")))
         if (idx == 0 or is_source_scene) and getattr(req, "topic_meta", None):
             src_url = str((req.topic_meta or {}).get("url") or "")
@@ -4610,7 +4658,7 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
 
         # Source-derived event metadata only. The LLM cannot author urgency;
         # the render layer owns the graphic, animation and sound treatment.
-        if (idx == 0 and pack_cfg["name"] not in ("quiz-reveal", "data-rankings")
+        if (idx == 0 and pack_cfg["name"] not in ("quiz-reveal", "data-rankings", PEOPLE_PACK)
                 and news_alert(req.topic_meta, req.prompt or "")):
             scene_data["newsAlert"] = True
 
@@ -6229,6 +6277,25 @@ def test_instagram_unofficial_connection(username: str, password: str, session_i
         print(f"{prefix}[Instagram-Preflight] FATAL ERROR during unofficial login check: {e}")
         return False
 
+def _ig_trial_params() -> Optional[str]:
+    """`trial_params` form value for a Trial Reel, or None when the flag is off.
+
+    [§0 user-approved 2026-11-30] A Trial Reel is shared to NON-followers only
+    and graduates to a normal reel per `graduation_strategy` (Meta content
+    publishing guide, "Trial Reels posts"; changelog 2025-12-03, all versions).
+    IG_TRIAL_REELS defaults false, so the posting path is byte-identical until
+    it is switched on. SS_PERFORMANCE (auto-graduate if it performs well) is
+    the default because MANUAL needs someone to graduate each reel by hand in
+    the app; an unknown value falls back to it rather than sending junk.
+    """
+    if os.environ.get("IG_TRIAL_REELS", "false").strip().lower() not in ("1", "true", "yes"):
+        return None
+    strategy = (os.environ.get("IG_TRIAL_GRADUATION") or "SS_PERFORMANCE").strip().upper()
+    if strategy not in ("MANUAL", "SS_PERFORMANCE"):
+        strategy = "SS_PERFORMANCE"
+    return json.dumps({"graduation_strategy": strategy}, separators=(",", ":"))
+
+
 def post_to_instagram_official(
     video_url: str,
     caption: str,
@@ -6336,6 +6403,16 @@ def post_to_instagram_official(
         except (TypeError, ValueError):
             pass
 
+    # [§0 user-approved 2026-11-30] Trial Reel — additive param, flag-gated
+    # OFF by default (no-op, byte-identical). Self-degrading like the cover:
+    # retries 2/3 drop it, so an ineligible account or an upload mode that
+    # rejects it (Meta documents trial_params on the standard video_url
+    # container, not the resumable one) still posts a normal reel.
+    _trial_params = _ig_trial_params()
+    if _trial_params:
+        form_data["trial_params"] = _trial_params
+        print(f"{prefix}[Instagram-Official] Trial Reel: trial_params={_trial_params}")
+
     container_id = None
     upload_uri = None
 
@@ -6343,6 +6420,9 @@ def post_to_instagram_official(
         if attempt > 1 and form_data.pop("thumb_offset", None) is not None:
             print(f"{prefix}[Instagram-Official] Dropping thumb_offset for retry "
                   f"{attempt} — a cover must never cost the slot.")
+        if attempt > 1 and form_data.pop("trial_params", None) is not None:
+            print(f"{prefix}[Instagram-Official] Dropping trial_params for retry "
+                  f"{attempt} — posting as a normal reel; a trial must never cost the slot.")
         try:
             data = curl_post(container_url, form_data, timeout=120)
             if "error" in data:
@@ -8299,8 +8379,15 @@ def build_hn_news_prompt(title: str, body: str, seed: Optional[int] = None,
                          plan: Optional[dict] = None,
                          ending: Optional[str] = None,
                          target_sec: Optional[tuple] = None,
-                         scene_range: Optional[tuple] = None) -> str:
+                         scene_range: Optional[tuple] = None,
+                         share_ask: bool = False) -> str:
     """Builds a fast-paced tech-news prompt with a RANDOMIZED scene flow.
+
+    `share_ask` (2026-11-30): the closer ends on ONE send-it-to-someone line
+    AFTER the payoff — sends are the signal the account has never earned.
+    It is not a follow ask, so the follow-ask-once contract is untouched (the
+    outro card / FollowChip stays the single follow ask). False (the default)
+    leaves every prompt byte-identical.
 
     The visual theme is intentionally left to the backend style-director (which
     rotates a cohesive style pack per video), so this prompt focuses on content,
@@ -8406,6 +8493,20 @@ def build_hn_news_prompt(title: str, body: str, seed: Optional[int] = None,
         outline_lines.append(f'- Scene {conclusion_idx} (CONCLUSION): Land a strong, satisfying takeaway on why this story matters, closing the open loop planted in scene 1.{takeaway} Type: "{closer_type}". Do NOT ask viewers to follow/subscribe and do NOT mention the channel name — a branded outro card is appended automatically right after this scene.')
     else:
         outline_lines.append(f'- Scene {conclusion_idx} (CONCLUSION): Land a strong, satisfying takeaway on why this story matters, closing the open loop planted in scene 1.{takeaway} Type: "{closer_type}". End with a clear "Follow Neon Node for more tech" call-to-action.')
+
+    if share_ask:
+        # The model names WHO in the story's own terms; a bare "share this"
+        # is the generic ask the gate already flags, and it gives the viewer
+        # nobody to picture.
+        outline_lines[-1] = outline_lines[-1].replace(
+            "The video ENDS the instant this line lands: no sign-off,",
+            "Nothing follows the send line described next: no sign-off,")
+        outline_lines[-1] += (
+            ' THEN end the voiceover with ONE short final sentence (max 10 words) that tells the'
+            ' viewer to send this to a specific kind of person the story is obviously for, named'
+            ' in the story\'s own terms (e.g. "Send this to the friend still on that phone.").'
+            ' It comes AFTER the payoff, never before it; never the bare words "share this";'
+            ' and it is not a follow ask.')
 
     outline = "\n".join(outline_lines)
 

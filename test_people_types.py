@@ -1,0 +1,191 @@
+"""People-types pack, send closer, series label and winner remakes.
+
+Run: python3 test_people_types.py   (exit 1 on any failure)
+"""
+import os
+import random
+import sys
+
+os.environ.setdefault("ENABLE_SCRIPT_GATE", "true")
+
+import format_packs
+import people_types as pt
+import remakes
+import main
+
+FAILS = []
+
+
+def check(name, cond, detail=""):
+    if cond:
+        print(f"  ok   {name}")
+    else:
+        FAILS.append(name)
+        print(f"  FAIL {name} {detail}")
+
+
+print("== people-types: curated pool budgets ==")
+pairs = pt.all_pairs()
+check("pool is large enough to run for years", len(pairs) >= 100, str(len(pairs)))
+check("excluded pairs never offered", not (set(pairs) & set(pt._EXCLUDED)))
+worst_hook = max(len(pt.build_people_brief(*p)["hook_vo"].split()) for p in pairs)
+check("every hook voiceover <= 12 words", worst_hook <= 12, str(worst_hook))
+check("every type name <= 4 words",
+      all(len(pt.build_people_brief(*p)["type_name"].split()) <= 4 for p in pairs))
+check("every hook text <= 8 words",
+      all(len(pt.build_people_brief(*p)["hook_text"].split()) <= 8 for p in pairs))
+check("unknown / excluded pair -> None",
+      pt.build_people_brief("nope", "late") is None
+      and pt.build_people_brief("organized", "chaotic") is None)
+
+print("== people-types: every episode clears the script gate ==")
+bad = []
+for p in pairs:
+    brief = pt.build_people_brief(*p)
+    script = {"scenes": pt.people_scenes(brief)}
+    hard, soft = main._script_vagueness_reasons(
+        script, source_prompt="", topic_meta=pt.people_topic_meta(brief),
+        format_pack=pt.PEOPLE_PACK)
+    if hard:
+        bad.append((p, hard))
+check("no hard gate reason on any curated episode", not bad, str(bad[:2]))
+
+print("== people-types: no fabrication surface ==")
+import re
+blob = " ".join(
+    " ".join(str(s.get(k) or "") for k in ("title", "text", "voiceover", "ctaText"))
+    for p in pairs for s in pt.people_scenes(pt.build_people_brief(*p)))
+blob = " ".join(blob.split())
+check("no digits presented as fact anywhere in the pool", not re.search(r"\d", blob))
+check("no quotes attributed to anyone", '"' not in blob and "said" not in blob.lower())
+scrubbed = main._scrub_fabricated_people(blob, "", "test", "people_pool")
+check("fabrication scrub leaves the whole pool untouched", scrubbed == blob)
+
+print("== people-types: on-screen labels never restate the narration ==")
+dup = []
+for p in pairs:
+    for s in pt.people_scenes(pt.build_people_brief(*p)):
+        txt, vo = str(s.get("text") or "").lower().strip(" ."), str(s.get("voiceover") or "").lower()
+        if txt and txt in vo:
+            dup.append((p, txt))
+check("no label is a verbatim slice of its voiceover", not dup, str(dup[:2]))
+
+print("== people-types: pair picking ==")
+rnd = random.Random(7)
+used = []
+seen = set()
+for _ in range(len(pairs)):
+    pick = pt.pick_pair(rnd, used)
+    seen.add(pick)
+    used.append(pick)
+check("never repeats a pair until the pool is exhausted", len(seen) == len(pairs))
+check("exhausted pool still returns a pair", pt.pick_pair(rnd, used) in pairs)
+kept = {pt.pick_pair(random.Random(i), [("calm", "late")], keep_virtue="calm") for i in range(40)}
+check("keep_virtue holds the trait and swaps the partner",
+      all(v == "calm" for v, _ in kept) and ("calm", "late") not in kept)
+check("same seed -> same pick", pt.pick_pair(random.Random(3), []) == pt.pick_pair(random.Random(3), []))
+check("ledger pairs read back",
+      pt.used_pairs_from_ledger([{"topic": {"people": {"virtue": "calm", "flaw": "late"}}},
+                                 {"topic": {"title": "news"}}, {}]) == [("calm", "late")])
+
+print("== people-types: registry + post-processor ==")
+cfg = format_packs.resolve_pack(pt.PEOPLE_PACK)
+check("pack registered with a brief (rebuild always available)", cfg["brief"] == "people")
+check("pack ends without an outro card", cfg["outro"] is False and cfg["loop_ending"] is True)
+brief = pt.build_people_brief("frugal", "impulsive")
+draft = {"scenes": [{"type": "hero", "text": "model wrote something else", "voiceover": "x"}]}
+main.apply_pack_postprocess(draft, cfg, brief, "test")
+check("post-processor installs the curated scenes verbatim", draft["scenes"] == pt.people_scenes(brief))
+check("closer carries the send ask and no follow ask",
+      "send" in draft["scenes"][-1]["voiceover"].lower()
+      and not re.search(r"follow|subscribe", " ".join(str(v) for s in draft["scenes"] for v in s.values()), re.I))
+prompt = format_packs.build_pack_prompt(pt.PEOPLE_PACK, brief["type_name"], brief)
+check("pack prompt carries every spoken line",
+      all(brief[k] in prompt for k in ("hook_vo", "virtue_vo", "flaw_vo", "compare_vo", "closer_vo")))
+
+print("== send closer on news prompts ==")
+base = main.build_hn_news_prompt("Example phone ships", "Body text.", seed=11, outro_appended=True)
+same = main.build_hn_news_prompt("Example phone ships", "Body text.", seed=11, outro_appended=True, share_ask=False)
+on = main.build_hn_news_prompt("Example phone ships", "Body text.", seed=11, outro_appended=True, share_ask=True)
+check("share_ask=False is byte-identical to the default", base == same)
+check("share_ask=True adds exactly one send instruction", on != base and on.count("send this to a specific kind of person") == 1)
+check("send line is ordered after the payoff", "AFTER the payoff" in on)
+loop_on = main.build_hn_news_prompt("Example phone ships", "Body text.", seed=11,
+                                    outro_appended=True, ending="no-ask", share_ask=True)
+check("loop ending no longer claims the payoff is the last line", "ENDS the instant this line lands" not in loop_on)
+check("loop ending still bans a follow ask", "no follow/subscribe ask" in loop_on)
+
+print("== series label ==")
+check("people pack uses its own label",
+      main.series_label_for(pt.PEOPLE_PACK, brief, None) == pt.SERIES_LABEL)
+check("no topic -> no chip", main.series_label_for("legacy-news", None, None) == "")
+check("unclassified topic -> no chip (never invents a series)",
+      main.series_label_for("legacy-news", None, {"title": "Quarterly funding round closes"}) == "")
+os.environ["GROWTH_STRATEGY"] = "everyday-v1"
+check("everyday pillar maps to its series",
+      main.series_label_for("legacy-news", None, {"title": "New phishing scam targets Gmail users"}) == "STAY SAFE")
+os.environ.pop("GROWTH_STRATEGY", None)
+
+print("== winner remakes ==")
+NOW = 2_000_000_000
+H = 3600
+
+
+def entry(session, age_h, views, **topic):
+    t = {"title": f"story {session}", "url": f"https://example.com/{session}"}
+    t.update(topic)
+    return {"session": session, "ts": NOW - age_h * H, "topic": t, "_v": views}
+
+
+views_of = lambda e: e.get("_v")
+quiet = [entry(f"q{i}", 300 + i, 10) for i in range(8)]
+check("no measured history -> no remake",
+      remakes.find_remake_candidate([entry("a", 120, 500)], NOW, views_of) is None)
+check("low-reach account stays dormant (absolute floor)",
+      remakes.find_remake_candidate(quiet + [entry("w", 120, 60)], NOW, views_of) is None)
+hit = remakes.find_remake_candidate(quiet + [entry("w", 120, 400)], NOW, views_of)
+check("clear winner in the 4-7 day window is picked", hit is not None and hit["entry"]["session"] == "w")
+check("too fresh (<4 days) is not remade",
+      remakes.find_remake_candidate(quiet + [entry("w", 48, 400)], NOW, views_of) is None)
+check("too old (>7 days) is not remade",
+      remakes.find_remake_candidate(quiet + [entry("w", 200, 400)], NOW, views_of) is None)
+done = quiet + [entry("w", 120, 400), entry("r", 2, None, remake_of="w")]
+check("a winner is remade once only", remakes.find_remake_candidate(done, NOW, views_of) is None)
+check("a remake is never itself remade",
+      remakes.find_remake_candidate(quiet + [entry("r", 120, 400, remake_of="x")], NOW, views_of) is None)
+check("news winner without an article url is skipped",
+      remakes.find_remake_candidate(quiet + [entry("w", 120, 400, url="")], NOW, views_of) is None)
+people_hit = remakes.find_remake_candidate(
+    quiet + [entry("p", 120, 400, url="", people={"virtue": "calm", "flaw": "late"})], NOW, views_of)
+check("people winner needs no url", people_hit is not None)
+big = [entry(f"b{i}", 300 + i, 300) for i in range(8)]
+check("threshold scales with the median (2x of 300 beats the floor)",
+      remakes.find_remake_candidate(big + [entry("w", 120, 400)], NOW, views_of) is None
+      and remakes.find_remake_candidate(big + [entry("w", 120, 700)], NOW, views_of) is not None)
+cand = remakes.remake_story_candidate(hit["entry"])
+check("remake candidate is flagged and carries its article",
+      cand["_remake"] is True and cand["url"].endswith("/w") and cand["_hn_id"] is None)
+
+print("== trial reels flag (frozen posting path, additive) ==")
+for k in ("IG_TRIAL_REELS", "IG_TRIAL_GRADUATION"):
+    os.environ.pop(k, None)
+check("flag unset -> no trial_params (posting path unchanged)", main._ig_trial_params() is None)
+os.environ["IG_TRIAL_REELS"] = "false"
+check("flag false -> no trial_params", main._ig_trial_params() is None)
+os.environ["IG_TRIAL_REELS"] = "true"
+check("flag on -> auto-graduating trial by default",
+      main._ig_trial_params() == '{"graduation_strategy":"SS_PERFORMANCE"}')
+os.environ["IG_TRIAL_GRADUATION"] = "manual"
+check("MANUAL accepted, case-insensitive",
+      main._ig_trial_params() == '{"graduation_strategy":"MANUAL"}')
+os.environ["IG_TRIAL_GRADUATION"] = "whatever"
+check("unknown strategy falls back, never sent raw",
+      main._ig_trial_params() == '{"graduation_strategy":"SS_PERFORMANCE"}')
+for k in ("IG_TRIAL_REELS", "IG_TRIAL_GRADUATION"):
+    os.environ.pop(k, None)
+
+print()
+if FAILS:
+    print(f"{len(FAILS)} FAILED: {FAILS}")
+    sys.exit(1)
+print("all people-types / closer / series / remake checks passed")

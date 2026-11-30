@@ -36,6 +36,13 @@ from main import (
 )
 from format_packs import build_pack_prompt, resolve_pack
 from main import plan_pack_brief
+from people_types import (
+    PEOPLE_PACK, build_people_brief, people_topic_meta, pick_pair,
+    used_pairs_from_ledger,
+)
+from remakes import (
+    REMAKE_MIN_VIEWS, find_remake_candidate, remake_story_candidate,
+)
 
 # How an experiment arm changes what gets generated. An EXPERIMENT name with no
 # entry here is TAG-ONLY: the arm is recorded in the ledger and reported in the
@@ -44,6 +51,32 @@ from main import plan_pack_brief
 EXPERIMENT_APPLIERS = {
     "runtime": {"short": "facts-explainer", "long": "legacy-news"},
 }
+
+
+def _flag(name: str, default: str = "true") -> bool:
+    return (os.environ.get(name) or default).strip().lower() in ("1", "true", "yes")
+
+
+def _ledger_views(entry: dict):
+    """IG views an entry is scored on (snap72 rules), or None when unmeasured."""
+    snap = _entry_perf_snapshot(entry, "instagram") or {}
+    v = snap.get("views") or snap.get("reach")
+    return v if isinstance(v, (int, float)) and v > 0 else None
+
+
+def _find_remake(ledger_entries: list, now_ts: float):
+    """A winner worth making again (remakes.py rules), or None. Never raises:
+    a remake is an optimisation, a failure here must not cost the slot."""
+    if not _flag("REMAKE_WINNERS"):
+        return None
+    try:
+        floor = int(os.environ.get("REMAKE_MIN_VIEWS") or REMAKE_MIN_VIEWS)
+        return find_remake_candidate(
+            ledger_entries, now_ts, _ledger_views,
+            min_views=max(floor, REMAKE_MIN_VIEWS))
+    except Exception as e:
+        print(f"[Remake] skipped: {e}")
+        return None
 
 
 def _build_env_instagram_config():
@@ -290,6 +323,10 @@ def main():
     else:
         pack_mix = (["legacy-news"] * 5 + ["facts-explainer"] * 3
                     + ["data-rankings"] + ["quiz-reveal"])
+        # People-types episodes (2026-11-30): one slot in eleven. Kill
+        # switch: PEOPLE_PACK=false removes it from the rotation.
+        if _flag("PEOPLE_PACK"):
+            pack_mix = pack_mix + [PEOPLE_PACK]
         pack_rnd = random.Random(_derive_seed(session_id) ^ 0x5F0C4A21)
         format_pack, pack_pick_mode = _feedback_weighted_choice(
             pack_mix, lambda p: p, "format_packs", pack_rnd, get_feedback_stats())
@@ -309,6 +346,50 @@ def main():
               f"({experiment['assign']})"
               + (f" -> pack={format_pack}" if arm_pack else " (tag only)"))
 
+    # Remake a clear winner 4-7 days on (remakes.py). Skipped under an explicit
+    # pack pin or an active split: a pin is a commitment window and a split's
+    # arms must not be contaminated by a second selection lever.
+    try:
+        ledger_entries = list((load_post_ledger() or {}).get("entries") or [])
+    except Exception as e:
+        print(f"[Ledger] unreadable for remake/people dedup (continuing): {e}")
+        ledger_entries = []
+    remake = None
+    if not pinned_pack and rotation_mode == "rotate" and not experiment:
+        remake = _find_remake(ledger_entries, time.time())
+    remake_story = None
+    keep_virtue = None
+    if remake:
+        r_entry = remake["entry"]
+        r_topic = r_entry.get("topic") or {}
+        print(f"[Remake] winner {r_entry.get('session')} "
+              f"({remake['views']:.0f} views vs median {remake['median']:.0f}, "
+              f"threshold {remake['threshold']:.0f}): '{r_topic.get('title', '')[:80]}'")
+        if (r_topic.get("people") or {}).get("virtue"):
+            if _flag("PEOPLE_PACK"):
+                format_pack = PEOPLE_PACK
+                keep_virtue = r_topic["people"]["virtue"]
+            else:
+                remake = None  # the pack is switched off; nothing to remake
+        else:
+            format_pack = resolve_pack(r_entry.get("format_pack"))["name"]
+            remake_story = remake_story_candidate(r_entry)
+
+    # People-types needs no article: its brief is a curated episode. The pair
+    # is seeded per session and never repeats one the ledger already aired.
+    people_brief = None
+    if format_pack == PEOPLE_PACK:
+        people_rnd = random.Random(_derive_seed(session_id) ^ 0x3C6EF372)
+        pair = pick_pair(people_rnd, used_pairs_from_ledger(ledger_entries),
+                         keep_virtue=keep_virtue)
+        people_brief = build_people_brief(*pair)
+        if people_brief is None:
+            print("[People] no usable brief — degrading to facts-explainer.")
+            format_pack = "facts-explainer"
+        else:
+            print(f"[People] episode: {people_brief['type_name']} "
+                  f"({pair[0]} + {pair[1]})")
+
     if format_pack != "legacy-news":
         print(f"Format pack: {format_pack}")
 
@@ -327,7 +408,9 @@ def main():
 
         stories = []
         candidates = []
-        if multi_source:
+        if people_brief is not None:
+            print("People-types episode — skipping news intake.")
+        elif multi_source:
             print(f"Fetching trending topics from sources: {', '.join(sources)}...")
             try:
                 candidates, source_counts = _gather_ci_candidates(sources)
@@ -352,7 +435,17 @@ def main():
         best = None
         plan = None
         pack_brief = None
-        if not candidates:
+        # Send-it-to-someone closer on news scripts (kill: SHARE_CLOSER=false).
+        share_closer = _flag("SHARE_CLOSER")
+        closer_tag = None
+        if remake_story is not None and not candidates:
+            candidates = [remake_story]  # intake is down; the remake still runs
+        if people_brief is not None:
+            pack_brief = people_brief
+            prompt = build_pack_prompt(
+                PEOPLE_PACK, people_brief["type_name"], people_brief,
+                seed=_derive_seed(session_id))
+        elif not candidates:
             print("Could not fetch HackerNews stories. Falling back to default tech prompt.")
             if format_pack in ("quiz-reveal", "data-rankings"):
                 # Brief packs need a real article to ground their data —
@@ -374,7 +467,12 @@ def main():
             history = load_topic_history(PROCESSED_NEWS_FILE)
             print(f"Loaded topic history: {len(history)} previously used stories.")
             rng = random.Random(_derive_seed(session_id))
-            best, was_fallback = filter_and_pick_story(candidates, history, rng, top_n=5)
+            if remake_story is not None:
+                # Deliberate re-air: dedup/freshness filters would (rightly)
+                # reject it, so the winner bypasses the picker.
+                best, was_fallback = remake_story, False
+            else:
+                best, was_fallback = filter_and_pick_story(candidates, history, rng, top_n=5)
             if was_fallback and not dry_run:
                 _alert_telegram(
                     "⚠️ Topic dedup fallback: every frontpage story was already "
@@ -403,6 +501,8 @@ def main():
                 """Title + url for a picked candidate. HN picks match back to
                 the raw story dict by id (titles can collide after rewording);
                 other sources carry their url on the candidate itself."""
+                if b.get("_remake"):
+                    return b.get("title", ""), b.get("url", "")
                 if not multi_source:
                     st = next(
                         (s for s in stories if str(s.get("id")) == str(b.get("_hn_id"))), None
@@ -421,6 +521,18 @@ def main():
             except Exception as e:
                 print(f"Article scrape failed (continuing with headline only): {e}")
             print(f"Selected story (virality score {best['_score']:.2f}): '{title}' (article body: {len(body)} chars)")
+            if best.get("_remake") and len(body) < 200:
+                # The article is gone or unscrapeable: a remake from the
+                # headline alone would be a thinner video than the original.
+                print("[Remake] article no longer scrapeable — falling back to a fresh pick.")
+                best, was_fallback = filter_and_pick_story(candidates, history, rng, top_n=5)
+                title, story_url = _resolve_pick(best)
+                body = ""
+                try:
+                    body = extract_article_body(story_url)
+                except Exception as e:
+                    print(f"Article scrape failed (continuing with headline only): {e}")
+                print(f"Selected story (virality score {best['_score']:.2f}): '{title}' (article body: {len(body)} chars)")
 
             # Editorial judge: turn the picked story into a concrete end-to-end
             # plan (subject/angle/insight + facts copied from the article). A
@@ -497,7 +609,9 @@ def main():
                     ending="no-ask" if loop_ending else None,
                     target_sec=_pack_cfg["band"],
                     scene_range=_pack_cfg["scenes"] if _pack_cfg["band"] else None,
+                    share_ask=share_closer,
                 )
+                closer_tag = "send" if share_closer else None
 
         if dry_run:
             print(f"[DRY-RUN] Format pack: {format_pack}")
@@ -551,6 +665,17 @@ def main():
                     facebook=_build_env_facebook_config(),
                 )
             )
+
+            # Additive ledger tags (the ledger copies topic_meta as-is; the
+            # feedback loop reads only "keywords").
+            if people_brief is not None:
+                req.topic_meta = people_topic_meta(people_brief)
+                closer_tag = "send"
+            if req.topic_meta is not None and closer_tag:
+                req.topic_meta["closer"] = closer_tag
+            if req.topic_meta is not None and remake:
+                if people_brief is not None or (best is not None and best.get("_remake")):
+                    req.topic_meta["remake_of"] = str(remake["entry"].get("session") or "")
 
             # Run the generation synchronously. This ensures the GitHub Action
             # stays alive until the video is fully rendered and delivered!

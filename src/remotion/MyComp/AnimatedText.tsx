@@ -1292,6 +1292,15 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({
                 whiteSpace: "nowrap",
                 display: "inline-block",
                 ...emphasisSpanStyle(i, ""),
+                // The 1.05 emphasis scale grows a word 2.5% of its width on
+                // EACH side with no reflow; on a long word that is as wide as
+                // the word space itself, so neighbours visibly fused
+                // ("WILDLYORGANIZED.ALSO"). Reserve that growth as margin
+                // (em-based, so it tracks the auto-fit font size). Wrapping
+                // stays word-safe: spans are still unbreakable inline-blocks.
+                ...(emphasisIndices.has(i)
+                  ? { margin: `0 ${Math.min(0.3, word.length * 0.018).toFixed(3)}em` }
+                  : {}),
               }}
             >
               {word}

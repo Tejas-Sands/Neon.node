@@ -197,6 +197,12 @@ export const ThemeSchema = z.object({
    */
   loopEnding: z.boolean().optional(),
   /**
+   * Series name shown by the SeriesChip on the opening seconds (backend-set
+   * from the curated pack label or the topic's growth pillar; never
+   * LLM-authored). Absent = no chip. Backend-only like followHandle.
+   */
+  seriesLabel: z.string().optional(),
+  /**
    * Style-epoch index (backend-set, main.py current_style_epoch): the
    * channel's style center drifts subtly every few days (anti
    * template-fatigue). Render-side consumers derive small deterministic
