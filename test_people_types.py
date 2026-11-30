@@ -115,6 +115,20 @@ loop_on = main.build_hn_news_prompt("Example phone ships", "Body text.", seed=11
 check("loop ending no longer claims the payoff is the last line", "ENDS the instant this line lands" not in loop_on)
 check("loop ending still bans a follow ask", "no follow/subscribe ask" in loop_on)
 
+print("== send line never costs the closer its time budget ==")
+c = {"voiceover": "The lab ships it next month. Send this to the friend still on that phone."}
+check("short closer keeps its send line", main.trim_share_line(c) is False and "Send this" in c["voiceover"])
+long_payoff = "The lab says its robots now run every experiment overnight and report results by morning, which no rival has matched."
+c = {"voiceover": long_payoff + " Send this to the friend still tracking lab automation."}
+check("over-budget closer drops ONLY the send sentence",
+      main.trim_share_line(c) is True and c["voiceover"] == long_payoff)
+c = {"voiceover": long_payoff + " It changes how drugs get tested for everyone watching this today."}
+check("a long closer without a send line is left alone", main.trim_share_line(c) is False)
+c = {"voiceover": "Send this to the one friend who still refuses to update anything on their phone ever again no matter what."}
+check("a closer that is only a send sentence is never emptied", main.trim_share_line(c) is False and c["voiceover"])
+check("every people-types closer is inside the budget",
+      len(pt.CLOSER_VO.split()) <= main.SHARE_CLOSER_MAX_WORDS)
+
 print("== series label ==")
 check("people pack uses its own label",
       main.series_label_for(pt.PEOPLE_PACK, brief, None) == pt.SERIES_LABEL)

@@ -3390,6 +3390,26 @@ def apply_pack_postprocess(parsed_script: dict, pack_cfg: dict,
         return
 
 
+SHARE_CLOSER_MAX_WORDS = 18
+
+
+def trim_share_line(closer: dict, session_id: str = "") -> bool:
+    """Drop a trailing "Send this to ..." sentence when it pushes the closer's
+    voiceover past SHARE_CLOSER_MAX_WORDS. Returns True when it dropped one.
+    Only ever removes a final sentence that starts with "send"; a closer that
+    is long for any other reason is left to the retention repair."""
+    vo = str(closer.get("voiceover") or "").strip()
+    if len(vo.split()) <= SHARE_CLOSER_MAX_WORDS:
+        return False
+    sentences = re.split(r"(?<=[.!?])\s+", vo)
+    if len(sentences) < 2 or not re.match(r"send\b", sentences[-1], re.IGNORECASE):
+        return False
+    closer["voiceover"] = " ".join(sentences[:-1]).strip()
+    print(f"[{session_id}] Dropped the send line from the closer "
+          f"(over {SHARE_CLOSER_MAX_WORDS} words — the payoff keeps the scene's time budget).")
+    return True
+
+
 SERIES_LABELS = {
     "protect-yourself": "STAY SAFE",
     "daily-life": "EVERYDAY TECH",
@@ -4728,6 +4748,15 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
                 if isinstance(_val, str) and _follow_rx.search(_val) and _cta_rx.search(_val):
                     _closer.pop(_fld, None)
                     print(f"[{session_id}] Dropped follow-CTA closer field '{_fld}' (outro card handles the ask)")
+
+        # Send-line budget (2026-11-30): a scene may run at most 250 frames of
+        # measured narration (retention.py), about 18 words at production
+        # pace. Run gh-70ce88 lost its slot partly because payoff + send line
+        # made a 10.1s closer. The payoff always wins: when the closer is over
+        # budget the send sentence is dropped here, deterministically, before
+        # any audio is made. Never rewritten, only dropped.
+        if scenes_with_images:
+            trim_share_line(scenes_with_images[-1], session_id)
 
         if loop_ending_active:
             # Loop-ending packs get NO outro card: the video ends the instant
@@ -8502,7 +8531,7 @@ def build_hn_news_prompt(title: str, body: str, seed: Optional[int] = None,
             "The video ENDS the instant this line lands: no sign-off,",
             "Nothing follows the send line described next: no sign-off,")
         outline_lines[-1] += (
-            ' THEN end the voiceover with ONE short final sentence (max 10 words) that tells the'
+            ' THEN end the voiceover with ONE short final sentence (max 8 words, and this whole scene\'s voiceover stays under 18 words) that tells the'
             ' viewer to send this to a specific kind of person the story is obviously for, named'
             ' in the story\'s own terms (e.g. "Send this to the friend still on that phone.").'
             ' It comes AFTER the payoff, never before it; never the bare words "share this";'
