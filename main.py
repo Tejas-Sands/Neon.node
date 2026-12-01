@@ -3433,6 +3433,34 @@ def series_label_for(pack_name: str, pack_brief, topic_meta) -> str:
     return SERIES_LABELS.get(pillar, "")
 
 
+_HOOK_VAGUE_RE = re.compile(
+    r"\b(?:chang(?:es|ed|ing)\s+(?:how|the\s+way|everything)|transform(?:s|ed|ing)?\b|"
+    r"reshap(?:es|ed|ing)|redefin(?:es|ed|ing)|revolutioni[sz]\w*|"
+    r"(?:a|the)\s+new\s+(?:way|era|approach|paradigm)|the\s+future\s+of|"
+    r"improv(?:es|ed|ing)\s+(?:how|the\s+way)|rethink(?:s|ing)?)",
+    re.IGNORECASE)
+
+
+def _hook_lacks_pull(hook_scene: dict) -> bool:
+    """True when a narrated hook is an abstract statement (see gate note S6).
+
+    Precision-first: a number, a question or direct viewer address always
+    passes, so a plain concrete headline ("The EU AI Act now bans face
+    scanning in public spaces.") is never flagged.
+    """
+    vo = str(hook_scene.get("voiceover") or "").strip()
+    if not vo:
+        return False
+    if _scene_has_number(hook_scene) or "?" in vo:
+        return False
+    if re.search(r"\byou(?:r|rs|['’](?:re|ve|ll|d))?\b", vo, re.IGNORECASE):
+        return False
+    if _HOOK_VAGUE_RE.search(vo):
+        return True
+    jargon = [w for w in re.findall(r"[A-Za-z][A-Za-z\-]*", vo) if len(w) >= 11]
+    return len(jargon) >= 2
+
+
 def _script_vagueness_reasons(script: dict, source_prompt: str = "",
                               topic_meta: Optional[dict] = None,
                               format_pack: Optional[str] = None) -> tuple:
@@ -3577,6 +3605,20 @@ def _script_vagueness_reasons(script: dict, source_prompt: str = "",
         if not _scene_has_number(scenes[0]) and subj_tokens and \
                 not _subject_match(hook_all, subj_tokens) and not is_quiz:
             soft.append("the hook names neither a number nor the subject — lead with the payoff")
+
+    # S6 (narrated news formats, SOFT) — the opening line is a statement, not
+    # a hook. Run gh-2b61ca shipped "Removing hidden vision-language model
+    # backdoors instantly changes how we secure multimodal systems.": inside
+    # every length budget, and nothing a non-expert would stop for. A hook
+    # that carries a number, a question or the viewer ("you") is never
+    # flagged; otherwise a vague-consequence phrase or two long technical
+    # words mark it as an abstract. Brief packs are exempt — their scene 1 is
+    # a contract (quiz question, withheld leader, hand-written people line).
+    if format_pack in (None, LEGACY_PACK, "facts-explainer") and _hook_lacks_pull(scenes[0]):
+        soft.append(
+            "the opening line reads like a paper abstract, not a hook — open on the most "
+            "surprising verified detail or what it means for the viewer, in everyday words "
+            "(no jargon, no 'changes how we...'); a verified number, a question or 'you' helps")
 
     # S1 — the source carried real figures but the script barely uses any.
     corpus = (source_prompt or "").lower()
@@ -8502,7 +8544,7 @@ def build_hn_news_prompt(title: str, body: str, seed: Optional[int] = None,
     retention_v2 = os.environ.get("RETENTION_V2", "true").strip().lower() == "true"
     bridge_beat_idx = (middle_count // 2) if (retention_v2 and middle_count >= 3) else -1
 
-    outline_lines = [f'- Scene 1 (HOOK): {hook} Type: "hero". Deliver the news headline in a way that is impossible to scroll past. Plant ONE specific open loop: name the category of the payoff without revealing it, so the ending has something to resolve.{judge_hook}']
+    outline_lines = [f'- Scene 1 (HOOK): {hook} Type: "hero". Do NOT restate the headline or summarize the story. Open on the single most surprising verified detail or its direct consequence for the viewer, said in everyday words a non-expert understands — no jargon, acronyms or coined project names in the voiceover (the on-screen title names the subject). Make it impossible to scroll past. Plant ONE specific open loop: name the category of the payoff without revealing it, so the ending has something to resolve.{judge_hook}']
     for i, (beat_type, beat_desc) in enumerate(middle_beats, start=2):
         beat_line = f'- Scene {i}: {beat_desc} Type: "{beat_type}".'
         if i - 2 == bridge_beat_idx:

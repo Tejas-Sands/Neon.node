@@ -428,9 +428,56 @@ def run_retention_cases():
     return failures
 
 
+def run_hook_pull_cases():
+    """S6: an abstract opening line earns a SOFT re-ask; real hooks do not.
+
+    Pinned after run gh-2b61ca shipped a paper-abstract sentence as its hook.
+    Soft only: it must never cost a posting slot, and brief packs (whose
+    scene 1 is a contract) are exempt.
+    """
+    failures = []
+    flat = [
+        "Removing hidden vision-language model backdoors instantly changes how we secure multimodal systems.",
+        "TrojanMaxxing removes hidden VLM backdoors using weight-space programming.",
+    ]
+    pulls = [
+        "The EU AI Act now bans real-time face scanning in public spaces.",
+        "A password of 123456 exposed Danish ID numbers.",
+        "Your phone can now check a text for scams.",
+        "Why did solar just pass nuclear power worldwide?",
+    ]
+
+    def soft_for(vo, pack=None):
+        script = {"scenes": [
+            scene("hero", "THE STORY", "what happened", voiceover=vo),
+            scene("split", "HOW", "the detail", voiceover="It took three days and two engineers to ship."),
+            scene("cta", "PAYOFF", "the result", voiceover="That cut the bill by forty percent."),
+        ]}
+        hard, soft = main._script_vagueness_reasons(script, "", None, format_pack=pack)
+        return hard, [r for r in soft if "not a hook" in r]
+
+    for vo in flat:
+        hard, soft = soft_for(vo)
+        if not soft:
+            failures.append(f"S6 missed an abstract hook: {vo!r}")
+        if any("hook" in h and "abstract" in h for h in hard):
+            failures.append(f"S6 must stay SOFT, got a hard reason for: {vo!r}")
+        if soft_for(vo, "facts-explainer")[1] == []:
+            failures.append(f"S6 must also cover facts-explainer: {vo!r}")
+        for pack in ("quiz-reveal", "data-rankings", "people-types"):
+            if soft_for(vo, pack)[1]:
+                failures.append(f"S6 must not judge the {pack} scene-1 contract")
+    for vo in pulls:
+        if soft_for(vo)[1]:
+            failures.append(f"S6 flagged a real hook: {vo!r}")
+    if "Do NOT restate the headline" not in inspect.getsource(main.build_hn_news_prompt):
+        failures.append("build_hn_news_prompt's hook line asks for the headline again")
+    return failures
+
+
 def main_():
     failures = (run_gate_cases() + run_scorer_cases() + run_prompt_pins()
-                + run_retention_cases())
+                + run_retention_cases() + run_hook_pull_cases())
     total = len(REJECT_HARD) + len(ACCEPT)
     if failures:
         print(f"\nFAIL — {len(failures)} problem(s):")
