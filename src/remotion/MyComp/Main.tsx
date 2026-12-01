@@ -867,13 +867,14 @@ const DynamicScene: React.FC<{
         />
       )}
 
-      {/* --- Treatment: CINEMA BARS (letterbox for a filmic frame) --- */}
-      {look.background === "cinema-bars" && (
-        <>
-          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "9%", background: "#000", pointerEvents: "none", zIndex: 3 }} />
-          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "9%", background: "#000", pointerEvents: "none", zIndex: 3 }} />
-        </>
-      )}
+      {/* --- Treatment: CINEMA BARS — bars REMOVED 2026-12-01 (user request).
+          The two static 9% black bars cut 18% off every b-roll scene, hook
+          included, and on a 9:16 reel read as a clip that failed to fill the
+          frame (posted reel gh-4bb95f). The look value stays in looks.ts —
+          it is still drawn (seed stability), still forces mediaFraming
+          "full" and still keeps the polish Letterbox / prism frame off — it
+          simply renders as a full-bleed background now. Do not redraw bars
+          here. --- */}
 
       {/* Cinematic Vignette Overlay — depth scaled by look */}
       <div
