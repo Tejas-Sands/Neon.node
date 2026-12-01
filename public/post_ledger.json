@@ -2,65 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785509354,
-   "posted_hour_utc": 14,
-   "channel": "news",
-   "topic": {
-    "title": "DeepSeek-V4-Flash Update",
-    "subject": "DeepSeek-V4-Flash API",
-    "url": "https://api-docs.deepseek.com/updates/",
-    "source": "hn",
-    "keywords": [
-     "deepseek"
-    ],
-    "viral_score": 9.17,
-    "angle": "DeepSeek is streamlining its API ecosystem by launching the V4-Flash model and setting a clear expiration date for legacy naming conventions.",
-    "insight": "Developers must migrate away from 'deepseek-chat' and 'deepseek-reasoner' names before July 2026 to avoid service disruption.",
-    "judge": "plan"
-   },
-   "style_pack": "slate-editorial",
-   "seed": 963895289,
-   "voice": "en-US-EmmaMultilingualNeural",
-   "hook_type": "FORBIDDEN ARCHITECTURE",
-   "scene_count": 6,
-   "video_seconds": 34.8,
-   "session": "gh-1787df",
-   "platforms": {
-    "instagram": {
-     "id": "17950085763236246",
-     "posted_at": 1785509443
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 7,
-      "reach": 7,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1292,
-      "fetched_at": 1786713685
-     },
-     "snap72": {
-      "views": 7,
-      "reach": 7,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1332,
-      "fetched_at": 1785824951
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785556035,
    "posted_hour_utc": 3,
    "channel": "news",
@@ -13781,6 +13722,68 @@
     "instagram": {
      "id": "18114725000026579",
      "posted_at": 1792765592
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1796111478,
+   "posted_hour_utc": 7,
+   "channel": "news",
+   "topic": {
+    "title": "APOD: 2026 December 1 \u2013 Asteroids Didymos and Dimorphos After Impact",
+    "subject": "Hera asteroid Dimorphos impact",
+    "url": "https://science.nasa.gov/image-article/apod-2026-december-1-asteroids-didymos-and-dimorphos-after-impact/",
+    "source": "rss:nasa",
+    "keywords": [],
+    "viral_score": 4.7,
+    "sources": [],
+    "display_title": "Dimorphos Asteroid Stadium Sized Dent",
+    "angle": "How ESA's Hera mission imaged the stadium-sized flattened region left on asteroid Dimorphos after NASA's DART impact.",
+    "insight": "Scientists study how Earth-defense impactors can be better designed by measuring the physical changes on deflected asteroid Dimorphos.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "ocean-breeze",
+   "format_pack": "legacy-news",
+   "seed": 1504920283,
+   "voice": "gemini:Leda",
+   "hook_type": "BROKEN-ASSUMPTION",
+   "style_epoch": 28,
+   "scene_count": 5,
+   "video_seconds": 36.5,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "asteroids"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.433,
+    "longest_scene_seconds": 7.5,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-4bb95f",
+   "platforms": {
+    "instagram": {
+     "id": "18121072052469232",
+     "posted_at": 1796111651
     }
    },
    "metrics": {

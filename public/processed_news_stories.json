@@ -2770,5 +2770,14 @@
   ],
   "ts": 1796060341,
   "session": "gh-2b61ca"
+ },
+ {
+  "id": "rss:2eab30c895e3",
+  "title": "APOD: 2026 December 1 \u2013 Asteroids Didymos and Dimorphos After Impact",
+  "norm": "apod 2026 december 1 asteroids didymos and dimorphos after impact",
+  "subject_norm": "hera asteroid dimorphos impact",
+  "entities": [],
+  "ts": 1796111655,
+  "session": "gh-4bb95f"
  }
 ]
