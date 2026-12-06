@@ -51,6 +51,8 @@ import {
 import { deriveCutPlan, WHOOSH_CUTS, transitionOverlapFrames } from "./transitions";
 import { deriveEnergy, type SceneEnergy } from "./energy";
 import { framesPerBeat } from "./beat";
+import { ExplainerVideo, MOTION_EXPLAINER_PACK } from "../explainer/ExplainerVideo";
+import { deriveExplainerLook } from "../explainer/look";
 import { deriveStoryMotion, sharedSubject, sharedMetric, storyCutStyle, storyMusicVolume, type StoryBeat } from "./storyMotion";
 import { StoryScene } from "./StoryScene";
 import { BreakingNews } from "./BreakingNews";
@@ -3111,6 +3113,42 @@ export const Main = ({ scenes, theme, pipeline, voiceoverUrl, subtitles }: z.inf
       <AbsoluteFill style={{ backgroundColor: "#020205" }}>
         <div style={{ color: "#ffffff", padding: 20, fontFamily: BRAND.family }}>No scenes loaded.</div>
       </AbsoluteFill>
+    );
+  }
+
+  // Motion-explainer pack: a separate film (pure motion graphics, no stock
+  // media) — see src/remotion/explainer/. Branches before any legacy work so
+  // every other pack renders exactly as before. formatPack is fixed for the
+  // whole render, so the hook order below is stable per composition.
+  if (theme?.formatPack === MOTION_EXPLAINER_PACK) {
+    const xSeed = (theme?.seed ?? 0) >>> 0;
+    const xAccent = deriveExplainerLook(xSeed).palette.accent;
+    const xTrack = theme?.musicTrack && theme.musicTrack !== "none" ? theme.musicTrack : undefined;
+    const xStarts: number[] = [0];
+    for (const s of scenes) xStarts.push(xStarts[xStarts.length - 1] + s.durationInFrames);
+    const xSeries = (theme?.seriesLabel ?? "").trim().slice(0, 28);
+    const xHandle = theme?.followHandle ?? "";
+    return (
+      <ExplainerVideo
+        scenes={scenes}
+        subtitles={subtitles}
+        voiceoverSrc={resolvedVoiceoverUrl}
+        musicSrc={xTrack && MUSIC_MAP[xTrack] ? staticFile(MUSIC_MAP[xTrack]) : undefined}
+        seed={xSeed}
+        beatFrames={framesPerBeat(xTrack, fps)}
+        overlay={
+          <>
+            {xSeries && <SeriesChip label={xSeries} accent={xAccent} />}
+            {theme?.loopEnding === true && xHandle && scenes.length >= 3 && (
+              <FollowChip
+                handle={xHandle}
+                startFrame={xStarts[Math.min(Math.max(1, Math.floor(scenes.length / 2)), scenes.length - 2)] + 8}
+                accent={xAccent}
+              />
+            )}
+          </>
+        }
+      />
     );
   }
 

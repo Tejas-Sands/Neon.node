@@ -3614,7 +3614,7 @@ def _script_vagueness_reasons(script: dict, source_prompt: str = "",
     # flagged; otherwise a vague-consequence phrase or two long technical
     # words mark it as an abstract. Brief packs are exempt — their scene 1 is
     # a contract (quiz question, withheld leader, hand-written people line).
-    if format_pack in (None, LEGACY_PACK, "facts-explainer") and _hook_lacks_pull(scenes[0]):
+    if format_pack in (None, LEGACY_PACK, "facts-explainer", "motion-explainer") and _hook_lacks_pull(scenes[0]):
         soft.append(
             "the opening line reads like a paper abstract, not a hook — open on the most "
             "surprising verified detail or what it means for the viewer, in everyday words "

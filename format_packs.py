@@ -88,6 +88,21 @@ FORMAT_PACKS = {
     # episode that ends on a send-it-to-them ask. NOT news — the copy comes
     # verbatim from people_types.py (hand-written, invents nothing), so the
     # brief is always available and the post-processor always rebuilds.
+    # The concrete-news arc rendered as pure motion graphics (2026-12-06):
+    # no stock footage — slammed display type, number tickers, drawn icons,
+    # cards and checklists on an instrument-panel HUD (render side:
+    # src/remotion/explainer/). Same grounded news prompt as facts-explainer
+    # (brief None), so every content gate applies unchanged; only the band
+    # is a touch longer to give each graphic beat room to land.
+    "motion-explainer": {
+        "band": (24.0, 36.0),
+        "broll": "off",
+        "outro": False,
+        "loop_ending": True,
+        "hook": "number-or-payoff",
+        "brief": None,
+        "scenes": (5, 6),
+    },
     "people-types": {
         "band": (16.0, 32.0),
         "broll": "all",

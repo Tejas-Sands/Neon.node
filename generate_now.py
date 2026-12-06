@@ -327,6 +327,10 @@ def main():
         # switch: PEOPLE_PACK=false removes it from the rotation.
         if _flag("PEOPLE_PACK"):
             pack_mix = pack_mix + [PEOPLE_PACK]
+        # Motion-explainer (2026-12-06): the news arc as pure motion
+        # graphics, two slots. Kill switch: MOTION_PACK=false.
+        if _flag("MOTION_PACK"):
+            pack_mix = pack_mix + ["motion-explainer"] * 2
         pack_rnd = random.Random(_derive_seed(session_id) ^ 0x5F0C4A21)
         format_pack, pack_pick_mode = _feedback_weighted_choice(
             pack_mix, lambda p: p, "format_packs", pack_rnd, get_feedback_stats())

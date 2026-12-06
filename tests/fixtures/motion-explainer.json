@@ -1,0 +1,497 @@
+{
+ "scenes": [
+  {
+   "type": "hero",
+   "title": "Router Backdoor",
+   "text": "9 million routers exposed",
+   "subtitle": "",
+   "durationInFrames": 110,
+   "imageUrl": "",
+   "sourceDomain": "arstechnica.com"
+  },
+  {
+   "type": "metric",
+   "title": "Exposed Devices",
+   "text": "9,000,000 routers",
+   "secondaryText": "Found in a single scan",
+   "durationInFrames": 140,
+   "imageUrl": ""
+  },
+  {
+   "type": "split",
+   "title": "The Flaw",
+   "text": "One shared admin password",
+   "secondaryText": "Hardcoded in the firmware",
+   "durationInFrames": 140,
+   "imageUrl": ""
+  },
+  {
+   "type": "comparison",
+   "title": "Before vs After",
+   "leftLabel": "Old firmware",
+   "text": "Anyone can log in",
+   "rightLabel": "Patched firmware",
+   "secondaryText": "Unique key per device",
+   "durationInFrames": 150,
+   "imageUrl": ""
+  },
+  {
+   "type": "list",
+   "title": "Check yours",
+   "text": "",
+   "listItems": [
+    "Open the router app",
+    "Install firmware 2.4",
+    "Change the admin login"
+   ],
+   "durationInFrames": 170,
+   "imageUrl": ""
+  },
+  {
+   "type": "split",
+   "title": "Why it matters",
+   "text": "Botnets recruit routers first",
+   "secondaryText": "They run 24/7 and rarely update",
+   "durationInFrames": 140,
+   "imageUrl": ""
+  },
+  {
+   "type": "split",
+   "title": "The takeaway",
+   "text": "Your router is a computer too",
+   "durationInFrames": 120,
+   "imageUrl": ""
+  }
+ ],
+ "theme": {
+  "primaryColor": "#2dd4bf",
+  "secondaryColor": "#c084fc",
+  "overlayType": "clean",
+  "fontFamilyName": "Inter",
+  "musicTrack": "none",
+  "transitionStyle": "crossfade",
+  "aspectRatio": "9:16",
+  "seed": 11,
+  "formatPack": "motion-explainer",
+  "loopEnding": true,
+  "followHandle": "neon.node.tech",
+  "seriesLabel": "STAY SAFE"
+ },
+ "subtitles": [
+  {
+   "text": "Nine",
+   "start": 0.15,
+   "end": 0.395
+  },
+  {
+   "text": "million",
+   "start": 0.438,
+   "end": 0.683
+  },
+  {
+   "text": "home",
+   "start": 0.726,
+   "end": 0.97
+  },
+  {
+   "text": "routers",
+   "start": 1.014,
+   "end": 1.258
+  },
+  {
+   "text": "shipped",
+   "start": 1.302,
+   "end": 1.546
+  },
+  {
+   "text": "with",
+   "start": 1.589,
+   "end": 1.834
+  },
+  {
+   "text": "the",
+   "start": 1.877,
+   "end": 2.122
+  },
+  {
+   "text": "same",
+   "start": 2.165,
+   "end": 2.41
+  },
+  {
+   "text": "hidden",
+   "start": 2.453,
+   "end": 2.698
+  },
+  {
+   "text": "admin",
+   "start": 2.741,
+   "end": 2.986
+  },
+  {
+   "text": "password.",
+   "start": 3.029,
+   "end": 3.273
+  },
+  {
+   "text": "Researchers",
+   "start": 3.817,
+   "end": 4.139
+  },
+  {
+   "text": "found",
+   "start": 4.195,
+   "end": 4.517
+  },
+  {
+   "text": "nine",
+   "start": 4.574,
+   "end": 4.896
+  },
+  {
+   "text": "million",
+   "start": 4.953,
+   "end": 5.275
+  },
+  {
+   "text": "of",
+   "start": 5.332,
+   "end": 5.654
+  },
+  {
+   "text": "them",
+   "start": 5.711,
+   "end": 6.033
+  },
+  {
+   "text": "reachable",
+   "start": 6.089,
+   "end": 6.411
+  },
+  {
+   "text": "from",
+   "start": 6.468,
+   "end": 6.79
+  },
+  {
+   "text": "the",
+   "start": 6.847,
+   "end": 7.169
+  },
+  {
+   "text": "open",
+   "start": 7.226,
+   "end": 7.548
+  },
+  {
+   "text": "internet.",
+   "start": 7.605,
+   "end": 7.927
+  },
+  {
+   "text": "Every",
+   "start": 8.483,
+   "end": 8.778
+  },
+  {
+   "text": "unit",
+   "start": 8.831,
+   "end": 9.126
+  },
+  {
+   "text": "used",
+   "start": 9.178,
+   "end": 9.473
+  },
+  {
+   "text": "one",
+   "start": 9.525,
+   "end": 9.82
+  },
+  {
+   "text": "shared",
+   "start": 9.872,
+   "end": 10.167
+  },
+  {
+   "text": "admin",
+   "start": 10.219,
+   "end": 10.515
+  },
+  {
+   "text": "password,",
+   "start": 10.567,
+   "end": 10.862
+  },
+  {
+   "text": "baked",
+   "start": 10.914,
+   "end": 11.209
+  },
+  {
+   "text": "right",
+   "start": 11.261,
+   "end": 11.556
+  },
+  {
+   "text": "into",
+   "start": 11.608,
+   "end": 11.903
+  },
+  {
+   "text": "the",
+   "start": 11.956,
+   "end": 12.251
+  },
+  {
+   "text": "firmware.",
+   "start": 12.303,
+   "end": 12.598
+  },
+  {
+   "text": "The",
+   "start": 13.15,
+   "end": 13.444
+  },
+  {
+   "text": "patch",
+   "start": 13.496,
+   "end": 13.79
+  },
+  {
+   "text": "swaps",
+   "start": 13.842,
+   "end": 14.137
+  },
+  {
+   "text": "that",
+   "start": 14.188,
+   "end": 14.483
+  },
+  {
+   "text": "shared",
+   "start": 14.535,
+   "end": 14.829
+  },
+  {
+   "text": "password",
+   "start": 14.881,
+   "end": 15.175
+  },
+  {
+   "text": "for",
+   "start": 15.227,
+   "end": 15.521
+  },
+  {
+   "text": "a",
+   "start": 15.573,
+   "end": 15.867
+  },
+  {
+   "text": "unique",
+   "start": 15.919,
+   "end": 16.213
+  },
+  {
+   "text": "key",
+   "start": 16.265,
+   "end": 16.56
+  },
+  {
+   "text": "on",
+   "start": 16.612,
+   "end": 16.906
+  },
+  {
+   "text": "every",
+   "start": 16.958,
+   "end": 17.252
+  },
+  {
+   "text": "device.",
+   "start": 17.304,
+   "end": 17.598
+  },
+  {
+   "text": "The",
+   "start": 18.15,
+   "end": 18.516
+  },
+  {
+   "text": "vendor",
+   "start": 18.581,
+   "end": 18.947
+  },
+  {
+   "text": "says",
+   "start": 19.011,
+   "end": 19.377
+  },
+  {
+   "text": "the",
+   "start": 19.442,
+   "end": 19.808
+  },
+  {
+   "text": "fix",
+   "start": 19.872,
+   "end": 20.238
+  },
+  {
+   "text": "is",
+   "start": 20.303,
+   "end": 20.669
+  },
+  {
+   "text": "firmware",
+   "start": 20.733,
+   "end": 21.099
+  },
+  {
+   "text": "two",
+   "start": 21.164,
+   "end": 21.53
+  },
+  {
+   "text": "point",
+   "start": 21.594,
+   "end": 21.96
+  },
+  {
+   "text": "four,",
+   "start": 22.025,
+   "end": 22.391
+  },
+  {
+   "text": "out",
+   "start": 22.456,
+   "end": 22.822
+  },
+  {
+   "text": "now.",
+   "start": 22.886,
+   "end": 23.252
+  },
+  {
+   "text": "Botnets",
+   "start": 23.817,
+   "end": 24.112
+  },
+  {
+   "text": "love",
+   "start": 24.164,
+   "end": 24.459
+  },
+  {
+   "text": "routers",
+   "start": 24.511,
+   "end": 24.806
+  },
+  {
+   "text": "because",
+   "start": 24.858,
+   "end": 25.153
+  },
+  {
+   "text": "they",
+   "start": 25.206,
+   "end": 25.501
+  },
+  {
+   "text": "run",
+   "start": 25.553,
+   "end": 25.848
+  },
+  {
+   "text": "all",
+   "start": 25.9,
+   "end": 26.195
+  },
+  {
+   "text": "day",
+   "start": 26.247,
+   "end": 26.542
+  },
+  {
+   "text": "and",
+   "start": 26.594,
+   "end": 26.89
+  },
+  {
+   "text": "almost",
+   "start": 26.942,
+   "end": 27.237
+  },
+  {
+   "text": "never",
+   "start": 27.289,
+   "end": 27.584
+  },
+  {
+   "text": "update.",
+   "start": 27.636,
+   "end": 27.931
+  },
+  {
+   "text": "Your",
+   "start": 28.483,
+   "end": 28.731
+  },
+  {
+   "text": "router",
+   "start": 28.775,
+   "end": 29.023
+  },
+  {
+   "text": "is",
+   "start": 29.067,
+   "end": 29.315
+  },
+  {
+   "text": "a",
+   "start": 29.358,
+   "end": 29.606
+  },
+  {
+   "text": "computer",
+   "start": 29.65,
+   "end": 29.898
+  },
+  {
+   "text": "too,",
+   "start": 29.942,
+   "end": 30.19
+  },
+  {
+   "text": "and",
+   "start": 30.233,
+   "end": 30.481
+  },
+  {
+   "text": "it",
+   "start": 30.525,
+   "end": 30.773
+  },
+  {
+   "text": "needs",
+   "start": 30.817,
+   "end": 31.065
+  },
+  {
+   "text": "updates",
+   "start": 31.108,
+   "end": 31.356
+  },
+  {
+   "text": "like",
+   "start": 31.4,
+   "end": 31.648
+  },
+  {
+   "text": "one.",
+   "start": 31.692,
+   "end": 31.94
+  }
+ ]
+}
