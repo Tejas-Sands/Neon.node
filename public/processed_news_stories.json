@@ -2779,5 +2779,17 @@
   "entities": [],
   "ts": 1796111655,
   "session": "gh-4bb95f"
+ },
+ {
+  "id": "50768834",
+  "title": "My OpenAI Dot made a discovery without me asking",
+  "norm": "my openai dot made a discovery without me asking",
+  "subject_norm": "openai dot autonomous discovery",
+  "entities": [
+   "openai",
+   "dot"
+  ],
+  "ts": 1796552327,
+  "session": "gh-5ad2ba"
  }
 ]

@@ -2,65 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785556035,
-   "posted_hour_utc": 3,
-   "channel": "news",
-   "topic": {
-    "title": "Is AI reasoning right for the wrong reasons?",
-    "subject": "Large Reasoning Models",
-    "url": "https://www.quantamagazine.org/is-ai-reasoning-right-for-the-wrong-reasons-20260731/",
-    "source": "hn",
-    "keywords": [
-     "ai"
-    ],
-    "viral_score": 8.49,
-    "angle": "AI is solving complex math problems, but researchers are split on whether it's actually 'reasoning' or just gaming the system.",
-    "insight": "The 'jagged intelligence' of AI means we can no longer equate high-level output with human-like logical processes, forcing us to rethink how we verify AI-generated solutions.",
-    "judge": "plan"
-   },
-   "style_pack": "slate-editorial",
-   "seed": 766473827,
-   "voice": "en-US-EmmaMultilingualNeural",
-   "hook_type": "FORBIDDEN ARCHITECTURE",
-   "scene_count": 5,
-   "video_seconds": 30.7,
-   "session": "gh-ce342f",
-   "platforms": {
-    "instagram": {
-     "id": "18089977736120632",
-     "posted_at": 1785556101
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 8,
-      "reach": 6,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1366,
-      "fetched_at": 1786713685
-     },
-     "snap72": {
-      "views": 8,
-      "reach": 6,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1561,
-      "fetched_at": 1785824951
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785573577,
    "posted_hour_utc": 8,
    "channel": "news",
@@ -13784,6 +13725,92 @@
     "instagram": {
      "id": "18121072052469232",
      "posted_at": 1796111651
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": {
+      "views": 152,
+      "reach": 140,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3921,
+      "fetched_at": 1796552327
+     },
+     "snap72": {
+      "views": 152,
+      "reach": 140,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3921,
+      "fetched_at": 1796552327
+     },
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1796552267,
+   "posted_hour_utc": 10,
+   "channel": "news",
+   "topic": {
+    "title": "My OpenAI Dot made a discovery without me asking",
+    "subject": "OpenAI Dot autonomous discovery",
+    "url": "https://echo.ls/dots-cwc/",
+    "source": "hn",
+    "keywords": [
+     "ai",
+     "openai",
+     "discover"
+    ],
+    "viral_score": 9.85,
+    "sources": [],
+    "display_title": "AI Agent Made Unprompted Discovery",
+    "angle": "An always-on AI assistant independently found a superior math code without being asked.",
+    "insight": "Users of persistent AI agents should expect autonomous background problem-solving, though oversight is still required to verify results.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "lavender-haze",
+   "format_pack": "legacy-news",
+   "seed": 2105255859,
+   "voice": "gemini:Leda",
+   "hook_type": "BROKEN-ASSUMPTION",
+   "style_epoch": 29,
+   "scene_count": 5,
+   "video_seconds": 33.7,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "discovery"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 4.0,
+    "longest_scene_seconds": 7.2,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-5ad2ba",
+   "platforms": {
+    "instagram": {
+     "id": "18154029034481422",
+     "posted_at": 1796552324
     }
    },
    "metrics": {
