@@ -2,66 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785573577,
-   "posted_hour_utc": 8,
-   "channel": "news",
-   "topic": {
-    "title": "Google fixed more Chrome bugs in June than over the past two years, thanks to AI",
-    "subject": "Google Chrome AI security",
-    "url": "https://blog.google/security/chrome-stronger-with-every-update/",
-    "source": "hn",
-    "keywords": [
-     "ai",
-     "google"
-    ],
-    "viral_score": 10.0,
-    "angle": "Google is using AI agents to find and patch security vulnerabilities in Chrome at a speed that human teams cannot match.",
-    "insight": "The shift from human-led to AI-agent-led vulnerability discovery means software will become exponentially more secure, but also harder for human researchers to audit.",
-    "judge": "plan"
-   },
-   "style_pack": "matrix-green",
-   "seed": 593794572,
-   "voice": "en-US-AndrewMultilingualNeural",
-   "hook_type": "PROVOCATIVE QUESTION",
-   "scene_count": 6,
-   "video_seconds": 35.7,
-   "session": "gh-707638",
-   "platforms": {
-    "instagram": {
-     "id": "17879698581681739",
-     "posted_at": 1785573646
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 3,
-      "reach": 3,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1749,
-      "fetched_at": 1786370257
-     },
-     "snap72": {
-      "views": 3,
-      "reach": 3,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1904,
-      "fetched_at": 1785824951
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785592498,
    "posted_hour_utc": 13,
    "channel": "news",
@@ -13811,6 +13751,69 @@
     "instagram": {
      "id": "18154029034481422",
      "posted_at": 1796552324
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1796565423,
+   "posted_hour_utc": 13,
+   "channel": "news",
+   "topic": {
+    "title": "APOD: 2026 December 1 \u2013 Asteroids Didymos and Dimorphos After Impact",
+    "subject": "Hera asteroid Dimorphos impact",
+    "url": "https://science.nasa.gov/image-article/apod-2026-december-1-asteroids-didymos-and-dimorphos-after-impact/",
+    "source": "rss:nasa",
+    "keywords": [],
+    "viral_score": 4.7,
+    "sources": [],
+    "display_title": "Asteroid Dimorphos Stadium Dent",
+    "angle": "Explaining how humanity's first planetary defense test visibly altered the shape of asteroid Dimorphos.",
+    "insight": "Scientists study the new stadium-sized flattened region on Dimorphos to design better future Earth-defense impactors.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send",
+    "remake_of": "gh-4bb95f"
+   },
+   "style_pack": "cyber-neon",
+   "format_pack": "legacy-news",
+   "seed": 1719020806,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "SHOCK-STAT",
+   "style_epoch": 29,
+   "scene_count": 5,
+   "video_seconds": 29.1,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "asteroids"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 2,
+    "hook_seconds": 3.467,
+    "longest_scene_seconds": 6.733,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 6: expected 'twentytwentytwo flattened it nasas dart', heard '2022 flattened it nasas dart'"
+   },
+   "session": "gh-6257a6",
+   "platforms": {
+    "instagram": {
+     "id": "18109698596203397",
+     "posted_at": 1796565710
     }
    },
    "metrics": {
