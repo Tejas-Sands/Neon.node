@@ -2,41 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "id": "pexels-39500866",
-   "ts": 1789982117,
-   "session": "gh-c7d453",
-   "query": "code editor scrolling text search",
-   "scene": 3
-  },
-  {
-   "id": "pexels-39499027",
-   "ts": 1789982117,
-   "session": "gh-c7d453",
-   "query": "database rows filtering fast",
-   "scene": 4
-  },
-  {
-   "id": "pexels-6354772",
-   "ts": 1789982117,
-   "session": "gh-c7d453",
-   "query": "server rack lights flashing data",
-   "scene": 5
-  },
-  {
-   "id": "pexels-5474267",
-   "ts": 1789982117,
-   "session": "gh-c7d453",
-   "query": "server rack lights flashing data",
-   "scene": 5
-  },
-  {
-   "id": "pexels-34459460",
-   "ts": 1789995994,
-   "session": "gh-2be74f",
-   "query": "terminal hacking code green",
-   "scene": 0
-  },
-  {
    "id": "pexels-33315117",
    "ts": 1789995994,
    "session": "gh-2be74f",
@@ -2800,6 +2765,41 @@
    "session": "gh-9e2162",
    "query": "milky way starry night timelapse",
    "scene": 5
+  },
+  {
+   "id": "pexels-8802320",
+   "ts": 1796652453,
+   "session": "gh-0b4c60",
+   "query": "person scrolling photos app mobile phone",
+   "scene": 0
+  },
+  {
+   "id": "pexels-6278834",
+   "ts": 1796652453,
+   "session": "gh-0b4c60",
+   "query": "mobile phone syncing cloud storage backup",
+   "scene": 1
+  },
+  {
+   "id": "pexels-13929678",
+   "ts": 1796652453,
+   "session": "gh-0b4c60",
+   "query": "smiling selfies photo gallery scrolling",
+   "scene": 2
+  },
+  {
+   "id": "pexels-3625770",
+   "ts": 1796652453,
+   "session": "gh-0b4c60",
+   "query": "video editing timeline mobile app",
+   "scene": 3
+  },
+  {
+   "id": "pexels-8165942",
+   "ts": 1796652453,
+   "session": "gh-0b4c60",
+   "query": "tapping mobile app screen notification",
+   "scene": 4
   }
  ]
 }

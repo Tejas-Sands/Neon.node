@@ -13619,7 +13619,7 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
-      "fetched_at": 1796552327
+      "fetched_at": 1796653240
      },
      "snap72": {
       "views": 152,
@@ -13696,7 +13696,17 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 154,
+      "reach": 126,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 6843,
+      "fetched_at": 1796653240
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -13759,7 +13769,17 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 26,
+      "reach": 27,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3375,
+      "fetched_at": 1796653240
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
