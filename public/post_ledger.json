@@ -2,65 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785592498,
-   "posted_hour_utc": 13,
-   "channel": "news",
-   "topic": {
-    "title": "Flint: A Visualization Language for the AI Era",
-    "subject": "Flint visualization language",
-    "url": "https://microsoft.github.io/flint-chart/",
-    "source": "hn",
-    "keywords": [
-     "ai"
-    ],
-    "viral_score": 8.26,
-    "angle": "Flint is a new programming language designed to make AI-generated data visualizations easier to build and interpret.",
-    "insight": "Flint shifts the focus from writing boilerplate code to defining the logic of data representation, effectively bridging the gap between raw AI output and human-readable insights.",
-    "judge": "plan"
-   },
-   "style_pack": "mono-brutalist",
-   "seed": 1998808276,
-   "voice": "en-US-EmmaMultilingualNeural",
-   "hook_type": "HIGH-STAKES BENCHMARK",
-   "scene_count": 6,
-   "video_seconds": 36.2,
-   "session": "gh-9e7c54",
-   "platforms": {
-    "instagram": {
-     "id": "18085516016559166",
-     "posted_at": 1785592554
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 2,
-      "reach": 2,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3957,
-      "fetched_at": 1786443554
-     },
-     "snap72": {
-      "views": 2,
-      "reach": 2,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 5079,
-      "fetched_at": 1785841893
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785645637,
    "posted_hour_utc": 4,
    "channel": "news",
@@ -13814,6 +13755,71 @@
     "instagram": {
      "id": "18109698596203397",
      "posted_at": 1796565710
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1796621722,
+   "posted_hour_utc": 5,
+   "channel": "news",
+   "topic": {
+    "title": "Gaia unveils two-billion-star map of our galaxy and beyond",
+    "subject": "Gaia two-billion-star map",
+    "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+    "source": "hn",
+    "keywords": [
+     "billion",
+     "unveil"
+    ],
+    "viral_score": 9.23,
+    "sources": [],
+    "display_title": "Two Billion Star Galaxy Map",
+    "angle": "ESA releases the first principal data release from Gaia, mapping nearly three billion stars and discovering dozens of dormant black holes.",
+    "insight": "Astronomers gain the most extensive survey of our galaxy yet, including thousands of possible exoplanets and record-breaking dormant black holes.",
+    "source_excerpt": "The new dataset adds 23 more, all more massive than five Suns.",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "ice-electric",
+   "format_pack": "legacy-news",
+   "seed": 1096535826,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "SHOCK-STAT",
+   "style_epoch": 30,
+   "scene_count": 6,
+   "video_seconds": 36.4,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "galaxy"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.367,
+    "longest_scene_seconds": 7.9,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 39: expected 'six hundred fifty lightyears away', heard '650 lightyears away it even'"
+   },
+   "session": "gh-9e2162",
+   "platforms": {
+    "instagram": {
+     "id": "18156652066547551",
+     "posted_at": 1796621875
     }
    },
    "metrics": {
