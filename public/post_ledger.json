@@ -2,67 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785645637,
-   "posted_hour_utc": 4,
-   "channel": "news",
-   "topic": {
-    "title": "AI financial advice is surprisingly good, especially if you ask right questions",
-    "subject": "MIT AI finance research",
-    "url": "https://mitsloan.mit.edu/ideas-made-to-matter/ai-financial-advice-surprisingly-good-especially-if-you-ask-right-questions",
-    "source": "hn",
-    "keywords": [
-     "ai"
-    ],
-    "viral_score": 8.54,
-    "angle": "New research reveals that while AI is surprisingly good at long-term financial planning, the quality of its advice depends entirely on how you prompt it.",
-    "insight": "AI can democratize high-quality financial planning, but users must treat prompts like academic inputs to overcome the model's tendency to ignore active portfolio rebalancing.",
-    "judge": "plan"
-   },
-   "style_pack": "golden-hour",
-   "format_pack": "legacy-news",
-   "seed": 1493247974,
-   "voice": "en-US-AndrewMultilingualNeural",
-   "hook_type": "HYPER-SPECIFIC RELATABILITY",
-   "scene_count": 5,
-   "video_seconds": 48.2,
-   "ledger_rev": 2,
-   "session": "gh-013442",
-   "platforms": {
-    "instagram": {
-     "id": "18117777016898537",
-     "posted_at": 1785645726
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 5,
-      "reach": 5,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1346,
-      "fetched_at": 1786455570
-     },
-     "snap72": {
-      "views": 5,
-      "reach": 5,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1447,
-      "fetched_at": 1785841893
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785656833,
    "posted_hour_utc": 7,
    "channel": "news",
@@ -13840,6 +13779,81 @@
     "instagram": {
      "id": "18156652066547551",
      "posted_at": 1796621875
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": {
+      "views": 116,
+      "reach": 110,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 3816,
+      "fetched_at": 1796711973
+     },
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1796711776,
+   "posted_hour_utc": 6,
+   "channel": "news",
+   "topic": {
+    "title": "NASA Releases First Images From Nancy Grace Roman Space Telescope",
+    "subject": "Nancy Grace Roman Space Telescope",
+    "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+    "source": "rss:nasa",
+    "keywords": [
+     "releas"
+    ],
+    "viral_score": 5.24,
+    "sources": [],
+    "display_title": "Roman Telescope First Images",
+    "angle": "NASA's new space telescope released its first massive high-resolution images, proving its unprecedented ability to survey the universe rapidly.",
+    "insight": "Space researchers and astronomers gain an unprecedented capability to map stellar evolution and dark matter at massive scale and speed.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "cyber-neon",
+   "format_pack": "facts-explainer",
+   "seed": 1892220221,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "PACK-FACTS-EXPLAINER",
+   "style_epoch": 30,
+   "scene_count": 5,
+   "video_seconds": 29.8,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "space",
+     "telescope"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.967,
+    "longest_scene_seconds": 7.433,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 8: expected 'tenbillionpixel image it captures the', heard 'ten billion pixel image it'"
+   },
+   "session": "gh-2b8801",
+   "platforms": {
+    "instagram": {
+     "id": "18248018977316419",
+     "posted_at": 1796711970
     }
    },
    "metrics": {
