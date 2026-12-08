@@ -2,65 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785676622,
-   "posted_hour_utc": 13,
-   "channel": "news",
-   "topic": {
-    "title": "Seedance 2.5",
-    "subject": "Seedance 2.5",
-    "url": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
-    "source": "hn",
-    "keywords": [],
-    "viral_score": 7.33,
-    "angle": "Seedance 2.5 is shifting AI video from random clips to professional, long-form storytelling through enhanced multimodal referencing and editing control.",
-    "insight": "The shift from 'generating clips' to 'completing works' means AI video is moving from a novelty toy to a professional editing tool for filmmakers.",
-    "judge": "plan"
-   },
-   "style_pack": "desert-dune",
-   "format_pack": "legacy-news",
-   "seed": 375115777,
-   "voice": "en-US-AvaMultilingualNeural",
-   "hook_type": "CHALLENGE-DARE",
-   "scene_count": 6,
-   "video_seconds": 39.5,
-   "ledger_rev": 2,
-   "session": "gh-db890e",
-   "platforms": {
-    "instagram": {
-     "id": "18190392922380871",
-     "posted_at": 1785676683
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 0,
-      "reach": 0,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1084,
-      "fetched_at": 1786370257
-     },
-     "snap72": {
-      "views": 0,
-      "reach": 0,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2011,
-      "fetched_at": 1785926955
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785734036,
    "posted_hour_utc": 5,
    "channel": "news",
@@ -13497,7 +13438,7 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
-      "fetched_at": 1796653240
+      "fetched_at": 1796743775
      },
      "snap72": {
       "views": 152,
@@ -13583,9 +13524,19 @@
       "saved": 0,
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
-      "fetched_at": 1796653240
+      "fetched_at": 1796743775
      },
-     "snap72": null,
+     "snap72": {
+      "views": 154,
+      "reach": 126,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 6843,
+      "fetched_at": 1796743775
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -13655,10 +13606,20 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3375,
-      "fetched_at": 1796653240
+      "ig_reels_avg_watch_time": 3477,
+      "fetched_at": 1796743775
      },
-     "snap72": null,
+     "snap72": {
+      "views": 26,
+      "reach": 27,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3477,
+      "fetched_at": 1796743775
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -13856,6 +13817,70 @@
     "instagram": {
      "id": "18120249680612053",
      "posted_at": 1796723963
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1796743676,
+   "posted_hour_utc": 15,
+   "channel": "news",
+   "topic": {
+    "title": "Amazon\u2019s testing delivery robots that will carry packages to your door",
+    "subject": "Amazon delivery robots",
+    "url": "https://www.theverge.com/tech/1051891/amazon-test-austin-delivery-robots-rivr",
+    "source": "rss:theverge",
+    "keywords": [
+     "amazon"
+    ],
+    "viral_score": 5.25,
+    "sources": [],
+    "display_title": "Amazon Four Legged Delivery Robots",
+    "angle": "Amazon is testing wheeled quadrupeds to bring packages from curbside vans to front steps in Austin, Texas.",
+    "insight": "Shoppers in Austin, Texas, may see four-legged wheeled robots delivering packages during current field tests, with the option to opt out through customer service.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "mint-aqua",
+   "format_pack": "legacy-news",
+   "seed": 640384854,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "BROKEN-ASSUMPTION",
+   "style_epoch": 30,
+   "scene_count": 5,
+   "video_seconds": 31.6,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "robots"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.067,
+    "longest_scene_seconds": 7.433,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 79: expected 'node for daily tech explainers', heard 'note for daily tech explainers'"
+   },
+   "session": "gh-0796ad",
+   "platforms": {
+    "instagram": {
+     "id": "18071566199526309",
+     "posted_at": 1796743770
     }
    },
    "metrics": {
