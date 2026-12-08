@@ -2831,5 +2831,14 @@
   "entities": [],
   "ts": 1796711973,
   "session": "gh-2b8801"
+ },
+ {
+  "id": "rss:fb5b1298561b",
+  "title": "APOD: 2026 December 8 \u2013 Carina Nebula Complex from Roman Space Telescope",
+  "norm": "apod 2026 december 8 carina nebula complex from roman space telescope",
+  "subject_norm": "roman space telescope carina nebula",
+  "entities": [],
+  "ts": 1796723967,
+  "session": "gh-b43bfb"
  }
 ]

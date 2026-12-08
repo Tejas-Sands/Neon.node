@@ -2,67 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785656833,
-   "posted_hour_utc": 7,
-   "channel": "news",
-   "topic": {
-    "title": "Postmortem for Kernel Soundness Bug #14576",
-    "subject": "Lean Kernel Bug #14576",
-    "url": "https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/",
-    "source": "hn",
-    "keywords": [
-     "postmortem"
-    ],
-    "viral_score": 8.18,
-    "angle": "An AI-generated 'disproof' of the Collatz conjecture exposed a critical soundness bug in the Lean kernel, proving that even formal verification tools are vulnerable to implementation flaws.",
-    "insight": "Formal verification is only as strong as its implementation; relying on independent checkers is essential, but they must be kept updated to avoid compounding bugs.",
-    "judge": "plan"
-   },
-   "style_pack": "ocean-breeze",
-   "format_pack": "legacy-news",
-   "seed": 533113093,
-   "voice": "en-US-AvaMultilingualNeural",
-   "hook_type": "BREAKING-NEWS",
-   "scene_count": 5,
-   "video_seconds": 45.8,
-   "ledger_rev": 2,
-   "session": "gh-c7f8e5",
-   "platforms": {
-    "instagram": {
-     "id": "18124246930743147",
-     "posted_at": 1785656895
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 6,
-      "reach": 6,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1248,
-      "fetched_at": 1786604319
-     },
-     "snap72": {
-      "views": 6,
-      "reach": 6,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 916,
-      "fetched_at": 1785853655
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785676622,
    "posted_hour_utc": 13,
    "channel": "news",
@@ -13854,6 +13793,69 @@
     "instagram": {
      "id": "18248018977316419",
      "posted_at": 1796711970
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1796723872,
+   "posted_hour_utc": 9,
+   "channel": "news",
+   "topic": {
+    "title": "APOD: 2026 December 8 \u2013 Carina Nebula Complex from Roman Space Telescope",
+    "subject": "Roman Space Telescope Carina Nebula",
+    "url": "https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/",
+    "source": "rss:nasa",
+    "keywords": [],
+    "viral_score": 4.72,
+    "sources": [],
+    "display_title": "Roman Telescope Carina Nebula",
+    "angle": "NASA's new space telescope reveals never-before-seen details in the busy Carina Nebula star-forming region.",
+    "insight": "Space enthusiasts and researchers can examine unprecedented wide-field infrared views of star formation in the Carina Nebula Complex.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "cosmic-fantasy",
+   "format_pack": "motion-explainer",
+   "seed": 509126759,
+   "voice": "gemini:Leda",
+   "hook_type": "PACK-MOTION-EXPLAINER",
+   "style_epoch": 30,
+   "scene_count": 5,
+   "video_seconds": 31.8,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "space",
+     "telescope"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 2.9,
+    "longest_scene_seconds": 7.567,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-b43bfb",
+   "platforms": {
+    "instagram": {
+     "id": "18120249680612053",
+     "posted_at": 1796723963
     }
    },
    "metrics": {
