@@ -2,69 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785754056,
-   "posted_hour_utc": 10,
-   "channel": "news",
-   "topic": {
-    "title": "Why Book Corners won't sync contributions back to OpenStreetMap",
-    "subject": "Book Corners OSM integration",
-    "url": "https://www.andreagrandi.it/posts/why-book-corners-wont-sync-contributions-back-to-openstreetmap/",
-    "source": "hn",
-    "keywords": [
-     "why"
-    ],
-    "viral_score": 6.88,
-    "sources": [],
-    "display_title": "Why OpenStreetMap rejects external data imports",
-    "angle": "A developer explains why contributing user-submitted data back to OpenStreetMap is legally and procedurally impossible for small projects.",
-    "insight": "OpenStreetMap prioritizes data integrity over convenience, forcing small developers to act as professional data stewards if they want to contribute.",
-    "judge": "plan"
-   },
-   "style_pack": "lavender-haze",
-   "format_pack": "legacy-news",
-   "seed": 780236946,
-   "voice": "en-US-EmmaMultilingualNeural",
-   "hook_type": "CHALLENGE-DARE",
-   "scene_count": 6,
-   "video_seconds": 45.7,
-   "ledger_rev": 2,
-   "session": "gh-a1d2f4",
-   "platforms": {
-    "instagram": {
-     "id": "17864447916647967",
-     "posted_at": 1785754161
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 9,
-      "reach": 8,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1659,
-      "fetched_at": 1788256250
-     },
-     "snap72": {
-      "views": 9,
-      "reach": 8,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1746,
-      "fetched_at": 1785998571
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785824890,
    "posted_hour_utc": 6,
    "channel": "news",
@@ -13631,9 +13568,19 @@
       "saved": 0,
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3816,
-      "fetched_at": 1796711973
+      "fetched_at": 1796823461
      },
-     "snap72": null,
+     "snap72": {
+      "views": 116,
+      "reach": 110,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 3816,
+      "fetched_at": 1796823461
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -13697,7 +13644,17 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 75,
+      "reach": 57,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 2,
+      "ig_reels_avg_watch_time": 8140,
+      "fetched_at": 1796823461
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -13760,7 +13717,17 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 11,
+      "reach": 8,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 6862,
+      "fetched_at": 1796823461
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -13884,6 +13851,68 @@
     "instagram": {
      "id": "18042524234850882",
      "posted_at": 1796794822
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1796823398,
+   "posted_hour_utc": 13,
+   "channel": "news",
+   "topic": {
+    "title": "Security Update Regarding HashiCorp CI Systems",
+    "subject": "HashiCorp CI Security Incident",
+    "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+    "source": "hn",
+    "keywords": [],
+    "viral_score": 7.79,
+    "sources": [],
+    "display_title": "HashiCorp CI Systems Breach",
+    "angle": "An investigation into unauthorized activity on HashiCorp continuous integration systems reveals that published software releases remain uncompromised.",
+    "insight": "Users of HashiCorp community and enterprise products are affected by ongoing security validation, though current evidence shows no compromised releases.",
+    "source_excerpt": "On December 5, 2026, HashiCorp identified malicious activity involving our CI systems.",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "desert-dune",
+   "format_pack": "facts-explainer",
+   "seed": 848744029,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "PACK-FACTS-EXPLAINER",
+   "style_epoch": 30,
+   "scene_count": 5,
+   "video_seconds": 26.1,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "protect-yourself",
+    "signals": [
+     "security update"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.133,
+    "longest_scene_seconds": 6.5,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 20: expected '2026 sixtyfour dropped december seventh', heard '202664 dropped december seventh tracking'"
+   },
+   "session": "gh-70c4ca",
+   "platforms": {
+    "instagram": {
+     "id": "18028920017933647",
+     "posted_at": 1796823458
     }
    },
    "metrics": {

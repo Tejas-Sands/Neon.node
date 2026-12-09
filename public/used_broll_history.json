@@ -2,41 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "id": "pexels-5981845",
-   "ts": 1790082270,
-   "session": "gh-2a56b1",
-   "query": "terminal screen scrolling code text",
-   "scene": 0
-  },
-  {
-   "id": "pexels-38993368",
-   "ts": 1790082270,
-   "session": "gh-2a56b1",
-   "query": "ssd storage capacity chart dashboard",
-   "scene": 1
-  },
-  {
-   "id": "pexels-5083553",
-   "ts": 1790082270,
-   "session": "gh-2a56b1",
-   "query": "system monitor cpu processes list",
-   "scene": 2
-  },
-  {
-   "id": "pexels-35790161",
-   "ts": 1790082270,
-   "session": "gh-2a56b1",
-   "query": "macos settings toggle switches interface",
-   "scene": 3
-  },
-  {
-   "id": "pexels-10374886",
-   "ts": 1790082270,
-   "session": "gh-2a56b1",
-   "query": "macos settings toggle switches interface",
-   "scene": 3
-  },
-  {
    "id": "pexels-8889197",
    "ts": 1790141214,
    "session": "gh-2b3051",
@@ -2800,6 +2765,41 @@
    "session": "gh-54b8ff",
    "query": "capitol hill dome aerial drone",
    "scene": 5
+  },
+  {
+   "id": "pexels-8720746",
+   "ts": 1796823398,
+   "session": "gh-70c4ca",
+   "query": "terminal hacking code red warning",
+   "scene": 0
+  },
+  {
+   "id": "pexels-15439747",
+   "ts": 1796823398,
+   "session": "gh-70c4ca",
+   "query": "server room dark lights flashing",
+   "scene": 1
+  },
+  {
+   "id": "pexels-33314914",
+   "ts": 1796823398,
+   "session": "gh-70c4ca",
+   "query": "security dashboard metrics screen",
+   "scene": 2
+  },
+  {
+   "id": "pexels-8100345",
+   "ts": 1796823398,
+   "session": "gh-70c4ca",
+   "query": "code editor screen scrolling",
+   "scene": 3
+  },
+  {
+   "id": "pexels-5473800",
+   "ts": 1796823398,
+   "session": "gh-70c4ca",
+   "query": "developer typing code terminal",
+   "scene": 4
   }
  ]
 }

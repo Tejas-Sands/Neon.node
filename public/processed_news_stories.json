@@ -2862,5 +2862,16 @@
   ],
   "ts": 1796794825,
   "session": "gh-54b8ff"
+ },
+ {
+  "id": "50807594",
+  "title": "Security Update Regarding HashiCorp CI Systems",
+  "norm": "security update regarding hashicorp ci systems",
+  "subject_norm": "hashicorp ci security incident",
+  "entities": [
+   "hashicorp"
+  ],
+  "ts": 1796823461,
+  "session": "gh-70c4ca"
  }
 ]
