@@ -2851,5 +2851,16 @@
   ],
   "ts": 1796743775,
   "session": "gh-0796ad"
+ },
+ {
+  "id": "50812001",
+  "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
+  "norm": "senators at jensen huang s hearing got 1 2m in anthropic related donations",
+  "subject_norm": "anthropic political donations",
+  "entities": [
+   "anthropic"
+  ],
+  "ts": 1796794825,
+  "session": "gh-54b8ff"
  }
 ]

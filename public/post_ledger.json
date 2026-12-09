@@ -2,67 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785734036,
-   "posted_hour_utc": 5,
-   "channel": "news",
-   "topic": {
-    "title": "SwiftUI After 7 Years",
-    "subject": "SwiftUI",
-    "url": "https://ykvm.com/2026/07/swiftui-a-story-of-mediocrity/",
-    "source": "hn",
-    "keywords": [],
-    "viral_score": 7.09,
-    "sources": [],
-    "display_title": "Is SwiftUI Finally Ready for Production?",
-    "angle": "Seven years after its debut, we examine if SwiftUI has finally matured into a reliable standard for Apple development.",
-    "insight": "The framework has shifted from a buggy experiment to a mandatory skill, forcing developers to abandon legacy UIKit habits to stay relevant in the Apple ecosystem.",
-    "judge": "plan"
-   },
-   "style_pack": "slate-editorial",
-   "format_pack": "legacy-news",
-   "seed": 2001647404,
-   "voice": "en-US-EmmaMultilingualNeural",
-   "hook_type": "HYPER-SPECIFIC RELATABILITY",
-   "scene_count": 5,
-   "video_seconds": 44.2,
-   "ledger_rev": 2,
-   "session": "gh-ad6f09",
-   "platforms": {
-    "instagram": {
-     "id": "18123226843697438",
-     "posted_at": 1785734098
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 93,
-      "reach": 93,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1123,
-      "fetched_at": 1788188233
-     },
-     "snap72": {
-      "views": 93,
-      "reach": 93,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1129,
-      "fetched_at": 1785943588
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785754056,
    "posted_hour_utc": 10,
    "channel": "news",
@@ -13881,6 +13820,70 @@
     "instagram": {
      "id": "18071566199526309",
      "posted_at": 1796743770
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1796794671,
+   "posted_hour_utc": 5,
+   "channel": "news",
+   "topic": {
+    "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
+    "subject": "Anthropic political donations",
+    "url": "https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380",
+    "source": "hn",
+    "keywords": [
+     "$"
+    ],
+    "viral_score": 9.65,
+    "sources": [],
+    "display_title": "Anthropic PAC Senate Donations",
+    "angle": "An investigation reveals how much Anthropic-linked funding senators received ahead of a major AI hearing.",
+    "insight": "Tech companies shape policy through coordinated individual donations and PAC funds distributed to key committee members.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "royal-violet",
+   "format_pack": "legacy-news",
+   "seed": 1188502156,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "SHOCK-STAT",
+   "style_epoch": 30,
+   "scene_count": 6,
+   "video_seconds": 37.4,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "hearing"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 2.167,
+    "longest_scene_seconds": 7.5,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 3: expected 'one point two million independent', heard '$one point two million independent'"
+   },
+   "session": "gh-54b8ff",
+   "platforms": {
+    "instagram": {
+     "id": "18042524234850882",
+     "posted_at": 1796794822
     }
    },
    "metrics": {
