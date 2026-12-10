@@ -1,0 +1,268 @@
+{
+ "scenes": [
+  {
+   "type": "hero",
+   "title": "Chip Race",
+   "text": "A new chip just reset the charts",
+   "subtitle": "",
+   "durationInFrames": 110,
+   "imageUrl": ""
+  },
+  {
+   "type": "metric",
+   "title": "Speed gain",
+   "text": "40% faster",
+   "secondaryText": "Measured on the same workload",
+   "durationInFrames": 130,
+   "imageUrl": ""
+  },
+  {
+   "type": "countdown",
+   "title": "Launch window",
+   "text": "Days until it ships",
+   "countFrom": 10,
+   "countTo": 0,
+   "countSuffix": "",
+   "durationInFrames": 120,
+   "imageUrl": ""
+  },
+  {
+   "type": "bar-chart",
+   "title": "Benchmark score",
+   "text": "Higher is better",
+   "chartData": [
+    {
+     "label": "Model A",
+     "value": 62
+    },
+    {
+     "label": "Model B",
+     "value": 74
+    },
+    {
+     "label": "Model C",
+     "value": 81
+    },
+    {
+     "label": "New chip",
+     "value": 118
+    }
+   ],
+   "durationInFrames": 160,
+   "imageUrl": ""
+  },
+  {
+   "type": "comparison",
+   "title": "Old vs New",
+   "leftLabel": "Last year",
+   "text": "Fans at full blast",
+   "rightLabel": "This year",
+   "secondaryText": "Silent under load",
+   "durationInFrames": 150,
+   "imageUrl": ""
+  },
+  {
+   "type": "list",
+   "title": "What changed",
+   "text": "",
+   "listItems": [
+    "Smaller transistors",
+    "More memory lanes",
+    "Cooler idle state",
+    "Faster wake time"
+   ],
+   "durationInFrames": 170,
+   "imageUrl": ""
+  },
+  {
+   "type": "rating",
+   "title": "Reviewer score",
+   "text": "Early reviews are in",
+   "ratingValue": 8.6,
+   "ratingMax": 10,
+   "durationInFrames": 120,
+   "imageUrl": ""
+  },
+  {
+   "type": "cta",
+   "title": "Want the full test?",
+   "text": "Follow for the breakdown",
+   "ctaText": "FOLLOW FOR MORE",
+   "durationInFrames": 110,
+   "imageUrl": ""
+  },
+  {
+   "type": "outro",
+   "title": "",
+   "text": "@neon.node.tech",
+   "durationInFrames": 90,
+   "imageUrl": ""
+  }
+ ],
+ "theme": {
+  "primaryColor": "#2dd4bf",
+  "secondaryColor": "#c084fc",
+  "overlayType": "clean",
+  "fontFamilyName": "Inter",
+  "musicTrack": "none",
+  "transitionStyle": "crossfade",
+  "aspectRatio": "9:16",
+  "seed": 11,
+  "formatPack": "motion-explainer",
+  "loopEnding": true,
+  "followHandle": "neon.node.tech",
+  "seriesLabel": "STAY SAFE"
+ },
+ "subtitles": [
+  {
+   "text": "A",
+   "start": 0.15,
+   "end": 0.45
+  },
+  {
+   "text": "new",
+   "start": 1.306,
+   "end": 1.606
+  },
+  {
+   "text": "chip",
+   "start": 2.461,
+   "end": 2.761
+  },
+  {
+   "text": "just",
+   "start": 3.617,
+   "end": 3.917
+  },
+  {
+   "text": "reset",
+   "start": 4.772,
+   "end": 5.072
+  },
+  {
+   "text": "the",
+   "start": 5.928,
+   "end": 6.228
+  },
+  {
+   "text": "charts",
+   "start": 7.083,
+   "end": 7.383
+  },
+  {
+   "text": "and",
+   "start": 8.239,
+   "end": 8.539
+  },
+  {
+   "text": "it",
+   "start": 9.394,
+   "end": 9.694
+  },
+  {
+   "text": "is",
+   "start": 10.55,
+   "end": 10.85
+  },
+  {
+   "text": "forty",
+   "start": 11.706,
+   "end": 12.006
+  },
+  {
+   "text": "percent",
+   "start": 12.861,
+   "end": 13.161
+  },
+  {
+   "text": "faster",
+   "start": 14.017,
+   "end": 14.317
+  },
+  {
+   "text": "on",
+   "start": 15.172,
+   "end": 15.472
+  },
+  {
+   "text": "the",
+   "start": 16.328,
+   "end": 16.628
+  },
+  {
+   "text": "same",
+   "start": 17.483,
+   "end": 17.783
+  },
+  {
+   "text": "workload",
+   "start": 18.639,
+   "end": 18.939
+  },
+  {
+   "text": "ten",
+   "start": 19.794,
+   "end": 20.094
+  },
+  {
+   "text": "days",
+   "start": 20.95,
+   "end": 21.25
+  },
+  {
+   "text": "until",
+   "start": 22.106,
+   "end": 22.406
+  },
+  {
+   "text": "it",
+   "start": 23.261,
+   "end": 23.561
+  },
+  {
+   "text": "ships",
+   "start": 24.417,
+   "end": 24.717
+  },
+  {
+   "text": "the",
+   "start": 25.572,
+   "end": 25.872
+  },
+  {
+   "text": "scores",
+   "start": 26.728,
+   "end": 27.028
+  },
+  {
+   "text": "speak",
+   "start": 27.883,
+   "end": 28.183
+  },
+  {
+   "text": "for",
+   "start": 29.039,
+   "end": 29.339
+  },
+  {
+   "text": "themselves",
+   "start": 30.194,
+   "end": 30.494
+  },
+  {
+   "text": "and",
+   "start": 31.35,
+   "end": 31.65
+  },
+  {
+   "text": "it",
+   "start": 32.506,
+   "end": 32.806
+  },
+  {
+   "text": "stays",
+   "start": 33.661,
+   "end": 33.961
+  }
+ ]
+}

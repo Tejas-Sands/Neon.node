@@ -1,0 +1,216 @@
+#!/usr/bin/env node
+// Still frames + labelled contact sheets for the motion engine.
+//
+//   node scripts/motion-shots.mjs --entry <main|style-id> --fixture <props.json>
+//        --seed <n[,n...]> --frames <auto|dense|a,b,c> --out <dir>
+//        [--scale 0.3] [--style <id>] [--pack <name>] [--cols 5] [--rows 2]
+//        [--no-sheet] [--keep-bundle] [--concurrency 3]
+//
+//   --entry main        composition MyComp from src/remotion/index.ts (the
+//                       production entry, real public/ symlinked in)
+//   --entry <style-id>  composition MotionDev from
+//                       src/remotion/motion/dev/entry-<id>.tsx with an empty
+//                       public dir: one style's code only, so a half-written
+//                       neighbour can never break this bundle
+//   --style / --pack    write theme.motionStyle / theme.formatPack
+//   --frames auto       frame 0 + per scene: start+6, middle, end-8
+//   --frames dense      frame 0 + per scene: start+2, start+10, middle, end-4
+//   --keep-bundle       reuse the bundle from a previous run if it exists
+//
+// Several seeds write into <out>/s<seed>/. Frames are f<frame>.png; sheets
+// are sheet-<k>.png, each tile labelled with its frame and scene number.
+import { createRequire } from "node:module";
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const { bundle } = require("@remotion/bundler");
+const { openBrowser, renderStill, selectComposition } = require("@remotion/renderer");
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+const args = {};
+for (let i = 2; i < process.argv.length; i++) {
+  const a = process.argv[i];
+  if (!a.startsWith("--")) continue;
+  const key = a.slice(2);
+  const next = process.argv[i + 1];
+  if (next === undefined || next.startsWith("--")) args[key] = true;
+  else {
+    args[key] = next;
+    i++;
+  }
+}
+const need = (k) => {
+  if (args[k] === undefined || args[k] === true) {
+    console.error(`motion-shots: missing --${k}`);
+    process.exit(2);
+  }
+  return String(args[k]);
+};
+
+const entry = need("entry");
+const fixturePath = path.resolve(ROOT, need("fixture"));
+const seeds = need("seed").split(",").map((s) => Number(s.trim()));
+const framesArg = need("frames");
+const outBase = path.resolve(ROOT, need("out"));
+const scale = Number(args.scale ?? 0.3);
+const cols = Number(args.cols ?? 5);
+const rows = Number(args.rows ?? 2);
+const concurrency = Number(args.concurrency ?? 3);
+
+if (seeds.some((s) => !Number.isFinite(s))) {
+  console.error("motion-shots: --seed must be a number or a comma list of numbers");
+  process.exit(2);
+}
+
+const isMain = entry === "main";
+const entryPoint = isMain
+  ? path.join(ROOT, "src/remotion/index.ts")
+  : path.join(ROOT, `src/remotion/motion/dev/entry-${entry}.tsx`);
+const compositionId = isMain ? "MyComp" : "MotionDev";
+if (!fs.existsSync(entryPoint)) {
+  console.error(`motion-shots: no entry file ${path.relative(ROOT, entryPoint)}`);
+  process.exit(2);
+}
+
+const baseProps = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
+baseProps.theme = { ...(baseProps.theme ?? {}) };
+if (typeof args.style === "string") baseProps.theme.motionStyle = args.style;
+if (typeof args.pack === "string") baseProps.theme.formatPack = args.pack;
+
+const durs = (baseProps.scenes ?? []).map((s) => Math.max(1, Math.round(s.durationInFrames)));
+const starts = [0];
+for (const d of durs) starts.push(starts[starts.length - 1] + d);
+const total = starts[starts.length - 1];
+
+const sceneOf = (f) => {
+  let i = 0;
+  while (i < durs.length - 1 && f >= starts[i + 1]) i++;
+  return i;
+};
+const pickFrames = () => {
+  const set = new Set([0]);
+  const add = (f) => set.add(Math.min(total - 1, Math.max(0, Math.round(f))));
+  if (framesArg === "auto" || framesArg === "dense") {
+    durs.forEach((d, i) => {
+      const s = starts[i];
+      if (framesArg === "auto") {
+        add(s + Math.min(6, d - 1));
+        add(s + d / 2);
+        add(s + Math.max(0, d - 8));
+      } else {
+        add(s + Math.min(2, d - 1));
+        add(s + Math.min(10, d - 1));
+        add(s + d / 2);
+        add(s + Math.max(0, d - 4));
+      }
+    });
+  } else {
+    set.clear();
+    for (const part of framesArg.split(",")) {
+      const f = Number(part.trim());
+      if (!Number.isFinite(f)) {
+        console.error(`motion-shots: bad frame "${part}"`);
+        process.exit(2);
+      }
+      add(f);
+    }
+  }
+  return [...set].sort((a, b) => a - b);
+};
+const frames = pickFrames();
+
+const bundleDir = path.join(ROOT, "out/motion-dev/_bundles", entry);
+const haveBundle = fs.existsSync(path.join(bundleDir, "index.html"));
+
+const run = async () => {
+  let serveUrl = bundleDir;
+  if (!(args["keep-bundle"] && haveBundle)) {
+    fs.rmSync(bundleDir, { recursive: true, force: true });
+    fs.mkdirSync(bundleDir, { recursive: true });
+    const emptyPublic = fs.mkdtempSync(path.join(os.tmpdir(), "motion-public-"));
+    const t0 = Date.now();
+    serveUrl = await bundle({
+      entryPoint,
+      outDir: bundleDir,
+      publicDir: isMain ? path.join(ROOT, "public") : emptyPublic,
+      symlinkPublicDir: isMain,
+      enableCaching: true,
+      webpackOverride: isMain ? (c) => require("@remotion/tailwind-v4").enableTailwind(c) : (c) => c,
+    });
+    console.log(`bundled ${entry} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+  }
+
+  const browser = await openBrowser("chrome");
+  let failed = 0;
+  try {
+    for (const seed of seeds) {
+      const outDir = seeds.length > 1 ? path.join(outBase, `s${seed}`) : outBase;
+      fs.rmSync(outDir, { recursive: true, force: true });
+      fs.mkdirSync(outDir, { recursive: true });
+      const inputProps = { ...baseProps, theme: { ...baseProps.theme, seed } };
+      const composition = await selectComposition({
+        serveUrl,
+        id: compositionId,
+        inputProps,
+        puppeteerInstance: browser,
+      });
+      const queue = frames.filter((f) => f < composition.durationInFrames);
+      const t0 = Date.now();
+      const items = [];
+      let next = 0;
+      const worker = async () => {
+        while (next < queue.length) {
+          const f = queue[next++];
+          const output = path.join(outDir, `f${String(f).padStart(4, "0")}.png`);
+          try {
+            await renderStill({
+              composition,
+              serveUrl,
+              output,
+              frame: f,
+              inputProps,
+              scale,
+              imageFormat: "png",
+              puppeteerInstance: browser,
+              overwrite: true,
+            });
+            items.push({ f, output });
+          } catch (err) {
+            failed++;
+            console.error(`  frame ${f} failed: ${String(err && err.message ? err.message : err).split("\n")[0]}`);
+          }
+        }
+      };
+      await Promise.all(Array.from({ length: Math.max(1, concurrency) }, worker));
+      items.sort((a, b) => a.f - b.f);
+      console.log(
+        `seed ${seed}: ${items.length}/${queue.length} frames in ${((Date.now() - t0) / 1000).toFixed(1)}s -> ${path.relative(ROOT, outDir)}`,
+      );
+      if (!args["no-sheet"] && items.length) {
+        const spec = items.map((it) => `${it.output}|f${it.f} s${sceneOf(it.f)}`);
+        const res = spawnSync(
+          "python3",
+          [path.join(ROOT, "scripts/motion-sheet.py"), outDir, String(cols), String(rows), ...spec],
+          { stdio: "inherit" },
+        );
+        if (res.status !== 0) failed++;
+      }
+    }
+  } finally {
+    await browser.close({ silent: true });
+  }
+  if (failed) {
+    console.error(`motion-shots: ${failed} failure(s)`);
+    process.exit(1);
+  }
+};
+
+run().catch((err) => {
+  console.error(err && err.stack ? err.stack : err);
+  process.exit(1);
+});
