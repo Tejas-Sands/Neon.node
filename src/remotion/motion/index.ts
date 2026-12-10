@@ -1,0 +1,22 @@
+// motion/index.ts — the style registry. Routing rules live in
+// engine/resolve.ts (pure, so scripts can test them).
+import type { MotionStyle, StyleId } from "./engine/types";
+import { blueprint } from "./styles/blueprint";
+import { glass } from "./styles/glass";
+import { instrument } from "./styles/instrument";
+import { paper } from "./styles/paper";
+import { poster } from "./styles/poster";
+import { terminal } from "./styles/terminal";
+
+export { MotionVideo } from "./engine/MotionVideo";
+export { MOTION_EXPLAINER_PACK, resolveStyleId } from "./engine/resolve";
+export type { MotionStyle, StyleId } from "./engine/types";
+
+export const STYLES: Record<StyleId, MotionStyle> = {
+  instrument,
+  blueprint,
+  paper,
+  poster,
+  terminal,
+  glass,
+};

@@ -1,4 +1,4 @@
-// explainer/kit.tsx — typographic + UI primitives for the motion-explainer.
+// styles/instrument/kit.tsx — typographic + UI primitives for Instrument.
 //
 // TEXT SAFETY (Pain Point 6): display text is never left to CSS wrapping.
 // fitLines() packs WHOLE words into explicit lines and shrinks the size until
@@ -11,12 +11,8 @@ import React from "react";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
 import type { DisplayFont, MonoFont } from "./fonts";
 import { clamp, hash, type EntranceStyle, type ExplainerPalette, type HudStyle } from "./look";
-import { ICONS } from "../motion/engine/icons";
-import type { NumberParts } from "../motion/engine/types";
-
-export { ICONS, RISK_RE, pickIcon } from "../motion/engine/icons";
-export { parseNumber } from "../motion/engine/parse";
-export type { NumberParts } from "../motion/engine/types";
+import { ICONS } from "../../engine/icons";
+import type { NumberParts } from "../../engine/types";
 
 export const prog = (f: number, a: number, b: number, ease = Easing.bezier(0.16, 1, 0.3, 1)) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });

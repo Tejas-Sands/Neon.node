@@ -1,4 +1,4 @@
-// Explainer fonts — loaded LAZILY (only the two families a video's look
+// Instrument fonts — loaded LAZILY (only the two families a video's look
 // picks), so legacy renders, which import this module through Main.tsx,
 // never fetch an extra font. Weights listed are the only real weights asked
 // for; components read them from here (never hardcode 800/900 — Chrome
@@ -52,3 +52,9 @@ const monoCache: Partial<Record<MonoFontKey, MonoFont>> = {};
 
 export const getDisplayFont = (k: DisplayFontKey): DisplayFont => (displayCache[k] ??= DISPLAY[k]());
 export const getMonoFont = (k: MonoFontKey): MonoFont => (monoCache[k] ??= MONO[k]());
+
+/** Both faces a look picked (cached, so this is free per frame). */
+export const fontsOf = (look: { display: DisplayFontKey; mono: MonoFontKey }) => ({
+  display: getDisplayFont(look.display),
+  mono: getMonoFont(look.mono),
+});

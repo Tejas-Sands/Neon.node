@@ -1,9 +1,9 @@
-// explainer/fx.tsx — frame-driven texture + background primitives for the
+// styles/instrument/fx.tsx — frame-driven texture + background primitives for the
 // motion-explainer pack. Everything is a pure function of (frame, props);
 // randomness only via makeRng/hash, never Math.random/Date.now.
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { makeRng } from "../MyComp/looks";
+import { makeRng } from "../../engine/rng";
 import { clamp, hash, type GlitchStyle, type HeroStyle } from "./look";
 
 export const rgbOf = (hex: string): string => {

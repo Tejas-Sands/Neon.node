@@ -1,5 +1,6 @@
 // ============================================================================
-// explainer/look.ts — seed -> look for the "motion-explainer" format pack.
+// styles/instrument/look.ts — seed -> look for the Instrument style (the
+// original "motion-explainer" film, internally still ExplainerLook).
 // ----------------------------------------------------------------------------
 // The pack renders a news script as pure motion graphics (no stock footage):
 // a dark instrument-panel frame, slammed display type with an RGB-split
@@ -13,9 +14,11 @@
 // (a draw inserted before an existing one reshuffles every seed's look).
 // ============================================================================
 
-import { makeRng } from "../MyComp/looks";
+import { STREAM, clamp, hash, makeRng } from "../../engine/rng";
+import type { Beat, BeatKind, ContrastPair } from "../../engine/types";
 
-export const CHANNEL_NAME = "NEON NODE";
+export { CHANNEL_NAME } from "../../engine/safe";
+export { clamp, hash };
 
 export interface ExplainerPalette {
   name: string;
@@ -90,7 +93,7 @@ const CUT_POOLS: CutKind[][] = [
 ];
 
 export function deriveExplainerLook(seed: number): ExplainerLook {
-  const rng = makeRng(((seed ^ 0x1b873593) >>> 0) || 1);
+  const rng = makeRng(((seed ^ STREAM.instrument) >>> 0) || 1);
   // Fixed draws — consumed unconditionally, append-only forever.
   const rPal = rng();
   const rDisp = rng();
@@ -128,8 +131,52 @@ export function deriveExplainerLook(seed: number): ExplainerLook {
   };
 }
 
-/** Stable pseudo-random in [0,1) for (a, b) — frame-safe, no state. */
-export const hash = (a: number, b = 0): number =>
-  makeRng(((Math.imul(a + 1, 2654435761) ^ Math.imul(b + 7, 40503)) >>> 0) || 1)();
+export const deriveLook = deriveExplainerLook;
 
-export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+// ---------------------------------------------------------------------------
+// Chrome vocabulary: the only words this style prints that do not come from
+// the script (plus the channel name, scene numbers and the timecode).
+// ---------------------------------------------------------------------------
+const WORD_LABELS: Record<BeatKind, string> = {
+  hook: "SIGNAL",
+  ticker: "DATA",
+  dial: "COUNTDOWN",
+  versus: "VERSUS",
+  gates: "BREAKDOWN",
+  options: "OPTIONS",
+  bars: "RANKING",
+  icon: "BRIEF",
+  card: "FILE",
+  excerpt: "SOURCE",
+  slam: "CONTEXT",
+  stamp: "VERDICT",
+  reveal: "ANSWER",
+  payoff: "PAYOFF",
+  logo: "END",
+};
+
+export const CHROME_WORDS: readonly string[] = [...Object.values(WORD_LABELS), "FILE", "CH.", "VIA", "VS", "OF", "T+", "//"];
+
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
+/** Section label for a beat in this video's label vocabulary. */
+export const labelFor = (beat: Beat, look: ExplainerLook): string =>
+  look.labels === "files"
+    ? `FILE ${pad2(beat.index + 1)}`
+    : look.labels === "channels"
+      ? `CH.${pad2(beat.index + 1)} ${WORD_LABELS[beat.kind]}`
+      : WORD_LABELS[beat.kind];
+
+/** Text/background pairs this style paints, with the floor each must clear. */
+export const contrastPairs = (look: ExplainerLook): ContrastPair[] => {
+  const p = look.palette;
+  return [
+    { fg: p.ink, bg: p.bg, min: 7, what: "ink on bg" },
+    { fg: p.ink, bg: p.panel, min: 7, what: "ink on panel" },
+    { fg: p.accent, bg: p.bg, min: 4.5, what: "accent on bg" },
+    { fg: p.mute, bg: p.bg, min: 4.5, what: "mute on bg" },
+    { fg: p.hud, bg: p.bg, min: 4.5, what: "hud on bg" },
+    { fg: p.alert, bg: p.bg, min: 3, what: "alert on bg" },
+  ];
+};
+

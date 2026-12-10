@@ -1,132 +1,22 @@
-// explainer/scenes.tsx — scene planner + scene renderers for the
-// motion-explainer pack.
+// styles/instrument/scenes.tsx — scene renderers for the Instrument style.
 //
-// GROUNDING: every word on screen comes from the scene's own script fields
-// (title/text/subtitle/secondaryText/listItems/labels/chartData/...), which
-// main.py has already run through the fabrication guard, the redundancy
-// prune and the insight gate. The renderer chooses only HOW to show them —
-// it never authors copy, numbers, or verdicts. Chrome text is limited to the
-// channel name, section labels and the scene index.
+// GROUNDING: a renderer prints only beat.content (filled by the engine's
+// planner from the scene's own script fields) plus this style's chrome
+// labels (look.ts CHROME_WORDS), the channel name and the scene index. It
+// chooses only HOW to show them — it never authors copy, numbers or verdicts.
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { z } from "zod";
-import { SceneSchema } from "../../../types/constants";
-import type { DisplayFont, MonoFont } from "./fonts";
+import { barLabelAt } from "../../engine/plan";
+import { ALERT_LABEL } from "../../engine/safe";
+import type { BeatKind, SceneCtx as EngineCtx } from "../../engine/types";
+import { fontsOf } from "./fonts";
 import { GlitchBlock, ParticleHero } from "./fx";
-import {
-  Card,
-  Check,
-  DrawIcon,
-  Kicker,
-  RISK_RE,
-  Slam,
-  Stamp,
-  Ticker,
-  Typer,
-  backOut,
-  fitLines,
-  hitEnv,
-  parseNumber,
-  pickIcon,
-  prog,
-  type NumberParts,
-} from "./kit";
-import { CHANNEL_NAME, clamp, hash, type ExplainerLook } from "./look";
+import { Card, Check, DrawIcon, Kicker, Slam, Stamp, Ticker, Typer, backOut, fitLines, hitEnv, prog } from "./kit";
+import { CHANNEL_NAME, clamp, hash, labelFor, type ExplainerLook } from "./look";
 
-export type SceneData = z.infer<typeof SceneSchema>;
-
-export type BeatKind =
-  | "hook"
-  | "ticker"
-  | "dial"
-  | "versus"
-  | "gates"
-  | "bars"
-  | "icon"
-  | "card"
-  | "slam"
-  | "stamp"
-  | "payoff"
-  | "logo";
-
-export interface ExplainerBeat {
-  kind: BeatKind;
-  label: string;
-  num?: NumberParts;
-  icon: string;
-  risk: boolean;
-}
-
-const WORD_LABELS: Record<BeatKind, string> = {
-  hook: "SIGNAL",
-  ticker: "DATA",
-  dial: "COUNTDOWN",
-  versus: "VERSUS",
-  gates: "BREAKDOWN",
-  bars: "RANKING",
-  icon: "BRIEF",
-  card: "FILE",
-  slam: "CONTEXT",
-  stamp: "VERDICT",
-  payoff: "PAYOFF",
-  logo: "END",
-};
+type SceneCtx = EngineCtx<ExplainerLook>;
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
-const clean = (s?: string) => (s ?? "").trim();
-const blobOf = (s: SceneData) => [s.title, s.text, s.subtitle, s.secondaryText].filter(Boolean).join(" ");
-
-export function planBeats(scenes: SceneData[], look: ExplainerLook): ExplainerBeat[] {
-  const n = scenes.length;
-  const out: ExplainerBeat[] = [];
-  const fillers: BeatKind[] = ["icon", "card", "slam"];
-  scenes.forEach((s, i) => {
-    const blob = blobOf(s);
-    let kind: BeatKind;
-    let num: NumberParts | undefined;
-    const parsed = parseNumber(clean(s.text));
-    if (s.type === "outro") kind = "logo";
-    else if (i === 0) kind = "hook";
-    else if (s.type === "list" && (s.listItems?.length ?? 0) >= 2) kind = "gates";
-    else if ((s.type === "bar-chart" || s.type === "chart" || s.type === "line-chart") && (s.chartData?.length ?? 0) >= 2) kind = "bars";
-    else if (s.type === "comparison" && (clean(s.leftLabel) || clean(s.rightLabel))) kind = "versus";
-    else if (s.type === "countdown" && typeof s.countFrom === "number" && typeof s.countTo === "number") kind = "dial";
-    else if (s.type === "rating" && typeof s.ratingValue === "number") {
-      kind = "ticker";
-      num = { prefix: "", number: String(s.ratingValue), suffix: typeof s.ratingMax === "number" ? `/ ${s.ratingMax}` : "", rest: "" };
-    } else if (parsed && (s.type === "metric" || i < n - 1)) {
-      kind = "ticker";
-      num = parsed;
-    } else if (s.type === "cta" && clean(s.ctaText || s.text)) kind = "stamp";
-    else if (i === n - 1) kind = "payoff";
-    else {
-      const prev = out[out.length - 1]?.kind;
-      const r = hash(look.kindSalt, i);
-      const order = [...fillers].sort((a, b) => hash(look.kindSalt + a.length, i) - hash(look.kindSalt + b.length, i));
-      kind = order.find((k) => k !== prev) ?? fillers[Math.floor(r * 3)];
-    }
-    const label =
-      look.labels === "files" ? `FILE ${pad2(i + 1)}` : look.labels === "channels" ? `CH.${pad2(i + 1)} ${WORD_LABELS[kind]}` : WORD_LABELS[kind];
-    out.push({ kind, label, num, icon: pickIcon(blob), risk: RISK_RE.test(blob) });
-  });
-  return out;
-}
-
-export interface SceneCtx {
-  scene: SceneData;
-  beat: ExplainerBeat;
-  index: number;
-  total: number;
-  look: ExplainerLook;
-  display: DisplayFont;
-  mono: MonoFont;
-  dur: number;
-  /** Frames per music beat, when the track's BPM is known. */
-  beatFrames?: number;
-  /** Frame offset at which content may start entering (scene 0: negative,
-   * so the hook is already ~landed on frame 0, the reel's cover). */
-  enterAt: number;
-}
 
 // Content column: above the caption band (captions sit at bottom 25%) and
 // below the HUD/chip zone, inside IG's right-rail safe width.
@@ -140,12 +30,14 @@ const glitchAmt = (f: number, at: number) => hitEnv(f, [at, at + 14, at + 30], 0
 
 // ---------------------------------------------------------------------------
 
-const HookScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, enterAt }) => {
+const HookScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const f = useCurrentFrame();
   const pal = look.palette;
-  const head = clean(scene.title) || clean(scene.text);
-  const sub = clean(scene.title) ? clean(scene.text) : clean(scene.subtitle);
-  const kicker = scene.sourceDomain ? `VIA ${scene.sourceDomain}` : beat.label;
+  const { display, mono } = fontsOf(look);
+  const c = beat.content;
+  const head = c.head;
+  const sub = c.sub;
+  const kicker = beat.alert ? ALERT_LABEL : c.via ? `VIA ${c.via}` : labelFor(beat, look);
   return (
     <>
       <ParticleHero kind={look.hero} accent={pal.accent} ink={pal.ink} alert={pal.alert} size={980} glow={0.28} cy={760} />
@@ -162,30 +54,37 @@ const HookScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, enter
   );
 };
 
-const TickerScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, dur, enterAt }) => {
+const TickerScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const f = useCurrentFrame();
   const pal = look.palette;
-  const parts = beat.num!;
+  const { display, mono } = fontsOf(look);
+  const c = beat.content;
+  const dur = beat.dur;
+  const parts = c.num ?? { prefix: "", number: "", suffix: "", rest: "" };
   const settle = Math.min(Math.round(dur * 0.35), 42);
   const line = prog(f, settle, settle + 20);
   return (
     <Column gap={28}>
-      <Kicker mono={mono} color={pal.hud}>{clean(scene.title) || beat.label}</Kicker>
+      <Kicker mono={mono} color={pal.hud}>{c.kicker || labelFor(beat, look)}</Kicker>
       <GlitchBlock amt={hitEnv(f, [enterAt], 0.3) * 0.6} style={look.glitch} seed={look.kindSalt + 3}>
         <Ticker parts={parts} at={enterAt} settle={settle} font={display} pal={pal} size={Math.round(300 * look.typeScale)} />
       </GlitchBlock>
       <div style={{ width: 620 * line, height: 3, background: pal.accent, boxShadow: `0 0 18px ${pal.accent}` }} />
       {parts.rest && <Slam text={parts.rest} at={enterAt + 8} font={display} pal={pal} entrance={look.entrance} base={Math.round(96 * look.typeScale)} maxLines={2} />}
-      <Typer text={clean(scene.secondaryText) || clean(scene.subtitle)} at={settle} mono={mono} pal={pal} />
+      <Typer text={c.sub} at={settle} mono={mono} pal={pal} />
     </Column>
   );
 };
 
-const DialScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, dur, enterAt }) => {
+const DialScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const f = useCurrentFrame();
   const pal = look.palette;
-  const from = scene.countFrom ?? 0;
-  const to = scene.countTo ?? 0;
+  const { display, mono } = fontsOf(look);
+  const c = beat.content;
+  const dur = beat.dur;
+  const from = c.count?.from ?? 0;
+  const to = c.count?.to ?? 0;
+  const suffix = c.count?.suffix ?? "";
   const t = prog(f, enterAt + 6, Math.max(enterAt + 12, dur - 20), (x) => x);
   const val = Math.round(interpolate(t, [0, 1], [from, to]));
   const R = 200;
@@ -193,7 +92,7 @@ const DialScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, dur, 
   const done = t >= 1;
   return (
     <Column>
-      <Kicker mono={mono} color={pal.hud}>{clean(scene.title) || beat.label}</Kicker>
+      <Kicker mono={mono} color={pal.hud}>{c.kicker || labelFor(beat, look)}</Kicker>
       <div style={{ position: "relative", width: 480, height: 480, display: "flex", alignItems: "center", justifyContent: "center" }}>
         <svg width={480} height={480} style={{ position: "absolute", inset: 0 }}>
           <circle cx={240} cy={240} r={R} stroke={pal.hud} strokeOpacity={0.25} strokeWidth={10} fill="none" />
@@ -202,22 +101,23 @@ const DialScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, dur, 
         </svg>
         <div style={{ whiteSpace: "nowrap", fontFamily: mono.family, fontWeight: mono.strongWeight, fontSize: 120, color: done ? pal.accent : pal.ink, fontVariantNumeric: "tabular-nums" }}>
           {val}
-          {clean(scene.countSuffix) && <span style={{ fontSize: 50, marginLeft: 8 }}>{clean(scene.countSuffix)}</span>}
+          {suffix && <span style={{ fontSize: 50, marginLeft: 8 }}>{suffix}</span>}
         </div>
       </div>
-      <Slam text={clean(scene.text)} at={enterAt + 6} font={display} pal={pal} entrance={look.entrance} base={Math.round(90 * look.typeScale)} maxLines={2} />
+      <Slam text={c.head} at={enterAt + 6} font={display} pal={pal} entrance={look.entrance} base={Math.round(90 * look.typeScale)} maxLines={2} />
     </Column>
   );
 };
 
-const VersusScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, enterAt }) => {
+const VersusScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const f = useCurrentFrame();
   const pal = look.palette;
+  const { display, mono } = fontsOf(look);
+  const c = beat.content;
   const aIn = prog(f, enterAt, enterAt + 10, backOut);
   const bAt = enterAt + 16;
   const bIn = prog(f, bAt, bAt + 10, backOut);
   const dimA = prog(f, bAt + 6, bAt + 16);
-  const bodyB = clean(scene.secondaryText) || clean(scene.subtitle);
   const side = (label: string, body: string, tone: "quiet" | "accent", inP: number, dim: number, from: number) => (
     <div style={{ transform: `translateX(${(1 - inP) * from}px)`, opacity: clamp(inP * 2) }}>
       <Card pal={pal} tone={tone} dim={dim}>
@@ -232,20 +132,23 @@ const VersusScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, ent
   );
   return (
     <Column gap={26}>
-      <Kicker mono={mono} color={pal.hud}>{clean(scene.title) || beat.label}</Kicker>
-      {side(clean(scene.leftLabel), clean(scene.text), "quiet", aIn, dimA, -260)}
+      <Kicker mono={mono} color={pal.hud}>{c.kicker || labelFor(beat, look)}</Kicker>
+      {side(c.left.label, c.left.body, "quiet", aIn, dimA, -260)}
       <GlitchBlock amt={hitEnv(f, [bAt - 4], 0.3)} style={look.glitch} seed={look.kindSalt + 5}>
         <div style={{ whiteSpace: "nowrap", fontFamily: display.family, fontWeight: display.weight, fontSize: 64, color: pal.alert, letterSpacing: display.tracking, opacity: clamp(prog(f, enterAt + 8, enterAt + 14) * 2) }}>VS</div>
       </GlitchBlock>
-      {side(clean(scene.rightLabel), bodyB, "accent", bIn, 0, 260)}
+      {side(c.right.label, c.right.body, "accent", bIn, 0, 260)}
     </Column>
   );
 };
 
-const GatesScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, dur, beatFrames, enterAt }) => {
+const GatesScene: React.FC<SceneCtx> = ({ beat, look, beatFrames, enterAt }) => {
   const f = useCurrentFrame();
   const pal = look.palette;
-  const items = (scene.listItems ?? []).map((s) => s.trim()).filter(Boolean).slice(0, 5);
+  const { display, mono } = fontsOf(look);
+  const c = beat.content;
+  const dur = beat.dur;
+  const items = c.items;
   const n = items.length;
   let step = Math.max(12, Math.floor((dur * 0.62) / Math.max(1, n)));
   if (beatFrames && beatFrames > 4) step = Math.max(1, Math.round(step / beatFrames)) * beatFrames;
@@ -253,7 +156,7 @@ const GatesScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, dur,
   const done = items.filter((_, i) => f >= start + i * step + 8).length;
   return (
     <Column gap={22}>
-      <Kicker mono={mono} color={pal.hud}>{clean(scene.title) || beat.label}</Kicker>
+      <Kicker mono={mono} color={pal.hud}>{c.kicker || labelFor(beat, look)}</Kicker>
       {items.map((it, i) => {
         const at = start + i * step;
         const inP = prog(f, at - 8, at + 2, backOut);
@@ -282,16 +185,21 @@ const GatesScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, dur,
   );
 };
 
-const BarsScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, enterAt }) => {
+const BarsScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const f = useCurrentFrame();
   const pal = look.palette;
-  const data = (scene.chartData ?? []).filter((d) => Number.isFinite(d.value)).slice(0, 5);
+  const { display, mono } = fontsOf(look);
+  const c = beat.content;
+  const data = c.data;
   const max = Math.max(...data.map((d) => Math.abs(d.value)), 1);
-  const lead = data.reduce((bi, d, i) => (Math.abs(d.value) > Math.abs(data[bi].value) ? i : bi), 0);
+  const lead = beat.leader;
+  // A withheld ranking leader reads "???" until its reveal frame (the planner
+  // masks it; barLabelAt unmasks it), then takes the accent.
+  const named = beat.withholdUntil >= 0 && f >= beat.withholdUntil;
   const decimals = (v: number) => (Number.isInteger(v) ? 0 : 1);
   return (
     <Column gap={26}>
-      <Kicker mono={mono} color={pal.hud}>{clean(scene.title) || beat.label}</Kicker>
+      <Kicker mono={mono} color={pal.hud}>{c.kicker || labelFor(beat, look)}</Kicker>
       {data.map((d, i) => {
         const at = enterAt + 8 + i * 7;
         const g = prog(f, at, at + 24);
@@ -300,7 +208,7 @@ const BarsScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, enter
         return (
           <div key={i} style={{ width: 840 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8, whiteSpace: "nowrap" }}>
-              <span style={{ fontFamily: mono.family, fontWeight: mono.weight, fontSize: 28, color: pal.ink, letterSpacing: "0.06em", textTransform: "uppercase", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 560 }}>{d.label}</span>
+              <span style={{ fontFamily: mono.family, fontWeight: mono.weight, fontSize: 28, color: isLead && named ? pal.accent : pal.ink, letterSpacing: "0.06em", textTransform: "uppercase", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 560 }}>{barLabelAt(beat, i, f)}</span>
               <span style={{ fontFamily: display.family, fontWeight: display.weight, fontSize: 52, color: isLead ? pal.accent : pal.ink, fontVariantNumeric: "tabular-nums" }}>{(d.value * g).toFixed(decimals(d.value))}</span>
             </div>
             <div style={{ height: 26, borderRadius: 13, background: `${pal.hud}22` }}>
@@ -309,45 +217,52 @@ const BarsScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, enter
           </div>
         );
       })}
-      <Typer text={clean(scene.text)} at={enterAt + 20} mono={mono} pal={pal} />
+      <Typer text={c.sub} at={enterAt + 20} mono={mono} pal={pal} />
     </Column>
   );
 };
 
-const IconScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, dur, enterAt }) => {
+const IconScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const f = useCurrentFrame();
   const pal = look.palette;
+  const { display, mono } = fontsOf(look);
+  const c = beat.content;
+  const dur = beat.dur;
   const draw = prog(f, enterAt, enterAt + 26, (x) => x);
   const crackAt = Math.round(dur * 0.42);
   const crack = beat.risk ? prog(f, crackAt, crackAt + 10) : 0;
   const shake = beat.risk ? hitEnv(f, [crackAt], 0.25) * 10 : 0;
   return (
     <Column gap={30}>
-      <Kicker mono={mono} color={pal.hud}>{clean(scene.title) || beat.label}</Kicker>
+      <Kicker mono={mono} color={pal.hud}>{c.kicker || labelFor(beat, look)}</Kicker>
       <div style={{ transform: `translate(${(hash(f, 1) - 0.5) * shake}px, ${(hash(f, 2) - 0.5) * shake}px) scale(${1 + 0.02 * Math.sin(f / 14)})` }}>
         <DrawIcon name={beat.icon} size={300} color={pal.ink} alert={pal.alert} draw={draw} crack={crack} glow={0.6 + crack} />
       </div>
-      <Slam text={clean(scene.text)} at={enterAt + 6} font={display} pal={pal} entrance={look.entrance} base={Math.round(120 * look.typeScale)} maxLines={3} />
-      <Typer text={clean(scene.secondaryText) || clean(scene.subtitle)} at={enterAt + 18} mono={mono} pal={pal} />
+      <Slam text={c.head} at={enterAt + 6} font={display} pal={pal} entrance={look.entrance} base={Math.round(120 * look.typeScale)} maxLines={3} />
+      <Typer text={c.sub} at={enterAt + 18} mono={mono} pal={pal} />
     </Column>
   );
 };
 
-const CardScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, index, total, enterAt }) => {
+const CardScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const f = useCurrentFrame();
   const pal = look.palette;
+  const { display, mono } = fontsOf(look);
+  const c = beat.content;
   const inP = prog(f, enterAt, enterAt + 12, backOut);
-  const detail = clean(scene.secondaryText) || clean(scene.subtitle);
+  const detail = c.sub;
+  const tone = beat.tone === "alert" ? "alert" : "accent";
+  const toneColor = tone === "alert" ? pal.alert : pal.accent;
   return (
     <Column>
       <div style={{ transform: `translateY(${(1 - inP) * 120}px) rotateX(${(1 - inP) * 30}deg)`, opacity: clamp(inP * 2) }}>
-        <Card pal={pal} tone="accent">
+        <Card pal={pal} tone={tone}>
           <div style={{ display: "flex", justifyContent: "space-between" }}>
-            <Kicker mono={mono} color={pal.accent} size={24}>{clean(scene.title) || beat.label}</Kicker>
-            <Kicker mono={mono} color={pal.mute} size={22}>{pad2(index + 1)} / {pad2(total)}</Kicker>
+            <Kicker mono={mono} color={toneColor} size={24}>{c.kicker || labelFor(beat, look)}</Kicker>
+            <Kicker mono={mono} color={pal.mute} size={22}>{pad2(beat.index + 1)} / {pad2(beat.total)}</Kicker>
           </div>
           <div style={{ marginTop: 18 }}>
-            <Slam text={clean(scene.text)} at={enterAt + 6} font={display} pal={pal} entrance={look.entrance} maxW={760} base={Math.round(112 * look.typeScale)} maxLines={3} align="left" />
+            <Slam text={c.head} at={enterAt + 6} font={display} pal={pal} entrance={look.entrance} maxW={760} base={Math.round(112 * look.typeScale)} maxLines={3} align="left" />
           </div>
           {detail && (
             <div style={{ marginTop: 18, borderTop: `1.5px solid ${pal.hud}44`, paddingTop: 16 }}>
@@ -360,54 +275,62 @@ const CardScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, index
   );
 };
 
-const SlamScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, enterAt }) => {
+const SlamScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const f = useCurrentFrame();
   const pal = look.palette;
+  const { display, mono } = fontsOf(look);
+  const c = beat.content;
   return (
     <Column>
-      <Kicker mono={mono} color={pal.hud}>{clean(scene.title) || beat.label}</Kicker>
+      <Kicker mono={mono} color={pal.hud}>{c.kicker || labelFor(beat, look)}</Kicker>
       <GlitchBlock amt={hitEnv(f, [enterAt], 0.28) * 0.7} style={look.glitch} seed={look.kindSalt + 9}>
-        <Slam text={clean(scene.text) || clean(scene.title)} at={enterAt} font={display} pal={pal} entrance={look.entrance} base={Math.round(170 * look.typeScale)} maxLines={4} />
+        <Slam text={c.head} at={enterAt} font={display} pal={pal} entrance={look.entrance} base={Math.round(170 * look.typeScale)} maxLines={4} />
       </GlitchBlock>
-      <Typer text={clean(scene.secondaryText) || clean(scene.subtitle)} at={enterAt + 14} mono={mono} pal={pal} />
+      <Typer text={c.sub} at={enterAt + 14} mono={mono} pal={pal} />
     </Column>
   );
 };
 
-const StampScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, enterAt }) => {
+const StampScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const pal = look.palette;
-  const word = clean(scene.ctaText) || clean(scene.text);
+  const { display, mono } = fontsOf(look);
+  const c = beat.content;
+  const word = c.badge;
   return (
     <Column gap={60}>
-      <Kicker mono={mono} color={pal.hud}>{beat.label}</Kicker>
-      {clean(scene.title) && <Slam text={clean(scene.title)} at={enterAt} font={display} pal={pal} entrance={look.entrance} base={Math.round(130 * look.typeScale)} maxLines={3} />}
+      <Kicker mono={mono} color={pal.hud}>{labelFor(beat, look)}</Kicker>
+      {c.head && <Slam text={c.head} at={enterAt} font={display} pal={pal} entrance={look.entrance} base={Math.round(130 * look.typeScale)} maxLines={3} />}
+      {c.sub && <Typer text={c.sub} at={Math.max(0, enterAt + 8)} mono={mono} pal={pal} />}
       <Stamp at={enterAt + 12} text={word} font={display} color={pal.accent} bg={pal.bg} rotate={look.stampTilt} />
     </Column>
   );
 };
 
-const PayoffScene: React.FC<SceneCtx> = ({ scene, beat, look, display, mono, enterAt }) => {
+const PayoffScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const f = useCurrentFrame();
   const pal = look.palette;
+  const { display, mono } = fontsOf(look);
+  const c = beat.content;
   const form = prog(f, enterAt - 10, enterAt + 30);
-  const head = clean(scene.text) || clean(scene.title);
+  const head = c.head;
   return (
     <>
       <ParticleHero kind={look.hero} accent={pal.accent} ink={pal.ink} alert={pal.alert} size={660} cy={560} burst={(1 - form) * 0.8} glow={0.95} pulse={hitEnv(f, [enterAt + 30], 0.1)} />
       <Column top="47%" bottom="29%" gap={22}>
-        <Kicker mono={mono} color={pal.accent}>{(clean(scene.text) && clean(scene.title)) || beat.label}</Kicker>
+        <Kicker mono={mono} color={pal.accent}>{c.kicker || labelFor(beat, look)}</Kicker>
         <Slam text={head} at={enterAt + 8} font={display} pal={pal} entrance={look.entrance} base={Math.round(120 * look.typeScale)} maxLines={3} />
-        <Typer text={clean(scene.secondaryText) || clean(scene.subtitle)} at={enterAt + 20} mono={mono} pal={pal} />
+        <Typer text={c.sub} at={enterAt + 20} mono={mono} pal={pal} />
       </Column>
     </>
   );
 };
 
-const LogoScene: React.FC<SceneCtx> = ({ scene, look, display, mono, enterAt }) => {
+const LogoScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const f = useCurrentFrame();
   const pal = look.palette;
+  const { display, mono } = fontsOf(look);
   const form = prog(f, enterAt, enterAt + 36);
-  const handle = clean(scene.text) || clean(scene.subtitle);
+  const handle = beat.content.handle;
   return (
     <>
       <ParticleHero kind={look.hero} accent={pal.accent} ink={pal.ink} alert={pal.alert} size={820} cy={700} burst={(1 - form) * 1.2} glow={1} />
@@ -419,22 +342,118 @@ const LogoScene: React.FC<SceneCtx> = ({ scene, look, display, mono, enterAt }) 
   );
 };
 
-const RENDERERS: Record<BeatKind, React.FC<SceneCtx>> = {
+// Quiz options. NEUTRAL BY CONTRACT: every row is drawn the same — no check,
+// no accent, no order of emphasis — and the beat carries nothing about which
+// one is right (the planner strips it). The answer exists only in the reveal.
+const OptionsScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
+  const f = useCurrentFrame();
+  const pal = look.palette;
+  const { display, mono } = fontsOf(look);
+  const c = beat.content;
+  const start = enterAt + 8;
+  return (
+    <Column gap={22}>
+      <Kicker mono={mono} color={pal.hud}>{c.kicker || labelFor(beat, look)}</Kicker>
+      {c.items.map((it, i) => {
+        const at = start + i * 4;
+        const inP = prog(f, at, at + 10, backOut);
+        const fit = fitLines(it.toUpperCase(), 620, Math.round(68 * look.typeScale), 2, display.charW, 30);
+        return (
+          <div key={i} style={{ display: "flex", alignItems: "center", gap: 28, width: 840, padding: "20px 26px", borderRadius: 20,
+            border: `2px solid ${pal.hud}88`, background: `${pal.panel}e6`,
+            transform: `translateX(${(1 - inP) * (i % 2 ? 60 : -60)}px)`, opacity: clamp(inP * 1.5) }}>
+            <div style={{ width: 76, height: 76, borderRadius: 18, border: `2px solid ${pal.hud}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
+              fontFamily: mono.family, fontWeight: mono.strongWeight, fontSize: 40, color: pal.ink, whiteSpace: "nowrap" }}>{"ABCD"[i]}</div>
+            <div style={{ flex: 1 }}>
+              {fit.lines.map((ln, li) => (
+                <div key={li} style={{ whiteSpace: "nowrap", fontFamily: display.family, fontWeight: display.weight, fontSize: fit.size, lineHeight: display.lineHeight, letterSpacing: display.tracking, color: pal.ink }}>{ln.join(" ")}</div>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      <Typer text={c.head} at={Math.max(0, start + 14)} mono={mono} pal={pal} />
+    </Column>
+  );
+};
+
+// The answer / the number-one reveal: the one accent-coloured headline.
+const RevealScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
+  const f = useCurrentFrame();
+  const pal = look.palette;
+  const { display, mono } = fontsOf(look);
+  const c = beat.content;
+  const at = enterAt + 4;
+  const badge = prog(f, at, at + 10, backOut);
+  const line = prog(f, at + 10, at + 28);
+  return (
+    <Column gap={30}>
+      <Kicker mono={mono} color={pal.hud}>{c.kicker || labelFor(beat, look)}</Kicker>
+      {beat.answerLetter && (
+        <div style={{ width: 128, height: 128, borderRadius: 30, background: pal.accent, boxShadow: `0 0 70px ${pal.accent}66`, display: "flex", alignItems: "center", justifyContent: "center",
+          fontFamily: mono.family, fontWeight: mono.strongWeight, fontSize: 80, color: pal.bg, whiteSpace: "nowrap",
+          transform: `scale(${interpolate(badge, [0, 1], [1.9, 1])})`, opacity: clamp(badge * 2) }}>{beat.answerLetter}</div>
+      )}
+      <GlitchBlock amt={hitEnv(f, [at + 4], 0.28) * 0.7} style={look.glitch} seed={look.kindSalt + 13}>
+        <Slam text={c.head} at={at + 4} font={display} pal={pal} entrance={look.entrance} color={pal.accent} base={Math.round(170 * look.typeScale)} maxLines={3} />
+      </GlitchBlock>
+      <div style={{ width: 620 * line, height: 3, background: pal.accent, boxShadow: `0 0 18px ${pal.accent}` }} />
+      <Typer text={c.sub} at={at + 16} mono={mono} pal={pal} />
+    </Column>
+  );
+};
+
+// A sourced statement: the script's own sentence on a file card, credited
+// to the domain the script carries.
+const ExcerptScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
+  const f = useCurrentFrame();
+  const pal = look.palette;
+  const { display, mono } = fontsOf(look);
+  const c = beat.content;
+  const inP = prog(f, enterAt, enterAt + 12, backOut);
+  const rule = prog(f, enterAt + 6, enterAt + 24);
+  return (
+    <Column>
+      <div style={{ transform: `translateY(${(1 - inP) * 120}px)`, opacity: clamp(inP * 2) }}>
+        <Card pal={pal} tone="quiet">
+          <div style={{ display: "flex", justifyContent: "space-between" }}>
+            <Kicker mono={mono} color={pal.hud} size={24}>{c.kicker || labelFor(beat, look)}</Kicker>
+            <Kicker mono={mono} color={pal.mute} size={22}>{pad2(beat.index + 1)} / {pad2(beat.total)}</Kicker>
+          </div>
+          <div style={{ display: "flex", gap: 24, marginTop: 22 }}>
+            <div style={{ width: 6, borderRadius: 3, background: pal.accent, boxShadow: `0 0 16px ${pal.accent}`, transform: `scaleY(${rule})`, transformOrigin: "top", flexShrink: 0 }} />
+            <Slam text={c.head} at={enterAt + 6} font={display} pal={pal} entrance={look.entrance} maxW={720} base={Math.round(96 * look.typeScale)} maxLines={4} align="left" />
+          </div>
+          {c.sub && (
+            <div style={{ marginTop: 18 }}>
+              <Typer text={c.sub} at={Math.max(0, enterAt + 14)} mono={mono} pal={pal} size={28} maxW={760} align="left" />
+            </div>
+          )}
+          {c.via && (
+            <div style={{ marginTop: 22, borderTop: `1.5px solid ${pal.hud}44`, paddingTop: 16, opacity: prog(f, enterAt + 16, enterAt + 26) }}>
+              <Kicker mono={mono} color={pal.accent} size={24}>VIA {c.via}</Kicker>
+            </div>
+          )}
+        </Card>
+      </div>
+    </Column>
+  );
+};
+
+export const SCENES: Record<BeatKind, React.FC<SceneCtx>> = {
   hook: HookScene,
   ticker: TickerScene,
   dial: DialScene,
   versus: VersusScene,
   gates: GatesScene,
+  options: OptionsScene,
   bars: BarsScene,
   icon: IconScene,
   card: CardScene,
+  excerpt: ExcerptScene,
   slam: SlamScene,
   stamp: StampScene,
+  reveal: RevealScene,
   payoff: PayoffScene,
   logo: LogoScene,
-};
-
-export const ExplainerScene: React.FC<SceneCtx> = (ctx) => {
-  const R = RENDERERS[ctx.beat.kind];
-  return <R {...ctx} />;
 };

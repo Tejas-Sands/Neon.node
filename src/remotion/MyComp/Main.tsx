@@ -51,8 +51,7 @@ import {
 import { deriveCutPlan, WHOOSH_CUTS, transitionOverlapFrames } from "./transitions";
 import { deriveEnergy, type SceneEnergy } from "./energy";
 import { framesPerBeat } from "./beat";
-import { ExplainerVideo, MOTION_EXPLAINER_PACK } from "../explainer/ExplainerVideo";
-import { deriveExplainerLook } from "../explainer/look";
+import { MotionVideo, STYLES, resolveStyleId } from "../motion";
 import { deriveStoryMotion, sharedSubject, sharedMetric, storyCutStyle, storyMusicVolume, type StoryBeat } from "./storyMotion";
 import { StoryScene } from "./StoryScene";
 import { BreakingNews } from "./BreakingNews";
@@ -3116,25 +3115,34 @@ export const Main = ({ scenes, theme, pipeline, voiceoverUrl, subtitles }: z.inf
     );
   }
 
-  // Motion-explainer pack: a separate film (pure motion graphics, no stock
-  // media) — see src/remotion/explainer/. Branches before any legacy work so
-  // every other pack renders exactly as before. formatPack is fixed for the
-  // whole render, so the hook order below is stable per composition.
-  if (theme?.formatPack === MOTION_EXPLAINER_PACK) {
+  // Motion engine: a separate film (pure motion graphics, no stock media) in
+  // one of the styles under src/remotion/motion/. Taken when the backend
+  // named a style (theme.motionStyle) or the pack is the original
+  // motion-explainer; branches before any legacy work so every other render
+  // is exactly as before. Both fields are fixed for the whole render, so the
+  // hook order below is stable per composition.
+  const motionStyleId = resolveStyleId(theme?.motionStyle, theme?.formatPack);
+  if (motionStyleId) {
+    const xStyle = STYLES[motionStyleId];
     const xSeed = (theme?.seed ?? 0) >>> 0;
-    const xAccent = deriveExplainerLook(xSeed).palette.accent;
+    const xAccent = xStyle.accentOf(xStyle.deriveLook(xSeed));
     const xTrack = theme?.musicTrack && theme.musicTrack !== "none" ? theme.musicTrack : undefined;
     const xStarts: number[] = [0];
     for (const s of scenes) xStarts.push(xStarts[xStarts.length - 1] + s.durationInFrames);
     const xSeries = (theme?.seriesLabel ?? "").trim().slice(0, 28);
     const xHandle = theme?.followHandle ?? "";
     return (
-      <ExplainerVideo
+      <MotionVideo
+        style={xStyle}
         scenes={scenes}
         subtitles={subtitles}
         voiceoverSrc={resolvedVoiceoverUrl}
         musicSrc={xTrack && MUSIC_MAP[xTrack] ? staticFile(MUSIC_MAP[xTrack]) : undefined}
         seed={xSeed}
+        formatPack={theme?.formatPack}
+        // Props from before the engine carry no motionStyle: plan them with
+        // the rules they were written against.
+        legacyPlan={!theme?.motionStyle}
         beatFrames={framesPerBeat(xTrack, fps)}
         overlay={
           <>

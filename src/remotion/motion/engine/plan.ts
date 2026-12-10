@@ -204,6 +204,7 @@ function contentFor(kind: BeatKind, s: SceneData, num: NumberParts | null, legac
     case "excerpt":
       c.kicker = title;
       c.head = text;
+      c.sub = detail;
       c.via = clean(s.sourceDomain);
       break;
     case "slam":

@@ -184,6 +184,11 @@ export const ThemeSchema = z.object({
    * bit-for-bit. Backend-only like seed — no prompt/ALLOWED_* sync.
    */
   formatPack: z.string().optional(),
+  // Motion engine style id (src/remotion/motion/styles/*). Backend-set, like
+  // formatPack; kept a free string so a new style needs no schema sync. An
+  // unknown id renders as "instrument". Absent = legacy routing (the engine
+  // is used only for the motion-explainer pack, with its original rules).
+  motionStyle: z.string().optional(),
   /**
    * Handle (no @) shown by the FollowChip overlay on loop-ending packs —
    * the single follow-ask replacing the outro card. Absent = no chip.
