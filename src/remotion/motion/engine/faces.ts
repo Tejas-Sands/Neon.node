@@ -1,0 +1,105 @@
+// motion/engine/faces.ts — every typeface a motion style may use.
+//
+// Pure data (no imports) so scripts can read it. A face is one family at one
+// real weight; styles refer to it by key and never hardcode a family or a
+// weight (Chrome synthesizes missing weights — faux bold reads cheap).
+// `family` is the name @remotion/google-fonts registers.
+//
+// Adding a face: add the line here, add its loader to fonts.ts, then run
+//   python3 scripts/measure-fonts.py
+// which regenerates fontMetrics.ts (real letter widths for the line fitter).
+export interface FaceSpec {
+  module: string;
+  family: string;
+  weight: number;
+  italic: boolean;
+}
+
+const f = (module: string, family: string, weight: number, italic = false): FaceSpec => ({ module, family, weight, italic });
+
+export const FACES = {
+  // --- Blueprint: condensed engineering display + drafting mono + hand note
+  "BarlowCondensed-700": f("BarlowCondensed", "Barlow Condensed", 700),
+  "SairaCondensed-700": f("SairaCondensed", "Saira Condensed", 700),
+  "BigShoulders-800": f("BigShoulders", "Big Shoulders", 800),
+  "Oswald-600": f("Oswald", "Oswald", 600),
+  "ChakraPetch-700": f("ChakraPetch", "Chakra Petch", 700),
+  "Teko-600": f("Teko", "Teko", 600),
+  "IBMPlexMono-500": f("IBMPlexMono", "IBM Plex Mono", 500),
+  "RedHatMono-500": f("RedHatMono", "Red Hat Mono", 500),
+  "MartianMono-500": f("MartianMono", "Martian Mono", 500),
+  "ShareTechMono-400": f("ShareTechMono", "Share Tech Mono", 400),
+  "JetBrainsMono-500": f("JetBrainsMono", "JetBrains Mono", 500),
+  "ArchitectsDaughter-400": f("ArchitectsDaughter", "Architects Daughter", 400),
+
+  // --- Paper: editorial display serif + text serif (+ italic) + typewriter + pen
+  "Fraunces-900": f("Fraunces", "Fraunces", 900),
+  "PlayfairDisplay-800": f("PlayfairDisplay", "Playfair Display", 800),
+  "DMSerifDisplay-400": f("DMSerifDisplay", "DM Serif Display", 400),
+  "InstrumentSerif-400": f("InstrumentSerif", "Instrument Serif", 400),
+  "InstrumentSerif-400i": f("InstrumentSerif", "Instrument Serif", 400, true),
+  "BodoniModa-800": f("BodoniModa", "Bodoni Moda", 800),
+  "Gloock-400": f("Gloock", "Gloock", 400),
+  "YoungSerif-400": f("YoungSerif", "Young Serif", 400),
+  "Newsreader-500": f("Newsreader", "Newsreader", 500),
+  "Newsreader-500i": f("Newsreader", "Newsreader", 500, true),
+  "SourceSerif4-500": f("SourceSerif4", "Source Serif Four", 500),
+  "SourceSerif4-500i": f("SourceSerif4", "Source Serif Four", 500, true),
+  "IBMPlexSerif-500": f("IBMPlexSerif", "IBM Plex Serif", 500),
+  "IBMPlexSerif-500i": f("IBMPlexSerif", "IBM Plex Serif", 500, true),
+  "LibreCaslonText-400": f("LibreCaslonText", "Libre Caslon Text", 400),
+  "LibreCaslonText-400i": f("LibreCaslonText", "Libre Caslon Text", 400, true),
+  "Bitter-500": f("Bitter", "Bitter", 500),
+  "Bitter-500i": f("Bitter", "Bitter", 500, true),
+  "SpecialElite-400": f("SpecialElite", "Special Elite", 400),
+  "CourierPrime-700": f("CourierPrime", "Courier Prime", 700),
+  "SpaceMono-400": f("SpaceMono", "Space Mono", 400),
+  "Caveat-700": f("Caveat", "Caveat", 700),
+
+  // --- Poster: heavy display + grotesque text
+  "ArchivoBlack-400": f("ArchivoBlack", "Archivo Black", 400),
+  "Anton-400": f("Anton", "Anton", 400),
+  "BebasNeue-400": f("BebasNeue", "Bebas Neue", 400),
+  "BigShoulders-900": f("BigShoulders", "Big Shoulders", 900),
+  "LeagueGothic-400": f("LeagueGothic", "League Gothic", 400),
+  "Syne-800": f("Syne", "Syne", 800),
+  "Syne-600": f("Syne", "Syne", 600),
+  "Unbounded-900": f("Unbounded", "Unbounded", 900),
+  "DelaGothicOne-400": f("DelaGothicOne", "Dela Gothic One", 400),
+  "Archivo-600": f("Archivo", "Archivo", 600),
+  "InterTight-600": f("InterTight", "Inter Tight", 600),
+  "SpaceGrotesk-600": f("SpaceGrotesk", "Space Grotesk", 600),
+  "HankenGrotesk-600": f("HankenGrotesk", "Hanken Grotesk", 600),
+  "Epilogue-600": f("Epilogue", "Epilogue", 600),
+
+  // --- Terminal: pixel / CRT display + code mono
+  "VT323-400": f("VT323", "VTThreeTwoThree", 400),
+  "PixelifySans-700": f("PixelifySans", "Pixelify Sans", 700),
+  "Silkscreen-700": f("Silkscreen", "Silkscreen", 700),
+  "JetBrainsMono-800": f("JetBrainsMono", "JetBrains Mono", 800),
+  "IBMPlexMono-700": f("IBMPlexMono", "IBM Plex Mono", 700),
+  "Jersey10-400": f("Jersey10", "Jersey OneZero", 400),
+  "Doto-900": f("Doto", "Doto", 900),
+  "FiraCode-500": f("FiraCode", "Fira Code", 500),
+  "DMMono-500": f("DMMono", "DM Mono", 500),
+
+  // --- Glass: soft geometric sans, two weights each
+  "PlusJakartaSans-800": f("PlusJakartaSans", "Plus Jakarta Sans", 800),
+  "PlusJakartaSans-500": f("PlusJakartaSans", "Plus Jakarta Sans", 500),
+  "Manrope-800": f("Manrope", "Manrope", 800),
+  "Manrope-500": f("Manrope", "Manrope", 500),
+  "Outfit-700": f("Outfit", "Outfit", 700),
+  "Outfit-400": f("Outfit", "Outfit", 400),
+  "Sora-700": f("Sora", "Sora", 700),
+  "Sora-400": f("Sora", "Sora", 400),
+  "Figtree-800": f("Figtree", "Figtree", 800),
+  "Figtree-500": f("Figtree", "Figtree", 500),
+  "Urbanist-800": f("Urbanist", "Urbanist", 800),
+  "Urbanist-500": f("Urbanist", "Urbanist", 500),
+  "Onest-700": f("Onest", "Onest", 700),
+  "Onest-500": f("Onest", "Onest", 500),
+  "Geist-700": f("Geist", "Geist", 700),
+  "GeistMono-500": f("GeistMono", "Geist Mono", 500),
+} as const satisfies Record<string, FaceSpec>;
+
+export type FaceKey = keyof typeof FACES;
