@@ -21,6 +21,9 @@
 # Usage: scripts/check-cover-frame.sh [props.json] [seed ...]
 #        MOTION_STYLE=<id> scripts/check-cover-frame.sh ...   render the props
 #        through the motion engine in that style (sets theme.motionStyle)
+#        MOTION_ENTRY=<id> scripts/check-cover-frame.sh ...   render through
+#        that style's dev entry instead of the production composition (works
+#        while other styles are mid-build)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -36,7 +39,7 @@ fi
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
-echo "Cover-frame check — $PROPS, ${#SEEDS[@]} seeds${MOTION_STYLE:+, motion style $MOTION_STYLE}"
+echo "Cover-frame check — $PROPS, ${#SEEDS[@]} seeds${MOTION_STYLE:+, motion style $MOTION_STYLE}${MOTION_ENTRY:+, dev entry $MOTION_ENTRY}"
 for s in "${SEEDS[@]}"; do
   python3 -c "
 import json, sys
@@ -46,8 +49,15 @@ if sys.argv[4]:
     d['theme']['motionStyle'] = sys.argv[4]
 json.dump(d, open(sys.argv[2], 'w'))
 " "$PROPS" "$WORK/props-$s.json" "$s" "${MOTION_STYLE:-}"
-  npx remotion still src/remotion/index.ts MyComp "$WORK/f-$s.png" \
-    --props="$WORK/props-$s.json" --frame=0 --scale=0.4 >/dev/null 2>&1
+  if [ -n "${MOTION_ENTRY:-}" ]; then
+    # One style's dev entry (engine + that style only, current planner rules).
+    mkdir -p "$WORK/public"
+    npx remotion still "src/remotion/motion/dev/entry-$MOTION_ENTRY.tsx" MotionDev "$WORK/f-$s.png" \
+      --props="$WORK/props-$s.json" --frame=0 --scale=0.4 --public-dir="$WORK/public" >/dev/null 2>&1
+  else
+    npx remotion still src/remotion/index.ts MyComp "$WORK/f-$s.png" \
+      --props="$WORK/props-$s.json" --frame=0 --scale=0.4 >/dev/null 2>&1
+  fi
 done
 
 python3 -W ignore - "$WORK" "${SEEDS[@]}" <<'PY'
