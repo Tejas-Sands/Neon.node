@@ -235,6 +235,15 @@ jobs:
           echo "SHARE_CLOSER=${{ vars.SHARE_CLOSER || 'true' }}" >> "$GITHUB_ENV"
           echo "SERIES_CHIP=${{ vars.SERIES_CHIP || 'true' }}" >> "$GITHUB_ENV"
           echo "REMAKE_WINNERS=${{ vars.REMAKE_WINNERS || 'true' }}" >> "$GITHUB_ENV"
+          # Motion styles (user-approved 2026-12-10): every auto post renders
+          # as motion graphics in one of six styles. MOTION_ONLY=false restores
+          # the footage render and the old pack mix; MOTION_STYLE pins one
+          # style; MOTION_STYLES (comma list) restricts the rotation;
+          # MOTION_PACK=false drops the motion slots from the old mix.
+          echo "MOTION_PACK=${{ vars.MOTION_PACK || 'true' }}" >> "$GITHUB_ENV"
+          echo "MOTION_ONLY=${{ vars.MOTION_ONLY || 'true' }}" >> "$GITHUB_ENV"
+          echo "MOTION_STYLE=${{ vars.MOTION_STYLE || '' }}" >> "$GITHUB_ENV"
+          echo "MOTION_STYLES=${{ vars.MOTION_STYLES || '' }}" >> "$GITHUB_ENV"
           # Trial Reels (user-approved 2026-11-30): OFF unless the Variable is
           # set to 'true'. A trial reel goes to non-followers only and
           # graduates per IG_TRIAL_GRADUATION (SS_PERFORMANCE or MANUAL).

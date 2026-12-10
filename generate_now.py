@@ -318,6 +318,10 @@ def main():
     # pre-rotation behavior) without having to pin a specific pack.
     pinned_pack = (os.environ.get("FORMAT_PACK") or "").strip()
     rotation_mode = (os.environ.get("FORMAT_PACK_MODE") or "rotate").strip().lower()
+    # Under MOTION_ONLY a brief-less quiz/rankings/people slot degrades to
+    # the motion news shape instead of the footage one.
+    motion_only = _flag("MOTION_ONLY")
+    degrade_pack = "motion-explainer" if motion_only else "facts-explainer"
     if pinned_pack or rotation_mode != "rotate":
         format_pack = resolve_pack(pinned_pack or None)["name"]
     else:
@@ -331,6 +335,16 @@ def main():
         # graphics, two slots. Kill switch: MOTION_PACK=false.
         if _flag("MOTION_PACK"):
             pack_mix = pack_mix + ["motion-explainer"] * 2
+        # Motion styles (2026-12-10): every auto post renders as motion
+        # graphics (main.resolve_motion_style picks one of six styles), so
+        # news slots all take the motion script shape — 24-36s, 5-6 scenes,
+        # ends on the payoff — and the 40-55s footage shape leaves the
+        # rotation. Quiz, rankings and people episodes keep their slots.
+        # Kill switch: MOTION_ONLY=false restores the mix above.
+        if motion_only:
+            pack_mix = ["motion-explainer"] * 10 + ["data-rankings", "quiz-reveal"]
+            if _flag("PEOPLE_PACK"):
+                pack_mix = pack_mix + [PEOPLE_PACK]
         pack_rnd = random.Random(_derive_seed(session_id) ^ 0x5F0C4A21)
         format_pack, pack_pick_mode = _feedback_weighted_choice(
             pack_mix, lambda p: p, "format_packs", pack_rnd, get_feedback_stats())
@@ -388,8 +402,8 @@ def main():
                          keep_virtue=keep_virtue)
         people_brief = build_people_brief(*pair)
         if people_brief is None:
-            print("[People] no usable brief — degrading to facts-explainer.")
-            format_pack = "facts-explainer"
+            print(f"[People] no usable brief — degrading to {degrade_pack}.")
+            format_pack = degrade_pack
         else:
             print(f"[People] episode: {people_brief['type_name']} "
                   f"({pair[0]} + {pair[1]})")
@@ -454,8 +468,8 @@ def main():
             if format_pack in ("quiz-reveal", "data-rankings"):
                 # Brief packs need a real article to ground their data —
                 # degrade rather than render a quiz with nothing to quiz.
-                print(f"[PackBrief] No stories to ground a {format_pack} brief — degrading to facts-explainer.")
-                format_pack = "facts-explainer"
+                print(f"[PackBrief] No stories to ground a {format_pack} brief — degrading to {degrade_pack}.")
+                format_pack = degrade_pack
             prompt = (
                 "Create a fast-paced vertical video about ONE specific, real, currently-relevant developer tool or "
                 "product release (pick a concrete named one — e.g. a specific framework version, database feature, or "
@@ -585,8 +599,8 @@ def main():
                 pack_brief = plan_pack_brief(
                     format_pack, title, body, plan=plan, session_id=session_id)
                 if pack_brief is None:
-                    print(f"[PackBrief] No usable {format_pack} brief — degrading to facts-explainer.")
-                    format_pack = "facts-explainer"
+                    print(f"[PackBrief] No usable {format_pack} brief — degrading to {degrade_pack}.")
+                    format_pack = degrade_pack
 
             # gh- sessions get the branded outro appended, so the closer must
             # not carry its own follow ask (it would play twice back-to-back).

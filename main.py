@@ -326,6 +326,8 @@ REQUIRE_VOICEOVER = os.environ.get("REQUIRE_VOICEOVER", "1").strip().lower() not
 # legacy pack, which every consumer treats as bit-for-bit today's behavior.
 from format_packs import LEGACY_PACK, resolve_pack, runtime_revision_notes
 from people_types import PEOPLE_PACK, people_scenes
+from motion_styles import (STYLES as MOTION_STYLE_IDS, enabled_styles, ledger_label,
+                           pick_motion_style, recent_styles)
 
 # TTS provider seam (tts_providers.py): TTS_PROVIDER=kokoro routes synthesis
 # to the Kokoro-82M worker under a side Python >=3.10 interpreter; default
@@ -1387,6 +1389,56 @@ def apply_style_director(theme: dict, seed: int, is_auto_channel: bool, forced_k
     # The render-layer variety seed — the single most important field.
     theme["seed"] = seed
     return pack_name
+
+
+def resolve_motion_style(session_id: str, is_auto_channel: bool, pack_name: Optional[str],
+                         topic_meta: Optional[dict], theme_overrides: Optional[dict],
+                         video_seed: int) -> Optional[str]:
+    """Which motion-graphics style this render uses, or None for the
+    footage-based render (which is then untouched, byte for byte).
+
+    - A caller's theme_overrides["motionStyle"] wins when it is a known id.
+    - Otherwise only auto channels get one, and only while MOTION_ONLY is on
+      (default on; MOTION_ONLY=false is the single switch back).
+    - The pick itself is motion_styles.pick_motion_style on its own seeded
+      stream, with the same feedback guardrails as every other learned
+      choice (epsilon floor, [0.5, 2.0] clamp, neutral cold start).
+      MOTION_STYLE pins one style; MOTION_STYLES restricts the rotation.
+
+    Selection only — the look itself lives render-side in src/remotion/motion/.
+    Never raises: a failure falls back to "instrument" so a posting slot is
+    never lost to style selection.
+    """
+    override = (theme_overrides or {}).get("motionStyle")
+    if isinstance(override, str) and override.strip().lower() in MOTION_STYLE_IDS:
+        return override.strip().lower()
+    if not is_auto_channel:
+        return None
+    if (os.environ.get("MOTION_ONLY") or "true").strip().lower() not in ("1", "true", "yes"):
+        return None
+    try:
+        meta = dict(topic_meta) if isinstance(topic_meta, dict) else {}
+        if not isinstance(meta.get("growth"), dict):
+            meta["growth"] = classify_topic(str(meta.get("title") or ""))
+        try:
+            with _LEDGER_LOCK:
+                ledger = load_post_ledger()
+            recent = recent_styles((ledger or {}).get("entries") or [])
+        except Exception as ledger_err:
+            print(f"[{session_id}] [motion-style] ledger unreadable (no anti-repeat): {ledger_err}")
+            recent = []
+        style, mode = pick_motion_style(
+            random.Random(video_seed ^ 0x6A09E667), pack_name, meta, recent,
+            get_feedback_stats(),
+            enabled=enabled_styles(os.environ.get("MOTION_STYLES")),
+            epsilon=FEEDBACK_EPSILON, min_bucket=FEEDBACK_MIN_BUCKET,
+            pinned=os.environ.get("MOTION_STYLE"))
+        print(f"[{session_id}] [motion-style] style={style} mode={mode} "
+              f"pack={pack_name} recent={recent}")
+        return style
+    except Exception as e:
+        print(f"[{session_id}] [motion-style] selection failed ({e}) — using instrument.")
+        return "instrument"
 
 
 def _fuzzy_match(value: str, allowed: List[str], default: str) -> str:
@@ -3922,6 +3974,19 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
     chosen_style_pack = apply_style_director(
         parsed_script["theme"], video_seed, is_auto_channel, forced_theme_keys)
 
+    # Motion-graphics style (2026-12-10): auto channels render as pure motion
+    # graphics in one of six styles (src/remotion/motion/); MOTION_ONLY=false
+    # restores the footage-based render. theme.motionStyle is backend-set
+    # only — a value the script model or an unknown override left there is
+    # dropped, so a render without a resolved style is exactly today's.
+    motion_style = resolve_motion_style(
+        session_id, is_auto_channel, pack_cfg["name"], req.topic_meta,
+        req.theme_overrides, video_seed)
+    if motion_style:
+        parsed_script["theme"]["motionStyle"] = motion_style
+    else:
+        parsed_script["theme"].pop("motionStyle", None)
+
     # Render-visible pack signal (ThemeSchema.formatPack/followHandle, both
     # optional in zod). The legacy pack writes NOTHING, so legacy props — and
     # therefore legacy renders — stay byte-identical. Render-side pack skins
@@ -4931,7 +4996,9 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
     # Packs with broll="off" (quiz/rankings) never fetch stock clips: their
     # visuals are programmatic graphics over stills — which also removes the
     # unedited-stock-footage originality exposure on those formats entirely.
-    if HOOK_VIDEO_ENABLED and SCENE_VIDEO_MODE != "off" and pack_cfg["broll"] != "off":
+    # Motion-style renders draw everything: no stock clip is fetched for them.
+    if (HOOK_VIDEO_ENABLED and SCENE_VIDEO_MODE != "off" and pack_cfg["broll"] != "off"
+            and not motion_style):
         render_status_store[session_id]["status"] = "sourcing_broll"
         broll_pexels_key = (req.pexels_api_key or "").strip().strip("'\"") or PEXELS_API_KEY
         broll_dir = os.path.join(PUBLIC_DIR, "hook-videos")
@@ -5255,7 +5322,8 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
             "posted_hour_utc": datetime.datetime.utcnow().hour,
             "channel": session_channel,
             "topic": ledger_topic,
-            "style_pack": chosen_style_pack,
+            # Motion renders learn per motion style in the same `styles` bucket.
+            "style_pack": ledger_label(motion_style) if motion_style else chosen_style_pack,
             "format_pack": pack_cfg["name"],
             "seed": video_seed,
             "voice": render_status_store[session_id].get("resolved_voice"),
