@@ -1,0 +1,466 @@
+{
+ "scenes": [
+  {
+   "type": "hero",
+   "text": "A battery that charges in nine minutes",
+   "imageUrl": "",
+   "durationInFrames": 120,
+   "title": "Solid-State Leap",
+   "sourceDomain": "nature.com"
+  },
+  {
+   "type": "metric",
+   "text": "9 minutes to 80%",
+   "imageUrl": "",
+   "durationInFrames": 150,
+   "title": "Charge time",
+   "secondaryText": "Tested on a full-size cell"
+  },
+  {
+   "type": "split",
+   "text": "A ceramic layer replaces the liquid",
+   "imageUrl": "",
+   "durationInFrames": 150,
+   "title": "The trick",
+   "secondaryText": "No liquid means nothing to catch fire"
+  },
+  {
+   "type": "comparison",
+   "text": "Forty minutes on a fast charger",
+   "imageUrl": "",
+   "durationInFrames": 170,
+   "title": "Then and now",
+   "leftLabel": "Lithium-ion",
+   "rightLabel": "Solid-state",
+   "secondaryText": "Nine minutes, same charger"
+  },
+  {
+   "type": "list",
+   "text": "",
+   "imageUrl": "",
+   "durationInFrames": 190,
+   "title": "What it needs",
+   "listItems": [
+    "A dry-room factory",
+    "Lithium metal foil",
+    "High stack pressure",
+    "Cheaper ceramics"
+   ]
+  },
+  {
+   "type": "split",
+   "text": "It only works under pressure",
+   "imageUrl": "",
+   "durationInFrames": 150,
+   "title": "The catch",
+   "secondaryText": "The pack needs a heavy steel frame",
+   "sourceDomain": "nature.com"
+  },
+  {
+   "type": "bar-chart",
+   "text": "Watt-hours per kilogram",
+   "imageUrl": "",
+   "durationInFrames": 180,
+   "title": "Energy per kilogram",
+   "chartData": [
+    {
+     "label": "Lead-acid",
+     "value": 40
+    },
+    {
+     "label": "Lithium-ion",
+     "value": 270
+    },
+    {
+     "label": "Solid-state",
+     "value": 420
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "text": "Pilot lines start in 2027",
+   "imageUrl": "",
+   "durationInFrames": 160,
+   "title": "What happens next"
+  },
+  {
+   "type": "outro",
+   "text": "@neon.node.tech",
+   "imageUrl": "",
+   "durationInFrames": 150,
+   "title": ""
+  }
+ ],
+ "theme": {
+  "primaryColor": "#2dd4bf",
+  "secondaryColor": "#c084fc",
+  "overlayType": "clean",
+  "fontFamilyName": "Inter",
+  "musicTrack": "none",
+  "transitionStyle": "crossfade",
+  "aspectRatio": "9:16",
+  "seed": 11,
+  "formatPack": "motion-explainer",
+  "loopEnding": false,
+  "followHandle": "neon.node.tech",
+  "seriesLabel": "DEEP DIVE"
+ },
+ "subtitles": [
+  {
+   "text": "A",
+   "start": 0.15,
+   "end": 0.583
+  },
+  {
+   "text": "new",
+   "start": 0.679,
+   "end": 1.112
+  },
+  {
+   "text": "battery",
+   "start": 1.207,
+   "end": 1.641
+  },
+  {
+   "text": "charges",
+   "start": 1.736,
+   "end": 2.169
+  },
+  {
+   "text": "in",
+   "start": 2.264,
+   "end": 2.698
+  },
+  {
+   "text": "nine",
+   "start": 2.793,
+   "end": 3.226
+  },
+  {
+   "text": "minutes.",
+   "start": 3.321,
+   "end": 3.755
+  },
+  {
+   "text": "Nine",
+   "start": 4.15,
+   "end": 4.535
+  },
+  {
+   "text": "minutes",
+   "start": 4.62,
+   "end": 5.005
+  },
+  {
+   "text": "to",
+   "start": 5.09,
+   "end": 5.475
+  },
+  {
+   "text": "eighty",
+   "start": 5.56,
+   "end": 5.945
+  },
+  {
+   "text": "percent",
+   "start": 6.03,
+   "end": 6.415
+  },
+  {
+   "text": "on",
+   "start": 6.5,
+   "end": 6.885
+  },
+  {
+   "text": "a",
+   "start": 6.97,
+   "end": 7.355
+  },
+  {
+   "text": "full",
+   "start": 7.44,
+   "end": 7.825
+  },
+  {
+   "text": "size",
+   "start": 7.91,
+   "end": 8.295
+  },
+  {
+   "text": "cell.",
+   "start": 8.38,
+   "end": 8.765
+  },
+  {
+   "text": "A",
+   "start": 9.15,
+   "end": 9.701
+  },
+  {
+   "text": "ceramic",
+   "start": 9.821,
+   "end": 10.372
+  },
+  {
+   "text": "layer",
+   "start": 10.493,
+   "end": 11.043
+  },
+  {
+   "text": "replaces",
+   "start": 11.164,
+   "end": 11.715
+  },
+  {
+   "text": "the",
+   "start": 11.836,
+   "end": 12.386
+  },
+  {
+   "text": "flammable",
+   "start": 12.507,
+   "end": 13.058
+  },
+  {
+   "text": "liquid.",
+   "start": 13.179,
+   "end": 13.729
+  },
+  {
+   "text": "Lithium",
+   "start": 14.15,
+   "end": 14.639
+  },
+  {
+   "text": "ion",
+   "start": 14.746,
+   "end": 15.235
+  },
+  {
+   "text": "needs",
+   "start": 15.343,
+   "end": 15.832
+  },
+  {
+   "text": "forty",
+   "start": 15.939,
+   "end": 16.428
+  },
+  {
+   "text": "minutes.",
+   "start": 16.535,
+   "end": 17.024
+  },
+  {
+   "text": "Solid",
+   "start": 17.131,
+   "end": 17.62
+  },
+  {
+   "text": "state",
+   "start": 17.728,
+   "end": 18.217
+  },
+  {
+   "text": "needs",
+   "start": 18.324,
+   "end": 18.813
+  },
+  {
+   "text": "nine.",
+   "start": 18.92,
+   "end": 19.409
+  },
+  {
+   "text": "It",
+   "start": 19.817,
+   "end": 20.229
+  },
+  {
+   "text": "needs",
+   "start": 20.319,
+   "end": 20.732
+  },
+  {
+   "text": "a",
+   "start": 20.822,
+   "end": 21.235
+  },
+  {
+   "text": "dry",
+   "start": 21.325,
+   "end": 21.737
+  },
+  {
+   "text": "room,",
+   "start": 21.828,
+   "end": 22.24
+  },
+  {
+   "text": "lithium",
+   "start": 22.331,
+   "end": 22.743
+  },
+  {
+   "text": "foil,",
+   "start": 22.833,
+   "end": 23.246
+  },
+  {
+   "text": "high",
+   "start": 23.336,
+   "end": 23.748
+  },
+  {
+   "text": "pressure",
+   "start": 23.839,
+   "end": 24.251
+  },
+  {
+   "text": "and",
+   "start": 24.342,
+   "end": 24.754
+  },
+  {
+   "text": "cheaper",
+   "start": 24.844,
+   "end": 25.257
+  },
+  {
+   "text": "ceramics.",
+   "start": 25.347,
+   "end": 25.759
+  },
+  {
+   "text": "The",
+   "start": 26.15,
+   "end": 26.578
+  },
+  {
+   "text": "catch",
+   "start": 26.672,
+   "end": 27.1
+  },
+  {
+   "text": "is",
+   "start": 27.194,
+   "end": 27.623
+  },
+  {
+   "text": "that",
+   "start": 27.717,
+   "end": 28.145
+  },
+  {
+   "text": "it",
+   "start": 28.239,
+   "end": 28.667
+  },
+  {
+   "text": "only",
+   "start": 28.761,
+   "end": 29.189
+  },
+  {
+   "text": "works",
+   "start": 29.283,
+   "end": 29.712
+  },
+  {
+   "text": "under",
+   "start": 29.806,
+   "end": 30.234
+  },
+  {
+   "text": "pressure.",
+   "start": 30.328,
+   "end": 30.756
+  },
+  {
+   "text": "Energy",
+   "start": 31.15,
+   "end": 31.818
+  },
+  {
+   "text": "per",
+   "start": 31.964,
+   "end": 32.632
+  },
+  {
+   "text": "kilogram",
+   "start": 32.779,
+   "end": 33.446
+  },
+  {
+   "text": "jumps",
+   "start": 33.593,
+   "end": 34.261
+  },
+  {
+   "text": "past",
+   "start": 34.407,
+   "end": 35.075
+  },
+  {
+   "text": "four",
+   "start": 35.221,
+   "end": 35.889
+  },
+  {
+   "text": "hundred.",
+   "start": 36.036,
+   "end": 36.703
+  },
+  {
+   "text": "Pilot",
+   "start": 37.15,
+   "end": 37.74
+  },
+  {
+   "text": "lines",
+   "start": 37.869,
+   "end": 38.459
+  },
+  {
+   "text": "start",
+   "start": 38.588,
+   "end": 39.178
+  },
+  {
+   "text": "in",
+   "start": 39.307,
+   "end": 39.897
+  },
+  {
+   "text": "twenty",
+   "start": 40.026,
+   "end": 40.616
+  },
+  {
+   "text": "twenty",
+   "start": 40.745,
+   "end": 41.335
+  },
+  {
+   "text": "seven.",
+   "start": 41.464,
+   "end": 42.054
+  },
+  {
+   "text": "Follow",
+   "start": 42.483,
+   "end": 43.768
+  },
+  {
+   "text": "for",
+   "start": 44.05,
+   "end": 45.335
+  },
+  {
+   "text": "more.",
+   "start": 45.617,
+   "end": 46.901
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 //   node scripts/motion-shots.mjs --entry <main|style-id> --fixture <props.json>
 //        --seed <n[,n...]> --frames <auto|dense|a,b,c> --out <dir>
 //        [--scale 0.3] [--style <id>] [--pack <name>] [--cols 5] [--rows 2]
-//        [--no-sheet] [--keep-bundle] [--concurrency 3]
+//        [--no-sheet] [--keep-bundle] [--concurrency 2]
 //
 //   --entry main        composition MyComp from src/remotion/index.ts (the
 //                       production entry, real public/ symlinked in)
@@ -15,6 +15,8 @@
 //   --style / --pack    write theme.motionStyle / theme.formatPack
 //   --frames auto       frame 0 + per scene: start+6, middle, end-8
 //   --frames dense      frame 0 + per scene: start+2, start+10, middle, end-4
+//   --frames s3,s5      a close look at scenes 3 and 5 (0-based): nine frames
+//                       each, dense through the entrance; mixes with numbers
 //   --keep-bundle       reuse the bundle from a previous run if it exists
 //
 // Several seeds write into <out>/s<seed>/. Frames are f<frame>.png; sheets
@@ -60,7 +62,8 @@ const outBase = path.resolve(ROOT, need("out"));
 const scale = Number(args.scale ?? 0.3);
 const cols = Number(args.cols ?? 5);
 const rows = Number(args.rows ?? 2);
-const concurrency = Number(args.concurrency ?? 3);
+const concurrency = Number(args.concurrency ?? 2);
+const TIMEOUT_MS = 180000; // fonts load from the network; the machine may be busy
 
 if (seeds.some((s) => !Number.isFinite(s))) {
   console.error("motion-shots: --seed must be a number or a comma list of numbers");
@@ -112,6 +115,18 @@ const pickFrames = () => {
   } else {
     set.clear();
     for (const part of framesArg.split(",")) {
+      const sm = part.trim().match(/^s(\d+)$/);
+      if (sm) {
+        const i = Number(sm[1]);
+        if (i >= durs.length) {
+          console.error(`motion-shots: no scene ${i} (fixture has ${durs.length})`);
+          process.exit(2);
+        }
+        const st = starts[i];
+        const d = durs[i];
+        for (const k of [0, 4, 8, 12, 18, 26, Math.round(d / 2), d - 8, d - 1]) add(st + Math.max(0, Math.min(d - 1, k)));
+        continue;
+      }
       const f = Number(part.trim());
       if (!Number.isFinite(f)) {
         console.error(`motion-shots: bad frame "${part}"`);
@@ -158,6 +173,7 @@ const run = async () => {
         id: compositionId,
         inputProps,
         puppeteerInstance: browser,
+        timeoutInMilliseconds: TIMEOUT_MS,
       });
       const queue = frames.filter((f) => f < composition.durationInFrames);
       const t0 = Date.now();
@@ -178,6 +194,7 @@ const run = async () => {
               imageFormat: "png",
               puppeteerInstance: browser,
               overwrite: true,
+              timeoutInMilliseconds: TIMEOUT_MS,
             });
             items.push({ f, output });
           } catch (err) {

@@ -1,0 +1,193 @@
+{
+ "scenes": [
+  {
+   "type": "hero",
+   "text": "Which planet has the most known moons?",
+   "imageUrl": "",
+   "durationInFrames": 110,
+   "title": ""
+  },
+  {
+   "type": "list",
+   "text": "Pick one",
+   "imageUrl": "",
+   "durationInFrames": 150,
+   "title": "YOUR OPTIONS",
+   "listItems": [
+    "Jupiter",
+    "Saturn",
+    "Uranus",
+    "Neptune"
+   ],
+   "correctIndex": 1
+  },
+  {
+   "type": "countdown",
+   "text": "",
+   "imageUrl": "",
+   "durationInFrames": 90,
+   "title": "",
+   "countFrom": 3,
+   "countTo": 1
+  },
+  {
+   "type": "metric",
+   "text": "Saturn",
+   "imageUrl": "",
+   "durationInFrames": 150,
+   "title": "THE ANSWER",
+   "secondaryText": "146 confirmed moons, more than any other planet"
+  }
+ ],
+ "theme": {
+  "primaryColor": "#2dd4bf",
+  "secondaryColor": "#c084fc",
+  "overlayType": "clean",
+  "fontFamilyName": "Inter",
+  "musicTrack": "none",
+  "transitionStyle": "crossfade",
+  "aspectRatio": "9:16",
+  "seed": 11,
+  "formatPack": "quiz-reveal",
+  "loopEnding": true,
+  "followHandle": "neon.node.tech",
+  "seriesLabel": "QUICK QUIZ"
+ },
+ "subtitles": [
+  {
+   "text": "Which",
+   "start": 0.15,
+   "end": 0.544
+  },
+  {
+   "text": "planet",
+   "start": 0.631,
+   "end": 1.025
+  },
+  {
+   "text": "has",
+   "start": 1.112,
+   "end": 1.506
+  },
+  {
+   "text": "the",
+   "start": 1.593,
+   "end": 1.987
+  },
+  {
+   "text": "most",
+   "start": 2.074,
+   "end": 2.468
+  },
+  {
+   "text": "known",
+   "start": 2.555,
+   "end": 2.949
+  },
+  {
+   "text": "moons?",
+   "start": 3.036,
+   "end": 3.43
+  },
+  {
+   "text": "Is",
+   "start": 3.817,
+   "end": 4.367
+  },
+  {
+   "text": "it",
+   "start": 4.488,
+   "end": 5.039
+  },
+  {
+   "text": "Jupiter,",
+   "start": 5.16,
+   "end": 5.71
+  },
+  {
+   "text": "Saturn,",
+   "start": 5.831,
+   "end": 6.382
+  },
+  {
+   "text": "Uranus",
+   "start": 6.502,
+   "end": 7.053
+  },
+  {
+   "text": "or",
+   "start": 7.174,
+   "end": 7.724
+  },
+  {
+   "text": "Neptune?",
+   "start": 7.845,
+   "end": 8.396
+  },
+  {
+   "text": "Saturn",
+   "start": 11.817,
+   "end": 12.113
+  },
+  {
+   "text": "has",
+   "start": 12.178,
+   "end": 12.475
+  },
+  {
+   "text": "one",
+   "start": 12.54,
+   "end": 12.836
+  },
+  {
+   "text": "hundred",
+   "start": 12.901,
+   "end": 13.198
+  },
+  {
+   "text": "forty",
+   "start": 13.263,
+   "end": 13.559
+  },
+  {
+   "text": "six",
+   "start": 13.624,
+   "end": 13.921
+  },
+  {
+   "text": "confirmed",
+   "start": 13.986,
+   "end": 14.282
+  },
+  {
+   "text": "moons,",
+   "start": 14.347,
+   "end": 14.644
+  },
+  {
+   "text": "more",
+   "start": 14.709,
+   "end": 15.005
+  },
+  {
+   "text": "than",
+   "start": 15.071,
+   "end": 15.367
+  },
+  {
+   "text": "any",
+   "start": 15.432,
+   "end": 15.729
+  },
+  {
+   "text": "other",
+   "start": 15.794,
+   "end": 16.09
+  },
+  {
+   "text": "planet.",
+   "start": 16.155,
+   "end": 16.452
+  }
+ ]
+}

@@ -2,6 +2,7 @@
 //
 //   npx tsx@latest scripts/check-motion.ts            every section
 //   npx tsx@latest scripts/check-motion.ts plan text  only those sections
+//   STYLE=paper npx tsx@latest scripts/check-motion.ts styles   one style only
 //
 // Sections: plan (scene -> beat planner), text (measured-font fitter),
 // resolve (style id fallback), styles (looks: determinism, contrast, streams,
@@ -120,9 +121,9 @@ async function plan() {
   eq([people[4].content.head, people[4].content.badge, people[4].content.sub], ["Know one?", "SEND THIS TO THEM", "They need to see this"], "people stamp slots");
 
   // Sourced body scenes become excerpts under the new rules only.
-  const sourced = [sc("hero", { title: "T", text: "x" }), sc("split", { title: "What they said", text: "The patch ships Friday", sourceDomain: "example.org" }), sc("split", { text: "end" })];
+  const sourced = [sc("hero", { title: "T", text: "x" }), sc("split", { title: "What they said", text: "The patch ships Friday", secondaryText: "For every model", sourceDomain: "example.org" }), sc("split", { text: "end" })];
   const ex = planBeats(sourced, { salt: 5, formatPack: "motion-explainer" })[1];
-  eq([ex.kind, ex.content.via, ex.content.head], ["excerpt", "example.org", "The patch ships Friday"], "v2 sourced body scene");
+  eq([ex.kind, ex.content.via, ex.content.head, ex.content.sub], ["excerpt", "example.org", "The patch ships Friday", "For every model"], "v2 sourced body scene");
   ok(planBeats(sourced, { salt: 5, legacy: true })[1].kind !== "excerpt", "legacy never plans excerpt");
 
   // News alert rides on the hook outside quiz/rankings.
@@ -240,7 +241,117 @@ async function text() {
   }
 }
 
-const SECTIONS: Record<string, () => Promise<void>> = { plan, text };
+async function resolve() {
+  const { resolveStyleId, MOTION_EXPLAINER_PACK } = await import(path.join(MOTION, "engine/resolve.ts"));
+  const { STYLE_IDS } = await import(path.join(MOTION, "engine/types.ts"));
+  eq(MOTION_EXPLAINER_PACK, "motion-explainer", "pack name");
+  for (const id of STYLE_IDS) eq(resolveStyleId(id, "legacy-news"), id, `known id ${id}`);
+  eq(resolveStyleId(" Paper ", undefined), "paper", "id is trimmed and case-insensitive");
+  eq(resolveStyleId("hologram", "legacy-news"), "instrument", "unknown id falls back to instrument");
+  eq(resolveStyleId(undefined, "motion-explainer"), "instrument", "motion pack without a style is instrument");
+  eq(resolveStyleId(undefined, "legacy-news"), null, "legacy pack without a style is not a motion render");
+  eq(resolveStyleId(undefined, undefined), null, "bare props are not a motion render");
+  eq(resolveStyleId("", "legacy-news"), null, "empty style is no style");
+  eq(resolveStyleId(42, "facts-explainer"), null, "non-string style is no style");
+  for (const id of STYLE_IDS) ok(fs.existsSync(path.join(MOTION, "styles", id, "index.ts")), `style folder exists: ${id}`);
+  for (const id of STYLE_IDS) ok(fs.existsSync(path.join(MOTION, "dev", `entry-${id}.tsx`)), `dev entry exists: ${id}`);
+}
+
+// Source patterns no style may contain: anything that makes a frame depend
+// on more than (frame, props, seed), and anything that can split a word.
+const FORBIDDEN: [RegExp, string][] = [
+  [/Math\.random\s*\(/, "Math.random()"],
+  [/Date\.now\s*\(|new Date\s*\(|performance\.now\s*\(/, "wall-clock time"],
+  [/\bsetTimeout\s*\(|\bsetInterval\s*\(|requestAnimationFrame\s*\(/, "timers"],
+  [/\btransition\s*:\s*["'`]/, "CSS transition"],
+  [/\banimation\s*:\s*["'`]/, "CSS animation"],
+  [/@keyframes/, "CSS keyframes"],
+  [/break-all|["'`]break-word["'`]|overflowWrap\s*:\s*["'`]anywhere/, "word-splitting CSS"],
+  [/\bscene\.(title|text|subtitle|secondaryText|listItems|chartData|ctaText|leftLabel|rightLabel|sourceDomain|correctIndex)\b/, "raw scene field (styles read beat.content only)"],
+  [/correctIndex/, "correctIndex (the answer must never reach a style)"],
+];
+
+async function styles() {
+  const { STYLE_IDS } = await import(path.join(MOTION, "engine/types.ts"));
+  const { STREAM } = await import(path.join(MOTION, "engine/rng.ts"));
+  const { contrastRatio } = await import(path.join(MOTION, "engine/color.ts"));
+  const { FACES } = await import(path.join(MOTION, "engine/faces.ts"));
+
+  // Look streams: distinct from each other and from every stream in MyComp.
+  const streams = Object.entries(STREAM) as [string, number][];
+  eq(new Set(streams.map(([, v]) => v >>> 0)).size, streams.length, "style look streams are distinct");
+  eq(streams.map(([k]) => k).sort(), [...STYLE_IDS].sort(), "one stream per style id");
+  const inUse = new Set<number>();
+  const myComp = path.join(ROOT, "src/remotion/MyComp");
+  for (const file of fs.readdirSync(myComp)) {
+    if (!/\.tsx?$/.test(file)) continue;
+    for (const m of fs.readFileSync(path.join(myComp, file), "utf8").matchAll(/\^\s*(0x[0-9a-fA-F]{6,8})\b/g)) inUse.add(parseInt(m[1], 16) >>> 0);
+  }
+  ok(inUse.size >= 5, `found ${inUse.size} RNG stream constants in MyComp`);
+  for (const [id, v] of streams) ok(!inUse.has(v >>> 0), `stream for ${id} (0x${(v >>> 0).toString(16)}) is not used by MyComp`);
+
+  // Every font module named in faces.ts has a loader in fonts.ts.
+  const fontsSrc = fs.readFileSync(path.join(MOTION, "engine/fonts.ts"), "utf8");
+  const modules = [...new Set(Object.values(FACES as Record<string, { module: string }>).map((f) => f.module))];
+  for (const m of modules) ok(fontsSrc.includes(`@remotion/google-fonts/${m}"`), `fonts.ts loads ${m}`);
+
+  let built = 0;
+  const only = (process.env.STYLE ?? "").trim();
+  for (const id of STYLE_IDS as readonly string[]) {
+    if (only && id !== only) continue;
+    const dir = path.join(MOTION, "styles", id);
+    const lookFile = path.join(dir, "look.ts");
+    if (!fs.existsSync(lookFile)) {
+      console.log(`  (style "${id}" not built yet — skipped)`);
+      continue;
+    }
+    built++;
+    const mod = await import(lookFile);
+    ok(typeof mod.deriveLook === "function", `${id}: look.ts exports deriveLook`);
+    ok(typeof mod.contrastPairs === "function", `${id}: look.ts exports contrastPairs`);
+    ok(Array.isArray(mod.CHROME_WORDS), `${id}: look.ts exports CHROME_WORDS`);
+    if (typeof mod.deriveLook !== "function" || typeof mod.contrastPairs !== "function" || !Array.isArray(mod.CHROME_WORDS)) continue;
+
+    const lookSrc = fs.readFileSync(lookFile, "utf8");
+    ok(lookSrc.includes(`STREAM.${id}`), `${id}: look.ts draws from STREAM.${id}`);
+
+    // Determinism, variety, contrast floor over 400 seeds.
+    const distinct = new Set<string>();
+    const worst = new Map<string, { ratio: number; seed: number; min: number }>();
+    let unstable = 0;
+    for (let seed = 1; seed <= 400; seed++) {
+      const a = mod.deriveLook(seed);
+      const key = JSON.stringify(a);
+      if (key !== JSON.stringify(mod.deriveLook(seed))) unstable++;
+      distinct.add(key);
+      const pairs = mod.contrastPairs(a);
+      if (!Array.isArray(pairs) || pairs.length < 3) {
+        ok(false, `${id}: contrastPairs(seed ${seed}) lists at least 3 pairs`);
+        break;
+      }
+      for (const pr of pairs) {
+        const ratio = contrastRatio(pr.fg, pr.bg);
+        const w = worst.get(pr.what);
+        if (!w || ratio - pr.min < w.ratio - w.min) worst.set(pr.what, { ratio, seed, min: pr.min });
+      }
+    }
+    eq(unstable, 0, `${id}: deriveLook is deterministic`);
+    ok(distinct.size >= 150, `${id}: ${distinct.size} distinct looks over 400 seeds`);
+    for (const [what, w] of worst) ok(w.ratio >= w.min, `${id}: contrast "${what}" is ${w.ratio.toFixed(2)}:1 at seed ${w.seed}, needs ${w.min}:1`);
+    ok(mod.deriveLook(0) && mod.deriveLook(0xffffffff) && mod.deriveLook(-5), `${id}: edge seeds derive`);
+
+    for (const w of mod.CHROME_WORDS as string[]) ok(/^[A-Z0-9 .:/>#+\-_?!&]{1,14}$/.test(w), `${id}: chrome word "${w}" is short structural text`);
+
+    for (const file of fs.readdirSync(dir)) {
+      if (!/\.tsx?$/.test(file)) continue;
+      const src = fs.readFileSync(path.join(dir, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
+      for (const [re, what] of FORBIDDEN) ok(!re.test(src), `${id}/${file}: no ${what}`);
+    }
+  }
+  ok(built >= 1, "at least one style is built");
+}
+
+const SECTIONS: Record<string, () => Promise<void>> = { plan, text, resolve, styles };
 
 async function main() {
   const want = process.argv.slice(2);

@@ -1,0 +1,253 @@
+{
+ "scenes": [
+  {
+   "type": "hero",
+   "text": "Ranked: phone battery life",
+   "imageUrl": "",
+   "durationInFrames": 110,
+   "title": ""
+  },
+  {
+   "type": "split",
+   "text": "Hours of video playback",
+   "imageUrl": "",
+   "durationInFrames": 130,
+   "title": "How it was measured",
+   "secondaryText": "Same brightness, same file"
+  },
+  {
+   "type": "bar-chart",
+   "text": "",
+   "imageUrl": "",
+   "durationInFrames": 170,
+   "title": "BATTERY LIFE (HOURS)",
+   "chartData": [
+    {
+     "label": "Phone D",
+     "value": 14
+    },
+    {
+     "label": "Phone C",
+     "value": 17
+    },
+    {
+     "label": "Phone B",
+     "value": 21
+    },
+    {
+     "label": "Phone A",
+     "value": 26
+    }
+   ]
+  },
+  {
+   "type": "metric",
+   "text": "Phone A",
+   "imageUrl": "",
+   "durationInFrames": 140,
+   "title": "NUMBER ONE",
+   "secondaryText": "26 — battery life (hours)"
+  }
+ ],
+ "theme": {
+  "primaryColor": "#2dd4bf",
+  "secondaryColor": "#c084fc",
+  "overlayType": "clean",
+  "fontFamilyName": "Inter",
+  "musicTrack": "none",
+  "transitionStyle": "crossfade",
+  "aspectRatio": "9:16",
+  "seed": 11,
+  "formatPack": "data-rankings",
+  "loopEnding": true,
+  "followHandle": "neon.node.tech",
+  "seriesLabel": "RANKED"
+ },
+ "subtitles": [
+  {
+   "text": "We",
+   "start": 0.15,
+   "end": 0.426
+  },
+  {
+   "text": "ranked",
+   "start": 0.487,
+   "end": 0.763
+  },
+  {
+   "text": "phone",
+   "start": 0.823,
+   "end": 1.099
+  },
+  {
+   "text": "battery",
+   "start": 1.16,
+   "end": 1.436
+  },
+  {
+   "text": "life",
+   "start": 1.497,
+   "end": 1.773
+  },
+  {
+   "text": "and",
+   "start": 1.833,
+   "end": 2.109
+  },
+  {
+   "text": "the",
+   "start": 2.17,
+   "end": 2.446
+  },
+  {
+   "text": "leader",
+   "start": 2.507,
+   "end": 2.783
+  },
+  {
+   "text": "surprised",
+   "start": 2.843,
+   "end": 3.119
+  },
+  {
+   "text": "us.",
+   "start": 3.18,
+   "end": 3.456
+  },
+  {
+   "text": "Every",
+   "start": 3.817,
+   "end": 4.147
+  },
+  {
+   "text": "phone",
+   "start": 4.22,
+   "end": 4.551
+  },
+  {
+   "text": "played",
+   "start": 4.623,
+   "end": 4.954
+  },
+  {
+   "text": "the",
+   "start": 5.027,
+   "end": 5.357
+  },
+  {
+   "text": "same",
+   "start": 5.43,
+   "end": 5.761
+  },
+  {
+   "text": "video",
+   "start": 5.833,
+   "end": 6.164
+  },
+  {
+   "text": "at",
+   "start": 6.237,
+   "end": 6.567
+  },
+  {
+   "text": "the",
+   "start": 6.64,
+   "end": 6.971
+  },
+  {
+   "text": "same",
+   "start": 7.043,
+   "end": 7.374
+  },
+  {
+   "text": "brightness.",
+   "start": 7.447,
+   "end": 7.777
+  },
+  {
+   "text": "Here",
+   "start": 8.15,
+   "end": 8.639
+  },
+  {
+   "text": "is",
+   "start": 8.746,
+   "end": 9.235
+  },
+  {
+   "text": "how",
+   "start": 9.343,
+   "end": 9.832
+  },
+  {
+   "text": "they",
+   "start": 9.939,
+   "end": 10.428
+  },
+  {
+   "text": "stack",
+   "start": 10.535,
+   "end": 11.024
+  },
+  {
+   "text": "up",
+   "start": 11.131,
+   "end": 11.62
+  },
+  {
+   "text": "on",
+   "start": 11.728,
+   "end": 12.217
+  },
+  {
+   "text": "battery",
+   "start": 12.324,
+   "end": 12.813
+  },
+  {
+   "text": "life.",
+   "start": 12.92,
+   "end": 13.409
+  },
+  {
+   "text": "Number",
+   "start": 13.817,
+   "end": 14.264
+  },
+  {
+   "text": "one:",
+   "start": 14.363,
+   "end": 14.81
+  },
+  {
+   "text": "Phone",
+   "start": 14.908,
+   "end": 15.356
+  },
+  {
+   "text": "A,",
+   "start": 15.454,
+   "end": 15.902
+  },
+  {
+   "text": "at",
+   "start": 16.0,
+   "end": 16.448
+  },
+  {
+   "text": "twenty",
+   "start": 16.546,
+   "end": 16.993
+  },
+  {
+   "text": "six",
+   "start": 17.092,
+   "end": 17.539
+  },
+  {
+   "text": "hours.",
+   "start": 17.638,
+   "end": 18.085
+  }
+ ]
+}

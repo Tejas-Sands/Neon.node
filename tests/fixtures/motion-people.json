@@ -1,0 +1,381 @@
+{
+ "scenes": [
+  {
+   "durationInFrames": 120,
+   "type": "hero",
+   "title": "The Late Planner",
+   "text": "Wildly organized. Also always late.",
+   "imageUrl": ""
+  },
+  {
+   "durationInFrames": 120,
+   "type": "split",
+   "title": "",
+   "text": "Color-coded, months ahead",
+   "imageUrl": ""
+  },
+  {
+   "durationInFrames": 120,
+   "type": "split",
+   "title": "",
+   "text": "Late, with coffee",
+   "imageUrl": ""
+  },
+  {
+   "durationInFrames": 120,
+   "type": "split",
+   "title": "",
+   "text": "Both. At once.",
+   "imageUrl": ""
+  },
+  {
+   "durationInFrames": 120,
+   "type": "cta",
+   "title": "Know one?",
+   "text": "They need to see this",
+   "ctaText": "SEND THIS TO THEM",
+   "imageUrl": ""
+  }
+ ],
+ "theme": {
+  "primaryColor": "#2dd4bf",
+  "secondaryColor": "#c084fc",
+  "overlayType": "clean",
+  "fontFamilyName": "Inter",
+  "musicTrack": "none",
+  "transitionStyle": "crossfade",
+  "aspectRatio": "9:16",
+  "seed": 11,
+  "formatPack": "people-types",
+  "loopEnding": true,
+  "followHandle": "neon.node.tech",
+  "seriesLabel": "PEOPLE TYPES"
+ },
+ "subtitles": [
+  {
+   "text": "A",
+   "start": 0.15,
+   "end": 0.403
+  },
+  {
+   "text": "rare",
+   "start": 0.458,
+   "end": 0.711
+  },
+  {
+   "text": "kind",
+   "start": 0.767,
+   "end": 1.02
+  },
+  {
+   "text": "of",
+   "start": 1.075,
+   "end": 1.328
+  },
+  {
+   "text": "person",
+   "start": 1.383,
+   "end": 1.636
+  },
+  {
+   "text": "is",
+   "start": 1.692,
+   "end": 1.945
+  },
+  {
+   "text": "both",
+   "start": 2.0,
+   "end": 2.253
+  },
+  {
+   "text": "wildly",
+   "start": 2.308,
+   "end": 2.561
+  },
+  {
+   "text": "organized",
+   "start": 2.617,
+   "end": 2.869
+  },
+  {
+   "text": "and",
+   "start": 2.925,
+   "end": 3.178
+  },
+  {
+   "text": "always",
+   "start": 3.233,
+   "end": 3.486
+  },
+  {
+   "text": "late.",
+   "start": 3.542,
+   "end": 3.794
+  },
+  {
+   "text": "Their",
+   "start": 4.15,
+   "end": 4.403
+  },
+  {
+   "text": "calendar",
+   "start": 4.458,
+   "end": 4.711
+  },
+  {
+   "text": "is",
+   "start": 4.767,
+   "end": 5.02
+  },
+  {
+   "text": "color-coded",
+   "start": 5.075,
+   "end": 5.328
+  },
+  {
+   "text": "three",
+   "start": 5.383,
+   "end": 5.636
+  },
+  {
+   "text": "months",
+   "start": 5.692,
+   "end": 5.945
+  },
+  {
+   "text": "out,",
+   "start": 6.0,
+   "end": 6.253
+  },
+  {
+   "text": "and",
+   "start": 6.308,
+   "end": 6.561
+  },
+  {
+   "text": "they",
+   "start": 6.617,
+   "end": 6.87
+  },
+  {
+   "text": "actually",
+   "start": 6.925,
+   "end": 7.178
+  },
+  {
+   "text": "follow",
+   "start": 7.233,
+   "end": 7.486
+  },
+  {
+   "text": "it.",
+   "start": 7.542,
+   "end": 7.795
+  },
+  {
+   "text": "And",
+   "start": 8.15,
+   "end": 8.403
+  },
+  {
+   "text": "they",
+   "start": 8.458,
+   "end": 8.711
+  },
+  {
+   "text": "still",
+   "start": 8.767,
+   "end": 9.02
+  },
+  {
+   "text": "walk",
+   "start": 9.075,
+   "end": 9.328
+  },
+  {
+   "text": "in",
+   "start": 9.383,
+   "end": 9.636
+  },
+  {
+   "text": "after",
+   "start": 9.692,
+   "end": 9.944
+  },
+  {
+   "text": "everyone",
+   "start": 10.0,
+   "end": 10.253
+  },
+  {
+   "text": "else,",
+   "start": 10.308,
+   "end": 10.561
+  },
+  {
+   "text": "holding",
+   "start": 10.617,
+   "end": 10.87
+  },
+  {
+   "text": "a",
+   "start": 10.925,
+   "end": 11.178
+  },
+  {
+   "text": "fresh",
+   "start": 11.233,
+   "end": 11.486
+  },
+  {
+   "text": "coffee.",
+   "start": 11.542,
+   "end": 11.795
+  },
+  {
+   "text": "They",
+   "start": 12.15,
+   "end": 12.34
+  },
+  {
+   "text": "have",
+   "start": 12.381,
+   "end": 12.571
+  },
+  {
+   "text": "the",
+   "start": 12.613,
+   "end": 12.802
+  },
+  {
+   "text": "planning",
+   "start": 12.844,
+   "end": 13.033
+  },
+  {
+   "text": "of",
+   "start": 13.075,
+   "end": 13.265
+  },
+  {
+   "text": "an",
+   "start": 13.306,
+   "end": 13.496
+  },
+  {
+   "text": "air",
+   "start": 13.538,
+   "end": 13.727
+  },
+  {
+   "text": "traffic",
+   "start": 13.769,
+   "end": 13.958
+  },
+  {
+   "text": "controller,",
+   "start": 14.0,
+   "end": 14.19
+  },
+  {
+   "text": "and",
+   "start": 14.231,
+   "end": 14.421
+  },
+  {
+   "text": "the",
+   "start": 14.463,
+   "end": 14.652
+  },
+  {
+   "text": "punctuality",
+   "start": 14.694,
+   "end": 14.883
+  },
+  {
+   "text": "of",
+   "start": 14.925,
+   "end": 15.115
+  },
+  {
+   "text": "a",
+   "start": 15.156,
+   "end": 15.346
+  },
+  {
+   "text": "house",
+   "start": 15.388,
+   "end": 15.577
+  },
+  {
+   "text": "cat.",
+   "start": 15.619,
+   "end": 15.808
+  },
+  {
+   "text": "Know",
+   "start": 16.15,
+   "end": 16.383
+  },
+  {
+   "text": "someone",
+   "start": 16.435,
+   "end": 16.668
+  },
+  {
+   "text": "like",
+   "start": 16.719,
+   "end": 16.953
+  },
+  {
+   "text": "this?",
+   "start": 17.004,
+   "end": 17.237
+  },
+  {
+   "text": "Send",
+   "start": 17.288,
+   "end": 17.522
+  },
+  {
+   "text": "it",
+   "start": 17.573,
+   "end": 17.806
+  },
+  {
+   "text": "to",
+   "start": 17.858,
+   "end": 18.091
+  },
+  {
+   "text": "them.",
+   "start": 18.142,
+   "end": 18.376
+  },
+  {
+   "text": "And",
+   "start": 18.427,
+   "end": 18.66
+  },
+  {
+   "text": "if",
+   "start": 18.712,
+   "end": 18.945
+  },
+  {
+   "text": "it's",
+   "start": 18.996,
+   "end": 19.23
+  },
+  {
+   "text": "you,",
+   "start": 19.281,
+   "end": 19.514
+  },
+  {
+   "text": "welcome.",
+   "start": 19.565,
+   "end": 19.799
+  }
+ ]
+}
