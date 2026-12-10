@@ -2,70 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785824890,
-   "posted_hour_utc": 6,
-   "channel": "news",
-   "topic": {
-    "title": "AirLLM 70B inference with single 4GB GPU",
-    "subject": "AirLLM",
-    "url": "https://github.com/lyogavin/airllm",
-    "source": "hn",
-    "keywords": [
-     "ai",
-     "llm"
-    ],
-    "viral_score": 9.72,
-    "sources": [],
-    "display_title": "Run Massive AI Models on Tiny GPUs",
-    "angle": "AirLLM is changing the game by allowing massive models to run on consumer hardware without sacrificing quality through quantization.",
-    "insight": "By streaming only the necessary experts or layers, AirLLM democratizes access to frontier-scale AI, effectively killing the hardware barrier for local model experimentation.",
-    "judge": "plan"
-   },
-   "style_pack": "coral-pop",
-   "format_pack": "legacy-news",
-   "seed": 2061708234,
-   "voice": "en-US-EmmaMultilingualNeural",
-   "hook_type": "CHALLENGE-DARE",
-   "scene_count": 4,
-   "video_seconds": 33.4,
-   "ledger_rev": 2,
-   "session": "gh-36fcda",
-   "platforms": {
-    "instagram": {
-     "id": "18095015762570263",
-     "posted_at": 1785824948
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 8,
-      "reach": 5,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2399,
-      "fetched_at": 1787048454
-     },
-     "snap72": {
-      "views": 8,
-      "reach": 5,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2471,
-      "fetched_at": 1786081205
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785841831,
    "posted_hour_utc": 11,
    "channel": "news",
@@ -13314,7 +13250,7 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
-      "fetched_at": 1796743775
+      "fetched_at": 1796876052
      },
      "snap72": {
       "views": 152,
@@ -13400,7 +13336,7 @@
       "saved": 0,
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
-      "fetched_at": 1796743775
+      "fetched_at": 1796876052
      },
      "snap72": {
       "views": 154,
@@ -13483,7 +13419,7 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
-      "fetched_at": 1796743775
+      "fetched_at": 1796876052
      },
      "snap72": {
       "views": 26,
@@ -13791,7 +13727,17 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 5,
+      "reach": 2,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 2411,
+      "fetched_at": 1796876052
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -13913,6 +13859,71 @@
     "instagram": {
      "id": "18028920017933647",
      "posted_at": 1796823458
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1796875962,
+   "posted_hour_utc": 4,
+   "channel": "news",
+   "topic": {
+    "title": "How much water and electricity does AI use?",
+    "subject": "AI water and power use",
+    "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+    "source": "hn",
+    "keywords": [
+     "ai",
+     "how"
+    ],
+    "viral_score": 9.96,
+    "sources": [],
+    "display_title": "ChatGPT Water And Power Use",
+    "angle": "An industry study reveals the exact amount of water and electricity required to answer a single ChatGPT query.",
+    "insight": "Everyday AI users consume measurable amounts of electricity and water depending on the complexity of their prompt, from simple text to code generation.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "burgundy-luxe",
+   "format_pack": "legacy-news",
+   "seed": 919036503,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "BROKEN-ASSUMPTION",
+   "style_epoch": 30,
+   "scene_count": 7,
+   "video_seconds": 45.4,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "water"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.067,
+    "longest_scene_seconds": 7.533,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "The read operation timed out"
+   },
+   "session": "gh-44735b",
+   "platforms": {
+    "instagram": {
+     "id": "17901393042654816",
+     "posted_at": 1796876048
     }
    },
    "metrics": {

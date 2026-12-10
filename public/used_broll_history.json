@@ -2,76 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "id": "pexels-8889197",
-   "ts": 1790141214,
-   "session": "gh-2b3051",
-   "query": "retro computer terminal screen typing",
-   "scene": 0
-  },
-  {
-   "id": "pexels-12893572",
-   "ts": 1790141214,
-   "session": "gh-2b3051",
-   "query": "developer screen scrolling code",
-   "scene": 1
-  },
-  {
-   "id": "pexels-12896413",
-   "ts": 1790141214,
-   "session": "gh-2b3051",
-   "query": "developer screen scrolling code",
-   "scene": 1
-  },
-  {
-   "id": "pexels-37229941",
-   "ts": 1790141214,
-   "session": "gh-2b3051",
-   "query": "data center server blinking lights",
-   "scene": 2
-  },
-  {
-   "id": "pexels-36633784",
-   "ts": 1790141214,
-   "session": "gh-2b3051",
-   "query": "database query terminal execution",
-   "scene": 3
-  },
-  {
-   "id": "pexels-7688618",
-   "ts": 1790141214,
-   "session": "gh-2b3051",
-   "query": "database query terminal execution",
-   "scene": 3
-  },
-  {
-   "id": "pexels-5377987",
-   "ts": 1790160012,
-   "session": "gh-d05d95",
-   "query": "terminal hacking code green",
-   "scene": 0
-  },
-  {
-   "id": "pexels-8086291",
-   "ts": 1790160012,
-   "session": "gh-d05d95",
-   "query": "server room dark lights",
-   "scene": 1
-  },
-  {
-   "id": "pexels-5495901",
-   "ts": 1790160012,
-   "session": "gh-d05d95",
-   "query": "developer laptop code night",
-   "scene": 2
-  },
-  {
-   "id": "pexels-12893579",
-   "ts": 1790160012,
-   "session": "gh-d05d95",
-   "query": "code editor screen scrolling",
-   "scene": 3
-  },
-  {
    "id": "pexels-38410502",
    "ts": 1790160012,
    "session": "gh-d05d95",
@@ -2800,6 +2730,76 @@
    "session": "gh-70c4ca",
    "query": "developer typing code terminal",
    "scene": 4
+  },
+  {
+   "id": "pexels-39500866",
+   "ts": 1796875962,
+   "session": "gh-44735b",
+   "query": "smartphone touch screen liquid drop",
+   "scene": 0
+  },
+  {
+   "id": "pexels-6170313",
+   "ts": 1796875962,
+   "session": "gh-44735b",
+   "query": "data center server racks cooling",
+   "scene": 1
+  },
+  {
+   "id": "pexels-7018664",
+   "ts": 1796875962,
+   "session": "gh-44735b",
+   "query": "data center server racks cooling",
+   "scene": 1
+  },
+  {
+   "id": "pexels-27258281",
+   "ts": 1796875962,
+   "session": "gh-44735b",
+   "query": "smart tv screen glow living room",
+   "scene": 2
+  },
+  {
+   "id": "pexels-30211454",
+   "ts": 1796875962,
+   "session": "gh-44735b",
+   "query": "water drop falling macro slow",
+   "scene": 3
+  },
+  {
+   "id": "pexels-39918375",
+   "ts": 1796875962,
+   "session": "gh-44735b",
+   "query": "water drop falling macro slow",
+   "scene": 3
+  },
+  {
+   "id": "pexels-5377282",
+   "ts": 1796875962,
+   "session": "gh-44735b",
+   "query": "code editor scrolling dark theme",
+   "scene": 4
+  },
+  {
+   "id": "pexels-28913481",
+   "ts": 1796875962,
+   "session": "gh-44735b",
+   "query": "power plant cooling towers mist",
+   "scene": 5
+  },
+  {
+   "id": "pexels-29992608",
+   "ts": 1796875962,
+   "session": "gh-44735b",
+   "query": "power plant cooling towers mist",
+   "scene": 5
+  },
+  {
+   "id": "pexels-6140558",
+   "ts": 1796875962,
+   "session": "gh-44735b",
+   "query": "person using smartphone app closeup",
+   "scene": 6
   }
  ]
 }
