@@ -11,6 +11,12 @@ import React from "react";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
 import type { DisplayFont, MonoFont } from "./fonts";
 import { clamp, hash, type EntranceStyle, type ExplainerPalette, type HudStyle } from "./look";
+import { ICONS } from "../motion/engine/icons";
+import type { NumberParts } from "../motion/engine/types";
+
+export { ICONS, RISK_RE, pickIcon } from "../motion/engine/icons";
+export { parseNumber } from "../motion/engine/parse";
+export type { NumberParts } from "../motion/engine/types";
 
 export const prog = (f: number, a: number, b: number, ease = Easing.bezier(0.16, 1, 0.3, 1)) =>
   interpolate(f, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
@@ -218,25 +224,6 @@ export const Typer: React.FC<{
   );
 };
 
-export interface NumberParts {
-  prefix: string;
-  number: string;
-  suffix: string;
-  rest: string;
-}
-
-/** Split "a $2.5B deal" / "40%" / "3 years in 30s" into its lead number. */
-export function parseNumber(text: string): NumberParts | null {
-  const m = text.match(/^(.*?)([$€£¥]?)(\d[\d,]*(?:\.\d+)?)(\s?(?:%|x|×|k|K|M|B|bn|GB|TB|MB|ms|s|°C|°F)?)(?![\w])(.*)$/);
-  if (!m) return null;
-  const lead = m[1].trim();
-  // "GPT-5", "M4", "Win11": a digit glued to a word is a name, not a stat.
-  if (m[1] && !m[2] && /[A-Za-z\-]$/.test(m[1])) return null;
-  // A long phrase before the number means the number is not the headline.
-  if (lead.split(/\s+/).filter(Boolean).length > 2) return null;
-  return { prefix: (lead ? lead + " " : "") + m[2], number: m[3], suffix: m[4].trim(), rest: m[5].trim() };
-}
-
 /** Slot-machine number: digits scramble, then lock left to right. */
 export const Ticker: React.FC<{
   parts: NumberParts;
@@ -357,57 +344,6 @@ export const Check: React.FC<{ size?: number; color: string; draw?: number; stro
     <path d="m4 12.5 5 5L20 6" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - clamp(draw)} />
   </svg>
 );
-
-// ---------------------------------------------------------------------------
-// Line icons (24x24, stroke-only so they draw on). Circles are written as
-// paths so every element shares the pathLength draw-on trick.
-// ---------------------------------------------------------------------------
-const circ = (cx: number, cy: number, r: number) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
-
-export const ICONS: Record<string, string[]> = {
-  lock: ["M6 11h12v9H6z", "M8.5 11V8a3.5 3.5 0 0 1 7 0v3", "M12 14.5v2.5"],
-  shield: ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", "m8.5 12 2.5 2.5L16 9.5"],
-  key: [circ(8, 8, 5), "M11.5 11.5 21 21", "M17 17l2-2", "M15 19l2-2"],
-  chip: ["M7 7h10v10H7z", "M10 10h4v4h-4z", "M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"],
-  bolt: ["M13 2 4 14h7l-1 8 9-12h-7z"],
-  globe: [circ(12, 12, 9), "M3 12h18", "M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"],
-  coin: [circ(12, 12, 9), "M12 6.5v11", "M15 9.5h-4a1.75 1.75 0 0 0 0 3.5h2a1.75 1.75 0 0 1 0 3.5H9"],
-  phone: ["M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z", "M11 18.5h2"],
-  code: ["M8 7 3 12l5 5", "M16 7l5 5-5 5", "M14 4l-4 16"],
-  db: ["M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z", "M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6", "M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"],
-  eye: ["M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z", circ(12, 12, 3)],
-  rocket: ["M12 2c3 2 5 6 5 10l-2 4H9l-2-4c0-4 2-8 5-10z", "M9 16l-3 4h4M15 16l3 4h-4", circ(12, 9, 1.6)],
-  warn: ["M12 3 2 20h20z", "M12 9v5", "M12 17v.5"],
-  clock: [circ(12, 12, 9), "M12 7v5l3 2"],
-  chart: ["M4 20V10", "M10 20V4", "M16 20v-7", "M22 20H2"],
-  node: ["M12 2l8.7 5v10L12 22l-8.7-5V7z", circ(12, 12, 3), "M12 2v7M12 15v7M3.3 7l6 3.5M14.7 13.5l6 3.5"],
-};
-
-// Keyword -> icon. First match wins; checked against title + text + subtitle.
-const ICON_RULES: [RegExp, string][] = [
-  [/\b(breach|hack|hacker|password|encrypt|privacy|leak|leaked|malware|ransom|vulnerab|exploit|backdoor|scam)/i, "lock"],
-  [/\b(secur|protect|defen|safe|guard|patch)/i, "shield"],
-  [/\b(key|login|auth|passkey|credential|sign)/i, "key"],
-  [/\b(ai|model|gpu|chip|neural|llm|gpt|claude|gemini|nvidia|processor|cpu|robot)/i, "chip"],
-  [/\b(speed|fast|faster|power|battery|energy|charg|watt|electric)/i, "bolt"],
-  [/\b(price|cost|\$|money|billion|million|revenue|pay|fund|deal|stock|dollar|fine)/i, "coin"],
-  [/\b(phone|iphone|android|app|mobile|ios|pixel|galaxy)/i, "phone"],
-  [/\b(code|developer|api|open.?source|github|software|bug|linux|rust|python|javascript|programm)/i, "code"],
-  [/\b(data|database|storage|memory|cloud|server|disk|byte)/i, "db"],
-  [/\b(camera|vision|watch|surveil|track|video|image|see)/i, "eye"],
-  [/\b(launch|space|nasa|rocket|satellite|asteroid|orbit|moon|mars|star)/i, "rocket"],
-  [/\b(warn|risk|danger|fail|outage|crash|broke|threat|attack)/i, "warn"],
-  [/\b(time|year|hour|minute|delay|late|deadline|decade)/i, "clock"],
-  [/\b(internet|network|web|global|world|countr|browser|online)/i, "globe"],
-  [/\b(growth|percent|share|rank|chart|record)/i, "chart"],
-];
-
-export const pickIcon = (blob: string): string => {
-  for (const [re, name] of ICON_RULES) if (re.test(blob)) return name;
-  return "node";
-};
-
-export const RISK_RE = /\b(breach|hack|leak|fail|outage|crash|broke|break|threat|attack|vulnerab|exploit|scam|risk|danger|warn|ban|banned|lawsuit|fine)/i;
 
 /** Line icon that draws itself on; optional alert-colored crack after `crackAt`. */
 export const DrawIcon: React.FC<{ name: string; size?: number; color: string; alert: string; draw: number; crack?: number; glow?: number }> = ({

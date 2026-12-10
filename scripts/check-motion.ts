@@ -1,0 +1,270 @@
+// Static checks for the motion engine (src/remotion/motion).
+//
+//   npx tsx@latest scripts/check-motion.ts            every section
+//   npx tsx@latest scripts/check-motion.ts plan text  only those sections
+//
+// Sections: plan (scene -> beat planner), text (measured-font fitter),
+// resolve (style id fallback), styles (looks: determinism, contrast, streams,
+// chrome words). Exit code 1 on any failure.
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve(__dirname, "..");
+const MOTION = path.join(ROOT, "src/remotion/motion");
+const fixture = (name: string) => JSON.parse(fs.readFileSync(path.join(ROOT, "tests/fixtures", name), "utf8"));
+
+let failures = 0;
+let checks = 0;
+const ok = (cond: unknown, what: string) => {
+  checks++;
+  if (!cond) {
+    failures++;
+    console.error(`  FAIL ${what}`);
+  }
+};
+const eq = (got: unknown, want: unknown, what: string) => {
+  const a = JSON.stringify(got);
+  const b = JSON.stringify(want);
+  ok(a === b, `${what}: got ${a}, want ${b}`);
+};
+
+const sc = (type: string, extra: Record<string, unknown> = {}) => ({
+  type,
+  text: "",
+  imageUrl: "",
+  durationInFrames: 120,
+  ...extra,
+});
+const FILLERS = ["icon", "card", "slam"];
+
+async function plan() {
+  const { planBeats, barLabelAt } = await import(path.join(MOTION, "engine/plan.ts"));
+  const kinds = (beats: any[]) => beats.map((b) => b.kind);
+
+  // Legacy mode = what the motion-explainer pack planned before the engine.
+  const news = fixture("motion-explainer.json").scenes;
+  for (const salt of [1, 77, 123456, 0x7ffffff0]) {
+    const k = kinds(planBeats(news, { salt, legacy: true }));
+    eq([k[0], k[1], k[3], k[4], k[6]], ["hook", "ticker", "versus", "gates", "payoff"], `legacy news fixed kinds (salt ${salt})`);
+    ok(FILLERS.includes(k[2]) && FILLERS.includes(k[5]), `legacy news fillers (salt ${salt}): ${k[2]}, ${k[5]}`);
+  }
+  const all = kinds(planBeats(fixture("motion-allbeats.json").scenes, { salt: 5, legacy: true }));
+  eq(all, ["hook", "ticker", "dial", "bars", "versus", "gates", "ticker", "stamp", "logo"], "legacy all-beats kinds");
+  const legacyHook = planBeats(news, { salt: 5, legacy: true })[0];
+  eq(legacyHook.content.via, "arstechnica.com", "legacy hook via");
+  eq(legacyHook.alert, false, "legacy hook never alerts");
+  const run = [sc("hero", { text: "a" }), sc("split", { text: "b" }), sc("split", { text: "c" }), sc("split", { text: "d" }), sc("split", { text: "e" }), sc("split", { text: "f" })];
+  for (const salt of [3, 9001, 424242]) {
+    const k = kinds(planBeats(run, { salt, legacy: true }));
+    for (let i = 2; i < k.length - 1; i++) ok(k[i] !== k[i - 1], `legacy fillers never repeat (salt ${salt}, scene ${i}): ${k.join(" ")}`);
+  }
+
+  // Quiz: lettered options that say nothing about the answer; the reveal carries it.
+  const quizScenes = [
+    sc("hero", { title: "Quick quiz", text: "Which chip is fastest?", newsAlert: true }),
+    sc("list", { title: "Pick one", listItems: ["Alpha", "Bravo", "Charlie", "Delta"], correctIndex: 2 }),
+    sc("countdown", { text: "", countFrom: 3, countTo: 1, durationInFrames: 90 }),
+    sc("metric", { title: "Answer", text: "Charlie", secondaryText: "By a wide margin" }),
+  ];
+  const quiz = planBeats(quizScenes, { salt: 5, formatPack: "quiz-reveal" });
+  eq(kinds(quiz), ["hook", "options", "dial", "reveal"], "quiz kinds");
+  eq(quiz[1].content.items, ["Alpha", "Bravo", "Charlie", "Delta"], "quiz option items");
+  ok(!JSON.stringify(quiz[1]).includes("correctIndex"), "quiz options beat does not mention correctIndex");
+  eq(quiz[1].answerLetter, "", "quiz options beat carries no answer letter");
+  eq(quiz[3].answerLetter, "C", "quiz reveal carries the answer letter");
+  eq(quiz[0].alert, false, "quiz hook never shows the news alert");
+  const quizBad = planBeats(
+    [quizScenes[0], sc("list", { listItems: ["A", "B"], correctIndex: 7 }), quizScenes[2], quizScenes[3]],
+    { salt: 5, formatPack: "quiz-reveal" },
+  );
+  eq(quizBad[3].answerLetter, "", "out-of-range correctIndex gives no letter");
+
+  // Rankings: the leader's name is withheld inside the beat itself.
+  const rankScenes = [
+    sc("hero", { title: "Top three", text: "Fastest laptops" }),
+    sc("split", { text: "How it was tested" }),
+    sc("bar-chart", { title: "Score", chartData: [{ label: "Bronze", value: 10 }, { label: "Silver", value: 20 }, { label: "Gold", value: 30 }], durationInFrames: 150 }),
+    sc("metric", { title: "Winner", text: "Gold" }),
+  ];
+  const rank = planBeats(rankScenes, { salt: 5, formatPack: "data-rankings" });
+  eq([rank[0].kind, rank[2].kind, rank[3].kind], ["hook", "bars", "reveal"], "rankings kinds");
+  ok(FILLERS.includes(rank[1].kind), `rankings filler: ${rank[1].kind}`);
+  const bars = rank[2];
+  eq(bars.leader, 2, "rankings leader index");
+  eq(bars.content.data[bars.leader].label, "???", "rankings leader label is masked in the beat");
+  eq(bars.leaderLabel, "Gold", "rankings real leader label");
+  eq(bars.withholdUntil, Math.max(30, 150 - 45), "rankings reveal frame");
+  ok(!JSON.stringify(bars.content).includes("Gold"), "rankings beat content never contains the leader name");
+  eq(barLabelAt(bars, bars.leader, bars.withholdUntil - 1), "???", "leader label one frame before reveal");
+  eq(barLabelAt(bars, bars.leader, bars.withholdUntil), "Gold", "leader label at reveal");
+  eq(barLabelAt(bars, 0, 0), "Bronze", "other labels always shown");
+  const plainBars = planBeats(rankScenes, { salt: 5, formatPack: "motion-explainer" })[2];
+  eq([plainBars.kind, plainBars.withholdUntil, plainBars.leaderLabel, plainBars.content.data[2].label], ["bars", -1, "", "Gold"], "bars outside rankings are not withheld");
+  const shortBars = planBeats([rankScenes[0], { ...rankScenes[2], durationInFrames: 60 }, rankScenes[3]], { salt: 5, formatPack: "data-rankings" })[1];
+  eq(shortBars.withholdUntil, 30, "short ranking scene reveals at frame 30");
+
+  // People types: fixed beat shape and tones.
+  const people = planBeats(
+    [
+      sc("hero", { title: "The Fixer", text: "Every team has one" }),
+      sc("split", { text: "Always has a plan" }),
+      sc("split", { text: "Never asks for help" }),
+      sc("split", { text: "Fixer vs Finisher" }),
+      sc("cta", { title: "Know one?", text: "They need to see this", ctaText: "SEND THIS TO THEM" }),
+    ],
+    { salt: 5, formatPack: "people-types" },
+  );
+  eq(kinds(people), ["hook", "card", "card", "slam", "stamp"], "people kinds");
+  eq([people[1].tone, people[2].tone], ["accent", "alert"], "people card tones");
+  eq([people[4].content.head, people[4].content.badge, people[4].content.sub], ["Know one?", "SEND THIS TO THEM", "They need to see this"], "people stamp slots");
+
+  // Sourced body scenes become excerpts under the new rules only.
+  const sourced = [sc("hero", { title: "T", text: "x" }), sc("split", { title: "What they said", text: "The patch ships Friday", sourceDomain: "example.org" }), sc("split", { text: "end" })];
+  const ex = planBeats(sourced, { salt: 5, formatPack: "motion-explainer" })[1];
+  eq([ex.kind, ex.content.via, ex.content.head], ["excerpt", "example.org", "The patch ships Friday"], "v2 sourced body scene");
+  ok(planBeats(sourced, { salt: 5, legacy: true })[1].kind !== "excerpt", "legacy never plans excerpt");
+
+  // News alert rides on the hook outside quiz/rankings.
+  const alertScenes = [sc("hero", { title: "Big", text: "x", newsAlert: true }), sc("split", { text: "y" })];
+  eq(planBeats(alertScenes, { salt: 5, formatPack: "motion-explainer" })[0].alert, true, "news hook alerts");
+  eq(planBeats(alertScenes, { salt: 5, formatPack: "data-rankings" })[0].alert, false, "rankings hook never alerts");
+
+  // A scene before the outro is the payoff under the new rules.
+  const withOutro = [sc("hero", { title: "T", text: "x" }), sc("split", { text: "middle" }), sc("split", { text: "last words" }), sc("outro", { text: "@handle" })];
+  eq(kinds(planBeats(withOutro, { salt: 5, formatPack: "motion-explainer" })).slice(2), ["payoff", "logo"], "v2 payoff before outro");
+  eq(planBeats(withOutro, { salt: 5 })[3].content.handle, "@handle", "logo handle");
+
+  // Content hygiene.
+  const dup = planBeats([sc("hero", { title: "T", text: "x" }), sc("split", { title: "Same Words", text: "same words" }), sc("split", { title: "Head", text: "Body" })], { salt: 5 });
+  eq(dup[1].content.kicker, "", "kicker equal to head is dropped");
+  eq([dup[2].kind, dup[2].content.kicker, dup[2].content.head], ["payoff", "Head", "Body"], "payoff slots");
+  const metric = planBeats([sc("hero", { text: "x" }), sc("metric", { title: "Speed", text: "$2.5B deal signed", subtitle: "sub" }), sc("split", { text: "z" })], { salt: 5 })[1];
+  eq([metric.kind, metric.content.num, metric.content.head, metric.content.sub], ["ticker", { prefix: "$", number: "2.5", suffix: "B", rest: "deal signed" }, "deal signed", "sub"], "ticker slots");
+  const rating = planBeats([sc("hero", { text: "x" }), sc("rating", { ratingValue: 8.6, ratingMax: 10 }), sc("split", { text: "z" })], { salt: 5 })[1];
+  eq([rating.kind, rating.content.num], ["ticker", { prefix: "", number: "8.6", suffix: "/ 10", rest: "" }], "rating slots");
+
+  // Missing optional fields: no throw, never the string "undefined".
+  const bare = [{ type: "hero", text: "", imageUrl: "", durationInFrames: 60 }, { type: "list", text: "", imageUrl: "", durationInFrames: 60, listItems: ["only one", "  "] }, { type: "bar-chart", text: "", imageUrl: "", durationInFrames: 60, chartData: [] }, { type: "countdown", text: "", imageUrl: "", durationInFrames: 60 }, { type: "comparison", text: "", imageUrl: "", durationInFrames: 60 }, { type: "cta", text: "", imageUrl: "", durationInFrames: 60 }];
+  for (const opts of [{ salt: 5, legacy: true }, { salt: 5 }, { salt: 5, formatPack: "quiz-reveal" }, { salt: 5, formatPack: "data-rankings" }, { salt: 5, formatPack: "people-types" }]) {
+    let out: any[] = [];
+    try {
+      out = planBeats(bare, opts);
+    } catch (err) {
+      ok(false, `bare scenes throw under ${JSON.stringify(opts)}: ${err}`);
+    }
+    eq(out.length, bare.length, `bare scenes all planned under ${JSON.stringify(opts)}`);
+    ok(!JSON.stringify(out).includes("undefined"), `no "undefined" text under ${JSON.stringify(opts)}`);
+    ok(out.every((b) => b.total === bare.length && b.dur === 60), "index/total/dur filled");
+  }
+  eq(planBeats([], { salt: 5 }), [], "no scenes, no beats");
+}
+
+async function text() {
+  const { FACES } = await import(path.join(MOTION, "engine/faces.ts"));
+  const { FONT_METRICS } = await import(path.join(MOTION, "engine/fontMetrics.ts"));
+  const { fitLines, fitOneLine, metricsOf, textWidth } = await import(path.join(MOTION, "engine/text.ts"));
+  const { makeRng } = await import(path.join(MOTION, "engine/rng.ts"));
+
+  const keys = Object.keys(FACES);
+  ok(keys.length >= 60, `face table has ${keys.length} faces`);
+  for (const k of keys) {
+    ok(FONT_METRICS[k], `metrics exist for ${k}`);
+    if (!FONT_METRICS[k]) continue;
+    const m = metricsOf(k);
+    for (const ch of ["A", "a", "0", " ", "W", ".", "%"]) ok(m.adv[ch] > 0 && m.adv[ch] < 2, `${k} advance for "${ch}": ${m.adv[ch]}`);
+    ok(m.def > 0.2 && m.def < 2, `${k} default advance ${m.def}`);
+    ok(m.cap > 0.3 && m.cap < 1.1, `${k} cap height ${m.cap}`);
+  }
+  eq(Object.keys(FONT_METRICS).filter((k) => !keys.includes(k)), [], "no metrics for unknown faces");
+
+  const sample = ["BarlowCondensed-700", "Fraunces-900", "Unbounded-900", "VT323-400", "Manrope-500", "Caveat-700"].filter((k) => FONT_METRICS[k]);
+  eq(sample.length, 6, "sample faces measured");
+  const rng = makeRng(20261210);
+  const alphabet = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const specials = ["Authentication-related", "it’s", "“quoted”", "€2.5B", "9,000,000", "naïve", "façade", "—", "日本語", "100%", "A.I."];
+  const word = () => {
+    if (rng() < 0.15) return specials[Math.floor(rng() * specials.length)];
+    const n = 1 + Math.floor(rng() * 24);
+    let w = "";
+    for (let i = 0; i < n; i++) w += alphabet[Math.floor(rng() * alphabet.length)];
+    return w;
+  };
+  let bad = 0;
+  const note = (cond: boolean, what: string) => {
+    checks++;
+    if (!cond && bad++ < 12) {
+      failures++;
+      console.error(`  FAIL ${what}`);
+    } else if (!cond) failures++;
+  };
+  for (let n = 0; n < 200; n++) {
+    const words = Array.from({ length: 1 + Math.floor(rng() * 16) }, word);
+    const input = words.join(rng() < 0.2 ? "  " : " ");
+    const maxW = 300 + Math.floor(rng() * 600);
+    const base = 40 + Math.floor(rng() * 200);
+    const maxLines = 1 + Math.floor(rng() * 4);
+    const min = Math.round(base * 0.4);
+    const trackingEm = rng() < 0.5 ? 0 : (rng() - 0.5) * 0.12;
+    for (const k of sample) {
+      const m = metricsOf(k);
+      for (const balance of [false, true]) {
+        const r = fitLines(input, m, { maxW, base, min, maxLines, trackingEm, balance });
+        const tag = `${k} "${input.slice(0, 30)}" maxW=${maxW} base=${base} lines<=${maxLines} bal=${balance}`;
+        note(r.lines.join(" ") === words.join(" "), `words kept whole and in order: ${tag}`);
+        note(r.size <= base && r.size >= 1, `size within base: ${tag} -> ${r.size}`);
+        note(r.lines.every((ln: string) => ln.length > 0 && ln === ln.trim()), `no empty/padded lines: ${tag}`);
+        note(r.lines.every((ln: string) => textWidth(ln, m, r.size, trackingEm) <= maxW + 0.001), `every line fits: ${tag} -> ${r.size}px ${JSON.stringify(r.lines.map((ln: string) => Math.round(textWidth(ln, m, r.size, trackingEm))))}`);
+        note(r.lines.length <= maxLines || r.size <= min, `line count (or forced at min): ${tag} -> ${r.lines.length} lines at ${r.size}`);
+      }
+      const one = fitOneLine(input, m, { maxW, base, trackingEm });
+      note(one <= base && textWidth(input.trim().split(/\s+/).join(" "), m, one, trackingEm) <= maxW + 0.001, `fitOneLine fits: ${k} "${input.slice(0, 30)}" -> ${one}`);
+    }
+  }
+
+  const m = metricsOf("BarlowCondensed-700");
+  const long = fitLines("Authentication-related", m, { maxW: 300, base: 160, min: 90, maxLines: 2 });
+  eq(long.lines, ["Authentication-related"], "one long word stays one piece");
+  ok(long.size < 90 && textWidth(long.lines[0], m, long.size) <= 300, `long word shrinks below min to fit: ${long.size}`);
+  eq(fitLines("   ", m, { maxW: 300, base: 100, maxLines: 2 }).lines, [], "blank text gives no lines");
+  const cjk = textWidth("日本語", m, 100);
+  ok(cjk >= m.def * 3 * 100, `unknown glyphs use the default advance: ${cjk}`);
+  ok(textWidth("AB", m, 100, 0.1) > textWidth("AB", m, 100, 0), "tracking widens");
+  ok(textWidth("1111", m, 100, 0, true) >= textWidth("1111", m, 100), "tabular digits never narrower");
+  const loose = fitLines("ANYONE CAN LOG IN", m, { maxW: 560, base: 120, maxLines: 2, balance: false });
+  const tight = fitLines("ANYONE CAN LOG IN", m, { maxW: 560, base: 120, maxLines: 2, balance: true });
+  eq([tight.size, tight.lines.length], [loose.size, loose.lines.length], "balancing keeps size and line count");
+  if (loose.lines.length === 2) {
+    const wmax = (r: any) => Math.max(...r.lines.map((ln: string) => textWidth(ln, m, r.size)));
+    ok(wmax(tight) <= wmax(loose) + 0.001, "balanced block is no wider");
+  }
+}
+
+const SECTIONS: Record<string, () => Promise<void>> = { plan, text };
+
+async function main() {
+  const want = process.argv.slice(2);
+  const names = want.length ? want : Object.keys(SECTIONS);
+  for (const name of names) {
+    const fn = SECTIONS[name];
+    if (!fn) {
+      console.error(`unknown section "${name}" (have: ${Object.keys(SECTIONS).join(", ")})`);
+      process.exit(2);
+    }
+    const before = failures;
+    const beforeChecks = checks;
+    try {
+      await fn();
+    } catch (err) {
+      failures++;
+      console.error(`  FAIL ${name} crashed: ${err instanceof Error ? err.message.split("\n")[0] : err}`);
+    }
+    console.log(`${failures === before ? "ok  " : "FAIL"} ${name} (${checks - beforeChecks} checks)`);
+  }
+  if (failures) {
+    console.error(`${failures} failure(s)`);
+    process.exit(1);
+  }
+}
+
+main();
