@@ -2,69 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785841831,
-   "posted_hour_utc": 11,
-   "channel": "news",
-   "topic": {
-    "title": "Prevent cognitive debt by manually retyping LLM-generated code",
-    "subject": "Prevent cognitive debt by manually retyping LLM-generated code",
-    "url": "https://ankursethi.com/blog/prevent-cognitive-debt-by-manually-retyping-llm-generated-code/",
-    "source": "hn",
-    "keywords": [
-     "llm"
-    ],
-    "viral_score": 8.95,
-    "sources": [],
-    "display_title": "",
-    "angle": "",
-    "insight": "",
-    "judge": "none"
-   },
-   "style_pack": "synth-sunset",
-   "format_pack": "legacy-news",
-   "seed": 1309437909,
-   "voice": "en-US-AndrewMultilingualNeural",
-   "hook_type": "SHOCK-STAT",
-   "scene_count": 4,
-   "video_seconds": 44.0,
-   "ledger_rev": 2,
-   "session": "gh-62a00e",
-   "platforms": {
-    "instagram": {
-     "id": "18078874211321618",
-     "posted_at": 1785841889
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 23,
-      "reach": 21,
-      "likes": 5,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 5,
-      "ig_reels_avg_watch_time": 3953,
-      "fetched_at": 1788357829
-     },
-     "snap72": {
-      "views": 23,
-      "reach": 21,
-      "likes": 5,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 5,
-      "ig_reels_avg_watch_time": 4173,
-      "fetched_at": 1786099553
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785853396,
    "posted_hour_utc": 14,
    "channel": "news",
@@ -13801,7 +13738,17 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 3,
+      "reach": 3,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 994,
+      "fetched_at": 1796890632
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -13924,6 +13871,73 @@
     "instagram": {
      "id": "17901393042654816",
      "posted_at": 1796876048
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1796890569,
+   "posted_hour_utc": 8,
+   "channel": "news",
+   "topic": {
+    "title": "World Mechanics launches with $30 million to peer inside the AI that powers robots",
+    "subject": "World Mechanics robot AI interpretability",
+    "url": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/",
+    "source": "rss:techcrunch",
+    "keywords": [
+     "ai",
+     "$",
+     "million",
+     "launch"
+    ],
+    "viral_score": 8.3,
+    "sources": [],
+    "display_title": "Robot AI Brains Unlocked",
+    "angle": "World Mechanics raises $30 million to look inside the neural networks of physical AI controlling robots.",
+    "insight": "Researchers can now map how physical AI models represent real-world concepts like direction inside their neural networks.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "slate-editorial",
+   "format_pack": "facts-explainer",
+   "seed": 1735900297,
+   "voice": "gemini:Leda",
+   "hook_type": "PACK-FACTS-EXPLAINER",
+   "style_epoch": 30,
+   "scene_count": 5,
+   "video_seconds": 25.9,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "robots"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 2.7,
+    "longest_scene_seconds": 7.3,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-629c87",
+   "platforms": {
+    "instagram": {
+     "id": "18067801535525449",
+     "posted_at": 1796890629
     }
    },
    "metrics": {

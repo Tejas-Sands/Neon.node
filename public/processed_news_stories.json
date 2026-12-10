@@ -2882,5 +2882,17 @@
   "entities": [],
   "ts": 1796876052,
   "session": "gh-44735b"
+ },
+ {
+  "id": "rss:950960376221",
+  "title": "World Mechanics launches with $30 million to peer inside the AI that powers robots",
+  "norm": "world mechanics launches with 30 million to peer inside the ai that powers robots",
+  "subject_norm": "world mechanics robot ai interpretability",
+  "entities": [
+   "mechanics",
+   "world"
+  ],
+  "ts": 1796890632,
+  "session": "gh-629c87"
  }
 ]
