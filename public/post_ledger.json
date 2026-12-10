@@ -2,69 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785853396,
-   "posted_hour_utc": 14,
-   "channel": "news",
-   "topic": {
-    "title": "Ray Bradbury's \"There Will Come Soft Rains\" is set today (2026-08-04)",
-    "subject": "Ray Bradbury August 4 2026",
-    "url": "https://short-stories.co/@raybradbury/there-will-come-soft-rains-6k8vr4xxlnmj",
-    "source": "hn",
-    "keywords": [
-     "ai"
-    ],
-    "viral_score": 8.31,
-    "sources": [],
-    "display_title": "Ray Bradbury's 2026 Sci-Fi Future Is Today",
-    "angle": "Ray Bradbury's classic story 'There Will Come Soft Rains' set its automated apocalypse home on August 4, 2026.",
-    "insight": "As ambient automation and smart home tech advance, Bradbury's 1950s warning about human obsolescence hits uncomfortably close to home.",
-    "judge": "plan"
-   },
-   "style_pack": "rosewood-vintage",
-   "format_pack": "legacy-news",
-   "seed": 1431271797,
-   "voice": "en-US-EmmaMultilingualNeural",
-   "hook_type": "NEGATIVE WARNING",
-   "scene_count": 6,
-   "video_seconds": 48.6,
-   "ledger_rev": 2,
-   "session": "gh-553f2f",
-   "platforms": {
-    "instagram": {
-     "id": "17927912232390878",
-     "posted_at": 1785853651
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 1,
-      "reach": 1,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 769,
-      "fetched_at": 1786334185
-     },
-     "snap72": {
-      "views": 1,
-      "reach": 1,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 769,
-      "fetched_at": 1786099553
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785905498,
    "posted_hour_utc": 4,
    "channel": "news",
@@ -13938,6 +13875,73 @@
     "instagram": {
      "id": "18067801535525449",
      "posted_at": 1796890629
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1796909162,
+   "posted_hour_utc": 13,
+   "channel": "news",
+   "topic": {
+    "title": "My OpenAI Dot made a discovery without me asking",
+    "subject": "OpenAI Dot AI Discovery",
+    "url": "https://echo.ls/dots-cwc/",
+    "source": "hn",
+    "keywords": [
+     "ai",
+     "openai",
+     "discover"
+    ],
+    "viral_score": 9.85,
+    "sources": [],
+    "display_title": "AI Agent Invented New Math Code",
+    "angle": "An always-on AI assistant independently discovered and verified a new mathematical code without being asked.",
+    "insight": "Persistent AI agents can take autonomous initiative on background tasks, changing how we interact with software tools.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send",
+    "remake_of": "gh-5ad2ba"
+   },
+   "style_pack": "citrus-fresh",
+   "format_pack": "legacy-news",
+   "seed": 1374128227,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "BROKEN-ASSUMPTION",
+   "style_epoch": 30,
+   "scene_count": 6,
+   "video_seconds": 39.1,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "discovery"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.6,
+    "longest_scene_seconds": 7.367,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 2: expected 'openai dot made a major', heard 'open ai dot made a'"
+   },
+   "session": "gh-7d8609",
+   "platforms": {
+    "instagram": {
+     "id": "17996855688099288",
+     "posted_at": 1796909210
     }
    },
    "metrics": {

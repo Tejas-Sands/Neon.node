@@ -2894,5 +2894,16 @@
   ],
   "ts": 1796890632,
   "session": "gh-629c87"
+ },
+ {
+  "id": null,
+  "title": "My OpenAI Dot made a discovery without me asking",
+  "norm": "my openai dot made a discovery without me asking",
+  "subject_norm": "openai dot ai discovery",
+  "entities": [
+   "openai"
+  ],
+  "ts": 1796909213,
+  "session": "gh-7d8609"
  }
 ]
