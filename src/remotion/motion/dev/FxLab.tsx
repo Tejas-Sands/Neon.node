@@ -6,7 +6,7 @@
 // ============================================================================
 import React from "react";
 import { AbsoluteFill, continueRender, delayRender, Sequence, useCurrentFrame } from "remotion";
-import { Breathe, breathAt, IconMorph, WindowRevealWrap, ParticleMorph, pickCounterGlyph, RecapGrid, useCounterTarget, useVoiceLevel, VoiceProvider, ZoomThroughWrap } from "../engine/fx";
+import { Breathe, breathAt, IconMorph, Odometer, ParticleObject, Scramble, SplitFlap, WindowRevealWrap, type ObjectKind, ParticleMorph, pickCounterGlyph, RecapGrid, useCounterTarget, useVoiceLevel, VoiceProvider, ZoomThroughWrap } from "../engine/fx";
 import { face, faceCss, type FaceKey } from "../engine/fonts";
 import { SceneTrack, type SceneWrapProps } from "../engine/SceneTrack";
 import { planBeats } from "../engine/plan";
@@ -302,6 +302,74 @@ const WindowSlot: React.FC<SlotProps> = ({ beats }) => {
   );
 };
 
+/** The fixture's number beats (prefix/number/suffix), in plan order. */
+const numBeats = (beats: Beat[]) => beats.filter((b) => b.content.num).map((b) => b.content.num!);
+const NO_NUMBER = { prefix: "", number: "0", suffix: "", rest: "" };
+
+/** Two number beats on split-flap cards, 45 frames each. */
+const FlapSlot: React.FC<SlotProps> = ({ beats }) => {
+  const nums = numBeats(beats);
+  return (
+    <>
+      {[0, 1].map((i) => (
+        <Sequence key={i} from={i * 45} durationInFrames={45} layout="none">
+          <AbsoluteFill style={{ justifyContent: "center", paddingLeft: 90 }}>
+            <SplitFlap num={nums[i] ?? NO_NUMBER} face="Anton-400" maxW={COLUMN_W} maxH={420} bg={LAB.ink} fg={LAB.ground} ground={LAB.ground} unitColor={LAB.accent} at={0} dur={45} />
+          </AbsoluteFill>
+        </Sequence>
+      ))}
+      <Tag>{nums.slice(0, 2).map((n) => n.prefix + n.number + n.suffix).join(" · ")}</Tag>
+    </>
+  );
+};
+
+/** Every number string of the fixture on odometer wheels, one per row. */
+const OdometerSlot: React.FC<SlotProps> = ({ beats }) => {
+  const rows = numberStrings(beats).slice(0, 3);
+  return (
+    <>
+      <AbsoluteFill style={{ justifyContent: "center", paddingLeft: 90, gap: 40 }}>
+        {rows.map((t, i) => (
+          <Odometer key={i} text={t} face="DMSerifDisplay-400" size={170} color={LAB.ink} at={4 + i * 6} settle={40 + i * 6} lh={1.1} />
+        ))}
+      </AbsoluteFill>
+      <Tag>{rows.join(" · ")}</Tag>
+    </>
+  );
+};
+
+/** Two number beats scrambling and locking, 45 frames each. */
+const ScrambleSlot: React.FC<SlotProps> = ({ beats }) => {
+  const nums = numBeats(beats);
+  return (
+    <>
+      {[0, 1].map((i) => (
+        <Sequence key={i} from={i * 45} durationInFrames={45} layout="none">
+          <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+            <Scramble parts={nums[i] ?? NO_NUMBER} at={0} settle={12} face="SpaceGrotesk-600" ink={LAB.ink} accent={LAB.accent2} />
+          </AbsoluteFill>
+        </Sequence>
+      ))}
+      <Tag>{nums.slice(0, 2).map((n) => n.prefix + n.number + n.suffix).join(" · ")}</Tag>
+    </>
+  );
+};
+
+/** The five object kinds spinning; they burst apart over the last 25 frames. */
+const OBJECTS: ObjectKind[] = ["torus", "sphere", "helix", "rings", "lattice"];
+const ObjectSlot: React.FC<SlotProps> = () => {
+  const f = useCurrentFrame();
+  const burst = Math.max(0, (f - 65) / 25);
+  return (
+    <>
+      {OBJECTS.map((kind, i) => (
+        <ParticleObject key={kind} kind={kind} accent={LAB.accent2} ink={LAB.ink} alert={LAB.accent} size={340} cx={i % 2 ? 760 : 320} cy={420 + i * 280} burst={burst} count={900} />
+      ))}
+      <Tag>{OBJECTS.join(" · ")}</Tag>
+    </>
+  );
+};
+
 export const SLOTS: { name: string; Comp: React.FC<SlotProps> }[] = [
   { name: "voice", Comp: VoiceSlot },
   { name: "particle morph", Comp: MorphSlot },
@@ -310,6 +378,10 @@ export const SLOTS: { name: string; Comp: React.FC<SlotProps> }[] = [
   { name: "recap grid", Comp: RecapSlot },
   { name: "breathe", Comp: BreatheSlot },
   { name: "window reveal", Comp: WindowSlot },
+  { name: "split-flap", Comp: FlapSlot },
+  { name: "odometer", Comp: OdometerSlot },
+  { name: "scramble", Comp: ScrambleSlot },
+  { name: "particle object", Comp: ObjectSlot },
 ];
 
 export const FxLab: React.FC<{ scenes: SceneData[]; seed: number; formatPack?: string; subtitles?: Word[]; voiceoverSrc?: string }> = ({

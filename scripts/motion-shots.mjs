@@ -132,7 +132,10 @@ const pickFrames = () => {
         console.error(`motion-shots: bad frame "${part}"`);
         process.exit(2);
       }
-      add(f);
+      // Explicit frames are kept past the fixture's end: a dev entry (FxLab)
+      // can be longer than the fixture. Frames past the composition are
+      // dropped when rendering.
+      set.add(Math.max(0, Math.round(f)));
     }
   }
   return [...set].sort((a, b) => a - b);

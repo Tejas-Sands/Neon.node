@@ -14,3 +14,7 @@ export { RecapGrid, settledFrame, type RecapGridProps } from "./RecapGrid";
 export { breathAt } from "./breath";
 export { Breathe } from "./Breathe";
 export { WindowRevealWrap, type HeadlineLayout } from "./WindowReveal";
+export { flapSpec, SplitFlap, splitFlapLockAt, type FlapSpec, type SplitFlapProps } from "./SplitFlap";
+export { Odometer, type OdometerProps } from "./Odometer";
+export { Scramble, type ScrambleProps } from "./Scramble";
+export { ParticleObject, type ObjectKind } from "./ParticleObject";
