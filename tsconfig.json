@@ -16,5 +16,5 @@
     "noUnusedLocals": true
   },
   "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules", "remotion.config.ts"]
+  "exclude": ["node_modules", "remotion.config.ts", "scripts/speedtest"]
 }
