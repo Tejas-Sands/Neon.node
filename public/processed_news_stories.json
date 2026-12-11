@@ -2905,5 +2905,16 @@
   ],
   "ts": 1796909213,
   "session": "gh-7d8609"
+ },
+ {
+  "id": null,
+  "title": "Gaia unveils two-billion-star map of our galaxy and beyond",
+  "norm": "gaia unveils two billion star map of our galaxy and beyond",
+  "subject_norm": "gaia two billion star map",
+  "entities": [
+   "gaia"
+  ],
+  "ts": 1796970014,
+  "session": "gh-0d9eb0"
  }
 ]

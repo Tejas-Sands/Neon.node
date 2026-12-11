@@ -2,67 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785905498,
-   "posted_hour_utc": 4,
-   "channel": "news",
-   "topic": {
-    "title": "Xbox goes down. You can't play games you own on disc",
-    "subject": "Xbox Disc Outage",
-    "url": "https://birchtree.me/blog/xbox-goes-down-you-cant-play-games-you-own-on-disc/",
-    "source": "hn",
-    "keywords": [],
-    "viral_score": 8.05,
-    "sources": [],
-    "display_title": "Why Your Xbox Discs Don't Work Offline",
-    "angle": "Xbox's recent outage proved that modern physical discs are just digital licenses that fail without server access.",
-    "insight": "Modern physical media is an illusion; true ownership requires standalone hardware like retro cartridges or PC archives that bypass server checks entirely.",
-    "judge": "plan"
-   },
-   "style_pack": "sunset-peach",
-   "format_pack": "legacy-news",
-   "seed": 1423611243,
-   "voice": "en-US-BrianMultilingualNeural",
-   "hook_type": "HIGH-STAKES BENCHMARK",
-   "scene_count": 6,
-   "video_seconds": 41.5,
-   "ledger_rev": 2,
-   "session": "gh-f64a61",
-   "platforms": {
-    "instagram": {
-     "id": "17991680613009603",
-     "posted_at": 1785905604
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 110,
-      "reach": 98,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 1,
-      "total_interactions": 1,
-      "ig_reels_avg_watch_time": 2998,
-      "fetched_at": 1788428341
-     },
-     "snap72": {
-      "views": 110,
-      "reach": 98,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 1,
-      "total_interactions": 1,
-      "ig_reels_avg_watch_time": 3020,
-      "fetched_at": 1786110649
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785926851,
    "posted_hour_utc": 10,
    "channel": "news",
@@ -13124,7 +13063,7 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
-      "fetched_at": 1796876052
+      "fetched_at": 1796970014
      },
      "snap72": {
       "views": 152,
@@ -13210,7 +13149,7 @@
       "saved": 0,
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
-      "fetched_at": 1796876052
+      "fetched_at": 1796970014
      },
      "snap72": {
       "views": 154,
@@ -13293,7 +13232,7 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
-      "fetched_at": 1796876052
+      "fetched_at": 1796970014
      },
      "snap72": {
       "views": 26,
@@ -13377,8 +13316,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 3816,
-      "fetched_at": 1796823461
+      "ig_reels_avg_watch_time": 3792,
+      "fetched_at": 1796970014
      },
      "snap72": {
       "views": 116,
@@ -13462,10 +13401,20 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 2,
-      "ig_reels_avg_watch_time": 8140,
-      "fetched_at": 1796823461
+      "ig_reels_avg_watch_time": 8088,
+      "fetched_at": 1796970014
      },
-     "snap72": null,
+     "snap72": {
+      "views": 75,
+      "reach": 57,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 2,
+      "ig_reels_avg_watch_time": 8088,
+      "fetched_at": 1796970014
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -13535,10 +13484,20 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 6862,
-      "fetched_at": 1796823461
+      "ig_reels_avg_watch_time": 10967,
+      "fetched_at": 1796970014
      },
-     "snap72": null,
+     "snap72": {
+      "views": 11,
+      "reach": 8,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 10967,
+      "fetched_at": 1796970014
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -13609,10 +13568,20 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2411,
-      "fetched_at": 1796876052
+      "ig_reels_avg_watch_time": 2137,
+      "fetched_at": 1796970014
      },
-     "snap72": null,
+     "snap72": {
+      "views": 5,
+      "reach": 2,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 2137,
+      "fetched_at": 1796970014
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -13747,7 +13716,17 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 6,
+      "reach": 5,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3149,
+      "fetched_at": 1796970014
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -13812,7 +13791,17 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 3,
+      "reach": 3,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 4391,
+      "fetched_at": 1796970014
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -13942,6 +13931,72 @@
     "instagram": {
      "id": "17996855688099288",
      "posted_at": 1796909210
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1796969946,
+   "posted_hour_utc": 6,
+   "channel": "news",
+   "topic": {
+    "title": "Gaia unveils two-billion-star map of our galaxy and beyond",
+    "subject": "Gaia two billion star map",
+    "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+    "source": "hn",
+    "keywords": [
+     "billion",
+     "unveil"
+    ],
+    "viral_score": 9.23,
+    "sources": [],
+    "display_title": "Two Billion Star Galactic Map",
+    "angle": "ESA releases the first principal data release from the Gaia mission, mapping 2.8 billion celestial objects and discovering dozens of dormant black holes.",
+    "insight": "Astronomers gain the most extensive survey of our galaxy and surroundings, revealing 26 dormant black holes and thousands of exoplanet candidates.",
+    "source_excerpt": "The new dataset adds 23 more, all more massive than five Suns.",
+    "judge": "plan",
+    "closer": "send",
+    "remake_of": "gh-9e2162"
+   },
+   "style_pack": "ember-gold",
+   "format_pack": "legacy-news",
+   "seed": 597992565,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "BROKEN-ASSUMPTION",
+   "style_epoch": 31,
+   "scene_count": 6,
+   "video_seconds": 40.0,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "galaxy"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.3,
+    "longest_scene_seconds": 7.433,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 18: expected 'onepointfive trillion observations across twopointeight', heard 'one point five trillion observations'"
+   },
+   "session": "gh-0d9eb0",
+   "platforms": {
+    "instagram": {
+     "id": "17868019068695365",
+     "posted_at": 1796970011
     }
    },
    "metrics": {
