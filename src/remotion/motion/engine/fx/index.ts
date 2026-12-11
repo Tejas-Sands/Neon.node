@@ -1,0 +1,5 @@
+// engine/fx — effects shared by every motion style. Each takes the calling
+// style's colours, faces and timing as props; none has a look of its own.
+// Effects print only the strings they are given (grounding).
+export { smoothLevels } from "./levels";
+export { VoiceProvider, useVoiceLevel } from "./voice";

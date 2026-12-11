@@ -101,4 +101,8 @@ export interface MotionStyle<L = any> {
   sfxFor: (beat: Beat, look: L) => SfxCue[];
   chromeWords: readonly string[];
   contrastPairs: (look: L) => ContrastPair[];
+  /** True when a scene reads fx useVoiceLevel(). Only then does the engine
+   * decode the voiceover for levels, so styles that don't use it keep the
+   * exact render path they had. */
+  usesVoice?: boolean;
 }

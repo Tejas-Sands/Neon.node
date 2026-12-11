@@ -13,6 +13,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, useCurrentFrame, useVideoConfig } from "remotion";
 import { activePhrase, buildPhrases } from "./captions";
+import { VoiceProvider } from "./fx/voice";
 import { planBeats } from "./plan";
 import { SAFE } from "./safe";
 import { SceneTrack } from "./SceneTrack";
@@ -77,33 +78,35 @@ export const MotionVideo: React.FC<MotionVideoProps> = ({
       {audio && musicSrc && <Audio src={musicSrc} volume={0.18} loop />}
       {audio && <SfxTrack beats={beats} starts={starts} cuesFor={(b) => style.sfxFor(b, look)} />}
 
-      <Stage
-        look={look}
-        seed={seed}
-        beats={beats}
-        starts={starts}
-        beatFrames={beatFrames}
-        renderScene={renderScene}
-        track={<SceneTrack beats={beats} starts={starts} renderScene={renderScene} />}
-        captions={
-          phrase ? (
-            <div
-              style={{
-                position: "absolute",
-                left: 0,
-                right: 0,
-                bottom: `${SAFE.captionBottom * 100}%`,
-                display: "flex",
-                justifyContent: "center",
-                pointerEvents: "none",
-                zIndex: 60,
-              }}
-            >
-              <Captions look={look} phrase={phrase} t={t} />
-            </div>
-          ) : null
-        }
-      />
+      <VoiceProvider src={style.usesVoice && audio ? voiceoverSrc : undefined}>
+        <Stage
+          look={look}
+          seed={seed}
+          beats={beats}
+          starts={starts}
+          beatFrames={beatFrames}
+          renderScene={renderScene}
+          track={<SceneTrack beats={beats} starts={starts} renderScene={renderScene} />}
+          captions={
+            phrase ? (
+              <div
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  right: 0,
+                  bottom: `${SAFE.captionBottom * 100}%`,
+                  display: "flex",
+                  justifyContent: "center",
+                  pointerEvents: "none",
+                  zIndex: 60,
+                }}
+              >
+                <Captions look={look} phrase={phrase} t={t} />
+              </div>
+            ) : null
+          }
+        />
+      </VoiceProvider>
 
       {overlay}
     </AbsoluteFill>

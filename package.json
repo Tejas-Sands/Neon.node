@@ -5,6 +5,7 @@
   "dependencies": {
     "@remotion/cli": "4.0.482",
     "@remotion/google-fonts": "4.0.482",
+    "@remotion/media-utils": "4.0.482",
     "@remotion/paths": "4.0.482",
     "@remotion/shapes": "4.0.482",
     "@remotion/tailwind-v4": "4.0.482",

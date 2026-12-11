@@ -6,7 +6,8 @@
 //
 // Sections: plan (scene -> beat planner), text (measured-font fitter),
 // resolve (style id fallback), styles (looks: determinism, contrast, streams,
-// chrome words). Exit code 1 on any failure.
+// chrome words), fx (shared effects: pure helpers + forbidden patterns).
+// Exit code 1 on any failure.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import fs from "node:fs";
 import path from "node:path";
@@ -351,7 +352,27 @@ async function styles() {
   ok(built >= 1, "at least one style is built");
 }
 
-const SECTIONS: Record<string, () => Promise<void>> = { plan, text, resolve, styles };
+// Shared effects (engine/fx): pure helpers tested here, every file scanned
+// for the same forbidden patterns as a style.
+async function fx() {
+  const FX = path.join(MOTION, "engine/fx");
+  ok(fs.existsSync(path.join(FX, "index.ts")), "engine/fx/index.ts exists");
+  const close = (a: number[], b: number[]) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-9);
+
+  const { smoothLevels } = await import(path.join(FX, "levels.ts"));
+  ok(close(smoothLevels([0, 1, 0, 1], 3), [0, 0.5, 1 / 3, 2 / 3]), "smoothLevels: trailing mean over 3 frames");
+  eq(smoothLevels([0.2, 0.4, 0.9, 0.1, 0.5], 3).length, 5, "smoothLevels keeps the length");
+  ok(smoothLevels([-1, 2, 0.5, 2, -1], 3).every((v: number) => v >= 0 && v <= 1), "smoothLevels stays in [0, 1]");
+  eq(smoothLevels([], 3), [], "smoothLevels of no samples");
+
+  for (const file of fs.readdirSync(FX)) {
+    if (!/\.tsx?$/.test(file)) continue;
+    const src = fs.readFileSync(path.join(FX, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
+    for (const [re, what] of FORBIDDEN) ok(!re.test(src), `fx/${file}: no ${what}`);
+  }
+}
+
+const SECTIONS: Record<string, () => Promise<void>> = { plan, text, resolve, styles, fx };
 
 async function main() {
   const want = process.argv.slice(2);

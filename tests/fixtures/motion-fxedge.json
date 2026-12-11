@@ -1,0 +1,79 @@
+{
+ "scenes": [
+  {
+   "type": "hero",
+   "title": "Sunny hills",
+   "text": "Solar farms just got cheaper",
+   "subtitle": "",
+   "durationInFrames": 110,
+   "imageUrl": ""
+  },
+  {
+   "type": "metric",
+   "title": "Funding",
+   "text": "$1.2B raised",
+   "secondaryText": "For three new plants",
+   "durationInFrames": 130,
+   "imageUrl": ""
+  },
+  {
+   "type": "metric",
+   "title": "Power loss",
+   "text": "-3% at noon",
+   "secondaryText": "Heat costs a little output",
+   "durationInFrames": 130,
+   "imageUrl": ""
+  },
+  {
+   "type": "rating",
+   "title": "Panel score",
+   "text": "Lab tests are in",
+   "ratingValue": 8.6,
+   "ratingMax": 10,
+   "durationInFrames": 120,
+   "imageUrl": ""
+  },
+  {
+   "type": "split",
+   "title": "The catch",
+   "text": "Electroencephalography-grade sensors watch every panel",
+   "secondaryText": "A 22-letter word must shrink, never split",
+   "durationInFrames": 140,
+   "imageUrl": ""
+  },
+  {
+   "type": "list",
+   "title": "Where it goes",
+   "text": "",
+   "listItems": [
+    "Rooftops",
+    "Parking lots",
+    "Old farmland"
+   ],
+   "durationInFrames": 150,
+   "imageUrl": ""
+  },
+  {
+   "type": "split",
+   "title": "The takeaway",
+   "text": "Cheaper sun, every year",
+   "durationInFrames": 120,
+   "imageUrl": ""
+  }
+ ],
+ "theme": {
+  "primaryColor": "#2dd4bf",
+  "secondaryColor": "#c084fc",
+  "overlayType": "clean",
+  "fontFamilyName": "Inter",
+  "musicTrack": "none",
+  "transitionStyle": "crossfade",
+  "aspectRatio": "9:16",
+  "seed": 11,
+  "formatPack": "motion-explainer",
+  "loopEnding": true,
+  "followHandle": "neon.node.tech",
+  "seriesLabel": "STAY SAFE"
+ },
+ "subtitles": []
+}
