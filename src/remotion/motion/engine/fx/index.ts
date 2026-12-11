@@ -7,3 +7,5 @@ export { assignTargets, morphPoint } from "./particles";
 export { ParticleMorph, type ParticleMorphProps } from "./ParticleMorph";
 export { COUNTER_GLYPHS, enclosedHole, pickCounterGlyph } from "./counter";
 export { findCounter, useCounterTarget, ZoomThroughWrap, type CounterSpec, type CounterTarget } from "./ZoomThrough";
+export { iconStarts, lerpPolyline, resampleIcon } from "./iconPath";
+export { IconMorph, type IconMorphProps } from "./IconMorph";

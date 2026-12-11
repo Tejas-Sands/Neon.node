@@ -410,6 +410,24 @@ async function fx() {
   const two = enclosedHole(mask([[1, 1, 18, 18]], [[3, 3, 4, 4], [8, 8, 15, 15]]), 20, 20);
   ok(two && two.x >= 8 && two.y >= 8, `enclosedHole: picks the larger counter: got ${JSON.stringify(two)}`);
 
+  const { resampleIcon, iconStarts, lerpPolyline } = await import(path.join(FX, "iconPath.ts"));
+  const { ICONS } = await import(path.join(MOTION, "engine/icons.ts"));
+  for (const name of Object.keys(ICONS)) {
+    const pts = resampleIcon(name);
+    eq(pts.length, 160, `resampleIcon(${name}) has 160 points`);
+    ok(pts.every(([x, y]: number[]) => x >= -1 && x <= 25 && y >= -1 && y <= 25), `resampleIcon(${name}) stays in the 24x24 box`);
+    const st = iconStarts(name);
+    const subpaths = ICONS[name].length;
+    ok(st[0] === 0 && st.length >= subpaths, `iconStarts(${name}): every subpath starts somewhere (${st.length} >= ${subpaths})`);
+    ok(st.every((s: number, i: number) => i === 0 || (s - st[i - 1] >= 2 && s < 160)), `iconStarts(${name}): each subpath gets 2+ points`);
+  }
+  eq(resampleIcon("warn", 40).length, 40, "resampleIcon honours n");
+  const la = [[0, 0], [10, 10]];
+  const lb = [[4, 2], [0, 20]];
+  eq(lerpPolyline(la, lb, 0), la, "lerpPolyline at 0 is a");
+  eq(lerpPolyline(la, lb, 1), lb, "lerpPolyline at 1 is b");
+  eq(lerpPolyline(la, lb, 0.5), [[2, 1], [5, 15]], "lerpPolyline at 0.5 is the midpoint");
+
   for (const file of fs.readdirSync(FX)) {
     if (!/\.tsx?$/.test(file)) continue;
     const src = fs.readFileSync(path.join(FX, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");

@@ -6,7 +6,7 @@
 // ============================================================================
 import React from "react";
 import { AbsoluteFill, Sequence } from "remotion";
-import { ParticleMorph, pickCounterGlyph, useCounterTarget, useVoiceLevel, VoiceProvider, ZoomThroughWrap } from "../engine/fx";
+import { IconMorph, ParticleMorph, pickCounterGlyph, useCounterTarget, useVoiceLevel, VoiceProvider, ZoomThroughWrap } from "../engine/fx";
 import { face, faceCss, type FaceKey } from "../engine/fonts";
 import { SceneTrack, type SceneWrapProps } from "../engine/SceneTrack";
 import { planBeats } from "../engine/plan";
@@ -139,10 +139,26 @@ const ZoomSlot: React.FC<SlotProps> = ({ beats }) => {
   );
 };
 
+/** lock → shield → key → bolt, 20 frames each step. */
+const ICON_CHAIN = ["lock", "shield", "key", "bolt"];
+const IconSlot: React.FC<SlotProps> = () => (
+  <>
+    {ICON_CHAIN.slice(1).map((to, i) => (
+      <Sequence key={to} from={i * 28} durationInFrames={i === ICON_CHAIN.length - 2 ? SLOT - i * 28 : 28} layout="none">
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+          <IconMorph from={ICON_CHAIN[i]} to={to} color={LAB.accent2} strokeWidth={1.6} start={4} dur={20} size={640} />
+        </AbsoluteFill>
+      </Sequence>
+    ))}
+    <Tag>{ICON_CHAIN.join(" → ")}</Tag>
+  </>
+);
+
 export const SLOTS: { name: string; Comp: React.FC<SlotProps> }[] = [
   { name: "voice", Comp: VoiceSlot },
   { name: "particle morph", Comp: MorphSlot },
   { name: "zoom-through", Comp: ZoomSlot },
+  { name: "icon morph", Comp: IconSlot },
 ];
 
 export const FxLab: React.FC<{ scenes: SceneData[]; seed: number; formatPack?: string; voiceoverSrc?: string }> = ({
