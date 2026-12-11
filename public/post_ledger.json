@@ -2,70 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785926851,
-   "posted_hour_utc": 10,
-   "channel": "news",
-   "topic": {
-    "title": "Eight Myths on Software Engineering and GenAI",
-    "subject": "Eight Myths on Software Engineering and GenAI",
-    "url": "https://queue.acm.org/detail.cfm?id=3807963",
-    "source": "hn",
-    "keywords": [
-     "ai",
-     "war"
-    ],
-    "viral_score": 9.56,
-    "sources": [],
-    "display_title": "",
-    "angle": "",
-    "insight": "",
-    "judge": "none"
-   },
-   "style_pack": "mono-brutalist",
-   "format_pack": "legacy-news",
-   "seed": 2141199353,
-   "voice": "en-US-AvaMultilingualNeural",
-   "hook_type": "URGENCY",
-   "scene_count": 6,
-   "video_seconds": 43.8,
-   "ledger_rev": 2,
-   "session": "gh-16866f",
-   "platforms": {
-    "instagram": {
-     "id": "17983985676048934",
-     "posted_at": 1785926952
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 14,
-      "reach": 12,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1277,
-      "fetched_at": 1788428341
-     },
-     "snap72": {
-      "views": 14,
-      "reach": 12,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1353,
-      "fetched_at": 1786165972
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785943502,
    "posted_hour_utc": 15,
    "channel": "news",
@@ -13652,10 +13588,20 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 994,
-      "fetched_at": 1796890632
+      "ig_reels_avg_watch_time": 960,
+      "fetched_at": 1796995108
      },
-     "snap72": null,
+     "snap72": {
+      "views": 3,
+      "reach": 3,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 960,
+      "fetched_at": 1796995108
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -13868,7 +13814,17 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 5,
+      "reach": 4,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 1,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 11837,
+      "fetched_at": 1796995108
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -13997,6 +13953,71 @@
     "instagram": {
      "id": "17868019068695365",
      "posted_at": 1796970011
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1796994953,
+   "posted_hour_utc": 13,
+   "channel": "news",
+   "topic": {
+    "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
+    "subject": "WhatsApp AI agent ban",
+    "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
+    "source": "rss:techcrunch",
+    "keywords": [
+     "ai",
+     "agent"
+    ],
+    "viral_score": 7.17,
+    "sources": [],
+    "display_title": "WhatsApp Banning AI Agents",
+    "angle": "Meta is removing rival AI personal assistants from WhatsApp while pushing its own.",
+    "insight": "Users outside Europe, Brazil, and Turkey will lose access to third-party AI agents on WhatsApp by December 14.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "slate-editorial",
+   "format_pack": "facts-explainer",
+   "seed": 2001489509,
+   "voice": "gemini:Leda",
+   "hook_type": "PACK-FACTS-EXPLAINER",
+   "style_epoch": 31,
+   "scene_count": 5,
+   "video_seconds": 29.0,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "whatsapp"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.433,
+    "longest_scene_seconds": 7.633,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-5b1f6c",
+   "platforms": {
+    "instagram": {
+     "id": "18111784456981437",
+     "posted_at": 1796995104
     }
    },
    "metrics": {

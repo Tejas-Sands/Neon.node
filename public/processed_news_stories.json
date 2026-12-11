@@ -2916,5 +2916,17 @@
   ],
   "ts": 1796970014,
   "session": "gh-0d9eb0"
+ },
+ {
+  "id": "rss:63f70c8cec8d",
+  "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
+  "norm": "ai agent instinct rolls out its own app ahead of whatsapp removal",
+  "subject_norm": "whatsapp ai agent ban",
+  "entities": [
+   "meta",
+   "instinct"
+  ],
+  "ts": 1796995108,
+  "session": "gh-5b1f6c"
  }
 ]
