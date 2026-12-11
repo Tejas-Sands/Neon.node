@@ -428,6 +428,28 @@ async function fx() {
   eq(lerpPolyline(la, lb, 1), lb, "lerpPolyline at 1 is b");
   eq(lerpPolyline(la, lb, 0.5), [[2, 1], [5, 15]], "lerpPolyline at 0.5 is the midpoint");
 
+  const { recapCells, recapOrder } = await import(path.join(FX, "recap.ts"));
+  eq(recapOrder(5), [1, 2, 3, 4, 0], "recapOrder: scene 0 lands last");
+  eq(recapOrder(1), [0], "recapOrder of one scene");
+  for (const layout of ["bento", "strip"]) {
+    for (let n = 1; n <= 9; n++) {
+      const cells = recapCells(n, layout, 16);
+      const tag = `recapCells(${n}, ${layout})`;
+      eq(cells.length, n, `${tag}: one cell per scene`);
+      ok(cells.every((c: { x: number; y: number; w: number; h: number }) => c.x >= 0 && c.y >= 0 && c.x + c.w <= 1080 + 1e-6 && c.y + c.h <= 1920 + 1e-6 && c.w > 40), `${tag}: cells inside the frame, not degenerate`);
+      ok(cells.every((c: { w: number; h: number }) => Math.abs(c.w / c.h - 9 / 16) < 0.01), `${tag}: cells keep 9:16`);
+      const c0 = cells[0];
+      ok(Math.abs(c0.x + c0.w / 2 - 540) < 1e-6 && Math.abs(c0.y + c0.h / 2 - 960) < 1e-6, `${tag}: scene 0 centred`);
+      let overlap = false;
+      for (let i = 0; i < n; i++)
+        for (let j = i + 1; j < n; j++) {
+          const a = cells[i], b = cells[j];
+          if (a.x < b.x + b.w - 1e-6 && b.x < a.x + a.w - 1e-6 && a.y < b.y + b.h - 1e-6 && b.y < a.y + a.h - 1e-6) overlap = true;
+        }
+      ok(!overlap, `${tag}: no two cells overlap`);
+    }
+  }
+
   for (const file of fs.readdirSync(FX)) {
     if (!/\.tsx?$/.test(file)) continue;
     const src = fs.readFileSync(path.join(FX, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");

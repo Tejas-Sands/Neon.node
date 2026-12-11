@@ -9,3 +9,5 @@ export { COUNTER_GLYPHS, enclosedHole, pickCounterGlyph } from "./counter";
 export { findCounter, useCounterTarget, ZoomThroughWrap, type CounterSpec, type CounterTarget } from "./ZoomThrough";
 export { iconStarts, lerpPolyline, resampleIcon } from "./iconPath";
 export { IconMorph, type IconMorphProps } from "./IconMorph";
+export { recapCells, recapOrder, type Cell, type RecapLayout } from "./recap";
+export { RecapGrid, settledFrame, type RecapGridProps } from "./RecapGrid";

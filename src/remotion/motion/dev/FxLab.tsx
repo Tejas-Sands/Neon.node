@@ -6,11 +6,12 @@
 // ============================================================================
 import React from "react";
 import { AbsoluteFill, Sequence } from "remotion";
-import { IconMorph, ParticleMorph, pickCounterGlyph, useCounterTarget, useVoiceLevel, VoiceProvider, ZoomThroughWrap } from "../engine/fx";
+import { IconMorph, ParticleMorph, pickCounterGlyph, RecapGrid, useCounterTarget, useVoiceLevel, VoiceProvider, ZoomThroughWrap } from "../engine/fx";
 import { face, faceCss, type FaceKey } from "../engine/fonts";
 import { SceneTrack, type SceneWrapProps } from "../engine/SceneTrack";
 import { planBeats } from "../engine/plan";
 import type { Beat, SceneData } from "../engine/types";
+import { poster } from "../styles/poster";
 
 export const SLOT = 90;
 
@@ -27,6 +28,9 @@ export const LAB = {
 export interface SlotProps {
   beats: Beat[];
   seed: number;
+  /** The fixture itself, for slots that plan with a real style. */
+  scenes: SceneData[];
+  formatPack?: string;
 }
 
 const Tag: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -154,11 +158,40 @@ const IconSlot: React.FC<SlotProps> = () => (
   </>
 );
 
+/** Poster's scenes as tiles: bento (lands over 36 frames), then strip. */
+const RecapSlot: React.FC<SlotProps> = ({ scenes, seed, formatPack }) => {
+  const look = React.useMemo(() => poster.deriveLook(seed), [seed]);
+  const beats = React.useMemo(() => planBeats(scenes, { salt: poster.kindSalt(look), formatPack }), [scenes, look, formatPack]);
+  const starts = beats.reduce<number[]>((a, b, i) => [...a, i === 0 ? 0 : a[i - 1] + beats[i - 1].dur], []);
+  const renderScene = (i: number) => {
+    const Scene = poster.scenes[beats[i].kind];
+    const sc = look.schemes[(look.offset + i) % look.schemes.length];
+    return (
+      <AbsoluteFill style={{ background: sc.ground }}>
+        <Scene beat={beats[i]} look={look} enterAt={0} />
+      </AbsoluteFill>
+    );
+  };
+  const grid = { beats, starts, renderScene, gap: 18, radius: 22, ground: LAB.ground };
+  return (
+    <>
+      <Sequence durationInFrames={50} layout="none">
+        <RecapGrid {...grid} at={0} dur={36} layout="bento" />
+      </Sequence>
+      <Sequence from={50} durationInFrames={40} layout="none">
+        <RecapGrid {...grid} at={0} dur={30} layout="strip" />
+      </Sequence>
+      <Tag>poster, {beats.length} scenes</Tag>
+    </>
+  );
+};
+
 export const SLOTS: { name: string; Comp: React.FC<SlotProps> }[] = [
   { name: "voice", Comp: VoiceSlot },
   { name: "particle morph", Comp: MorphSlot },
   { name: "zoom-through", Comp: ZoomSlot },
   { name: "icon morph", Comp: IconSlot },
+  { name: "recap grid", Comp: RecapSlot },
 ];
 
 export const FxLab: React.FC<{ scenes: SceneData[]; seed: number; formatPack?: string; voiceoverSrc?: string }> = ({
@@ -174,7 +207,7 @@ export const FxLab: React.FC<{ scenes: SceneData[]; seed: number; formatPack?: s
         {SLOTS.map(({ name, Comp }, i) => (
           <Sequence key={name} from={i * SLOT} durationInFrames={SLOT} layout="none">
             <AbsoluteFill>
-              <Comp beats={beats} seed={seed} />
+              <Comp beats={beats} seed={seed} scenes={scenes} formatPack={formatPack} />
               <div style={{ position: "absolute", right: 60, top: 60, font: "700 34px/1.2 sans-serif", color: LAB.ink }}>{name}</div>
             </AbsoluteFill>
           </Sequence>
