@@ -381,6 +381,35 @@ async function fx() {
   const mid = morphPoint([0, 100], [100, 100], 0.5, 40);
   ok(Math.abs(mid[0] - 50) < 1e-9 && Math.abs(mid[1] - 60) < 1e-9, `morphPoint at 0.5 is lifted by the full arc: got ${mid}`);
 
+  const { pickCounterGlyph, enclosedHole } = await import(path.join(FX, "counter.ts"));
+  eq(pickCounterGlyph(["SUNNY HILLS"]), null, "pickCounterGlyph: no counter glyph");
+  eq(pickCounterGlyph(["XYZ"]), null, "pickCounterGlyph: XYZ has none");
+  eq(pickCounterGlyph(["MILK TEA"]), { line: 0, index: 7 }, "pickCounterGlyph: the A of MILK TEA has a counter");
+  eq(pickCounterGlyph(["40 MIN"]), { line: 0, index: 1 }, "pickCounterGlyph: nearest the centre");
+  eq(pickCounterGlyph(["BIG", "ROBOT"])?.line, 1, "pickCounterGlyph: centre glyph of the line nearest the middle");
+  eq(pickCounterGlyph(["xoxxO"]), { line: 0, index: 4 }, "pickCounterGlyph: uppercase preferred over a nearer lowercase");
+  eq(pickCounterGlyph([]), null, "pickCounterGlyph of no lines");
+  eq(pickCounterGlyph([""]), null, "pickCounterGlyph of an empty line");
+
+  // 1 = ink. A 20x20 mask holding rectangles of ink, minus rectangles of hole.
+  const mask = (ink: number[][], holes: number[][], w = 20, h = 20) => {
+    const m = new Uint8Array(w * h);
+    const fill = ([x0, y0, x1, y1]: number[], v: number) => {
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) m[y * w + x] = v;
+    };
+    ink.forEach((r) => fill(r, 1));
+    holes.forEach((r) => fill(r, 0));
+    return m;
+  };
+  const ring = enclosedHole(mask([[4, 4, 15, 15]], [[8, 8, 11, 11]]), 20, 20);
+  ok(ring && ring.x >= 8 && ring.x <= 12 && ring.y >= 8 && ring.y <= 12, `enclosedHole: centre inside the hole: got ${JSON.stringify(ring)}`);
+  ok(ring && ring.r >= 1.5 && ring.r <= 2.5, `enclosedHole: r is the inscribed radius: got ${ring?.r}`);
+  eq(enclosedHole(mask([[4, 4, 15, 15]], [[8, 8, 11, 11], [10, 0, 11, 8]]), 20, 20), null, "enclosedHole: a hole open to the edge is not a counter");
+  eq(enclosedHole(mask([[4, 4, 15, 15]], []), 20, 20), null, "enclosedHole: solid ink has no counter");
+  eq(enclosedHole(mask([], []), 20, 20), null, "enclosedHole: no ink");
+  const two = enclosedHole(mask([[1, 1, 18, 18]], [[3, 3, 4, 4], [8, 8, 15, 15]]), 20, 20);
+  ok(two && two.x >= 8 && two.y >= 8, `enclosedHole: picks the larger counter: got ${JSON.stringify(two)}`);
+
   for (const file of fs.readdirSync(FX)) {
     if (!/\.tsx?$/.test(file)) continue;
     const src = fs.readFileSync(path.join(FX, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");

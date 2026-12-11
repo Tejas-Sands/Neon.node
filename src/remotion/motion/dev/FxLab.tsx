@@ -6,7 +6,9 @@
 // ============================================================================
 import React from "react";
 import { AbsoluteFill, Sequence } from "remotion";
-import { ParticleMorph, useVoiceLevel, VoiceProvider } from "../engine/fx";
+import { ParticleMorph, pickCounterGlyph, useCounterTarget, useVoiceLevel, VoiceProvider, ZoomThroughWrap } from "../engine/fx";
+import { face, faceCss, type FaceKey } from "../engine/fonts";
+import { SceneTrack, type SceneWrapProps } from "../engine/SceneTrack";
 import { planBeats } from "../engine/plan";
 import type { Beat, SceneData } from "../engine/types";
 
@@ -67,9 +69,80 @@ const MorphSlot: React.FC<SlotProps> = ({ beats, seed }) => {
   );
 };
 
+interface ZoomScene {
+  text: string;
+  size: number;
+  bg: string;
+  color: string;
+}
+const ZOOM_FACE: FaceKey = "ArchivoBlack-400";
+const zoomSpec = (z: ZoomScene) => ({
+  lines: [z.text],
+  face: ZOOM_FACE,
+  size: z.size,
+  x: 540,
+  top: 960 - z.size / 2,
+  lineHeight: z.size,
+  align: "center" as const,
+});
+
+const ZoomCard: React.FC<ZoomScene> = ({ text, size, bg, color }) => (
+  <AbsoluteFill style={{ background: bg }}>
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        right: 0,
+        top: 960 - size / 2,
+        height: size,
+        lineHeight: `${size}px`,
+        fontSize: size,
+        textAlign: "center",
+        whiteSpace: "nowrap",
+        color,
+        ...faceCss(face(ZOOM_FACE)),
+      }}
+    >
+      {text}
+    </div>
+  </AbsoluteFill>
+);
+
+/** Three scenes, hard cuts: the hero head (no counter glyph: a plain cut),
+ * the first number with a counter (dives through it), the next number. */
+const ZoomSlot: React.FC<SlotProps> = ({ beats }) => {
+  const nums = numberStrings(beats);
+  const dive = nums.find((t) => pickCounterGlyph([t])) ?? "";
+  const after = nums.find((t) => t !== dive) ?? "";
+  const scenes: ZoomScene[] = [
+    { text: beats[0]?.content.head ?? "", size: 150, bg: LAB.ground, color: LAB.ink },
+    { text: dive, size: 260, bg: LAB.panel, color: LAB.accent },
+    { text: after, size: 150, bg: LAB.ground, color: LAB.accent2 },
+  ];
+  const t0 = useCounterTarget(zoomSpec(scenes[0]));
+  const t1 = useCounterTarget(zoomSpec(scenes[1]));
+  const t2 = useCounterTarget(zoomSpec(scenes[2]));
+  const durs = [28, 38, 24];
+  const labBeats = durs.map((dur, i) => ({ ...beats[Math.min(i, beats.length - 1)], dur }));
+  const Wrap = React.useMemo(() => {
+    const targets = [t0, t1, t2];
+    const W: React.FC<SceneWrapProps> = (p) => <ZoomThroughWrap {...p} target={targets[p.index]} dur={12} />;
+    return W;
+  }, [t0, t1, t2]);
+  return (
+    <>
+      <SceneTrack beats={labBeats} starts={[0, 28, 66]} renderScene={(i) => <ZoomCard {...scenes[i]} />} Wrap={Wrap} />
+      <Tag>
+        {scenes[0].text}: {t0 ? "dive" : "cut"} · {scenes[1].text}: {t1 ? "dive" : "cut"}
+      </Tag>
+    </>
+  );
+};
+
 export const SLOTS: { name: string; Comp: React.FC<SlotProps> }[] = [
   { name: "voice", Comp: VoiceSlot },
   { name: "particle morph", Comp: MorphSlot },
+  { name: "zoom-through", Comp: ZoomSlot },
 ];
 
 export const FxLab: React.FC<{ scenes: SceneData[]; seed: number; formatPack?: string; voiceoverSrc?: string }> = ({
