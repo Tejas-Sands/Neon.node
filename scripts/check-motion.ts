@@ -365,6 +365,22 @@ async function fx() {
   ok(smoothLevels([-1, 2, 0.5, 2, -1], 3).every((v: number) => v >= 0 && v <= 1), "smoothLevels stays in [0, 1]");
   eq(smoothLevels([], 3), [], "smoothLevels of no samples");
 
+  const { assignTargets, morphPoint } = await import(path.join(FX, "particles.ts"));
+  const tg = [...assignTargets(5, 3, 1)];
+  eq(tg.length, 5, "assignTargets: one entry per particle, max(nFrom, nTo)");
+  ok(tg.every((v: number) => Number.isInteger(v) && v >= 0 && v < 3), "assignTargets: entries index the target set");
+  eq([...assignTargets(5, 3, 1)], tg, "assignTargets is deterministic");
+  ok(JSON.stringify([...assignTargets(40, 40, 1)]) !== JSON.stringify([...assignTargets(40, 40, 2)]), "assignTargets depends on the seed");
+  eq(assignTargets(3, 5, 1).length, 5, "assignTargets: more targets than sources still gives max(nFrom, nTo)");
+  eq(new Set([...assignTargets(10, 4, 3)]).size, 4, "assignTargets: every target point gets a particle");
+  eq(new Set([...assignTargets(4, 4, 9)]).size, 4, "assignTargets: equal sets map one to one");
+  ok(JSON.stringify([...assignTargets(40, 40, 5)]) !== JSON.stringify([...Array(40).keys()]), "assignTargets: shuffled, not the identity");
+  eq(assignTargets(0, 0, 1).length, 0, "assignTargets of nothing");
+  eq(morphPoint([10, 20], [110, 220], 0, 50), [10, 20], "morphPoint at 0 is the start");
+  eq(morphPoint([10, 20], [110, 220], 1, 50), [110, 220], "morphPoint at 1 is the end");
+  const mid = morphPoint([0, 100], [100, 100], 0.5, 40);
+  ok(Math.abs(mid[0] - 50) < 1e-9 && Math.abs(mid[1] - 60) < 1e-9, `morphPoint at 0.5 is lifted by the full arc: got ${mid}`);
+
   for (const file of fs.readdirSync(FX)) {
     if (!/\.tsx?$/.test(file)) continue;
     const src = fs.readFileSync(path.join(FX, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");

@@ -3,3 +3,5 @@
 // Effects print only the strings they are given (grounding).
 export { smoothLevels } from "./levels";
 export { VoiceProvider, useVoiceLevel } from "./voice";
+export { assignTargets, morphPoint } from "./particles";
+export { ParticleMorph, type ParticleMorphProps } from "./ParticleMorph";

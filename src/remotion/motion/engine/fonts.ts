@@ -69,7 +69,10 @@ import { metricsOf, type FaceMetrics } from "./text";
 
 export type { FaceKey } from "./faces";
 
-type Loader = (style: "normal" | "italic", options: { weights: string[]; subsets: string[] }) => { fontFamily: string };
+type Loader = (
+  style: "normal" | "italic",
+  options: { weights: string[]; subsets: string[] },
+) => { fontFamily: string; waitUntilDone: () => Promise<unknown> };
 
 const LOADERS = {
   BarlowCondensed,
@@ -139,6 +142,10 @@ export interface Face {
   style: "normal" | "italic";
   /** Measured metrics for engine/text.ts. */
   m: FaceMetrics;
+  /** Resolves once the font files are loaded (never rejects; a failed font
+   * fails the render through the loader itself). Canvas effects wait on it
+   * before measuring or drawing text: CSS text needs no wait. */
+  ready: Promise<void>;
 }
 
 const cache = new Map<FaceKey, Face>();
@@ -150,8 +157,12 @@ export function face(key: FaceKey): Face {
   const load = LOADERS[spec.module];
   if (!load) throw new Error(`fonts.ts has no loader for "${spec.module}"`);
   const style = spec.italic ? "italic" : "normal";
-  const { fontFamily } = load(style, { weights: [String(spec.weight)], subsets: ["latin"] });
-  const out: Face = { key, family: fontFamily, weight: spec.weight, style, m: metricsOf(key) };
+  const { fontFamily, waitUntilDone } = load(style, { weights: [String(spec.weight)], subsets: ["latin"] });
+  const ready = waitUntilDone().then(
+    () => undefined,
+    () => undefined,
+  );
+  const out: Face = { key, family: fontFamily, weight: spec.weight, style, m: metricsOf(key), ready };
   cache.set(key, out);
   return out;
 }

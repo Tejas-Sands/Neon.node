@@ -6,7 +6,7 @@
 // ============================================================================
 import React from "react";
 import { AbsoluteFill, Sequence } from "remotion";
-import { useVoiceLevel, VoiceProvider } from "../engine/fx";
+import { ParticleMorph, useVoiceLevel, VoiceProvider } from "../engine/fx";
 import { planBeats } from "../engine/plan";
 import type { Beat, SceneData } from "../engine/types";
 
@@ -45,7 +45,32 @@ const VoiceSlot: React.FC<SlotProps> = () => {
   );
 };
 
-export const SLOTS: { name: string; Comp: React.FC<SlotProps> }[] = [{ name: "voice", Comp: VoiceSlot }];
+/** Numbers and number-led heads from the fixture, in plan order. */
+const numberStrings = (beats: Beat[]): string[] =>
+  beats
+    .filter((b) => b.content.num || /\d/.test(b.content.head))
+    .map((b) => (b.content.num ? `${b.content.num.prefix}${b.content.num.number}${b.content.num.suffix}` : b.content.head));
+
+const MorphSlot: React.FC<SlotProps> = ({ beats, seed }) => {
+  const [a = "", b = "", c = ""] = numberStrings(beats);
+  const box = (from: string, to: string) => (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+      <ParticleMorph from={from} to={to} face="ArchivoBlack-400" size={260} colors={[LAB.accent, LAB.accent2]} start={8} dur={30} seed={seed} width={960} height={600} />
+    </AbsoluteFill>
+  );
+  return (
+    <>
+      <Sequence durationInFrames={45} layout="none">{box(a, b)}</Sequence>
+      <Sequence from={45} durationInFrames={45} layout="none">{box(b, c)}</Sequence>
+      <Tag>{[a, b, c].join("  →  ")}</Tag>
+    </>
+  );
+};
+
+export const SLOTS: { name: string; Comp: React.FC<SlotProps> }[] = [
+  { name: "voice", Comp: VoiceSlot },
+  { name: "particle morph", Comp: MorphSlot },
+];
 
 export const FxLab: React.FC<{ scenes: SceneData[]; seed: number; formatPack?: string; voiceoverSrc?: string }> = ({
   scenes,
