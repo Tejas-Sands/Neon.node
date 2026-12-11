@@ -28,13 +28,19 @@ export function pickCounterGlyph(lines: string[]): { line: number; index: number
   return { line, index };
 }
 
-/** The largest enclosed hole in an ink mask (1 = ink, w*h, row-major): a
- * region of background that does not reach the mask's edge. Returns the
- * centre of its largest inscribed circle (pixel-centre coordinates) and that
- * circle's radius, or null when there is no enclosed hole. */
-export function enclosedHole(ink: Uint8Array, w: number, h: number): { x: number; y: number; r: number } | null {
+export interface Circle {
+  x: number;
+  y: number;
+  r: number;
+}
+
+/** Every enclosed hole in an ink mask (1 = ink, w*h, row-major): each region
+ * of background that does not reach the mask's edge, as the centre of its
+ * largest inscribed circle (pixel-centre coordinates) and that circle's
+ * radius. Largest first. Invert the mask to get the same for ink shapes. */
+export function holes(ink: Uint8Array, w: number, h: number): Circle[] {
   const label = new Int32Array(w * h).fill(-1);
-  let best: { x: number; y: number; r: number } | null = null;
+  const out: Circle[] = [];
   let next = 0;
   for (let seed = 0; seed < w * h; seed++) {
     if (ink[seed] || label[seed] >= 0) continue;
@@ -80,7 +86,27 @@ export function enclosedHole(ink: Uint8Array, w: number, h: number): { x: number
       for (let i = 0; i < ex.length; i++) d2 = Math.min(d2, (ex[i] - x) ** 2 + (ey[i] - y) ** 2);
       if (d2 > inner.r * inner.r) inner = { x, y, r: Math.sqrt(d2) };
     }
-    if (!best || inner.r > best.r) best = inner;
+    out.push(inner);
+  }
+  return out.sort((p, q) => q.r - p.r);
+}
+
+/** The largest enclosed hole (see holes), or null when there is none. */
+export const enclosedHole = (ink: Uint8Array, w: number, h: number): Circle | null => holes(ink, w, h)[0] ?? null;
+
+/** Of a set of inscribed circles, the one nearest (cx, cy) among those at
+ * least 60% as thick as the thickest. */
+export function pickInkCircle(circles: Circle[], cx: number, cy: number): Circle | null {
+  const rmax = circles.reduce((m, c) => Math.max(m, c.r), 0);
+  let best: Circle | null = null;
+  for (const c of circles) {
+    if (c.r < rmax * 0.6) continue;
+    if (!best || Math.hypot(c.x - cx, c.y - cy) < Math.hypot(best.x - cx, best.y - cy)) best = c;
   }
   return best;
 }
+
+/** Where CSS puts the baseline in a line box: the content area (ascent +
+ * descent) is centred in the line height. Metrics in em. */
+export const baselineOf = (top: number, lineHeight: number, size: number, m: { asc: number; desc: number }): number =>
+  top + (lineHeight - (m.asc + m.desc) * size) / 2 + m.asc * size;

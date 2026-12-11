@@ -6,7 +6,7 @@
 // ============================================================================
 import React from "react";
 import { AbsoluteFill, continueRender, delayRender, Sequence, useCurrentFrame } from "remotion";
-import { Breathe, breathAt, IconMorph, ParticleMorph, pickCounterGlyph, RecapGrid, useCounterTarget, useVoiceLevel, VoiceProvider, ZoomThroughWrap } from "../engine/fx";
+import { Breathe, breathAt, IconMorph, WindowRevealWrap, ParticleMorph, pickCounterGlyph, RecapGrid, useCounterTarget, useVoiceLevel, VoiceProvider, ZoomThroughWrap } from "../engine/fx";
 import { face, faceCss, type FaceKey } from "../engine/fonts";
 import { SceneTrack, type SceneWrapProps } from "../engine/SceneTrack";
 import { planBeats } from "../engine/plan";
@@ -259,6 +259,49 @@ const BreatheSlot: React.FC<SlotProps> = ({ beats, subtitles }) => {
   );
 };
 
+const WINDOW_FACE: FaceKey = "Anton-400";
+
+/** The hero headline, fitted big and left-aligned; at frame 40 its letters
+ * become windows onto the next scene (a gradient card) and grow over 24
+ * frames. */
+const WindowSlot: React.FC<SlotProps> = ({ beats }) => {
+  const fc = face(WINDOW_FACE);
+  const head = beats[0]?.content.head ?? "";
+  const next = beats[1]?.content.kicker || beats[1]?.content.head || "";
+  const fit = fitLines(head, fc.m, { maxW: COLUMN_W, base: 300, maxLines: 2 });
+  const lineHeight = Math.round(fit.size * 1.05);
+  const layout = { lines: fit.lines, face: WINDOW_FACE, size: fit.size, lineHeight, box: { x: 90, y: 960 - (fit.lines.length * lineHeight) / 2 } };
+  const labBeats = [40, 50].map((dur, i) => ({ ...beats[Math.min(i, beats.length - 1)], dur }));
+  const Wrap = React.useMemo(() => {
+    const W: React.FC<SceneWrapProps> = (p) => <WindowRevealWrap {...p} {...layout} dur={24} />;
+    return W;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [JSON.stringify(layout)]);
+  const renderScene = (i: number) =>
+    i === 0 ? (
+      <AbsoluteFill style={{ background: LAB.ground }}>
+        {fit.lines.map((line, k) => (
+          <div
+            key={k}
+            style={{ position: "absolute", left: layout.box.x, top: layout.box.y + k * lineHeight, height: lineHeight, lineHeight: `${lineHeight}px`, fontSize: fit.size, whiteSpace: "nowrap", color: LAB.ink, ...faceCss(fc) }}
+          >
+            {line}
+          </div>
+        ))}
+      </AbsoluteFill>
+    ) : (
+      <AbsoluteFill style={{ background: `linear-gradient(135deg, ${LAB.accent}, ${LAB.accent2})`, alignItems: "center", justifyContent: "center" }}>
+        <div style={{ fontSize: 120, color: LAB.ground, whiteSpace: "nowrap", ...faceCss(fc) }}>{next}</div>
+      </AbsoluteFill>
+    );
+  return (
+    <>
+      <SceneTrack beats={labBeats} starts={[0, 40]} renderScene={renderScene} tail={24} Wrap={Wrap} />
+      <Tag>{head} → windows → {next}</Tag>
+    </>
+  );
+};
+
 export const SLOTS: { name: string; Comp: React.FC<SlotProps> }[] = [
   { name: "voice", Comp: VoiceSlot },
   { name: "particle morph", Comp: MorphSlot },
@@ -266,6 +309,7 @@ export const SLOTS: { name: string; Comp: React.FC<SlotProps> }[] = [
   { name: "icon morph", Comp: IconSlot },
   { name: "recap grid", Comp: RecapSlot },
   { name: "breathe", Comp: BreatheSlot },
+  { name: "window reveal", Comp: WindowSlot },
 ];
 
 export const FxLab: React.FC<{ scenes: SceneData[]; seed: number; formatPack?: string; subtitles?: Word[]; voiceoverSrc?: string }> = ({

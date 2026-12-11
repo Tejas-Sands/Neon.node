@@ -17,7 +17,7 @@ import { face as loadFace, type FaceKey } from "../fonts";
 import type { SceneWrapProps } from "../SceneTrack";
 import { clamp } from "../rng";
 import { EASE } from "../timeline";
-import { enclosedHole, pickCounterGlyph } from "./counter";
+import { baselineOf, enclosedHole, pickCounterGlyph } from "./counter";
 
 export interface CounterTarget {
   x: number;
@@ -109,9 +109,8 @@ export function useCounterTarget(spec: CounterSpec | null): CounterTarget | null
           const lineW = g.measureText(text).width + chars.length * track;
           const prefixW = g.measureText(chars.slice(0, pick.index).join("")).width + pick.index * track;
           const left = (spec.align === "center" ? spec.x - lineW / 2 : spec.x) + prefixW;
-          // CSS centres the content area (ascent + descent) in the line box.
           const lineTop = spec.top + pick.line * spec.lineHeight;
-          const baseline = lineTop + (spec.lineHeight - (fc.m.asc + fc.m.desc) * spec.size) / 2 + fc.m.asc * spec.size;
+          const baseline = baselineOf(lineTop, spec.lineHeight, spec.size, fc.m);
           const c = findCounter(ch, spec.face, spec.size);
           if (c) out = { x: left + c.x, y: baseline + c.y, r: c.r };
         }

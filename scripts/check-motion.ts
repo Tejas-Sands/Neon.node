@@ -410,6 +410,18 @@ async function fx() {
   const two = enclosedHole(mask([[1, 1, 18, 18]], [[3, 3, 4, 4], [8, 8, 15, 15]]), 20, 20);
   ok(two && two.x >= 8 && two.y >= 8, `enclosedHole: picks the larger counter: got ${JSON.stringify(two)}`);
 
+  const { holes, pickInkCircle, baselineOf } = await import(path.join(FX, "counter.ts"));
+  const hs = holes(mask([[1, 1, 18, 18]], [[3, 3, 4, 4], [8, 8, 15, 15]]), 20, 20);
+  eq(hs.length, 2, "holes: every enclosed region");
+  ok(hs[0].r > hs[1].r, "holes: largest first");
+  eq(holes(mask([[4, 4, 15, 15]], []), 20, 20), [], "holes: none in solid ink");
+  const circles = [{ x: 0, y: 0, r: 10 }, { x: 50, y: 50, r: 7 }, { x: 52, y: 52, r: 5 }];
+  eq(pickInkCircle(circles, 50, 50), circles[1], "pickInkCircle: nearest the centre among the thick ones");
+  eq(pickInkCircle(circles, 0, 0), circles[0], "pickInkCircle: the thickest when it is nearest");
+  eq(pickInkCircle([], 0, 0), null, "pickInkCircle of nothing");
+  eq(baselineOf(0, 100, 100, { asc: 0.8, desc: 0.2 }), 80, "baselineOf: content area fills the line box");
+  eq(baselineOf(0, 120, 100, { asc: 0.8, desc: 0.2 }), 90, "baselineOf: half the leading above");
+
   const { resampleIcon, iconStarts, lerpPolyline } = await import(path.join(FX, "iconPath.ts"));
   const { ICONS } = await import(path.join(MOTION, "engine/icons.ts"));
   for (const name of Object.keys(ICONS)) {
