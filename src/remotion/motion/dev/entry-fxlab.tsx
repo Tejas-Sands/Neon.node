@@ -3,13 +3,13 @@
 // fixture file ({ scenes, theme, subtitles }).
 import React from "react";
 import { Composition, registerRoot } from "remotion";
-import type { SceneData } from "../engine/types";
+import type { SceneData, Word } from "../engine/types";
 import { FxLab, SLOT, SLOTS } from "./FxLab";
 
-type Props = { scenes: SceneData[]; theme?: { seed?: number; formatPack?: string }; voiceoverSrc?: string };
+type Props = { scenes: SceneData[]; theme?: { seed?: number; formatPack?: string }; subtitles?: Word[]; voiceoverSrc?: string };
 
-const Lab: React.FC<Props> = ({ scenes, theme, voiceoverSrc }) => (
-  <FxLab scenes={scenes ?? []} seed={(theme?.seed ?? 0) >>> 0} formatPack={theme?.formatPack} voiceoverSrc={voiceoverSrc} />
+const Lab: React.FC<Props> = ({ scenes, theme, subtitles, voiceoverSrc }) => (
+  <FxLab scenes={scenes ?? []} seed={(theme?.seed ?? 0) >>> 0} formatPack={theme?.formatPack} subtitles={subtitles ?? []} voiceoverSrc={voiceoverSrc} />
 );
 
 registerRoot(() => (

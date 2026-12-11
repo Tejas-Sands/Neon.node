@@ -428,6 +428,17 @@ async function fx() {
   eq(lerpPolyline(la, lb, 1), lb, "lerpPolyline at 1 is b");
   eq(lerpPolyline(la, lb, 0.5), [[2, 1], [5, 15]], "lerpPolyline at 0.5 is the midpoint");
 
+  const { breathAt } = await import(path.join(FX, "breath.ts"));
+  const wd = { text: "solar", start: 1, end: 2 };
+  const near = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+  ok(near(breathAt(0.5, wd), 0) && near(breathAt(1, wd), 0), "breathAt: 0 until the word starts");
+  ok(near(breathAt(1 + 2 / 30, wd), 0.5), "breathAt: halfway up 2 frames in");
+  ok(near(breathAt(1 + 4 / 30, wd), 1) && near(breathAt(1.5, wd), 1) && near(breathAt(2, wd), 1), "breathAt: full from 4 frames in to the word's end");
+  ok(near(breathAt(2 + 3 / 30, wd), 0.5), "breathAt: halfway down 3 frames after the end");
+  ok(near(breathAt(2 + 6 / 30, wd), 0) && near(breathAt(9, wd), 0), "breathAt: 0 from 6 frames after the end");
+  const blip = { text: "a", start: 1, end: 1 + 1 / 30 };
+  ok([...Array(20)].every((_, i) => { const v = breathAt(1 + i / 60, blip); return v >= 0 && v <= 1; }), "breathAt: a word shorter than the rise stays in [0, 1]");
+
   const { recapCells, recapOrder } = await import(path.join(FX, "recap.ts"));
   eq(recapOrder(5), [1, 2, 3, 4, 0], "recapOrder: scene 0 lands last");
   eq(recapOrder(1), [0], "recapOrder of one scene");

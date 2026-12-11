@@ -11,3 +11,5 @@ export { iconStarts, lerpPolyline, resampleIcon } from "./iconPath";
 export { IconMorph, type IconMorphProps } from "./IconMorph";
 export { recapCells, recapOrder, type Cell, type RecapLayout } from "./recap";
 export { RecapGrid, settledFrame, type RecapGridProps } from "./RecapGrid";
+export { breathAt } from "./breath";
+export { Breathe } from "./Breathe";

@@ -5,12 +5,14 @@
 // Each effect task appends its slot to SLOTS.
 // ============================================================================
 import React from "react";
-import { AbsoluteFill, Sequence } from "remotion";
-import { IconMorph, ParticleMorph, pickCounterGlyph, RecapGrid, useCounterTarget, useVoiceLevel, VoiceProvider, ZoomThroughWrap } from "../engine/fx";
+import { AbsoluteFill, continueRender, delayRender, Sequence, useCurrentFrame } from "remotion";
+import { Breathe, breathAt, IconMorph, ParticleMorph, pickCounterGlyph, RecapGrid, useCounterTarget, useVoiceLevel, VoiceProvider, ZoomThroughWrap } from "../engine/fx";
 import { face, faceCss, type FaceKey } from "../engine/fonts";
 import { SceneTrack, type SceneWrapProps } from "../engine/SceneTrack";
 import { planBeats } from "../engine/plan";
-import type { Beat, SceneData } from "../engine/types";
+import type { Beat, SceneData, Word } from "../engine/types";
+import { COLUMN_W } from "../engine/safe";
+import { fitLines } from "../engine/text";
 import { poster } from "../styles/poster";
 
 export const SLOT = 90;
@@ -31,6 +33,7 @@ export interface SlotProps {
   /** The fixture itself, for slots that plan with a real style. */
   scenes: SceneData[];
   formatPack?: string;
+  subtitles: Word[];
 }
 
 const Tag: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -186,18 +189,90 @@ const RecapSlot: React.FC<SlotProps> = ({ scenes, seed, formatPack }) => {
   );
 };
 
+const BREATHE_FACE: FaceKey = "Sora-400";
+
+/** The first spoken words (or, with no subtitles, the longest headline on an
+ * even synthetic beat), fitted to 3 lines; each word swells as it is said.
+ * The tag reports the browser's line widths with every word fully swollen
+ * against plain: they must match. */
+const BreatheSlot: React.FC<SlotProps> = ({ beats, subtitles }) => {
+  const t = useCurrentFrame() / 30;
+  const words: Word[] = React.useMemo(() => {
+    const spoken = subtitles.filter((w) => w.start < 2.4).slice(0, 10);
+    if (spoken.length) return spoken;
+    const head = [...beats].sort((a, b) => b.content.head.length - a.content.head.length)[0]?.content.head ?? "";
+    return head.split(/\s+/).filter(Boolean).map((text, i) => ({ text, start: 0.3 + i * 0.25, end: 0.52 + i * 0.25 }));
+  }, [beats, subtitles]);
+  const fc = face(BREATHE_FACE);
+  const fit = fitLines(words.map((w) => w.text).join(" "), fc.m, { maxW: COLUMN_W, base: 130, maxLines: 3 });
+  const lineWords = fit.lines.reduce<{ at: number; out: number[][] }>(
+    (acc, line) => {
+      const n = line.split(" ").length;
+      acc.out.push(Array.from({ length: n }, (_, j) => acc.at + j));
+      acc.at += n;
+      return acc;
+    },
+    { at: 0, out: [] },
+  ).out;
+  const plain = React.useRef<HTMLDivElement>(null);
+  const swollen = React.useRef<HTMLDivElement>(null);
+  const [handle] = React.useState(() => delayRender("breathe: measure widths"));
+  const [report, setReport] = React.useState("");
+  React.useEffect(() => {
+    fc.ready.then(() => {
+      const widths = (el: HTMLDivElement | null) => Array.from(el?.children ?? []).map((c) => c.getBoundingClientRect().width.toFixed(2));
+      const a = widths(plain.current);
+      const b = widths(swollen.current);
+      setReport(a.join() === b.join() ? `widths identical (${a.join(", ")})` : `WIDTHS DIFFER: ${a.join(", ")} vs ${b.join(", ")}`);
+      continueRender(handle);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const lineStyle: React.CSSProperties = { whiteSpace: "nowrap", fontSize: fit.size, lineHeight: 1.15, ...faceCss(fc) };
+  const measure = (amount: number | null, ref: React.RefObject<HTMLDivElement | null>) => (
+    <div ref={ref} style={{ position: "absolute", left: 0, top: 0, visibility: "hidden" }}>
+      {fit.lines.map((line, i) => (
+        <div key={i} style={{ ...lineStyle, display: "inline-block" }}>
+          {amount === null ? line : <Breathe amount={amount}>{line}</Breathe>}
+        </div>
+      ))}
+    </div>
+  );
+  return (
+    <>
+      {measure(null, plain)}
+      {measure(1, swollen)}
+      <AbsoluteFill style={{ justifyContent: "center", paddingLeft: 90, color: LAB.ink }}>
+        {lineWords.map((ids, i) => (
+          <div key={i} style={lineStyle}>
+            {ids.map((k, j) => (
+              <React.Fragment key={k}>
+                {j > 0 && " "}
+                <Breathe amount={words[k] ? breathAt(t, words[k]) : 0}>{words[k]?.text}</Breathe>
+              </React.Fragment>
+            ))}
+          </div>
+        ))}
+      </AbsoluteFill>
+      <Tag>{report}</Tag>
+    </>
+  );
+};
+
 export const SLOTS: { name: string; Comp: React.FC<SlotProps> }[] = [
   { name: "voice", Comp: VoiceSlot },
   { name: "particle morph", Comp: MorphSlot },
   { name: "zoom-through", Comp: ZoomSlot },
   { name: "icon morph", Comp: IconSlot },
   { name: "recap grid", Comp: RecapSlot },
+  { name: "breathe", Comp: BreatheSlot },
 ];
 
-export const FxLab: React.FC<{ scenes: SceneData[]; seed: number; formatPack?: string; voiceoverSrc?: string }> = ({
+export const FxLab: React.FC<{ scenes: SceneData[]; seed: number; formatPack?: string; subtitles?: Word[]; voiceoverSrc?: string }> = ({
   scenes,
   seed,
   formatPack,
+  subtitles = [],
   voiceoverSrc,
 }) => {
   const beats = React.useMemo(() => planBeats(scenes, { salt: 0, formatPack }), [scenes, formatPack]);
@@ -207,7 +282,7 @@ export const FxLab: React.FC<{ scenes: SceneData[]; seed: number; formatPack?: s
         {SLOTS.map(({ name, Comp }, i) => (
           <Sequence key={name} from={i * SLOT} durationInFrames={SLOT} layout="none">
             <AbsoluteFill>
-              <Comp beats={beats} seed={seed} scenes={scenes} formatPack={formatPack} />
+              <Comp beats={beats} seed={seed} scenes={scenes} formatPack={formatPack} subtitles={subtitles} />
               <div style={{ position: "absolute", right: 60, top: 60, font: "700 34px/1.2 sans-serif", color: LAB.ink }}>{name}</div>
             </AbsoluteFill>
           </Sequence>
