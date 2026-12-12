@@ -156,6 +156,11 @@ export const FACES = {
   // --- Riso: a poster display face (+ RubikMonoOne-400 above) over Space
   // Grotesk copy (+ SpaceGrotesk-500/700 above). Anybody failed the proof.
   "BowlbyOne-400": f("BowlbyOne", "Bowlby One", 400),
+
+  // --- Chrome: wide display faces for liquid-metal type (+ Syne-800/600 and
+  // Unbounded-900 above)
+  "Michroma-400": f("Michroma", "Michroma", 400),
+  "KronaOne-400": f("KronaOne", "Krona One", 400),
 } as const satisfies Record<string, FaceSpec>;
 
 export type FaceKey = keyof typeof FACES;
