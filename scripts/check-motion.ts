@@ -375,7 +375,7 @@ const FORBIDDEN: [RegExp, string][] = [
 // Styles whose object library (styles/<id>/art.tsx) is built, in adoption
 // order. A style joins this list in the same commit that gives it `art`;
 // every other style must carry none, so a half-built art never ships.
-const ADOPTED: readonly string[] = [];
+const ADOPTED: readonly string[] = ["paper"];
 
 /** The style registry, as production builds it. three's CommonJS build
  * warns once when loaded; that one warning is dropped so the check output
@@ -865,6 +865,37 @@ async function library() {
     ok(b.y2 - b.y1 <= 2 && getLength(shortStroke) <= 31.5, `a short stroke is not squiggled (salt ${s}): height ${(b.y2 - b.y1).toFixed(2)}, length ${getLength(shortStroke).toFixed(1)}`);
   }
   ok([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].some((s) => { const b = getBoundingBox(wobblePath("M 0 50 L 300 50", 3.3, s)); return b.y2 - b.y1 > 2.5; }), "a long stroke wobbles visibly");
+
+  // ---- picks: the seeded choices every style's art makes per slot ----
+  const { SLOT_MAIN, SLOT_ORNAMENT, slotItem, slotSalt, pickIndex, treatmentPick, entrancePick, idlePick, variantPick } = await import(path.join(LIB, "picks.ts"));
+  const { hash } = await import(path.join(MOTION, "engine/rng.ts"));
+  eq([SLOT_MAIN, SLOT_ORNAMENT], [0, 7], "slot 0 is the main object, slot 7 the ornament");
+  for (let i = 0; i < 12; i++) ok(slotItem(i) >= 1 && slotItem(i) <= 6, `item ${i} takes a slot between main and ornament (${slotItem(i)})`);
+  eq([0, 1, 2, 3].map(slotItem), [1, 2, 3, 4], "items take slots 1, 2, 3, 4 in order");
+  eq(slotSalt(12345, 3, 2), Math.floor(hash(12345, 3 * 8 + 2) * 0x7fffffff), "slotSalt is hash(kindSalt, index * 8 + slot) as an integer");
+  const salts = new Set<number>();
+  for (let b = 0; b < 12; b++) for (let s = 0; s < 8; s++) salts.add(slotSalt(777, b, s));
+  ok(salts.size === 96, `every (beat, slot) pair gets its own salt (${salts.size}/96)`);
+  ok([...salts].every((s) => Number.isInteger(s) && s >= 0 && s < 0x7fffffff), "slot salts are non-negative integers");
+  for (const n of [1, 2, 3, 4, 5, 7]) {
+    const seen = new Set<number>();
+    let inRange = true;
+    for (let s = 0; s < 400; s++) {
+      const k = pickIndex(s * 7919, 2, n);
+      inRange &&= Number.isInteger(k) && k >= 0 && k < n;
+      seen.add(k);
+    }
+    ok(inRange, `pickIndex stays in [0, ${n})`);
+    eq(seen.size, n, `pickIndex reaches every one of ${n} choices`);
+  }
+  eq(pickIndex(99, 4, 0), 0, "pickIndex of nothing is 0");
+  const E = ["stamp", "slide", "flip", "drop"];
+  for (let s = 1; s <= 30; s++) {
+    eq(treatmentPick(s, 3), Math.floor(hash(s, 1) * 3), `treatment pick reads hash(salt, 1) (salt ${s})`);
+    eq(entrancePick(s, E), E[Math.floor(hash(s, 2) * 4)], `entrance pick reads hash(salt, 2) (salt ${s})`);
+    eq(idlePick(s, ["none", "sway"]), ["none", "sway"][Math.floor(hash(s, 3) * 2)], `idle pick reads hash(salt, 3) (salt ${s})`);
+    eq(variantPick(s, 5), Math.floor(hash(s, 4) * 5), `ornament variant pick reads hash(salt, 4) (salt ${s})`);
+  }
 }
 
 const SECTIONS: Record<string, () => Promise<void>> = { plan, text, resolve, styles, fx, library };

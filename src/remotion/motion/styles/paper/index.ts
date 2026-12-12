@@ -3,6 +3,7 @@
 // rubber stamp, everything moved on twos (see look.ts for the motion
 // language).
 import type { Beat, MotionStyle, SfxCue } from "../../engine/types";
+import { art } from "./art";
 import { Captions } from "./captions";
 import { CHROME_WORDS, contrastPairs, cutInto, deriveLook, type PaperLook } from "./look";
 import { HOOK_STAMP_AT, LOGO_SWIPE_AT, SCENES, firstTickAt, revealRingAt, stampLands, startOf, tickerSettle } from "./scenes";
@@ -26,7 +27,9 @@ const sfxFor = (beat: Beat, look: PaperLook): SfxCue[] => {
   }
   switch (beat.kind) {
     case "hook":
-      cues.push({ file: "pop", at: HOOK_STAMP_AT, volume: 0.24 });
+      // The legacy picture stamp lands after the cover; a library object has
+      // already landed by frame 0, so it gets no pop.
+      if (!beat.objects.main) cues.push({ file: "pop", at: HOOK_STAMP_AT, volume: 0.24 });
       break;
     case "ticker":
       cues.push({ file: "tick", at: tickerSettle(beat, a), volume: 0.3 });
@@ -67,4 +70,5 @@ export const paper: MotionStyle<PaperLook> = {
   sfxFor,
   chromeWords: CHROME_WORDS,
   contrastPairs,
+  art,
 };

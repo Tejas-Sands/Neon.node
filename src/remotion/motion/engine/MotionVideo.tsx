@@ -16,7 +16,7 @@ import { activePhrase, buildPhrases } from "./captions";
 import { VoiceProvider } from "./fx/voice";
 import { planBeats } from "./plan";
 import { SAFE } from "./safe";
-import { HookPushContext, SceneTrack } from "./SceneTrack";
+import { CurrentPlanContext, SceneTrack } from "./SceneTrack";
 import { SfxTrack } from "./Sfx";
 import { buildStarts } from "./timeline";
 import type { MotionStyle, SceneData, Word } from "./types";
@@ -78,7 +78,7 @@ export const MotionVideo: React.FC<MotionVideoProps> = ({
       {audio && musicSrc && <Audio src={musicSrc} volume={0.18} loop />}
       {audio && <SfxTrack beats={beats} starts={starts} cuesFor={(b) => style.sfxFor(b, look)} />}
 
-      <HookPushContext.Provider value={!legacyPlan}>
+      <CurrentPlanContext.Provider value={!legacyPlan}>
       <VoiceProvider src={style.usesVoice && audio ? voiceoverSrc : undefined}>
         <Stage
           look={look}
@@ -108,7 +108,7 @@ export const MotionVideo: React.FC<MotionVideoProps> = ({
           }
         />
       </VoiceProvider>
-      </HookPushContext.Provider>
+      </CurrentPlanContext.Provider>
 
       {overlay}
     </AbsoluteFill>

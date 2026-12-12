@@ -32,7 +32,7 @@ const BOX: Record<OrnamentRole, [number, number]> = {
   ring: [200, 110],
   underline: [200, 46],
   accent: [110, 110],
-  frame: [200, 120],
+  frame: [180, 120],
 };
 
 const Label: React.FC<{ x: number; y: number; children: React.ReactNode }> = ({ x, y, children }) => (
@@ -81,14 +81,14 @@ export const Gallery: React.FC<GalleryProps> = ({ style, seed, page }) => {
         <Label x={40} y={60}>{`${style} · ornaments · seed ${seed}`}</Label>
         {ORNAMENT_ROLES.map((role, row) => {
           const n = Math.max(1, art.ornaments[role]);
-          const gap = 24;
+          const gap = role === "frame" ? 70 : 24;
           const w = Math.min(BOX[role][0], (W - 80 - (n - 1) * gap) / n);
           const h = BOX[role][1];
           const left0 = (W - (n * w + (n - 1) * gap)) / 2;
-          const y = top + row * rowH + 60;
+          const y = top + row * rowH + 90;
           return (
             <React.Fragment key={role}>
-              <Label x={40} y={top + row * rowH}>{`${role} × ${art.ornaments[role]}`}</Label>
+              <Label x={40} y={top + row * rowH - 10}>{`${role} × ${art.ornaments[role]}`}</Label>
               {Array.from({ length: n }, (_, col) => {
                 const x = left0 + col * (w + gap);
                 const bar =

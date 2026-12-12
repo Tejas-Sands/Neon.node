@@ -7,6 +7,14 @@
 // else on the page is non-textual: rules, ticks, rings, tape, halftone.
 // The marker highlights by a fixed rule (kit.tsx keyFlags), never by taste.
 //
+// OBJECTS: library objects (beat.objects, drawn by art.tsx) go only where a
+// layout below computed free room — the hook's picture hole, the icon
+// roundel, a notepad row's empty end, the corners beside versus clippings,
+// the band under a card or above a slam or payoff. No room, no object. Under
+// the current planner rules a scene also draws at most one kit ornament
+// (ring, underline, accent, frame or pointer) in place of its old mark;
+// legacy plans keep the old marks exactly.
+//
 // LAYOUT: inside pages share one grid — the slug (kicker) at the head of the
 // column, the scene's own idea beneath it, everything inside x 90..950 and
 // y 288..1286. Each beat has its own layout idea; see the comment on each.
@@ -20,6 +28,9 @@ import { clamp, hash } from "../../engine/rng";
 import { ALERT_LABEL, CHANNEL_NAME, COLUMN_W, SAFE } from "../../engine/safe";
 import { fitOneLine, textWidth } from "../../engine/text";
 import { EASE, prog } from "../../engine/timeline";
+import type { OrnamentRole } from "../../engine/library/ornaments";
+import { SLOT_MAIN, SLOT_ORNAMENT, slotItem, slotSalt, treatmentPick, variantPick } from "../../engine/library/picks";
+import { CurrentPlanContext } from "../../engine/SceneTrack";
 import type { Beat, BeatKind, SceneCtx } from "../../engine/types";
 import {
   Aside,
@@ -43,6 +54,7 @@ import {
   groupDigits,
   halftoneUri,
   hatch,
+  penFace,
   ringPath,
   scribblePath,
   shown,
@@ -54,6 +66,7 @@ import {
   type Fitted,
   type TextSpec,
 } from "./kit";
+import { art } from "./art";
 import type { Align, PaperLook } from "./look";
 
 type Ctx = SceneCtx<PaperLook>;
@@ -67,6 +80,54 @@ const BODY_TOP = SLUG_TOP + 76;
 const TEXT_W = 860;
 const CENTER_W = 820;
 const LETTERS = "ABCD";
+
+// ---------------------------------------------------------------------------
+// The object library (art.tsx)
+// ---------------------------------------------------------------------------
+const Obj = art.Object;
+const OrnArt = art.Ornament;
+const N_TREAT = art.treatments.length;
+const saltFor = (look: PaperLook, beat: Beat, slot: number) => slotSalt(look.kindSalt, beat.index, slot);
+
+/** One library object in a size x size box at `style`'s position. */
+const Thing: React.FC<{ look: PaperLook; beat: Beat; id: string; size: number; at: number; slot: number; salt?: number; variant?: number; style?: React.CSSProperties }> = ({
+  look,
+  beat,
+  id,
+  size,
+  at,
+  slot,
+  salt,
+  variant,
+  style,
+}) => {
+  const s = salt ?? saltFor(look, beat, slot);
+  return (
+    <div style={{ position: "absolute", width: size, height: size, pointerEvents: "none", ...style }}>
+      <Obj look={look} id={id} size={size} variant={variant ?? treatmentPick(s, N_TREAT)} at={at} salt={s} risk={beat.risk} />
+    </div>
+  );
+};
+
+/** The scene's one kit ornament in a w x h box. */
+const Mark: React.FC<{ look: PaperLook; beat: Beat; role: OrnamentRole; w: number; h: number; at: number; style?: React.CSSProperties }> = ({ look, beat, role, w, h, at, style }) => {
+  const s = saltFor(look, beat, SLOT_ORNAMENT);
+  return (
+    <div style={{ position: "absolute", width: w, height: h, pointerEvents: "none", ...style }}>
+      <OrnArt look={look} role={role} w={w} h={h} variant={variantPick(s, art.ornaments[role])} at={at} salt={s} />
+    </div>
+  );
+};
+
+type Box = { x: number; y: number; w: number; h: number };
+const overlaps = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+/** The height kit.tsx Aside gives `text`. */
+const asideHeight = (text: string, look: PaperLook, F: Faces, maxW: number, size = 48): number => {
+  if (!text.trim()) return 0;
+  if (!look.note) return fitText({ text, face: F.body, maxW, base: size, min: 30, maxLines: 3, lh: 1.24 }).height;
+  return Math.max(62, fitText({ text, face: penFace(), maxW: maxW - 58 - 18, base: Math.round(size * 1.42), min: 38, maxLines: 3, lh: 1.02 }).height);
+};
 
 // ---------------------------------------------------------------------------
 // Key frames shared with index.ts (sound cues land on the same frames).
@@ -297,16 +358,48 @@ const HookScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const S = 196;
   const headTop = top + lead + alertH;
   const storyBottom = top + lead + total;
-  const right = X0 + TEXT_W - S + 30;
   const widthOf = (fit: Fitted, i: number, face: Faces["display"], track = 0) => (fit.lines[i] ? textWidth(fit.lines[i], face.m, fit.size, track) : 0);
-  let stamp: { left: number; top: number; tilt: number } | null = null;
-  if (!center && hf.lines.length >= 2 && hf.lineH >= S - 16 && X0 + widthOf(hf, 0, F.display, look.type.track) + 56 <= right) {
-    stamp = { left: right, top: headTop + (hf.lineH - S) / 2 - 8, tilt: 8 };
-  } else if (storyBottom + 30 <= BOTTOM - S) {
-    stamp = { left: center ? (SAFE.W - S) / 2 : right - 40, top: BOTTOM - S - 4, tilt: center ? -7 : 8 };
-  } else if (!center && df.lines.length > 0 && storyBottom - df.lineH + 16 <= BOTTOM - S && X0 + widthOf(df, df.lines.length - 1, F.italic) + 44 <= right) {
-    stamp = { left: right, top: BOTTOM - S - 4, tilt: 8 };
-  }
+  const holeAt = (right: number): { left: number; top: number; tilt: number } | null => {
+    if (!center && hf.lines.length >= 2 && hf.lineH >= S - 16 && X0 + widthOf(hf, 0, F.display, look.type.track) + 56 <= right) {
+      return { left: right, top: headTop + (hf.lineH - S) / 2 - 8, tilt: 8 };
+    }
+    if (storyBottom + 30 <= BOTTOM - S) return { left: center ? (SAFE.W - S) / 2 : right - 40, top: BOTTOM - S - 4, tilt: center ? -7 : 8 };
+    if (!center && df.lines.length > 0 && storyBottom - df.lineH + 16 <= BOTTOM - S && X0 + widthOf(df, df.lines.length - 1, F.italic) + 44 <= right) {
+      return { left: right, top: BOTTOM - S - 4, tilt: 8 };
+    }
+    return null;
+  };
+  // Without a library object, the legacy picture stamp lands after the cover
+  // frame in its hole. A library object has landed by frame 0, in the largest
+  // square (140..220) that fits beside a run of short lines on a left-aligned
+  // page, or under the story, inside the rail margin.
+  const main = beat.objects.main;
+  const stamp = main ? null : holeAt(X0 + TEXT_W - S + 30);
+  const heroBox = (): { left: number; top: number; s: number } | null => {
+    const RIGHT = X0 + TEXT_W;
+    const rows: { top: number; h: number; right: number }[] = [];
+    if (beat.alert) rows.push({ top: top + lead, h: alertH, right: X0 + 620 });
+    hf.lines.forEach((_, i) => rows.push({ top: headTop + i * hf.lineH, h: hf.lineH, right: X0 + widthOf(hf, i, F.display, look.type.track) }));
+    if (ruleH) rows.push({ top: headTop + hf.height + 34, h: 8, right: X0 + 150 });
+    const deckTop = headTop + hf.height + ruleH;
+    df.lines.forEach((_, j) => rows.push({ top: deckTop + j * df.lineH, h: df.lineH, right: X0 + widthOf(df, j, F.italic) }));
+    let best: { left: number; top: number; s: number } | null = null;
+    if (!center) {
+      for (let k = 0; k < rows.length; k++) {
+        let maxRight = 0;
+        for (let m = k; m < rows.length; m++) {
+          maxRight = Math.max(maxRight, rows[m].right);
+          const spanH = rows[m].top + rows[m].h - rows[k].top;
+          const sz = Math.floor(Math.min(220, spanH - 12, RIGHT - 44 - maxRight));
+          if (sz >= 140 && (!best || sz > best.s)) best = { left: RIGHT - sz, top: rows[k].top + (spanH - sz) / 2, s: sz };
+        }
+      }
+    }
+    const below = Math.floor(Math.min(220, BOTTOM - storyBottom - 34));
+    if (below >= 140 && (!best || below > best.s)) best = { left: center ? (SAFE.W - below) / 2 : RIGHT - below - 40, top: BOTTOM - below - 4, s: below };
+    return best;
+  };
+  const hero = main ? heroBox() : null;
   return (
     <>
       <Masthead look={look} F={F} at={a} via={c.via} />
@@ -330,6 +423,7 @@ const HookScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
         <Lines {...deck} look={look} color={pal.ink} align={look.align} at={a + 22} id={12} hi={{ mode: "numbers", at: 14 }} travel={0.5} />
       </Area>
       {stamp && <IconStamp look={look} icon={beat.icon} size={S} at={HOOK_STAMP_AT} tilt={stamp.tilt} id={beat.index * 100 + 13} style={{ position: "absolute", left: stamp.left, top: stamp.top }} />}
+      {main && hero && <Thing look={look} beat={beat} id={main} size={hero.s} at={a + 2} slot={SLOT_MAIN} style={{ left: hero.left, top: hero.top }} />}
     </>
   );
 };
@@ -340,6 +434,7 @@ const HookScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 const TickerScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const f = useCurrentFrame();
+  const current = React.useContext(CurrentPlanContext);
   const pal = look.palette;
   const F = facesOf(look);
   const c = beat.content;
@@ -390,7 +485,11 @@ const TickerScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
                 {tail}
               </div>
             )}
-            <Draw d={ringPath(rw, rh, beat.index * 100 + 3, 3.4)} p={ent(f, settle + 2)} color={pal.accent} width={13} w={rw} h={rh} style={{ left: `calc(50% - ${rw / 2}px)`, top: (H - rh) / 2 + H * 0.02 }} />
+            {current ? (
+              <Mark look={look} beat={beat} role="ring" w={rw} h={rh} at={settle + 2} style={{ left: `calc(50% - ${rw / 2}px)`, top: (H - rh) / 2 + H * 0.02 }} />
+            ) : (
+              <Draw d={ringPath(rw, rh, beat.index * 100 + 3, 3.4)} p={ent(f, settle + 2)} color={pal.accent} width={13} w={rw} h={rh} style={{ left: `calc(50% - ${rw / 2}px)`, top: (H - rh) / 2 + H * 0.02 }} />
+            )}
           </Placed>
         )}
         <Gap h={46} />
@@ -531,6 +630,23 @@ const VersusScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const vsTop = Math.round((ys[0] + sides[0].h - 38 + ys[1] + 34) / 2 - 42);
   const hiAt = sides[1].at + UNIT + STAG;
   const vs = stampStep(f, a + UNIT + 2);
+  // Side objects sit in the empty corners the stepped clippings leave: right
+  // of the first, left of the second, clear of the vs roundel; both or none.
+  const sideIds = beat.objects.sides;
+  let sideBoxes: Box[] | null = null;
+  if (both && sideIds) {
+    const vsBox: Box = { x: sides[1].x - 38, y: vsTop - 8, w: 100, h: 100 };
+    const w0 = X0 + TEXT_W - (sides[0].x + W1 + 18);
+    const w1 = sides[1].x - 18 - X0;
+    const sz = Math.floor(Math.min(200, w0 - 8, w1 - 8, sides[0].h - 24, sides[1].h - 24));
+    if (sz >= 110) {
+      const b0: Box = { x: sides[0].x + W1 + 18 + (w0 - sz) / 2, y: ys[0] + (sides[0].h - sz) / 2, w: sz, h: sz };
+      let b1: Box = { x: X0 + (w1 - sz) / 2, y: ys[1] + (sides[1].h - sz) / 2, w: sz, h: sz };
+      if (overlaps(b1, vsBox)) b1 = { ...b1, y: vsBox.y + vsBox.h + 4 };
+      if (b1.y + sz <= Math.min(BOTTOM, ys[1] + sides[1].h) && !overlaps(b0, vsBox)) sideBoxes = [b0, b1];
+    }
+  }
+  const sideTreat = treatmentPick(saltFor(look, beat, slotItem(0)), N_TREAT);
   return (
     <>
       <Slug text={c.kicker} look={look} faces={F} at={a} />
@@ -569,6 +685,10 @@ const VersusScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           <div style={{ whiteSpace: "nowrap", fontSize: 40, lineHeight: 1, ...faceCss(F.italic), color: pal.card, paddingBottom: 6 }}>vs</div>
         </div>
       )}
+      {sideIds &&
+        sideBoxes?.map((b, i) => (
+          <Thing key={`obj${i}`} look={look} beat={beat} id={sideIds[i]} size={b.w} at={sides[i].at + UNIT + 2} slot={slotItem(i)} variant={sideTreat} style={{ left: b.x, top: b.y, zIndex: 4 }} />
+        ))}
     </>
   );
 };
@@ -582,7 +702,7 @@ const PAD_W = 850;
 const PAD_LEFT = 96;
 const MARK = 60;
 
-const Pad: React.FC<{ beat: Beat; look: PaperLook; F: Faces; a: number; rows: string[]; prompt: string; mode: "ticks" | "letters" }> = ({
+const Pad: React.FC<{ beat: Beat; look: PaperLook; F: Faces; a: number; rows: string[]; prompt: string; mode: "ticks" | "letters"; items?: string[] | null }> = ({
   beat,
   look,
   F,
@@ -590,6 +710,7 @@ const Pad: React.FC<{ beat: Beat; look: PaperLook; F: Faces; a: number; rows: st
   rows,
   prompt,
   mode,
+  items = null,
 }) => {
   const f = useCurrentFrame();
   const pal = look.palette;
@@ -617,6 +738,15 @@ const Pad: React.FC<{ beat: Beat; look: PaperLook; F: Faces; a: number; rows: st
   const tk0 = a + Math.min(30, Math.round(beat.dur * 0.3));
   const tkGap = clamp((beat.dur * 0.46 - tk0 - 8) / Math.max(1, n - 1), 3, 10);
   const line = rgba(pal.inkSoft, 0.34);
+  // Row objects sit at a row's empty end — only when every row leaves room,
+  // all drawn alike (one salt) so no row stands out.
+  const objS = Math.floor(clamp(rowH - 28, 0, 96));
+  const rowRight = (t: string) => {
+    const fit = fitText({ text: t, face: F.display, maxW: textW, base: size, min: Math.min(28, size), maxLines, lh, track: look.type.track });
+    return PAD_LEFT + MARK + 26 + Math.max(0, ...fit.lines.map((ln) => textWidth(ln, F.display.m, fit.size, look.type.track)));
+  };
+  const objs = items && items.length === n && objS >= 64 && rows.every((t) => PAD_W - 28 - rowRight(t) >= objS + 18) ? items : null;
+  const rowSalt = saltFor(look, beat, slotItem(0));
   return (
     <Placed at={a} id={beat.index * 100 + 1} look={look} dy={1150} rest={-1.1} amp={1.4} style={{ position: "absolute", left: X0 + 10, top, width: PAD_W }}>
       <Torn id={beat.index * 100 + 2} bg={pal.card} rim={pal.card} edges={[true, false, false, false]} depth={9} nx={30} ny={4}>
@@ -635,7 +765,7 @@ const Pad: React.FC<{ beat: Beat; look: PaperLook; F: Faces; a: number; rows: st
           const at = a + 10 + i * STAG;
           const id = beat.index * 100 + 10 + i;
           return (
-            <div key={i} style={{ height: rowH, paddingLeft: PAD_LEFT, display: "flex", alignItems: "center", gap: 26, borderBottom: `2px solid ${line}`, boxSizing: "border-box" }}>
+            <div key={i} style={{ height: rowH, paddingLeft: PAD_LEFT, display: "flex", alignItems: "center", gap: 26, borderBottom: `2px solid ${line}`, boxSizing: "border-box", ...(objs ? { position: "relative" } : null) }}>
               {mode === "ticks" ? (
                 <div style={{ position: "relative", width: MARK, height: MARK, flexShrink: 0, opacity: shown(f, at) ? 1 : 0 }}>
                   <div style={{ position: "absolute", inset: 4, border: `4px solid ${pal.ink}`, transform: `rotate(${((hash(id, 1) - 0.5) * 5).toFixed(1)}deg)` }} />
@@ -647,6 +777,7 @@ const Pad: React.FC<{ beat: Beat; look: PaperLook; F: Faces; a: number; rows: st
                 </div>
               )}
               <Lines text={text} face={F.display} look={look} maxW={textW} base={size} min={Math.min(28, size)} maxLines={maxLines} lh={lh} track={look.type.track} color={pal.ink} at={at} id={id} still={mode === "letters"} travel={0.3} />
+              {objs && <Thing look={look} beat={beat} id={objs[i]} size={objS} at={at + 6} slot={slotItem(i)} salt={rowSalt} style={{ left: PAD_W - 28 - objS, top: (rowH - objS) / 2 }} />}
             </div>
           );
         })}
@@ -665,7 +796,7 @@ const GatesScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   return (
     <>
       <Slug text={beat.content.kicker} look={look} faces={F} at={a} />
-      {beat.content.items.length > 0 && <Pad beat={beat} look={look} F={F} a={a} rows={beat.content.items} prompt="" mode="ticks" />}
+      {beat.content.items.length > 0 && <Pad beat={beat} look={look} F={F} a={a} rows={beat.content.items} prompt="" mode="ticks" items={beat.objects.items} />}
     </>
   );
 };
@@ -676,7 +807,7 @@ const OptionsScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   return (
     <>
       <Slug text={beat.content.kicker} look={look} faces={F} at={a} />
-      {beat.content.items.length > 0 && <Pad beat={beat} look={look} F={F} a={a} rows={beat.content.items} prompt={beat.content.head} mode="letters" />}
+      {beat.content.items.length > 0 && <Pad beat={beat} look={look} F={F} a={a} rows={beat.content.items} prompt={beat.content.head} mode="letters" items={beat.objects.items} />}
     </>
   );
 };
@@ -770,6 +901,8 @@ const BarsScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 const IconScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const f = useCurrentFrame();
+  const current = React.useContext(CurrentPlanContext);
+  const main = beat.objects.main;
   const pal = look.palette;
   const F = facesOf(look);
   const c = beat.content;
@@ -783,9 +916,15 @@ const IconScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
       <Slug text={c.kicker} look={look} faces={F} at={a} />
       <Area top={BODY_TOP} align={look.align}>
         <div style={{ position: "relative", width: S, height: S, flexShrink: 0, marginLeft: center ? 0 : 8 }}>
-          <IconStamp look={look} icon={beat.icon} size={S} at={a + 2} tilt={-7} id={beat.index * 100 + 1} />
+          {main ? (
+            <Thing look={look} beat={beat} id={main} size={S} at={a + 2} slot={SLOT_MAIN} style={{ left: 0, top: 0 }} />
+          ) : (
+            <IconStamp look={look} icon={beat.icon} size={S} at={a + 2} tilt={-7} id={beat.index * 100 + 1} />
+          )}
           {/* A scene the planner flags as a risk gets the stamp ringed. */}
-          {beat.risk && <Draw d={ringPath(rw, rh, beat.index * 100 + 2)} p={ent(f, a + 24)} color={pal.accent} width={10} w={rw} h={rh} style={{ left: (S - rw) / 2, top: (S - rh) / 2 }} />}
+          {beat.risk && !current && <Draw d={ringPath(rw, rh, beat.index * 100 + 2)} p={ent(f, a + 24)} color={pal.accent} width={10} w={rw} h={rh} style={{ left: (S - rw) / 2, top: (S - rh) / 2 }} />}
+          {current && beat.risk && <Mark look={look} beat={beat} role="ring" w={rw} h={rh} at={a + 24} style={{ left: (S - rw) / 2, top: (S - rh) / 2 }} />}
+          {current && !beat.risk && <Mark look={look} beat={beat} role="accent" w={84} h={84} at={a + 22} style={{ left: S - 40, top: -30 }} />}
         </div>
         <Gap h={46} />
         <Lines {...displaySpec(look, F, c.head, 116, center ? CENTER_W : TEXT_W, 3, 46)} look={look} color={pal.ink} align={look.align} at={a + 10} id={beat.index * 100 + 3} />
@@ -801,6 +940,7 @@ const IconScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // over the key word once it is typed. alert: a carbon-black card.
 // ---------------------------------------------------------------------------
 const CardScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
+  const current = React.useContext(CurrentPlanContext);
   const pal = look.palette;
   const F = facesOf(look);
   const c = beat.content;
@@ -822,6 +962,10 @@ const CardScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const height = HEAD + 3 + 26 + hf.height + subH + 44;
   const top = BODY_TOP + Math.max(0, (BOTTOM - BODY_TOP - height) * 0.44);
   const rest = (hash(look.kindSalt, beat.index) < 0.5 ? -1 : 1) * 1.3;
+  // An accent object in the band under the card, when the band is deep enough.
+  const main = beat.objects.main;
+  const band = BOTTOM - (top + height) - 30;
+  const objS = main ? Math.floor(Math.min(220, band - 20)) : 0;
   // Ruled lines sit just under each typed baseline.
   const ruleY = (baselineEm(F.label, 1.34) + 0.2) * hf.size;
   const ruled: React.CSSProperties = {
@@ -843,8 +987,9 @@ const CardScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           {c.sub && penNote && <Aside text={c.sub} look={look} faces={F} at={doneAt + 2} id={beat.index * 100 + 3} maxW={CW - PX * 2 - 20} />}
           {c.sub && !penNote && <Lines {...sub} look={look} color={ink} at={doneAt + 2} id={beat.index * 100 + 3} typed={{ rate: typeRate(c.sub, 14) }} />}
         </div>
-        <Tape id={beat.index * 100 + 4} color={pal.markCard} style={{ left: CW / 2 - 85, top: -20 }} />
+        {current ? <Mark look={look} beat={beat} role="frame" w={CW} h={height} at={a + UNIT} style={{ left: 0, top: 0 }} /> : <Tape id={beat.index * 100 + 4} color={pal.markCard} style={{ left: CW / 2 - 85, top: -20 }} />}
       </Placed>
+      {main && objS >= 130 && <Thing look={look} beat={beat} id={main} size={objS} at={a + UNIT + 6} slot={SLOT_MAIN} style={{ left: X0 + CW - objS - 24, top: top + height + 30 + Math.max(0, (band - objS) * 0.25) }} />}
     </>
   );
 };
@@ -854,6 +999,7 @@ const CardScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // attribution is built from content.via and nothing else.
 // ---------------------------------------------------------------------------
 const ExcerptScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
+  const current = React.useContext(CurrentPlanContext);
   const pal = look.palette;
   const F = facesOf(look);
   const c = beat.content;
@@ -871,7 +1017,11 @@ const ExcerptScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
               <Lines {...spec} lh={look.type.lh + 0.05} look={look} color={pal.ink} at={-999} id={beat.index * 100 + 3} hi={{ mode: "numbers", at: a + UNIT + STAG, surface: "card" }} />
             </div>
           </Torn>
-          <Tape id={beat.index * 100 + 4} color={pal.markCard} rot={-5} style={{ left: 40, top: -18 }} />
+          {current ? (
+            <Mark look={look} beat={beat} role="frame" w={CW} h={fitText({ ...spec, lh: look.type.lh + 0.05 }).height + 92} at={a + UNIT} style={{ left: 0, top: 0 }} />
+          ) : (
+            <Tape id={beat.index * 100 + 4} color={pal.markCard} rot={-5} style={{ left: 40, top: -18 }} />
+          )}
         </Placed>
         {c.via && <Gap h={30} />}
         <Label text={c.via ? `— ${c.via}` : ""} fc={F.label} look={look} maxW={760} size={32} color={pal.ink} at={a + UNIT + 2} style={{ alignSelf: "flex-end", marginRight: 50 }} />
@@ -894,11 +1044,23 @@ const SlamScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const a = startOf(beat, enterAt);
   const k = look.type.italic === "InstrumentSerif-400i" ? 1.22 : 1;
   const spec: TextSpec = { text: c.head, face: F.italic, maxW: CENTER_W, base: Math.round(150 * look.typeScale * k), min: 56, maxLines: 4, lh: 1.12, track: -0.01 };
-  const n = fitText(spec).lines.length;
+  const sf = fitText(spec);
+  const n = sf.lines.length;
+  const main = beat.objects.main;
+  const blockH = 15.5 + 44 + sf.height + 48 + 15.5 + (c.sub ? 34 + asideHeight(c.sub, look, F, CENTER_W) : 0);
+  const objS = main ? Math.floor(Math.min(220, BOTTOM - BODY_TOP - blockH - 70)) : 0;
   return (
     <>
       <Slug text={c.kicker} look={look} faces={F} at={a} />
       <Area top={BODY_TOP} align="center">
+        {main && objS >= 140 && (
+          <>
+            <div style={{ position: "relative", width: objS, height: objS, flexShrink: 0 }}>
+              <Thing look={look} beat={beat} id={main} size={objS} at={a + 2} slot={SLOT_MAIN} style={{ left: 0, top: 0 }} />
+            </div>
+            <Gap h={30} />
+          </>
+        )}
         <Rule p={ent(f, a + 2)} color={pal.ink} kind="thick-thin" origin="center" width={CENTER_W} />
         <Gap h={44} />
         <Lines {...spec} look={look} color={pal.ink} align="center" at={a + 6} id={beat.index * 100 + 1} inked />
@@ -916,6 +1078,7 @@ const SlamScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // onto the page under the question.
 // ---------------------------------------------------------------------------
 const StampScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
+  const current = React.useContext(CurrentPlanContext);
   const pal = look.palette;
   const F = facesOf(look);
   const c = beat.content;
@@ -923,21 +1086,26 @@ const StampScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const center = look.align === "center";
   const lands = stampLands(beat, a);
   const badge = fitText({ text: c.badge, face: F.display, upper: true, maxW: 690, base: Math.round(112 * look.typeScale * look.type.k), min: 40, maxLines: 3, lh: 1.08, track: 0.02 });
+  const badgeEl = (style: React.CSSProperties) => (
+    <RubberStamp at={lands} id={beat.index * 100 + 2} tilt={look.stampTilt} color={pal.accentInk} border={10} radius={20} pad="20px 34px 12px" style={style}>
+      {badge.lines.map((ln, i) => (
+        <div key={i} style={{ whiteSpace: "nowrap", textAlign: "center", fontSize: badge.size, height: badge.lineH, lineHeight: `${badge.lineH}px`, letterSpacing: "0.02em", ...faceCss(F.display) }}>
+          {ln}
+        </div>
+      ))}
+    </RubberStamp>
+  );
+  // A pointer at the badge from the left, when the column leaves room beside it.
+  const badgeW = badge.lines.length ? Math.max(...badge.lines.map((ln) => textWidth(ln, F.display.m, badge.size, 0.02))) + 2 * (10 + 7 + 3 + 34) : 0;
+  const badgeH = badge.lines.length * badge.lineH + 72;
+  const ptrW = current && badge.lines.length ? Math.floor(Math.min(220, (COLUMN_W - badgeW) / 2 - 48)) : 0;
   return (
     <>
       <Slug text="" look={look} faces={F} at={a} />
       <Area top={BODY_TOP} align={look.align}>
         <Lines {...displaySpec(look, F, c.head, 112, center ? CENTER_W : TEXT_W, 3, 48)} look={look} color={pal.ink} align={look.align} at={a + 2} id={beat.index * 100 + 1} />
         {c.head && badge.lines.length > 0 && <Gap h={70} />}
-        {badge.lines.length > 0 && (
-          <RubberStamp at={lands} id={beat.index * 100 + 2} tilt={look.stampTilt} color={pal.accentInk} border={10} radius={20} pad="20px 34px 12px" style={{ alignSelf: "center", flexShrink: 0 }}>
-            {badge.lines.map((ln, i) => (
-              <div key={i} style={{ whiteSpace: "nowrap", textAlign: "center", fontSize: badge.size, height: badge.lineH, lineHeight: `${badge.lineH}px`, letterSpacing: "0.02em", ...faceCss(F.display) }}>
-                {ln}
-              </div>
-            ))}
-          </RubberStamp>
-        )}
+        {badge.lines.length > 0 && (ptrW >= 120 ? <div style={{ position: "relative", alignSelf: "center", flexShrink: 0 }}>{badgeEl({})}<Mark look={look} beat={beat} role="pointer" w={ptrW} h={90} at={lands + 6} style={{ left: -ptrW - 30, top: (badgeH - 90) / 2 }} /></div> : badgeEl({ alignSelf: "center", flexShrink: 0 }))}
         {c.sub && <Gap h={66} />}
         <Aside text={c.sub} look={look} faces={F} at={lands + 10} id={beat.index * 100 + 3} maxW={center ? CENTER_W : TEXT_W - 40} align={look.align} />
       </Area>
@@ -951,6 +1119,7 @@ const StampScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 const RevealScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const f = useCurrentFrame();
+  const current = React.useContext(CurrentPlanContext);
   const pal = look.palette;
   const F = facesOf(look);
   const c = beat.content;
@@ -976,7 +1145,11 @@ const RevealScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
         {fit.lines.length > 0 && (
           <div style={{ position: "relative", marginLeft: center ? 0 : 60, flexShrink: 0 }}>
             <Lines {...spec} look={look} color={pal.ink} align="center" at={a + 6} id={beat.index * 100 + 2} inked />
-            <Draw d={ringPath(rw, rh, beat.index * 100 + 3, 3.6)} p={ent(f, ringAt)} color={pal.accent} width={12} w={rw} h={rh} style={{ left: `calc(50% - ${rw / 2}px)`, top: `calc(50% - ${rh / 2}px)` }} />
+            {current ? (
+              <Mark look={look} beat={beat} role="ring" w={rw} h={rh} at={ringAt} style={{ left: `calc(50% - ${rw / 2}px)`, top: `calc(50% - ${rh / 2}px)` }} />
+            ) : (
+              <Draw d={ringPath(rw, rh, beat.index * 100 + 3, 3.6)} p={ent(f, ringAt)} color={pal.accent} width={12} w={rw} h={rh} style={{ left: `calc(50% - ${rw / 2}px)`, top: `calc(50% - ${rh / 2}px)` }} />
+            )}
           </div>
         )}
         {c.sub && <Gap h={76} />}
@@ -992,6 +1165,7 @@ const RevealScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 const PayoffScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const f = useCurrentFrame();
+  const current = React.useContext(CurrentPlanContext);
   const pal = look.palette;
   const F = facesOf(look);
   const c = beat.content;
@@ -1004,14 +1178,29 @@ const PayoffScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const sw = Math.max(120, lastW);
   const scribAt = a + 4 + n * STAG + 10;
   const endAt = scribAt + UNIT;
+  const main = beat.objects.main;
+  const blockH = fit.height + (n > 0 ? 50 : 0) + (c.sub ? 34 + asideHeight(c.sub, look, F, center ? CENTER_W : TEXT_W - 40) : 0) + 64;
+  const objS = main ? Math.floor(Math.min(220, BOTTOM - BODY_TOP - blockH - 70)) : 0;
   return (
     <>
       <Slug text={c.kicker} look={look} faces={F} at={a} />
       <Area top={BODY_TOP} align={look.align}>
+        {main && objS >= 140 && (
+          <>
+            <div style={{ position: "relative", width: objS, height: objS, flexShrink: 0 }}>
+              <Thing look={look} beat={beat} id={main} size={objS} at={a + 2} slot={SLOT_MAIN} style={{ left: 0, top: 0 }} />
+            </div>
+            <Gap h={30} />
+          </>
+        )}
         <Lines {...spec} look={look} color={pal.ink} align={look.align} at={a + 4} id={beat.index * 100 + 1} inked />
         {n > 0 && (
           <div style={{ position: "relative", width: sw, height: 44, marginTop: 6, flexShrink: 0 }}>
-            <Draw d={scribblePath(sw, 44, beat.index * 100 + 2)} p={ent(f, scribAt)} color={pal.accent} width={9} w={sw} h={44} />
+            {current ? (
+              <Mark look={look} beat={beat} role="underline" w={sw} h={44} at={scribAt} style={{ left: 0, top: 0 }} />
+            ) : (
+              <Draw d={scribblePath(sw, 44, beat.index * 100 + 2)} p={ent(f, scribAt)} color={pal.accent} width={9} w={sw} h={44} />
+            )}
           </div>
         )}
         {c.sub && <Gap h={34} />}

@@ -14,8 +14,8 @@
 // call useCurrentFrame() (scene-local; past beat.dur during the tail) to
 // fade, slide or blur the scene out. Scenes must simply hold once settled.
 //
-// The hook (scene 0) gets a slow camera push from frame 0 when the engine
-// turns it on (HookPushContext): frame 0 — the reel's cover — is the exact
+// The hook (scene 0) gets a slow camera push from frame 0 when the plan uses
+// the current rules (CurrentPlanContext): frame 0 — the reel's cover — is the exact
 // layout, and the frame is visibly moving by the time a viewer decides to
 // stay (most skips happen in the first seconds; a still hook read as a
 // still image). Legacy-plan renders keep it off: their baseline is frozen.
@@ -23,8 +23,11 @@ import React from "react";
 import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
 import type { Beat } from "./types";
 
-/** True to push in on scene 0. MotionVideo provides it (off in legacy plans). */
-export const HookPushContext = React.createContext(false);
+/** True when the beats come from the current planner rules, false for a
+ * legacy plan. MotionVideo provides it. Scene 0 pushes in only when it is
+ * on, and a style's object library swaps its kit ornaments in for the old
+ * marks only when it is on: legacy-plan renders are a frozen baseline. */
+export const CurrentPlanContext = React.createContext(false);
 
 /** Scale the push reaches. 4% moves an edge ~18 px at the column side:
  * visible, and still inside the side and rail margins. */
@@ -58,7 +61,7 @@ export const SceneTrack: React.FC<{
   tail?: number;
   Wrap?: React.FC<SceneWrapProps>;
 }> = ({ beats, starts, renderScene, tail = 0, Wrap }) => {
-  const push = React.useContext(HookPushContext);
+  const push = React.useContext(CurrentPlanContext);
   return (
   <>
     {beats.map((beat, i) => {
