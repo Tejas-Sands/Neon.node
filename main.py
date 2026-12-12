@@ -2723,9 +2723,13 @@ def query_llm_with_failover(
             # pro-tier model (pro-latest / 3.1-pro-preview / 2.5-pro) is free-tier
             # quota 0 (verified 2026-08-03) — so 3.5-flash-lite is the cushion
             # when 3.5-flash is overloaded, ahead of the older 3.1-flash-lite.
-            # 2.5/2.0-flash appended as known-live fallbacks now that catalog
-            # matching tolerates the "models/" prefix Gemini's /models uses.
-            "models": ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"]
+            # 2.0-flash appended as a fallback now that catalog matching
+            # tolerates the "models/" prefix Gemini's /models uses (it has since
+            # left the catalog, so it is skipped without a call).
+            # 2.5-flash removed 2026-12-12: still listed in /models, but chat
+            # completions return 404 "no longer available to new users", so it
+            # only burned a slot in the failover (CI runs 48765849152, 48944572345).
+            "models": ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.0-flash"]
         })
 
     # 2. Groq
