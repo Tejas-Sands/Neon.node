@@ -2,69 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785943502,
-   "posted_hour_utc": 15,
-   "channel": "news",
-   "topic": {
-    "title": "Cloudflare OS: an open platform for agents, apps, and work",
-    "subject": "Cloudflare OS",
-    "url": "https://blog.cloudflare.com/cloudflare-os/",
-    "source": "hn",
-    "keywords": [
-     "agent"
-    ],
-    "viral_score": 7.67,
-    "sources": [],
-    "display_title": "Cloudflare Just Open-Sourced an AI Agent OS",
-    "angle": "Cloudflare is open-sourcing its internal AI agent platform so any organization can build secure, context-aware workplace agents.",
-    "insight": "By baking permission security directly into the platform foundation, Cloudflare solves the biggest enterprise risk of sharing AI agent workspaces.",
-    "judge": "plan"
-   },
-   "style_pack": "clean-cobalt",
-   "format_pack": "legacy-news",
-   "seed": 967316009,
-   "voice": "en-US-BrianMultilingualNeural",
-   "hook_type": "MISTAKE CALLOUT",
-   "scene_count": 5,
-   "video_seconds": 54.0,
-   "ledger_rev": 2,
-   "session": "gh-bdc045",
-   "platforms": {
-    "instagram": {
-     "id": "18112417057991413",
-     "posted_at": 1785943585
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 4,
-      "reach": 5,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1523,
-      "fetched_at": 1786351303
-     },
-     "snap72": {
-      "views": 4,
-      "reach": 5,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1523,
-      "fetched_at": 1786200510
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1785998518,
    "posted_hour_utc": 6,
    "channel": "news",
@@ -12999,7 +12936,7 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
-      "fetched_at": 1796970014
+      "fetched_at": 1797066841
      },
      "snap72": {
       "views": 152,
@@ -13085,7 +13022,7 @@
       "saved": 0,
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
-      "fetched_at": 1796970014
+      "fetched_at": 1797066841
      },
      "snap72": {
       "views": 154,
@@ -13168,7 +13105,7 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
-      "fetched_at": 1796970014
+      "fetched_at": 1797066841
      },
      "snap72": {
       "views": 26,
@@ -13253,7 +13190,7 @@
       "saved": 0,
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
-      "fetched_at": 1796970014
+      "fetched_at": 1797066841
      },
      "snap72": {
       "views": 116,
@@ -13337,8 +13274,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 2,
-      "ig_reels_avg_watch_time": 8088,
-      "fetched_at": 1796970014
+      "ig_reels_avg_watch_time": 8027,
+      "fetched_at": 1797066841
      },
      "snap72": {
       "views": 75,
@@ -13420,8 +13357,8 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 10967,
-      "fetched_at": 1796970014
+      "ig_reels_avg_watch_time": 10393,
+      "fetched_at": 1797066841
      },
      "snap72": {
       "views": 11,
@@ -13505,7 +13442,7 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
-      "fetched_at": 1796970014
+      "fetched_at": 1797066841
      },
      "snap72": {
       "views": 5,
@@ -13671,9 +13608,19 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
-      "fetched_at": 1796970014
+      "fetched_at": 1797066841
      },
-     "snap72": null,
+     "snap72": {
+      "views": 6,
+      "reach": 5,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3149,
+      "fetched_at": 1797066841
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -13746,9 +13693,19 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4391,
-      "fetched_at": 1796970014
+      "fetched_at": 1797066841
      },
-     "snap72": null,
+     "snap72": {
+      "views": 3,
+      "reach": 3,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 4391,
+      "fetched_at": 1797066841
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -13891,7 +13848,17 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 14,
+      "reach": 14,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3020,
+      "fetched_at": 1797066841
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -13957,7 +13924,17 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 41,
+      "reach": 31,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 6223,
+      "fetched_at": 1797066841
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14018,6 +13995,68 @@
     "instagram": {
      "id": "18111784456981437",
      "posted_at": 1796995104
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797066698,
+   "posted_hour_utc": 9,
+   "channel": "news",
+   "topic": {
+    "title": "Zoox co-founder\u2019s newest project is a shape-shifting delivery robot",
+    "subject": "Roobot delivery robot",
+    "url": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
+    "source": "rss:techcrunch",
+    "keywords": [],
+    "viral_score": 4.27,
+    "sources": [],
+    "display_title": "Shape shifting delivery robot",
+    "angle": "Hyprlabs unveiled Roobot, a shape-shifting delivery robot that can travel up to 25 miles per hour and transform into compact mode.",
+    "insight": "Customers get free food delivery from a 25-mph transformer robot while restaurants pay a 10 percent platform fee.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:paper",
+   "format_pack": "motion-explainer",
+   "seed": 139889690,
+   "voice": "gemini:Leda",
+   "hook_type": "PACK-MOTION-EXPLAINER",
+   "style_epoch": 31,
+   "scene_count": 5,
+   "video_seconds": 29.4,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "robot"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 2.467,
+    "longest_scene_seconds": 8.333,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-0ea477",
+   "platforms": {
+    "instagram": {
+     "id": "18125513827987223",
+     "posted_at": 1797066836
     }
    },
    "metrics": {

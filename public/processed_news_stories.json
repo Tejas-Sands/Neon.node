@@ -2928,5 +2928,16 @@
   ],
   "ts": 1796995108,
   "session": "gh-5b1f6c"
+ },
+ {
+  "id": "rss:cc07113791c6",
+  "title": "Zoox co-founder\u2019s newest project is a shape-shifting delivery robot",
+  "norm": "zoox co founder s newest project is a shape shifting delivery robot",
+  "subject_norm": "roobot delivery robot",
+  "entities": [
+   "roobot"
+  ],
+  "ts": 1797066841,
+  "session": "gh-0ea477"
  }
 ]
