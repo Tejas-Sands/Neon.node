@@ -16,6 +16,7 @@ import { brutal } from "./styles/brutal";
 import { comic } from "./styles/comic";
 import { riso } from "./styles/riso";
 import { chrome } from "./styles/chrome";
+import { studio } from "./styles/studio";
 
 export { MotionVideo } from "./engine/MotionVideo";
 export { MOTION_EXPLAINER_PACK, resolveStyleId } from "./engine/resolve";
@@ -37,4 +38,5 @@ export const STYLES: Record<StyleId, MotionStyle> = {
   comic,
   riso,
   chrome,
+  studio,
 };

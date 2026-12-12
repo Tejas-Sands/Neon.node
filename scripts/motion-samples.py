@@ -92,6 +92,11 @@ SAMPLES["brutal"] = ("motion-people", "cosmic-synth", 11, SAMPLES["paper"][3])
 SAMPLES["comic"] = ("motion-allbeats", "lofi-chill", 11, SAMPLES["instrument"][3])
 SAMPLES["riso"] = ("motion-explainer", "ambient-tech", 11, SAMPLES["terminal"][3])
 SAMPLES["chrome"] = ("motion-legacy-outro", "cosmic-synth", 11, SAMPLES["blueprint"][3])
+SAMPLES["studio"] = ("motion-rankings", "ambient-tech", 11, SAMPLES["poster"][3])
+
+# Styles that draw with WebGL (three.js) render with --gl=swangle, as in
+# production (main.py WEBGL_MOTION_STYLES).
+WEBGL_STYLES = {"studio"}
 
 
 def build_props(style: str, seed: int, force: bool) -> Path:
@@ -138,6 +143,8 @@ def render(style: str, props_path: Path, concurrency: int, scale: float) -> Path
            f"--props={props_path}", "--overwrite", f"--concurrency={concurrency}"]
     if scale != 1:
         cmd.append(f"--scale={scale}")
+    if style in WEBGL_STYLES:
+        cmd.append("--gl=swangle")
     print(f"[{style}] rendering -> {out.relative_to(ROOT)}")
     subprocess.run(cmd, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
     return out

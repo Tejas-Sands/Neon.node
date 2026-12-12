@@ -29,6 +29,7 @@ export const STREAM = {
   comic: 0x923f82a4,
   riso: 0xab1c5ed5,
   chrome: 0xd807aa98,
+  studio: 0x12835b01,
 } as const;
 
 /** Seeded generator for a style's look. */

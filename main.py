@@ -5159,6 +5159,12 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
         f"--codec={codec}",
         "--overwrite",
     ]
+    # Motion styles drawn with WebGL (three.js) need --gl=swangle: the CI
+    # runner has no GPU. Only these styles get it, because it makes CSS-only
+    # styles several times slower (docs/superpowers/specs/2026-12-11-speed-gates.md).
+    WEBGL_MOTION_STYLES = ["studio"]
+    if parsed_script["theme"].get("motionStyle") in WEBGL_MOTION_STYLES:
+        remotion_cmd.append("--gl=swangle")
 
     # Add concurrency if supported
     if preset.get("concurrency"):
