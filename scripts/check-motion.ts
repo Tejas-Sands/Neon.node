@@ -381,7 +381,7 @@ async function fx() {
   const mid = morphPoint([0, 100], [100, 100], 0.5, 40);
   ok(Math.abs(mid[0] - 50) < 1e-9 && Math.abs(mid[1] - 60) < 1e-9, `morphPoint at 0.5 is lifted by the full arc: got ${mid}`);
 
-  const { pickCounterGlyph, enclosedHole } = await import(path.join(FX, "counter.ts"));
+  const { pickCounterGlyph, rankCounterGlyphs, enclosedHole } = await import(path.join(FX, "counter.ts"));
   eq(pickCounterGlyph(["SUNNY HILLS"]), null, "pickCounterGlyph: no counter glyph");
   eq(pickCounterGlyph(["XYZ"]), null, "pickCounterGlyph: XYZ has none");
   eq(pickCounterGlyph(["MILK TEA"]), { line: 0, index: 7 }, "pickCounterGlyph: the A of MILK TEA has a counter");
@@ -390,6 +390,10 @@ async function fx() {
   eq(pickCounterGlyph(["xoxxO"]), { line: 0, index: 4 }, "pickCounterGlyph: uppercase preferred over a nearer lowercase");
   eq(pickCounterGlyph([]), null, "pickCounterGlyph of no lines");
   eq(pickCounterGlyph([""]), null, "pickCounterGlyph of an empty line");
+  // A face can draw a counter glyph open (Tilt Neon's tube breaks), so the
+  // dive tries every candidate in order, not only the first.
+  eq(rankCounterGlyphs(["Router", "Backdoor"]), [{ line: 0, index: 0 }, { line: 1, index: 0 }, { line: 1, index: 4 }, { line: 0, index: 1 }, { line: 0, index: 4 }, { line: 1, index: 5 }, { line: 1, index: 1 }, { line: 1, index: 6 }], "rankCounterGlyphs: uppercase first, then by distance");
+  for (const t of [["SUNNY HILLS"], ["MILK TEA"], ["40 MIN"], ["BIG", "ROBOT"], ["xoxxO"], [], [""]]) eq(rankCounterGlyphs(t)[0] ?? null, pickCounterGlyph(t), `rankCounterGlyphs(${JSON.stringify(t)}) starts with pickCounterGlyph`);
 
   // 1 = ink. A 20x20 mask holding rectangles of ink, minus rectangles of hole.
   const mask = (ink: number[][], holes: number[][], w = 20, h = 20) => {

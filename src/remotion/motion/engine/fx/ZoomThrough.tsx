@@ -7,8 +7,8 @@
 //   const target = useCounterTarget({ lines, face, size, x: 540, top, lineHeight, align: "center" });
 //   <ZoomThroughWrap {...wrapProps} target={target} dur={12} />
 //
-// No counter glyph (pickCounterGlyph null) or none found in the drawn glyph
-// (an open 4, a stencil face): target is null and the wrap renders the scene
+// No counter glyph, or none whose counter the face really closes
+// (an open 4, a stencil face, Tilt Neon's broken tubes): target is null and the wrap renders the scene
 // unchanged, so the style's own cut shows.
 // ============================================================================
 import React, { useEffect, useState } from "react";
@@ -17,7 +17,7 @@ import { face as loadFace, type FaceKey } from "../fonts";
 import type { SceneWrapProps } from "../SceneTrack";
 import { clamp } from "../rng";
 import { EASE } from "../timeline";
-import { baselineOf, enclosedHole, pickCounterGlyph } from "./counter";
+import { baselineOf, enclosedHole, rankCounterGlyphs } from "./counter";
 
 export interface CounterTarget {
   x: number;
@@ -97,22 +97,24 @@ export function useCounterTarget(spec: CounterSpec | null): CounterTarget | null
       .then(() => document.fonts.load(`${fc.style} ${fc.weight} ${spec.size}px "${fc.family}"`, spec.lines.join(" ") || " "))
       .then(() => {
         if (!alive) return;
-        const pick = pickCounterGlyph(spec.lines);
+        // The best glyph whose counter the face really closes (a face may
+        // draw one open: Tilt Neon breaks its tubes).
         let out: CounterTarget | null = null;
-        if (pick) {
+        const g = document.createElement("canvas").getContext("2d")!;
+        g.font = `${fc.style} ${fc.weight} ${spec.size}px "${fc.family}"`;
+        const track = (spec.trackingEm ?? 0) * spec.size;
+        for (const pick of rankCounterGlyphs(spec.lines)) {
           const text = spec.lines[pick.line];
           const chars = Array.from(text);
-          const ch = chars[pick.index];
-          const g = document.createElement("canvas").getContext("2d")!;
-          g.font = `${fc.style} ${fc.weight} ${spec.size}px "${fc.family}"`;
-          const track = (spec.trackingEm ?? 0) * spec.size;
+          const c = findCounter(chars[pick.index], spec.face, spec.size);
+          if (!c) continue;
           const lineW = g.measureText(text).width + chars.length * track;
           const prefixW = g.measureText(chars.slice(0, pick.index).join("")).width + pick.index * track;
           const left = (spec.align === "center" ? spec.x - lineW / 2 : spec.x) + prefixW;
           const lineTop = spec.top + pick.line * spec.lineHeight;
           const baseline = baselineOf(lineTop, spec.lineHeight, spec.size, fc.m);
-          const c = findCounter(ch, spec.face, spec.size);
-          if (c) out = { x: left + c.x, y: baseline + c.y, r: c.r };
+          out = { x: left + c.x, y: baseline + c.y, r: c.r };
+          break;
         }
         setTarget(out);
         continueRender(handle);

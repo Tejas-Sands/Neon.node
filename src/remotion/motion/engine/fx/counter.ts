@@ -11,21 +11,27 @@ const isLower = (ch: string) => ch !== ch.toUpperCase();
  * Uppercase (and digits) win over lowercase: their counters are bigger.
  * Null when no line has a counter glyph. */
 export function pickCounterGlyph(lines: string[]): { line: number; index: number } | null {
-  let best: { line: number; index: number; lower: boolean; d: number } | null = null;
+  return rankCounterGlyphs(lines)[0] ?? null;
+}
+
+/** Every counter glyph of the headline, best first by pickCounterGlyph's
+ * rule (uppercase and digits first, then nearest the block's centre; ties
+ * in reading order). A face may draw a counter glyph open — Tilt Neon
+ * breaks its tubes — so the dive tries them in this order. */
+export function rankCounterGlyphs(lines: string[]): { line: number; index: number }[] {
+  const all: { line: number; index: number; lower: boolean; d: number }[] = [];
   lines.forEach((text, line) => {
     const chars = Array.from(text);
     // Lines sit about two character widths apart.
     const dy = (line + 0.5 - lines.length / 2) * 2;
     chars.forEach((ch, index) => {
       if (!COUNTER_GLYPHS.includes(ch)) return;
-      const lower = isLower(ch);
-      const d = Math.hypot(index + 0.5 - chars.length / 2, dy);
-      if (!best || (best.lower && !lower) || (best.lower === lower && d < best.d)) best = { line, index, lower, d };
+      all.push({ line, index, lower: isLower(ch), d: Math.hypot(index + 0.5 - chars.length / 2, dy) });
     });
   });
-  if (!best) return null;
-  const { line, index } = best;
-  return { line, index };
+  // Array.prototype.sort is stable: ties keep reading order.
+  all.sort((a, b) => Number(a.lower) - Number(b.lower) || a.d - b.d);
+  return all.map(({ line, index }) => ({ line, index }));
 }
 
 export interface Circle {
