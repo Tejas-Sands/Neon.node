@@ -2,69 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1785998518,
-   "posted_hour_utc": 6,
-   "channel": "news",
-   "topic": {
-    "title": "Nashville uses eminent domain to block data center near zoo",
-    "subject": "Nashville eminent domain data center",
-    "url": "https://www.costar.com/article/970809918/nashville-council-approves-eminent-domain-action-to-halt-data-center-project",
-    "source": "hn",
-    "keywords": [
-     "ai"
-    ],
-    "viral_score": 8.53,
-    "sources": [],
-    "display_title": "City uses eminent domain to block data center",
-    "angle": "Nashville used the power of eminent domain to stop a data center from being built near the zoo.",
-    "insight": "Local governments can now use eminent domain to halt unwanted digital infrastructure projects near community landmarks.",
-    "judge": "plan"
-   },
-   "style_pack": "burgundy-luxe",
-   "format_pack": "legacy-news",
-   "seed": 1831760042,
-   "voice": "en-US-AvaMultilingualNeural",
-   "hook_type": "TIMEFRAME-COMPRESSION",
-   "scene_count": 5,
-   "video_seconds": 52.9,
-   "ledger_rev": 2,
-   "session": "gh-edc845",
-   "platforms": {
-    "instagram": {
-     "id": "18101729426224119",
-     "posted_at": 1785998567
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 1,
-      "reach": 1,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 13063,
-      "fetched_at": 1786370257
-     },
-     "snap72": {
-      "views": 1,
-      "reach": 1,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 13063,
-      "fetched_at": 1786253995
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786010315,
    "posted_hour_utc": 9,
    "channel": "news",
@@ -14057,6 +13994,68 @@
     "instagram": {
      "id": "18125513827987223",
      "posted_at": 1797066836
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797078936,
+   "posted_hour_utc": 12,
+   "channel": "news",
+   "topic": {
+    "title": "Matic is making a robot with arms",
+    "subject": "Matic Droid robot housekeeper",
+    "url": "https://www.theverge.com/tech/1055093/matic-droid-robot-tidier-teaser",
+    "source": "rss:theverge",
+    "keywords": [],
+    "viral_score": 3.52,
+    "sources": [],
+    "display_title": "Matic Droid robot arms",
+    "angle": "Matic is expanding from robot vacuums to a new child-sized robot housekeeper with arms designed to tidy clutter.",
+    "insight": "Homeowners who want automated physical cleanup will see the next step in household robotics as Matic develops its Droid for a full 2027 reveal.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:studio",
+   "format_pack": "motion-explainer",
+   "seed": 504205173,
+   "voice": "gemini:Leda",
+   "hook_type": "PACK-MOTION-EXPLAINER",
+   "style_epoch": 31,
+   "scene_count": 5,
+   "video_seconds": 25.7,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "robot"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.133,
+    "longest_scene_seconds": 7.167,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-1243c3",
+   "platforms": {
+    "instagram": {
+     "id": "17939413218416766",
+     "posted_at": 1797078999
     }
    },
    "metrics": {
