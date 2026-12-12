@@ -575,6 +575,84 @@ async function library() {
   // A legacy name's Tabler twin would be dead weight, and its fill would not
   // line up with the legacy outline drawn under the same name.
   for (const name of Object.keys(LEGACY_ICONS)) ok(!(name in OBJECTS) && !(name in SOLIDS), `legacy ${name} has no Tabler twin in OBJECTS or SOLIDS`);
+
+  // --- the matcher -----------------------------------------------------------
+  const { matchConcepts, pickObject } = await import(path.join(LIB, "match.ts"));
+  const byId = (id: string) => CONCEPTS.find((c: any) => c.id === id);
+  const none = new Set<string>();
+  const picksFrom = (text: string, concept: string) => {
+    const objects = byId(concept)?.objects ?? [];
+    for (let salt = 0; salt < 4; salt++) {
+      const got = pickObject(text, salt, none);
+      ok(objects.includes(got), `pickObject("${text}", ${salt}) draws ${concept} (got ${got})`);
+    }
+  };
+  picksFrom("Robot vacuums now grow arms", "robot-vacuum");
+  picksFrom("Coffee machine used 1TB of data", "coffee");
+  picksFrom("Batteries beat gas turbines", "battery");
+  picksFrom("A password of 123456 exposed Danish ID numbers", "password");
+  picksFrom("Your phone can now check a text for scams", "smartphone");
+  picksFrom("Solar just passed nuclear power worldwide", "solar");
+  const never = (text: string, concepts: string[]) => {
+    for (const id of concepts) ok(byId(id) !== undefined, `concept ${id} exists (a typo would pass silently)`);
+    const hit = matchConcepts(text).map((c: any) => c.id).filter((id: string) => concepts.includes(id));
+    eq(hit, [], `"${text}" matches none of ${concepts.join("/")}`);
+  };
+  never("Watch this before you update", ["smartwatch"]);
+  never("The model was trained on 2 trillion tokens", ["train", "bus", "car", "truck", "plane", "ship"]);
+  never("Apple erased the off switch", ["fruit-veg", "diet"]);
+  never("He was charged with fraud", ["battery", "cables", "ev-charging", "ev"]);
+  never("Microsoft fired 600 people", ["wildfire", "fire-emergency"]);
+  for (const text of ["", "40%", "日本語のテキスト"]) {
+    eq(matchConcepts(text), [], `matchConcepts(${JSON.stringify(text)}) is empty`);
+    eq(pickObject(text, 3, none), null, `pickObject(${JSON.stringify(text)}) is null`);
+  }
+  eq(pickObject("Batteries beat gas turbines", 7, none), pickObject("Batteries beat gas turbines", 7, none), "pickObject is deterministic");
+  const first = pickObject("Batteries beat gas turbines", 7, none);
+  const used = new Set<string>([first]);
+  const second = pickObject("Batteries beat gas turbines", 7, used);
+  ok(second !== null && second !== first, `pickObject skips a used id (${first} -> ${second})`);
+  eq([...used], [first], "pickObject never mutates used");
+  const variants = new Set(Array.from({ length: 8 }, (_, s) => pickObject("battery", s, none)));
+  ok(variants.size >= 2, `"battery" draws ${variants.size} different objects over 8 salts (>= 2)`);
+  const allBattery = new Set<string>(byId("battery").objects);
+  eq(pickObject("battery", 0, allBattery), null, "every battery object used: null, not a stranger");
+  eq(matchConcepts("Robot vacuums now grow arms").map((c: any) => c.id).slice(0, 2), ["robot-vacuum", "robot"], "matchConcepts keeps table order (specific first)");
+
+  // --- pinned from scripts/review-objects.ts (real headlines, verbatim) --------
+  picksFrom("Robot Training Data Startup", "robot");
+  picksFrom("Pentagon Data Breach Exposes Millions", "breach");
+  picksFrom("Roman Telescope First Images", "telescope");
+  picksFrom("U.S. Department of Energy Launches the Genesis Open Models Initiative", "government");
+  picksFrom("Btrfs/ZFS/bcachefs under workloads classic benchmarks skip", "speed");
+  never("Quake Shareware CD", ["volcano"]);
+  never("hdiutil is deprecated in macOS 27 Golden Gate", ["bridge"]);
+  never("Tailcat – Like netcat, but over Tailscale’s data plane", ["plane"]);
+  never('OpenAI Feared "Optics" of what might appear on Hacker News', ["hacker", "optics"]);
+  never("Cloudflare Python Workers GA", ["workers"]);
+  // Figures of speech that wear a concept's word. Beats are full sentences,
+  // so these turn up far more often than in headlines.
+  const IDIOMS: [string, string][] = [
+    ["a couple of days later", "love"], ["a virtual machine", "machinery"], ["the Wayback Machine", "machinery"],
+    ["a data warehouse", "warehouse"], ["Nvidia eclipses Apple", "eclipse"], ["a seismic shift", "volcano"],
+    ["a stress test", "mental-health"], ["the Great Depression", "mental-health"], ["gene therapy", "mental-health"],
+    ["the Premier League", "politician"], ["data controllers", "video-games"], ["the developer console", "video-games"],
+    ["a deadline extension", "browser"], ["potato chips", "chips"], ["blue-chip stocks", "chips"],
+    ["a flood of fake pages", "flood"], ["flooded with spam", "flood"], ["bridge the gap", "bridge"],
+    ["bread and butter", "bread"], ["bread and butter", "dairy"], ["a decision tree", "trees"],
+    ["assault and battery", "battery"], ["rainbow tables", "rainbow"], ["weather the storm", "weather"],
+    ["a talent magnet", "magnet"], ["the food court", "court"], ["the economy contracts", "contract"],
+    ["in the same fashion", "fashion"], ["old school", "school"], ["a school of thought", "school"],
+    ["a key takeaway", "restaurant"], ["a sea change", "ocean"], ["a mountain of debt", "mountain"],
+    ["Iron Mountain", "mountain"], ["the tip of the iceberg", "snow"], ["low-hanging fruit", "fruit-veg"],
+    ["the elephant in the room", "animals"], ["a brain drain", "brain"], ["a tough pill to swallow", "pills"],
+    ["Did They Ghost You?", "halloween"], ["No Kings protests", "royal"], ["harvest your data", "farming"],
+    ["bot farms", "farming"], ["gas turbines", "wind-power"], ["US sanctions", "tariffs"],
+    ["filesystem benchmarks", "ai-training"], ["Microsoft fires 600", "wildfire"], ["Musk tears down the wall", "upset"],
+    ["a far cry from", "upset"], ["computer fraud", "computer"], ["shifting gears", "machinery"],
+    ["a timeline of events", "social-media"], ["quantum mechanics", "engine"], ["a ruling party", "party"],
+  ];
+  for (const [text, concept] of IDIOMS) never(text, [concept]);
 }
 
 const SECTIONS: Record<string, () => Promise<void>> = { plan, text, resolve, styles, fx, library };
