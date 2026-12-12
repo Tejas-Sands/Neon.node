@@ -3,6 +3,7 @@
 // slides over one big page, and an eraser wipes it clean between thoughts.
 import { clamp } from "../../engine/rng";
 import type { Beat, MotionStyle, SfxCue } from "../../engine/types";
+import { art } from "./art";
 import { Captions } from "./captions";
 import { CHROME_WORDS, contrastPairs, deriveLook, type SketchLook } from "./look";
 import { U } from "./kit";
@@ -101,4 +102,5 @@ export const sketch: MotionStyle<SketchLook> = {
   sfxFor,
   chromeWords: CHROME_WORDS,
   contrastPairs,
+  art,
 };
