@@ -5,8 +5,10 @@
 // barLabelAt, the answer letter (the engine's WITHHELD mark until the
 // reveal), list ordinals, option letters, the channel name, the engine's
 // alert label and this style's two chrome words (VIA, VS). It chooses only
-// HOW to show them — never copy, numbers or verdicts. Toys, coins, plinths,
-// bars and buttons are objects, never words.
+// HOW to show them — never copy, numbers or verdicts. Coins, plinths, bars
+// and buttons are objects, never words. A sign scene's hero is its own
+// number in 3D (engine findNumber over its words) or, on the hook, the
+// subject's icon on a coin — never a decorative shape unrelated to the story.
 //
 // LEGIBILITY: words are HTML ink on the light cyclorama or on frosted
 // plates (7:1); 3D numerals and the leader are the deep set colour (4.5:1 on
@@ -15,10 +17,11 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { IconMorph, ParticleMorph } from "../../engine/fx";
+import { findNumber } from "../../engine/parse";
 import { WITHHELD, barLabelAt } from "../../engine/plan";
 import { CHANNEL_NAME } from "../../engine/safe";
 import { textWidth } from "../../engine/text";
-import type { BeatKind, SceneCtx as EngineCtx } from "../../engine/types";
+import type { Beat, BeatKind, SceneCtx as EngineCtx } from "../../engine/types";
 import {
   At,
   COL,
@@ -30,9 +33,7 @@ import {
   STAG,
   Set3D,
   Shadow,
-  TOY_KINDS,
   TUMBLE,
-  Toy,
   Type3D,
   U,
   W,
@@ -116,25 +117,6 @@ const Kicker: React.FC<{ k: Kit; text: string; at: number; y?: number; right?: b
     </At>
   ) : null;
 
-/** Toys tumbling onto a band's floor, spread across it. */
-const Toys: React.FC<{ k: Kit; b: Band; n: number; at: number; salt: number }> = ({ k, b, n, at, salt }) => {
-  const look = k.look;
-  const size = clamp((b.floor - 40) / ZOOM * 0.52, 1.1, 2.1);
-  const span = Math.min(b.w - 160, 860) / ZOOM;
-  const colors = [look.set.a, look.set.deep, look.set.b, look.set.clay];
-  const start = Math.floor(hash(look.kindSalt + 41, salt) * TOY_KINDS.length);
-  return (
-    <Set3D k={k} r={b}>
-      {Array.from({ length: n }, (_, i) => {
-        const u = (i + 0.5) / n;
-        const x = (u - 0.5) * span + (hash(look.kindSalt + 43, salt * 7 + i) - 0.5) * 0.5;
-        const z = (hash(look.kindSalt + 47, salt * 7 + i) - 0.5) * 1.4;
-        const s = size * (0.78 + 0.36 * hash(look.kindSalt + 53, salt * 7 + i));
-        return <Toy key={i} k={k} kind={TOY_KINDS[(start + i * 2) % TOY_KINDS.length]} x={x} z={z} size={s} color={colors[(salt + i) % colors.length]} at={at + i * STAG} salt={look.kindSalt + salt * 13 + i} />;
-      })}
-    </Set3D>
-  );
-};
 
 /** A meter: a frosted track, a deep fill. */
 const Meter: React.FC<{ k: Kit; x: number; y: number; w: number; share: number; at: number; dur: number }> = ({ k, x, y, w, share, at, dur }) => {
@@ -162,16 +144,76 @@ function numText(sym: string, number: string, suffix: string): string | null {
 // ---------------------------------------------------------------------------
 // hook / slam / card / payoff
 // ---------------------------------------------------------------------------
+type Hero = { num: string } | { icon: string } | null;
+
+/** What a sign scene shows under its words: the scene's own number in 3D;
+ * on the hook without one, the subject's icon on a coin (unless the engine
+ * fell back to its generic icon); otherwise nothing. */
+function heroOf(beat: Beat): Hero {
+  const c = beat.content;
+  const n = findNumber(c.head) ?? findNumber(c.sub);
+  const text = n ? numText(n.sym, n.number, n.suffix) : null;
+  if (text) return { num: text };
+  return beat.kind === "hook" && beat.icon !== "node" ? { icon: beat.icon } : null;
+}
+
+/** The number standing on the band's floor, its glyphs tumbling in. */
+const NumberHero: React.FC<{ k: Kit; b: Band; text: string; at: number; salt: number }> = ({ k, b, text, at, salt }) => {
+  const capPx = Math.min(Math.round(250 * k.look.typeScale), b.floor - 70);
+  return (
+    <Set3D k={k} r={b}>
+      <Type3D k={k} text={text} size={sizeFor(text, COL.w * 0.9, capPx)} color={k.deep} tumble={{ at, stag: 2, salt }} />
+    </Set3D>
+  );
+};
+
+/** A solid coin that rolls in and stands on the band's floor facing the
+ * camera, the subject's icon on its face in plate white (a risk: ink). */
+const CoinHero: React.FC<{ k: Kit; b: Band; icon: string; risk: boolean; at: number }> = ({ k, b, icon, risk, at }) => {
+  const D = Math.min(320, b.floor - 30);
+  const ICON = Math.round(D * 0.48);
+  const R = D / 2 / ZOOM;
+  const thick = 0.42;
+  const land = at + TUMBLE;
+  const p = arriveP(k.f, at, TUMBLE);
+  const roll = (1 - p) * k.look.side * 3.2;
+  const x = -(1 - p) * k.look.side * 4.2;
+  const [cx, cy] = toPx(b, 0, R, thick / 2);
+  return (
+    <>
+      <Set3D k={k} r={b}>
+        {k.f >= at && (
+          <>
+            <mesh position={[x, R, 0]} rotation={[Math.PI / 2, 0, roll]}>
+              <cylinderGeometry args={[R, R, thick, 64]} />
+              <Clay color={risk ? INK : k.deep} />
+            </mesh>
+            <Shadow x={x} w={R * 2.4} d={thick * 4} opacity={0.32} />
+          </>
+        )}
+      </Set3D>
+      {k.f >= land && (
+        <At x={cx - ICON / 2} y={cy - ICON / 2} w={ICON} h={ICON}>
+          <IconMorph from={icon} to={icon} color={PLATE} strokeWidth={2.8} start={land} dur={1} size={ICON} />
+        </At>
+      )}
+    </>
+  );
+};
+
 const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
   const at = enterAt + 2;
-  const L = signLayout(k, beat);
+  const hero = heroOf(beat);
+  const L = signLayout(k, beat, hero !== null);
   const n = L.head.lines.length;
-  const toys = beat.kind === "hook" || beat.kind === "slam" ? 3 : 2;
+  // The hook's hero lands with its words, so frame 0 (the cover) is whole.
+  const heroAt = beat.kind === "hook" ? at + STAG : at + STAG * 2 + n * STAG;
   return (
     <AbsoluteFill>
-      {L.set && <Toys k={k} b={L.set} n={toys} at={at + STAG * 2 + n * STAG} salt={beat.index} />}
-      {L.label && <Kicker k={k} text={L.label} at={at} />}
+      {L.set && hero && "num" in hero && <NumberHero k={k} b={L.set} text={hero.num} at={heroAt} salt={beat.index} />}
+      {L.set && hero && "icon" in hero && <CoinHero k={k} b={L.set} icon={hero.icon} risk={beat.risk} at={heroAt} />}
+      {L.label && <Kicker k={k} text={L.label} at={at} y={L.labelTop} />}
       <At x={COL.x} y={L.headTop} w={COL.w}>
         <Lines k={k} fit={L.head} align={L.align} at={at + STAG} />
       </At>
@@ -904,8 +946,8 @@ const Reveal: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 };
 
 // ---------------------------------------------------------------------------
-// logo — the channel's name big in ink; toys tumble onto the floor under it;
-// the handle on a plate.
+// logo — the channel's name big in ink at the column's optical centre; the
+// handle on a plate under it.
 // ---------------------------------------------------------------------------
 const Logo: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
@@ -913,12 +955,9 @@ const Logo: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const fit = fitBlock(k, "display", CHANNEL_NAME, { maxW: COL.w, base: Math.round(140 * look.typeScale), min: 60, maxLines: 2 });
   const handle = beat.content.handle;
   const hH = handle ? labelH(40) + 40 : 0;
-  const setH = 360;
-  const top = COL.top + Math.max(0, (COL.h - fit.height - hH - setH) / 2);
-  const b = band(0, top + fit.height + hH + 10, W, setH, setH - 40);
+  const top = COL.top + Math.max(0, Math.round((COL.h - fit.height - hH) * 0.4));
   return (
     <AbsoluteFill>
-      <Toys k={k} b={b} n={3} at={logoName(at)} salt={beat.index} />
       <At x={COL.x} y={top} w={COL.w}>
         <Lines k={k} fit={fit} align="center" at={at + STAG} />
       </At>

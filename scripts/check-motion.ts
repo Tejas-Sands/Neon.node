@@ -85,6 +85,22 @@ async function plan() {
   // A list written the prompt's other documented way: items in `text`,
   // split on "|" (main.py scene docs; the legacy renderer reads both). A
   // posted reel printed "Pincer hands|Reaches tables|Clears clutter" raw.
+  // findNumber: the first stat anywhere in a line (a hook's hero number).
+  const { findNumber } = await import(path.join(MOTION, "engine/parse.ts"));
+  eq(findNumber("Coffee machine used 1TB of data"), { sym: "", number: "1", suffix: "TB" }, "findNumber: mid-line number with a unit");
+  eq(findNumber("A $1.2B deal"), { sym: "$", number: "1.2", suffix: "B" }, "findNumber: currency and scale");
+  eq(findNumber("Linux kernel has 100+ bugs"), { sym: "", number: "100", suffix: "" }, "findNumber: a plus sign is not a unit");
+  eq(findNumber("Prices fell 40% in March"), { sym: "", number: "40", suffix: "%" }, "findNumber: percent");
+  eq(findNumber("GPT-5 beats M4 chips"), null, "findNumber: digits glued to a name are not stats");
+  eq(findNumber("In 2026 the law changes"), null, "findNumber: a bare year is not a stat");
+  eq(findNumber("In 2026 it cost 3x more"), { sym: "", number: "3", suffix: "x" }, "findNumber: skips the year for the stat");
+  eq(findNumber("Robot vacuums now grow arms"), null, "findNumber: none");
+  eq(findNumber("iPhone 17 drops the SIM tray"), null, "findNumber: a spaced model number is a name");
+  eq(findNumber("Postgres 18"), null, "findNumber: a versioned name in a sub line");
+  eq(findNumber("Apple sold 10 million"), { sym: "", number: "10", suffix: "" }, "findNumber: a count after a verb");
+  eq(findNumber("Windows 11 uses 4GB more"), { sym: "", number: "4", suffix: "GB" }, "findNumber: skips the model number for the stat");
+  eq(findNumber("v1.2 ships, 3 minutes"), { sym: "", number: "3", suffix: "" }, "findNumber: a version is not a stat; no unit from a word");
+
   const pipedScenes = [
     sc("hero", { title: "Robot arms", text: "A vacuum that tidies up" }),
     sc("list", { title: "Tidying up", text: "Pincer hands| Reaches tables |Clears clutter|" }),
@@ -381,6 +397,20 @@ async function fx() {
   const FX = path.join(MOTION, "engine/fx");
   ok(fs.existsSync(path.join(FX, "index.ts")), "engine/fx/index.ts exists");
   const close = (a: number[], b: number[]) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-9);
+
+  // The hook's push: frame 0 is the exact layout (the cover), the frame is
+  // moving by 1.5 s, and the column's edge never reaches the rail margin.
+  const { hookPushScale, HOOK_PUSH } = await import(path.join(MOTION, "engine/SceneTrack.tsx"));
+  const { SAFE } = await import(path.join(MOTION, "engine/safe.ts"));
+  for (const dur of [30, 60, 96, 150, 400]) {
+    ok(hookPushScale(0, dur) === 1, `hook push: frame 0 is scale 1 exactly (dur ${dur})`);
+    const curve = Array.from({ length: dur + 40 }, (_, f) => hookPushScale(f, dur));
+    ok(curve.every((v, i) => i === 0 || v >= curve[i - 1]), `hook push: never reverses (dur ${dur})`);
+    ok(Math.max(...curve) <= 1 + HOOK_PUSH + 1e-9, `hook push: capped (dur ${dur})`);
+    ok(hookPushScale(45, dur) - 1 >= HOOK_PUSH * 0.6, `hook push: mostly there by 1.5 s (dur ${dur})`);
+  }
+  const edgeMove = (SAFE.W / 2 - SAFE.side) * HOOK_PUSH;
+  ok(edgeMove < SAFE.railRight - SAFE.side, `hook push: the column edge moves ${edgeMove.toFixed(1)} px, inside the rail margin`);
 
   const { smoothLevels } = await import(path.join(FX, "levels.ts"));
   ok(close(smoothLevels([0, 1, 0, 1], 3), [0, 0.5, 1 / 3, 2 / 3]), "smoothLevels: trailing mean over 3 frames");

@@ -341,8 +341,18 @@ function glyph3d(ch: string): Glyph3D | null {
 /** The height of the 3D face's digits at size 1 (the "0" glyph's box). */
 export const cap3d = () => glyph3d("0")?.h ?? 0.78;
 
+/** A glyph's advance at size 1. The face's digits are tabular, so a narrow
+ * one ("1") sits in a full digit slot and "1TB" read as "1 TB": a glyph is
+ * never given more side room than the "0" has. */
+const advance3d = (ch: string) => {
+  const g = GLYPHS[ch];
+  if (!g) return (GLYPHS["0"].ha * 0.5) / RES;
+  const z = GLYPHS["0"];
+  return Math.min(g.ha, g.x_max - g.x_min + (z.ha - (z.x_max - z.x_min))) / RES;
+};
+
 /** Width of a string in the 3D face at size 1 (advances). */
-export const width3d = (text: string) => [...text].reduce((a, ch) => a + (GLYPHS[ch]?.ha ?? GLYPHS["0"].ha * 0.5) / RES, 0);
+export const width3d = (text: string) => [...text].reduce((a, ch) => a + advance3d(ch), 0);
 
 /** The 3D face has these characters (digits, capitals, number signs). */
 export const has3d = (text: string) => [...text].every((ch) => ch === " " || Boolean(GLYPHS[ch]));
@@ -379,13 +389,14 @@ export const Type3D: React.FC<{ k: Kit; text: string; size: number; x?: number; 
     <>
       {[...text].map((ch, i) => {
         const g = glyph3d(ch);
-        const adv = (GLYPHS[ch]?.ha ?? GLYPHS["0"].ha * 0.5) / RES;
+        const adv = advance3d(ch);
         const left = pen;
         pen += adv * size;
         if (!g) return null;
         const pose = tumble ? tumblePose(k.f, tumble.at + i * (tumble.stag ?? 2), tumble.salt * 31 + i, tumble.drop ?? 3.2, tumble.dur) : { p: 1, y: 0, rx: 0, ry: 0, rz: 0, visible: true };
         if (!pose.visible) return null;
-        const gx = left + g.cx * size;
+        // A narrowed glyph is centred in its slot; the rest keep their box.
+        const gx = left + (adv < g.ha - 1e-6 ? adv / 2 : g.cx) * size;
         const gy = g.cy * size + pose.y;
         return (
           <React.Fragment key={i}>

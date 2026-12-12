@@ -5,6 +5,7 @@
 //        --seed <n[,n...]> --frames <auto|dense|a,b,c> --out <dir>
 //        [--scale 0.3] [--style <id>] [--pack <name>] [--cols 5] [--rows 2]
 //        [--no-sheet] [--keep-bundle] [--concurrency 2]
+//   MOTION_GL=swangle  open Chrome with that GL backend (WebGL styles: studio)
 //
 //   --entry main        composition MyComp from src/remotion/index.ts (the
 //                       production entry, real public/ symlinked in)
@@ -163,7 +164,8 @@ const run = async () => {
     console.log(`bundled ${entry} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   }
 
-  const browser = await openBrowser("chrome");
+  // MOTION_GL=swangle for WebGL styles (Studio), as the production render's --gl.
+  const browser = await openBrowser("chrome", process.env.MOTION_GL ? { chromiumOptions: { gl: process.env.MOTION_GL } } : {});
   let failed = 0;
   try {
     for (const seed of seeds) {
