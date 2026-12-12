@@ -20,6 +20,7 @@ export const STREAM = {
   poster: 0x165667b1,
   terminal: 0x85ebca77,
   glass: 0xc2b2ae3d,
+  neon: 0x428a2f98,
 } as const;
 
 /** Seeded generator for a style's look. */

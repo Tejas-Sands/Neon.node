@@ -4,6 +4,7 @@ import type { MotionStyle, StyleId } from "./engine/types";
 import { blueprint } from "./styles/blueprint";
 import { glass } from "./styles/glass";
 import { instrument } from "./styles/instrument";
+import { neon } from "./styles/neon";
 import { paper } from "./styles/paper";
 import { poster } from "./styles/poster";
 import { terminal } from "./styles/terminal";
@@ -19,4 +20,5 @@ export const STYLES: Record<StyleId, MotionStyle> = {
   poster,
   terminal,
   glass,
+  neon,
 };

@@ -82,6 +82,8 @@ SAMPLES = {
         "Saturn, with one hundred forty-six confirmed moons. More than any other planet.",
     ]),
 }
+# Round two: styles that share a fixture reuse its narration.
+SAMPLES["neon"] = ("motion-allbeats", "cosmic-synth", 11, SAMPLES["instrument"][3])
 
 
 def build_props(style: str, seed: int, force: bool) -> Path:

@@ -100,6 +100,14 @@ export const FACES = {
   "Onest-500": f("Onest", "Onest", 500),
   "Geist-700": f("Geist", "Geist", 700),
   "GeistMono-500": f("GeistMono", "Geist Mono", 500),
+
+  // --- Neon: rounded monoline display (the tubes) + a soft sans for painted labels
+  "TiltNeon-400": f("TiltNeon", "Tilt Neon", 400),
+  "Comfortaa-700": f("Comfortaa", "Comfortaa", 700),
+  "Quicksand-700": f("Quicksand", "Quicksand", 700),
+  "Quicksand-600": f("Quicksand", "Quicksand", 600),
+  "Nunito-800": f("Nunito", "Nunito", 800),
+  "Nunito-700": f("Nunito", "Nunito", 700),
 } as const satisfies Record<string, FaceSpec>;
 
 export type FaceKey = keyof typeof FACES;

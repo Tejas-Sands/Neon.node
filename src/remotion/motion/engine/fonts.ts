@@ -64,6 +64,10 @@ import { loadFont as Urbanist } from "@remotion/google-fonts/Urbanist";
 import { loadFont as Onest } from "@remotion/google-fonts/Onest";
 import { loadFont as Geist } from "@remotion/google-fonts/Geist";
 import { loadFont as GeistMono } from "@remotion/google-fonts/GeistMono";
+import { loadFont as TiltNeon } from "@remotion/google-fonts/TiltNeon";
+import { loadFont as Comfortaa } from "@remotion/google-fonts/Comfortaa";
+import { loadFont as Quicksand } from "@remotion/google-fonts/Quicksand";
+import { loadFont as Nunito } from "@remotion/google-fonts/Nunito";
 import { FACES, type FaceKey } from "./faces";
 import { metricsOf, type FaceMetrics } from "./text";
 
@@ -131,6 +135,10 @@ const LOADERS = {
   Onest,
   Geist,
   GeistMono,
+  TiltNeon,
+  Comfortaa,
+  Quicksand,
+  Nunito,
 } as unknown as Record<string, Loader>;
 
 export interface Face {
