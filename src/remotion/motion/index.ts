@@ -10,6 +10,7 @@ import { poster } from "./styles/poster";
 import { sketch } from "./styles/sketch";
 import { terminal } from "./styles/terminal";
 import { transit } from "./styles/transit";
+import { isometric } from "./styles/isometric";
 
 export { MotionVideo } from "./engine/MotionVideo";
 export { MOTION_EXPLAINER_PACK, resolveStyleId } from "./engine/resolve";
@@ -25,4 +26,5 @@ export const STYLES: Record<StyleId, MotionStyle> = {
   neon,
   sketch,
   transit,
+  isometric,
 };

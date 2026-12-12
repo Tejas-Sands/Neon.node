@@ -23,6 +23,7 @@ export const STREAM = {
   neon: 0x428a2f98,
   sketch: 0x71374491,
   transit: 0xb5c0fbcf,
+  isometric: 0xe9b5dba5,
 } as const;
 
 /** Seeded generator for a style's look. */

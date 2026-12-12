@@ -125,6 +125,15 @@ export const FACES = {
   "PublicSans-800": f("PublicSans", "Public Sans", 800),
   "AtkinsonHyperlegible-700": f("AtkinsonHyperlegible", "Atkinson Hyperlegible", 700),
   "AtkinsonHyperlegible-400": f("AtkinsonHyperlegible", "Atkinson Hyperlegible", 400),
+
+  // --- Isometric: chunky toy display faces + a rounded, legible copy face
+  "Lexend-800": f("Lexend", "Lexend", 800),
+  "Lexend-500": f("Lexend", "Lexend", 500),
+  "Lexend-400": f("Lexend", "Lexend", 400),
+  "Fredoka-700": f("Fredoka", "Fredoka", 700),
+  "Fredoka-500": f("Fredoka", "Fredoka", 500),
+  "Rubik-800": f("Rubik", "Rubik", 800),
+  "Rubik-500": f("Rubik", "Rubik", 500),
 } as const satisfies Record<string, FaceSpec>;
 
 export type FaceKey = keyof typeof FACES;

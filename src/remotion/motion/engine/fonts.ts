@@ -77,6 +77,9 @@ import { loadFont as Overpass } from "@remotion/google-fonts/Overpass";
 import { loadFont as RedHatDisplay } from "@remotion/google-fonts/RedHatDisplay";
 import { loadFont as PublicSans } from "@remotion/google-fonts/PublicSans";
 import { loadFont as AtkinsonHyperlegible } from "@remotion/google-fonts/AtkinsonHyperlegible";
+import { loadFont as Lexend } from "@remotion/google-fonts/Lexend";
+import { loadFont as Fredoka } from "@remotion/google-fonts/Fredoka";
+import { loadFont as Rubik } from "@remotion/google-fonts/Rubik";
 import { FACES, type FaceKey } from "./faces";
 import { metricsOf, type FaceMetrics } from "./text";
 
@@ -157,6 +160,9 @@ const LOADERS = {
   RedHatDisplay,
   PublicSans,
   AtkinsonHyperlegible,
+  Lexend,
+  Fredoka,
+  Rubik,
 } as unknown as Record<string, Loader>;
 
 export interface Face {
