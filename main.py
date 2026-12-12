@@ -975,7 +975,7 @@ _HOOK_ENGINEERING_RULES = """
 
 27. The final scene resolves the hook and gives the viewer one concrete takeaway before any CTA. A generic follow request is not a payoff, and a generic FOLLOW button is not a content action.
 
-28. SILENT STORY: titles and on-screen text must make the same promise-to-payoff arc understandable without narration. Put important numbers on screen, keep the hook title at four words or fewer and hook text at eight words or fewer, and never repeat the spoken sentence verbatim."""
+28. SILENT STORY: titles and on-screen text must make the same promise-to-payoff arc understandable without narration. Put important numbers on screen, keep the hook title at six words or fewer and hook text at eight words or fewer, and never repeat the spoken sentence verbatim."""
 
 SYSTEM_PROMPT = SYSTEM_PROMPT + _HOOK_ENGINEERING_RULES
 
@@ -1267,6 +1267,46 @@ HOOK_PATTERNS = [
     "STAKES-REVEAL: lead with the specific consequence for the viewer, then name the subject's verified action and leave the practical implication open.",
 ]
 
+# The motion-explainer pack's hook families: the three grounded families plus
+# SPECIFIC-GAP. Ledger keys are "MOTION-<family>" so the hooks bucket, now
+# scored on Instagram's 3-second hold, learns which opening works in this
+# format instead of lumping every motion post under one pack label.
+MOTION_HOOK_PATTERNS = [
+    "SPECIFIC-GAP: state one concrete, surprising detail from the verified facts — what the thing does, did or costs — and hold back how or why it happens; the body answers it. The gap must be a specific detail, never a vague tease.",
+] + HOOK_PATTERNS
+
+
+
+def _motion_hook_directive(seed: int, meta_out: Optional[dict] = None) -> str:
+    """The motion-explainer pack's hook brief.
+
+    In the motion engine scene 1's "title" is the big text and the reel's
+    cover (frame 0). Measured 2026-12-12 over 87 posts: median 89% of views
+    left within 3 seconds, and every 100%-skip hook led with a name or jargon
+    ("Valve Pyrowave Video Codec Beta") while the best held with an everyday
+    thing plus one surprising specific ("Apple Erased The Off Switch"). So the
+    title is the CLAIM and the name moves to the small line.
+    """
+    rnd = random.Random(seed)
+    hook, hook_mode = _feedback_weighted_choice(
+        MOTION_HOOK_PATTERNS, lambda h: "MOTION-" + h.split(":")[0].strip(),
+        "hooks", rnd, get_feedback_stats())
+    label = "MOTION-" + hook.split(":")[0].strip()
+    if meta_out is not None:
+        meta_out["hook_type"] = label
+    if hook_mode != "cold":
+        print(f"[variety] hook='{label}' mode={hook_mode}")
+    return f"""
+
+=== HOOK QUALITY RULES (format: motion-explainer) ===
+- OPENING HOOK: {hook}
+- The first scene's "title" is the BIG text and the reel's cover: a stranger reads it before any sound. Write the CLAIM — what the thing does, did or costs — in 3-6 everyday words with a verb. NEVER a bare product name, codename or label: "Matic Droid" says nothing; "Robot vacuums now grow arms" is a claim.
+- Name things the way a stranger knows them: a niche product, model or codename becomes what it IS (a robot vacuum, a coffee machine, a video codec). The exact name goes in the first scene's "text" — the small line under the title, max 8 words — or in the voiceover.
+- When the number IS the story, put it in the title.
+- The first scene's "voiceover" (max 12 words) says the claim in different words and adds one specific. NO greetings, NO "welcome", NO "in this video" — start mid-value.
+- Follow the SCENE OUTLINE in the brief above exactly — it defines this format's structure.
+- ON-SCREEN ≠ SPOKEN: after the hook, the on-screen "text" is a short label (a keyword or number); the "voiceover" is the sentence. Never put the same words in both.
+- INTEGRITY (overrides everything above): NO invented people, names, quotes, testimonials, or statistics — see the FACT INTEGRITY RULES."""
 
 
 def build_variety_directive(seed: int, is_auto_channel: bool = False,
@@ -1287,6 +1327,8 @@ def build_variety_directive(seed: int, is_auto_channel: bool = False,
     / closer / pacing lines would contradict it. None or the legacy pack keeps
     the full creative-brief shape expected by test_format_packs.py.
     """
+    if format_pack == "motion-explainer":
+        return _motion_hook_directive(seed, meta_out)
     if format_pack not in (None, LEGACY_PACK):
         if meta_out is not None:
             # The hooks feedback bucket learns each pack contract as its own
@@ -3517,6 +3559,21 @@ def _hook_lacks_pull(hook_scene: dict) -> bool:
     return len(jargon) >= 2
 
 
+def _hook_title_is_bare_label(hook_scene: dict, subj_tokens: list) -> bool:
+    """True when the hook's on-screen title is only a name (gate note S7):
+    two words or fewer, or every content word belongs to the subject's name.
+    A digit anywhere means a stat, never a bare label."""
+    title = str(hook_scene.get("title") or "").strip()
+    if not title or re.search(r"\d", title):
+        return False
+    words = re.findall(r"[A-Za-z][A-Za-z'’\-]*", title)
+    if len(words) <= 2:
+        return bool(words)
+    content = [w.lower() for w in words if len(w) >= 4 or w.isupper()]
+    return bool(subj_tokens) and bool(content) and all(
+        _subject_match(w, subj_tokens) for w in content)
+
+
 def _script_vagueness_reasons(script: dict, source_prompt: str = "",
                               topic_meta: Optional[dict] = None,
                               format_pack: Optional[str] = None) -> tuple:
@@ -3566,7 +3623,7 @@ def _script_vagueness_reasons(script: dict, source_prompt: str = "",
     hook_vo_words = len(hook_vo.split())
     if hook_vo_words > 12:
         hard.append(f"the hook voiceover runs {hook_vo_words} words — cut it to one line (max 12)")
-    for field, limit in (("title", 4), ("text", 8)):
+    for field, limit in (("title", 6), ("text", 8)):
         words = len(str(hook.get(field) or "").split())
         if words > limit:
             hard.append(f"hook on-screen {field} runs {words} words — max {limit} for instant scanning")
@@ -3675,6 +3732,15 @@ def _script_vagueness_reasons(script: dict, source_prompt: str = "",
             "the opening line reads like a paper abstract, not a hook — open on the most "
             "surprising verified detail or what it means for the viewer, in everyday words "
             "(no jargon, no 'changes how we...'); a verified number, a question or 'you' helps")
+
+    # S7 (motion-explainer, SOFT) — the hook's big text is a bare name. The
+    # motion engine renders scene 1's "title" as the cover; run 48974462424
+    # shipped "MATIC DROID" there with the claim ("Robot vacuums are getting
+    # arms") in the small line. A title with a number never trips this.
+    if format_pack == "motion-explainer" and _hook_title_is_bare_label(scenes[0], subj_tokens):
+        soft.append(
+            "the hook's big on-screen title is a bare name — make the title the claim (what the "
+            "thing does, did or costs) in 3-6 everyday words, and move the name to the small line")
 
     # S1 — the source carried real figures but the script barely uses any.
     corpus = (source_prompt or "").lower()
@@ -7773,7 +7839,7 @@ def _revise_retention_copy(scenes, targets, source_prompt, session_id,
         'Scene indices are zero-based integers, exactly as labelled in CURRENT COPY. '
         'Only include the requested scene indices and each scene\'s editable_fields. '
         'Other fields are grounding context; keep them unchanged and omit them from the reply. '
-        'Opening title <=4 words, text <=8, '
+        'Opening title <=6 words, text <=8, '
         'subtitle <=8. Each narration must fit its max_voiceover_words, inclusive. '
         'Count words by splitting on whitespace, including standalone dashes. '
         'Count the finished line before returning it; an over-budget edit is rejected. '
@@ -10949,8 +11015,8 @@ HARD REQUIREMENT — the subject must be ONE named, concrete product change, doc
 "source_excerpt": optionally COPY ONE complete sentence of 5-14 words from ARTICLE TEXT that establishes the story's useful detail. Keep its punctuation and every qualifier. It will be shown as a source excerpt in the first body scene. Use an empty string when no short complete sentence works; never shorten, paraphrase or stitch quotes.
 
 "display_title" is the THUMBNAIL. It is rendered as the hook card and Instagram publishes that first frame as the reel's cover, so it is the whole tap decision — it is read at the size of a thumbnail, before any audio, by someone who has never heard of this topic. Write it as a cover line, not a headline:
-- MAX 6 WORDS. Shorter wins; 3-4 words is ideal.
-- Lead with the concrete named thing (product, company, model, number). Never open with "How", "Why", "The", "This", "A".
+- MAX 6 WORDS, and a CLAIM: the thing plus what it does, did or costs, with a verb. Never just a name — "Matic Droid" is a label nobody stops for; "Robot vacuums now grow arms" is a claim.
+- Lead with the concrete thing a stranger recognizes: a famous product or company by name, a niche product, model or codename by what it IS (robot vacuum, coffee machine, video codec), or the number when the number is the story. Never open with "How", "Why", "The", "This", "A".
 - No trailing period, no quotes, no colons, no "|" or "—" splits.
 - Plain English a general tech viewer knows. No insider jargon, no forum in-jokes, no source-outlet phrasing.
 

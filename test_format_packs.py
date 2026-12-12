@@ -126,6 +126,29 @@ check("pack directive drops structural lines",
 check("pack directive keeps integrity rule", "INTEGRITY" in dq)
 check("pack hook_type is the pack label", mq.get("hook_type") == "PACK-QUIZ-REVEAL")
 
+# Motion pack: claim-first title rules and a rotating, recorded hook family.
+_prev_stats = main.get_feedback_stats
+main.get_feedback_stats = lambda: None
+try:
+    labels = set()
+    for sd in range(40):
+        mm = {}
+        dm = main.build_variety_directive(sd, True, meta_out=mm, format_pack="motion-explainer")
+        labels.add(mm.get("hook_type"))
+        if sd == 0:
+            check("motion directive is the slim brief", "HOOK QUALITY RULES" in dm and "TARGET LENGTH" not in dm)
+            check("motion directive asks for the claim as the title", "CLAIM" in dm and "bare product name" in dm)
+            check("motion directive keeps integrity rule", "INTEGRITY" in dm)
+            mm2 = {}
+            check("motion directive is seed-deterministic",
+                  main.build_variety_directive(sd, True, meta_out=mm2, format_pack="motion-explainer") == dm
+                  and mm2 == mm)
+    want = {"MOTION-" + p.split(":")[0] for p in main.MOTION_HOOK_PATTERNS}
+    check("motion hook_type rotates every family, each recorded", labels == want, f"got {sorted(labels)}")
+    check("motion families include SPECIFIC-GAP", "MOTION-SPECIFIC-GAP" in want)
+finally:
+    main.get_feedback_stats = _prev_stats
+
 # --- 3b. build_hn_news_prompt "no-ask" ending (M3) -------------------------------
 print("[no-ask ending]")
 p_default = main.build_hn_news_prompt("T", "B", seed=7, outro_appended=True)

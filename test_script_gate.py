@@ -400,7 +400,7 @@ def run_retention_cases():
         failures.append(f"retention gate accepted narration that never addresses the viewer: {soft}")
 
     unreadable = copy.deepcopy(base)
-    unreadable["scenes"][0]["title"] = "POSTGRES EIGHTEEN CHANGES DATABASE WRITES"
+    unreadable["scenes"][0]["title"] = "POSTGRES EIGHTEEN QUIETLY CHANGES ALL DATABASE WRITES"
     unreadable["scenes"][0]["text"] = "YOUR BUSIEST DATABASE UPDATES NOW RUN THREE TIMES FASTER"
     hard, _ = main._script_vagueness_reasons(
         unreadable, topic_meta={"subject": "Postgres 18"})
@@ -475,9 +475,53 @@ def run_hook_pull_cases():
     return failures
 
 
+def run_bare_title_cases():
+    """S7: a motion hook whose big title is a bare name earns a SOFT re-ask.
+
+    Pinned after run 48974462424 put "MATIC DROID" on the cover and the claim
+    in the small line. Soft only, motion-explainer only; a digit never trips.
+    """
+    failures = []
+    meta = {"subject": "Matic Droid robot vacuum", "title": "Matic Droid robot vacuum gets arms"}
+
+    def s7(title, pack="motion-explainer"):
+        script = {"scenes": [
+            scene("hero", title, "Matic Droid", voiceover="This robot vacuum grows two arms to pick up socks."),
+            scene("split", "HOW", "the detail", voiceover="It took three days and two engineers to ship."),
+            scene("cta", "PAYOFF", "the result", voiceover="That cut the bill by forty percent."),
+        ]}
+        hard, soft = main._script_vagueness_reasons(script, "", meta, format_pack=pack)
+        return hard, [r for r in soft if "bare name" in r]
+
+    for title in ("MATIC DROID", "Matic Droid Robot Vacuum", "Droid"):
+        hard, soft = s7(title)
+        if not soft:
+            failures.append(f"S7 missed a bare-name title: {title!r}")
+        if any("bare name" in h for h in hard):
+            failures.append(f"S7 must stay SOFT: {title!r}")
+        for pack in (None, "facts-explainer", "quiz-reveal", "data-rankings", "people-types"):
+            if s7(title, pack)[1]:
+                failures.append(f"S7 must only judge motion-explainer, fired for {pack}")
+    for title in ("Robot vacuums now grow arms", "Coffee machine used 1TB", "Apple Erased The Off Switch",
+                  "Matic Droid 2", ""):
+        if s7(title)[1]:
+            failures.append(f"S7 flagged a claim title: {title!r}")
+    for p in main.MOTION_HOOK_PATTERNS:
+        for rx in main._PLATITUDE_RES:
+            if rx.search(p):
+                failures.append(f"MOTION_HOOK_PATTERNS entry matches platitude regex {rx.pattern!r}: {p!r}")
+    families = {p.split(":", 1)[0] for p in main.MOTION_HOOK_PATTERNS}
+    if families != {"SPECIFIC-GAP", "SHOCK-STAT", "BROKEN-ASSUMPTION", "STAKES-REVEAL"}:
+        failures.append(f"motion hook families drifted: {sorted(families)}")
+    planner = inspect.getsource(main.plan_story_angle)
+    if "a CLAIM" not in planner or "Lead with the concrete named thing" in planner:
+        failures.append("plan_story_angle's cover line asks for a name again instead of a claim")
+    return failures
+
+
 def main_():
     failures = (run_gate_cases() + run_scorer_cases() + run_prompt_pins()
-                + run_retention_cases() + run_hook_pull_cases())
+                + run_retention_cases() + run_hook_pull_cases() + run_bare_title_cases())
     total = len(REJECT_HARD) + len(ACCEPT)
     if failures:
         print(f"\nFAIL — {len(failures)} problem(s):")

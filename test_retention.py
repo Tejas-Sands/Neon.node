@@ -53,7 +53,7 @@ class RetentionTests(unittest.TestCase):
                                        'A lockfile mismatch can stop your install.'))
     def test_hook_limits_are_hard_failures(self):
         scenes = story()
-        scenes[0].update(voiceover=' '.join(['writes'] * 13), title=' '.join(['title'] * 5),
+        scenes[0].update(voiceover=' '.join(['writes'] * 13), title=' '.join(['title'] * 7),
                          text=' '.join(['label'] * 9))
         hard, _ = main._script_vagueness_reasons({'scenes': scenes})
         self.assertTrue(any('hook voiceover' in x for x in hard), hard)

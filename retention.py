@@ -45,7 +45,7 @@ def repair_targets(scenes, *, measured=False, max_seconds=None):
         raise RetentionError('retention: missing scenes')
     hook = scenes[0]
     if any(len(str(hook.get(field) or '').split()) > limit
-           for field, limit in (('voiceover', 12), ('title', 4), ('text', 8))):
+           for field, limit in (('voiceover', 12), ('title', 6), ('text', 8))):
         targets[0] = 8
     if not measured:
         return targets
