@@ -82,6 +82,29 @@ async function plan() {
   );
   eq(quizBad[3].answerLetter, "", "out-of-range correctIndex gives no letter");
 
+  // A list written the prompt's other documented way: items in `text`,
+  // split on "|" (main.py scene docs; the legacy renderer reads both). A
+  // posted reel printed "Pincer hands|Reaches tables|Clears clutter" raw.
+  const pipedScenes = [
+    sc("hero", { title: "Robot arms", text: "A vacuum that tidies up" }),
+    sc("list", { title: "Tidying up", text: "Pincer hands| Reaches tables |Clears clutter|" }),
+    sc("outro", { text: "" }),
+  ];
+  const piped = planBeats(pipedScenes, { salt: 5 });
+  eq(piped[1].kind, "gates", "a piped list scene plans as gates");
+  eq(piped[1].content.items, ["Pincer hands", "Reaches tables", "Clears clutter"], "piped list items are split and trimmed");
+  ok(!JSON.stringify(piped.map((b: any) => b.content)).includes("|"), "no pipe reaches the screen");
+  eq(planBeats(pipedScenes, { salt: 5, legacy: true })[1].kind, "gates", "legacy mode reads piped lists too");
+  const quizPiped = planBeats(
+    [quizScenes[0], sc("list", { title: "Pick one", text: "Alpha|Bravo|Charlie|Delta", correctIndex: 1 }), quizScenes[2], quizScenes[3]],
+    { salt: 5, formatPack: "quiz-reveal" },
+  );
+  eq(quizPiped[1].content.items, ["Alpha", "Bravo", "Charlie", "Delta"], "piped quiz options");
+  eq(quizPiped[1].content.head, "", "piped quiz options: the item text is not also the question");
+  eq(quizPiped[3].answerLetter, "B", "piped quiz options keep the answer letter");
+  const plainList = planBeats([pipedScenes[0], sc("list", { title: "One thing", text: "Just a sentence" }), pipedScenes[2]], { salt: 5 });
+  ok(plainList[1].kind !== "gates", "a list scene with plain text and no items is unchanged");
+
   // Rankings: the leader's name is withheld inside the beat itself.
   const rankScenes = [
     sc("hero", { title: "Top three", text: "Fastest laptops" }),

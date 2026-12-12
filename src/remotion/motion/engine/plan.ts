@@ -42,7 +42,14 @@ const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFin
 const same = (a: string, b: string) => a.length > 0 && a.toLowerCase() === b.toLowerCase();
 const blobOf = (s: SceneData) => [s.title, s.text, s.subtitle, s.secondaryText].filter(Boolean).join(" ");
 
-const itemsOf = (s: SceneData) => (Array.isArray(s.listItems) ? s.listItems : []).map(clean).filter(Boolean);
+/** A list scene with no listItems may carry its items in `text`, split on
+ * "|" — the prompt documents both forms (main.py scene docs) and the legacy
+ * renderer reads both. Such text is items, never a headline. */
+const pipedText = (s: SceneData) =>
+  s.type === "list" && !(Array.isArray(s.listItems) && s.listItems.length > 0) && clean(s.text).includes("|");
+const rawItemsOf = (s: SceneData): string[] =>
+  (pipedText(s) ? clean(s.text).split("|") : Array.isArray(s.listItems) ? s.listItems : []).map(clean);
+const itemsOf = (s: SceneData) => rawItemsOf(s).filter(Boolean);
 const dataOf = (s: SceneData) =>
   (Array.isArray(s.chartData) ? s.chartData : [])
     .filter((d) => d && isNum(d.value))
@@ -85,7 +92,7 @@ function legacyKind(s: SceneData, i: number, n: number, prev: BeatKind | undefin
   let num: NumberParts | null = null;
   if (s.type === "outro") kind = "logo";
   else if (i === 0) kind = "hook";
-  else if (s.type === "list" && (s.listItems?.length ?? 0) >= 2) kind = "gates";
+  else if (s.type === "list" && itemsOf(s).length >= 2) kind = "gates";
   else if (CHART_TYPES.has(String(s.type)) && (s.chartData?.length ?? 0) >= 2) kind = "bars";
   else if (s.type === "comparison" && (clean(s.leftLabel) || clean(s.rightLabel))) kind = "versus";
   else if (s.type === "countdown" && typeof s.countFrom === "number" && typeof s.countTo === "number") kind = "dial";
@@ -187,7 +194,7 @@ function contentFor(kind: BeatKind, s: SceneData, num: NumberParts | null, legac
       break;
     case "options":
       c.kicker = title;
-      c.head = text;
+      c.head = pipedText(s) ? "" : text;
       c.items = itemsOf(s).slice(0, 4);
       break;
     case "bars":
@@ -244,7 +251,7 @@ function contentFor(kind: BeatKind, s: SceneData, num: NumberParts | null, legac
 function quizLetter(scenes: SceneData[]): string {
   const s = scenes.find((x, i) => i > 0 && x.type === "list" && itemsOf(x).length >= 2);
   if (!s) return "";
-  const raw = (Array.isArray(s.listItems) ? s.listItems : []).map(clean);
+  const raw = rawItemsOf(s);
   const shown = itemsOf(s).slice(0, 4);
   const ci = s.correctIndex;
   if (!isNum(ci) || !Number.isInteger(ci) || ci < 0 || ci >= shown.length) return "";
