@@ -15,11 +15,16 @@
 //             withheld ranking leader, people-type cards, sourced excerpts,
 //             the news alert on the hook.
 //
+// Objects: under the current rules each beat may also draw library objects
+// (engine/library) — pictures of the things its own words name, never chosen
+// apart from the text, and no id twice in one video. Legacy plans draw none.
+//
 // Pure: no React, no Remotion, no randomness beyond hash(salt, index).
 import { RISK_RE, pickIcon } from "./icons";
+import { pickObject } from "./library/match";
 import { parseNumber } from "./parse";
 import { hash } from "./rng";
-import type { Beat, BeatContent, BeatKind, NumberParts, SceneData } from "./types";
+import type { Beat, BeatContent, BeatKind, BeatObjects, NumberParts, SceneData } from "./types";
 
 export interface PlanOptions {
   /** Per-video salt for filler choice (the style's kindSalt). */
@@ -246,6 +251,40 @@ function contentFor(kind: BeatKind, s: SceneData, num: NumberParts | null, legac
   return c;
 }
 
+const noObjects = (): BeatObjects => ({ main: null, items: null, sides: null });
+
+/** One object per text, distinct from `used` and from each other; null when
+ * there are no texts or any text names nothing. Never mutates `used`. */
+function pickEach(texts: string[], salt: number, used: ReadonlySet<string>): string[] | null {
+  if (!texts.length) return null;
+  const taken = new Set(used);
+  const out: string[] = [];
+  for (const text of texts) {
+    const id = pickObject(text, salt, taken);
+    if (!id) return null;
+    out.push(id);
+    taken.add(id);
+  }
+  return out;
+}
+
+/** The library objects for one beat. Adds what it picks to `used`. */
+function objectsFor(kind: BeatKind, content: BeatContent, blob: string, salt: number, pack: string, used: Set<string>): BeatObjects {
+  const o = noObjects();
+  // A versus beat's own words include its side labels ("Phone", "Laptop").
+  const words = kind === "versus" ? `${content.left.label} ${content.right.label} ${blob}` : blob;
+  if (kind !== "logo" && kind !== "reveal") o.main = pickObject(words, salt, used);
+  if (o.main) used.add(o.main);
+  if (kind === "gates" || kind === "options") o.items = pickEach(content.items, salt, used);
+  if (kind === "bars" && pack !== RANKINGS_PACK) o.items = pickEach(content.data.map((d) => d.label), salt, used);
+  if (kind === "versus") {
+    const sides = pickEach([`${content.left.label} ${content.left.body}`, `${content.right.label} ${content.right.body}`], salt, used);
+    if (sides) o.sides = [sides[0], sides[1]];
+  }
+  for (const id of [...(o.items ?? []), ...(o.sides ?? [])]) used.add(id);
+  return o;
+}
+
 /** Answer letter for a quiz: only when the option list maps 1:1 onto the
  * letters the options beat shows. */
 function quizLetter(scenes: SceneData[]): string {
@@ -273,12 +312,18 @@ export function planBeats(scenes: SceneData[], opts: PlanOptions): Beat[] {
   const letter = pack === QUIZ_PACK ? quizLetter(scenes) : "";
 
   const out: Beat[] = [];
+  const used = new Set<string>();
   scenes.forEach((s, i) => {
     const prev = out[out.length - 1]?.kind;
     const { kind, num, tone } = legacy ? legacyKind(s, i, n, prev, opts.salt) : currentKind(s, i, shape, prev, opts.salt);
     const content = contentFor(kind, s, num, legacy);
     const blob = blobOf(s);
     const dur = isNum(s.durationInFrames) ? s.durationInFrames : 1;
+    // Before the leader mask below: ranking bars never draw items anyway.
+    const objects = legacy ? noObjects() : objectsFor(kind, content, blob, opts.salt + i, pack, used);
+    const icon = objects.main ?? pickIcon(blob);
+    // A fallback icon is drawn too: later library picks must not repeat it.
+    if (!legacy) used.add(icon);
 
     let leader = -1;
     let leaderLabel = "";
@@ -298,7 +343,8 @@ export function planBeats(scenes: SceneData[], opts: PlanOptions): Beat[] {
       total: n,
       dur,
       content,
-      icon: pickIcon(blob),
+      icon,
+      objects,
       risk: RISK_RE.test(blob),
       tone,
       alert: !legacy && kind === "hook" && s.newsAlert === true && pack !== QUIZ_PACK && pack !== RANKINGS_PACK,

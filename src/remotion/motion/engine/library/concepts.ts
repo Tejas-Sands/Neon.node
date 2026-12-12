@@ -32,7 +32,7 @@ const c = (id: string, re: RegExp, ...objects: string[]): Concept => ({ id, re, 
 export const CONCEPTS: readonly Concept[] = [
   // ===== 1. Compound and named subjects: the most specific picture wins. =======
   // --- specific multi-word subjects --------------------------------------------
-  c("robot-vacuum", /\b(robot(ic)? vacuums?|robovacs?|roombas?|vacuum cleaners?|vacuums|mopping robots?|robot mops?)\b/i, "vacuum-cleaner", "robot", "home-bolt", "smart-home"),
+  c("robot-vacuum", /\b(robot(ic)? vacuums?|robovacs?|roombas?|vacuum cleaners?|vacuums|mopping robots?|robot mops?)\b/i, "vacuum-cleaner", "robot"),
   c("delivery-drone", /\b(delivery drones?|drone deliver(y|ies))\b/i, "drone", "package", "box", "truck-delivery"),
   c("humanoid", /\b(humanoids?|humanoid robots?|robot butlers?|household robots?|androids)\b/i, "robot", "robot-face", "ai-agent", "hand-grab"),
   c("brain-implant", /\b(brain (implants?|chips?|interfaces?)|brain-computer interfaces?|bcis?|neural implants?|neuralink|mind-reading)\b/i, "brain", "brain-circuit", "cpu", "wave-sine"),
@@ -116,7 +116,7 @@ export const CONCEPTS: readonly Concept[] = [
   c("laundry", /\b(washing machines?|washers?|dryers?|laundry|laundromats?|ironing)\b/i, "wash-machine", "wash", "ironing", "hanger"),
   c("hvac", /\b(air condition\w*|heat pumps?|hvac|thermostats?|furnaces?|heaters?|heating (bills?|systems?)|central heating)\b/i, "air-conditioning", "temperature", "snowflake", "temperature-sun"),
   c("lighting", /\b(light ?bulbs?|lamps?|lighting|leds?|smart lights?|chandeliers?)\b/i, "bulb", "lamp", "lamp-2"),
-  c("furniture", /\b(furniture|sofas?|couch(es)?|armchairs?|recliners?|ikea|desks?|bookshelves?)\b/i, "sofa", "armchair", "armchair-2", "rocking-chair", "desk"),
+  c("furniture", /\b(furniture|sofas?|couch(es)?|armchairs?|recliners?|ikea|standing desks?|office chairs?|bookshelves?)\b/i, "sofa", "armchair", "armchair-2", "rocking-chair", "desk"),
   c("sleep", /\b(sleep(ing|s)?|insomnia|naps?|beds?|mattress(es)?|bedtime|bedrooms?|pillows?)\b/i, "bed", "bed-flat", "moon", "pillow"),
   c("smart-lock", /\b(doorbells?|video doorbells?|smart locks?|door locks?|front doors?|keyless entry|doors?)\b/i, "door", "bell-ringing", "lock", "key", "door-enter"),
   c("kitchen", /\b(kitchens?|cooking|chefs?|recipes?|cookware|meal (prep|kits?))\b/i, "tools-kitchen", "chef-hat", "tools-kitchen-2", "cooker", "bowl-spoon"),

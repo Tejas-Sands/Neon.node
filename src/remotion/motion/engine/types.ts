@@ -39,13 +39,29 @@ export interface BeatContent {
   via: string;
 }
 
+/** Library objects a beat may draw (engine/library), each a picture of a
+ * thing the scene's own words name. Null = nothing from the library for that
+ * slot. Legacy plans: all null. No id repeats within a video. */
+export interface BeatObjects {
+  /** The beat's subject. Null on logo and reveal beats. */
+  main: string | null;
+  /** gates/options/bars: one per shown item, in item order; null unless
+   * every item names something. Never on ranking bars (it would name the
+   * withheld leader). */
+  items: string[] | null;
+  /** versus: left, right; null unless both sides name something. */
+  sides: [string, string] | null;
+}
+
 export interface Beat {
   kind: BeatKind;
   index: number;
   total: number;
   dur: number;
   content: BeatContent;
+  /** objects.main when the library found one, else a legacy pickIcon name. */
   icon: string;
+  objects: BeatObjects;
   risk: boolean;
   tone: "neutral" | "accent" | "alert";
   alert: boolean;

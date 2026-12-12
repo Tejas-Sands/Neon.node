@@ -1,0 +1,402 @@
+{
+  "scenes": [
+    {
+      "type": "hero",
+      "title": "Robot vacuums now grow arms",
+      "text": "Matic Droid",
+      "subtitle": "",
+      "durationInFrames": 110,
+      "imageUrl": "",
+      "sourceDomain": "theverge.com"
+    },
+    {
+      "type": "split",
+      "title": "Smart coffee machine",
+      "text": "It phoned home every few seconds",
+      "secondaryText": "Its owner never opened the app",
+      "durationInFrames": 140,
+      "imageUrl": ""
+    },
+    {
+      "type": "list",
+      "title": "What replaces gas",
+      "text": "",
+      "listItems": [
+        "Battery",
+        "Solar panel",
+        "Wind turbine"
+      ],
+      "durationInFrames": 170,
+      "imageUrl": ""
+    },
+    {
+      "type": "comparison",
+      "title": "Where it runs",
+      "leftLabel": "Phone",
+      "text": "Always in your pocket",
+      "rightLabel": "Laptop",
+      "secondaryText": "Stays on the desk",
+      "durationInFrames": 150,
+      "imageUrl": ""
+    },
+    {
+      "type": "split",
+      "title": "Who notices",
+      "text": "The robot maps every room",
+      "secondaryText": "Then uploads the floor plan",
+      "durationInFrames": 140,
+      "imageUrl": ""
+    },
+    {
+      "type": "metric",
+      "title": "Data used",
+      "text": "1 TB in ten days",
+      "secondaryText": "From one kitchen gadget",
+      "durationInFrames": 140,
+      "imageUrl": ""
+    },
+    {
+      "type": "split",
+      "title": "Bottom line",
+      "text": "Smart homes are data machines",
+      "durationInFrames": 120,
+      "imageUrl": ""
+    }
+  ],
+  "theme": {
+    "primaryColor": "#2dd4bf",
+    "secondaryColor": "#c084fc",
+    "overlayType": "clean",
+    "fontFamilyName": "Inter",
+    "musicTrack": "none",
+    "transitionStyle": "crossfade",
+    "aspectRatio": "9:16",
+    "seed": 11,
+    "formatPack": "motion-explainer",
+    "loopEnding": true,
+    "followHandle": "neon.node.tech",
+    "seriesLabel": "SMART HOME"
+  },
+  "subtitles": [
+    {
+      "text": "Robot",
+      "start": 0.15,
+      "end": 0.773
+    },
+    {
+      "text": "vacuums",
+      "start": 0.813,
+      "end": 1.437
+    },
+    {
+      "text": "now",
+      "start": 1.477,
+      "end": 2.1
+    },
+    {
+      "text": "grow",
+      "start": 2.14,
+      "end": 2.763
+    },
+    {
+      "text": "arms.",
+      "start": 2.803,
+      "end": 3.427
+    },
+    {
+      "text": "A",
+      "start": 3.817,
+      "end": 4.256
+    },
+    {
+      "text": "smart",
+      "start": 4.296,
+      "end": 4.736
+    },
+    {
+      "text": "coffee",
+      "start": 4.776,
+      "end": 5.216
+    },
+    {
+      "text": "machine",
+      "start": 5.256,
+      "end": 5.695
+    },
+    {
+      "text": "phoned",
+      "start": 5.735,
+      "end": 6.175
+    },
+    {
+      "text": "home",
+      "start": 6.215,
+      "end": 6.654
+    },
+    {
+      "text": "every",
+      "start": 6.694,
+      "end": 7.134
+    },
+    {
+      "text": "few",
+      "start": 7.174,
+      "end": 7.614
+    },
+    {
+      "text": "seconds.",
+      "start": 7.654,
+      "end": 8.093
+    },
+    {
+      "text": "What",
+      "start": 8.483,
+      "end": 9.034
+    },
+    {
+      "text": "replaces",
+      "start": 9.074,
+      "end": 9.625
+    },
+    {
+      "text": "gas?",
+      "start": 9.665,
+      "end": 10.216
+    },
+    {
+      "text": "Batteries,",
+      "start": 10.256,
+      "end": 10.806
+    },
+    {
+      "text": "solar",
+      "start": 10.846,
+      "end": 11.397
+    },
+    {
+      "text": "panels",
+      "start": 11.437,
+      "end": 11.988
+    },
+    {
+      "text": "and",
+      "start": 12.028,
+      "end": 12.579
+    },
+    {
+      "text": "wind",
+      "start": 12.619,
+      "end": 13.169
+    },
+    {
+      "text": "turbines.",
+      "start": 13.209,
+      "end": 13.76
+    },
+    {
+      "text": "On",
+      "start": 14.15,
+      "end": 14.384
+    },
+    {
+      "text": "a",
+      "start": 14.424,
+      "end": 14.657
+    },
+    {
+      "text": "phone",
+      "start": 14.697,
+      "end": 14.931
+    },
+    {
+      "text": "it",
+      "start": 14.971,
+      "end": 15.204
+    },
+    {
+      "text": "is",
+      "start": 15.244,
+      "end": 15.478
+    },
+    {
+      "text": "always",
+      "start": 15.518,
+      "end": 15.751
+    },
+    {
+      "text": "in",
+      "start": 15.791,
+      "end": 16.025
+    },
+    {
+      "text": "your",
+      "start": 16.065,
+      "end": 16.298
+    },
+    {
+      "text": "pocket.",
+      "start": 16.338,
+      "end": 16.572
+    },
+    {
+      "text": "On",
+      "start": 16.612,
+      "end": 16.845
+    },
+    {
+      "text": "a",
+      "start": 16.885,
+      "end": 17.119
+    },
+    {
+      "text": "laptop",
+      "start": 17.159,
+      "end": 17.392
+    },
+    {
+      "text": "it",
+      "start": 17.432,
+      "end": 17.666
+    },
+    {
+      "text": "stays",
+      "start": 17.706,
+      "end": 17.939
+    },
+    {
+      "text": "on",
+      "start": 17.979,
+      "end": 18.213
+    },
+    {
+      "text": "the",
+      "start": 18.253,
+      "end": 18.486
+    },
+    {
+      "text": "desk.",
+      "start": 18.526,
+      "end": 18.76
+    },
+    {
+      "text": "The",
+      "start": 19.15,
+      "end": 19.542
+    },
+    {
+      "text": "robot",
+      "start": 19.582,
+      "end": 19.973
+    },
+    {
+      "text": "maps",
+      "start": 20.013,
+      "end": 20.405
+    },
+    {
+      "text": "every",
+      "start": 20.445,
+      "end": 20.837
+    },
+    {
+      "text": "room,",
+      "start": 20.877,
+      "end": 21.268
+    },
+    {
+      "text": "then",
+      "start": 21.308,
+      "end": 21.7
+    },
+    {
+      "text": "uploads",
+      "start": 21.74,
+      "end": 22.132
+    },
+    {
+      "text": "the",
+      "start": 22.172,
+      "end": 22.563
+    },
+    {
+      "text": "floor",
+      "start": 22.603,
+      "end": 22.995
+    },
+    {
+      "text": "plan.",
+      "start": 23.035,
+      "end": 23.427
+    },
+    {
+      "text": "One",
+      "start": 23.817,
+      "end": 24.256
+    },
+    {
+      "text": "terabyte",
+      "start": 24.296,
+      "end": 24.736
+    },
+    {
+      "text": "in",
+      "start": 24.776,
+      "end": 25.216
+    },
+    {
+      "text": "ten",
+      "start": 25.256,
+      "end": 25.695
+    },
+    {
+      "text": "days,",
+      "start": 25.735,
+      "end": 26.175
+    },
+    {
+      "text": "from",
+      "start": 26.215,
+      "end": 26.654
+    },
+    {
+      "text": "one",
+      "start": 26.694,
+      "end": 27.134
+    },
+    {
+      "text": "kitchen",
+      "start": 27.174,
+      "end": 27.614
+    },
+    {
+      "text": "gadget.",
+      "start": 27.654,
+      "end": 28.093
+    },
+    {
+      "text": "Smart",
+      "start": 28.483,
+      "end": 29.173
+    },
+    {
+      "text": "homes",
+      "start": 29.213,
+      "end": 29.903
+    },
+    {
+      "text": "are",
+      "start": 29.943,
+      "end": 30.633
+    },
+    {
+      "text": "data",
+      "start": 30.673,
+      "end": 31.363
+    },
+    {
+      "text": "machines.",
+      "start": 31.403,
+      "end": 32.093
+    }
+  ]
+}

@@ -200,6 +200,66 @@ async function plan() {
     ok(out.every((b) => b.total === bare.length && b.dur === 60), "index/total/dur filled");
   }
   eq(planBeats([], { salt: 5 }), [], "no scenes, no beats");
+
+  // --- library objects on beats ------------------------------------------------
+  const { CONCEPTS } = await import(path.join(MOTION, "engine/library/concepts.ts"));
+  const { pickIcon } = await import(path.join(MOTION, "engine/icons.ts"));
+  const drawsFrom = (id: string): string[] => CONCEPTS.find((c: any) => c.id === id)?.objects ?? [];
+  const objectIds = (beats: any[]) => beats.flatMap((b) => [b.objects.main, ...(b.objects.items ?? []), ...(b.objects.sides ?? [])]).filter(Boolean);
+  // Legacy plans never draw library objects: icons as snapshot before beats carried objects.
+  const LEGACY_ICONS_BY_FIXTURE: Record<string, string> = {
+    "motion-allbeats.json": "chip,bolt,rocket,node,node,node,node,node,node",
+    "motion-explainer.json": "lock,node,lock,key,node,node,node",
+    "motion-fxedge.json": "node,coin,bolt,node,eye,node,clock",
+    "motion-legacy-outro.json": "bolt,bolt,node,bolt,node,node,bolt,rocket,node",
+    "motion-people.json": "clock,code,clock,node,eye",
+    "motion-quiz.json": "rocket,node,node,rocket",
+    "motion-rankings.json": "bolt,eye,bolt,bolt",
+    "motion-stress.json": "key,bolt,node,node,key,key,chip,node,node,node",
+    "story-motion.json": "chip,chip,chip,db,node",
+  };
+  for (const [name, icons] of Object.entries(LEGACY_ICONS_BY_FIXTURE)) {
+    for (const salt of [5, 0x7ffffff0]) {
+      const beats = planBeats(fixture(name).scenes, { salt, legacy: true });
+      eq(beats.map((b: any) => b.icon).join(","), icons, `legacy ${name} icons unchanged (salt ${salt})`);
+      eq(beats.filter((b: any) => JSON.stringify(b.objects) !== '{"main":null,"items":null,"sides":null}').map((b: any) => b.index), [], `legacy ${name}: no beat carries objects (salt ${salt})`);
+    }
+  }
+  // A beat names a thing: it draws one of that thing's objects, as its icon too.
+  const objScenes = fixture("motion-objects.json").scenes;
+  for (const salt of [5, 77, 123456, 0x7ffffff0]) {
+    const beats = planBeats(objScenes, { salt, formatPack: "motion-explainer" });
+    ok(drawsFrom("robot-vacuum").includes(beats[0].objects.main), `motion-objects hook draws a robot vacuum (salt ${salt}): ${beats[0].objects.main}`);
+    eq(beats[0].icon, beats[0].objects.main, `the hook's icon is its main object (salt ${salt})`);
+    ok(beats.every((b: any) => b.objects.main === null || b.icon === b.objects.main), `every icon is its beat's main object when there is one (salt ${salt})`);
+    const ids = objectIds(beats);
+    eq(ids.length, new Set(ids).size, `no object repeats in a video (salt ${salt}): ${ids.join(" ")}`);
+    eq(planBeats(objScenes, { salt, formatPack: "motion-explainer" }).map((b: any) => b.objects), beats.map((b: any) => b.objects), `same salt, same objects (salt ${salt})`);
+    const vs = beats.find((b: any) => b.kind === "versus");
+    ok(vs && drawsFrom("smartphone").includes(vs.objects.sides?.[0]) && drawsFrom("computer").includes(vs.objects.sides?.[1]), `fixture versus draws a phone and a laptop (salt ${salt}): ${JSON.stringify(vs?.objects.sides)}`);
+    ok(vs && [...drawsFrom("smartphone"), ...drawsFrom("computer")].includes(vs.objects.main), `a versus main reads its own side labels, not an incidental "desk" (salt ${salt}): ${vs?.objects.main}`);
+  }
+  const plainHook = sc("hero", { title: "Three choices", text: "Pick one" });
+  const around = (mid: any) => [plainHook, mid, sc("split", { text: "The end" })];
+  const g3 = planBeats(around(sc("list", { title: "Options", text: "Battery|Solar panel|Wind turbine" })), { salt: 5 });
+  eq(g3[1].kind, "gates", "energy list plans as gates");
+  ok(drawsFrom("battery").includes(g3[1].objects.items?.[0]) && drawsFrom("solar").includes(g3[1].objects.items?.[1]) && drawsFrom("wind-power").includes(g3[1].objects.items?.[2]), `three matched gate items draw three objects in item order: ${JSON.stringify(g3[1].objects.items)}`);
+  eq(new Set(g3[1].objects.items ?? []).size, 3, "gate item objects are distinct");
+  eq(planBeats(around(sc("list", { title: "Options", text: "Battery|Good intentions|Wind turbine" })), { salt: 5 })[1].objects.items, null, "one unmatched gate item: no item objects at all");
+  eq([g3[0].objects.main, g3[0].icon], [null, pickIcon("Three choices Pick one")], "an unmatched beat keeps pickIcon's icon");
+  const sameThing = planBeats([sc("hero", { title: "Battery news", text: "x" }), ...["prices", "storage", "recycling", "life"].map((w) => sc("split", { title: `Battery ${w}`, text: "y" }))], { salt: 9, formatPack: "motion-explainer" });
+  const mains = sameThing.map((b: any) => b.objects.main);
+  ok(mains.every((m: string) => drawsFrom("battery").includes(m)) && new Set(mains).size === mains.length, `five battery beats draw five different batteries: ${mains.join(" ")}`);
+  const quizObj = planBeats([plainHook, sc("list", { title: "Pick one", listItems: ["Battery", "Solar panel", "Wind turbine"], correctIndex: 1 }), sc("countdown", { countFrom: 3, countTo: 1 }), sc("metric", { title: "Answer", text: "Solar panel" })], { salt: 5, formatPack: "quiz-reveal" });
+  eq([quizObj[1].kind, quizObj[1].objects.items?.length], ["options", 3], "matched quiz options draw an object each");
+  eq([quizObj[3].kind, quizObj[3].objects.main], ["reveal", null], "a reveal beat never draws a main object");
+  const vsMiss = planBeats(around(sc("comparison", { title: "Where", leftLabel: "Phone", text: "Always in your pocket", rightLabel: "Good intentions", secondaryText: "Hard to say" })), { salt: 5 })[1];
+  eq([vsMiss.kind, vsMiss.objects.sides], ["versus", null], "one unmatched versus side: no sides");
+  const energyChart = [sc("hero", { title: "Top three", text: "Cheapest power" }), sc("bar-chart", { title: "Cost", chartData: [{ label: "Battery", value: 10 }, { label: "Solar panel", value: 20 }, { label: "Wind turbine", value: 30 }] }), sc("metric", { title: "Winner", text: "Wind turbine" })];
+  const rankObj = planBeats(energyChart, { salt: 5, formatPack: "data-rankings" })[1];
+  eq([rankObj.kind, rankObj.objects.items], ["bars", null], "ranking bars never draw item objects (they would name the withheld leader)");
+  eq(planBeats(energyChart, { salt: 5, formatPack: "motion-explainer" })[1].objects.items?.length, 3, "the same bars outside rankings draw an object per bar");
+  eq(planBeats([plainHook, sc("split", { text: "x" }), sc("outro", { text: "Robot vacuum fans" })], { salt: 5 })[2].objects.main, null, "a logo beat never draws a main object");
 }
 
 async function text() {
