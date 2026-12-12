@@ -2,69 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786010315,
-   "posted_hour_utc": 9,
-   "channel": "news",
-   "topic": {
-    "title": "Discovery Loop",
-    "subject": "Discovery Loop AI Startup",
-    "url": "https://www.discoveryloop.com/",
-    "source": "hn",
-    "keywords": [
-     "discover"
-    ],
-    "viral_score": 8.84,
-    "sources": [],
-    "display_title": "AI legends launch a science-automating startup",
-    "angle": "Ex-Google AI heavyweights are launching Discovery Loop to automate the entire scientific and engineering experimental process using frontier AI.",
-    "insight": "By automating the iterative loop of proposing and running experiments, AI shifts from being a research assistant to running the entire scientific discovery engine in parallel.",
-    "judge": "plan"
-   },
-   "style_pack": "forest-moss",
-   "format_pack": "legacy-news",
-   "seed": 1322905979,
-   "voice": "en-US-AvaMultilingualNeural",
-   "hook_type": "STOP-SCROLLING TECH",
-   "scene_count": 5,
-   "video_seconds": 47.0,
-   "ledger_rev": 2,
-   "session": "gh-104eec",
-   "platforms": {
-    "instagram": {
-     "id": "18091329764385896",
-     "posted_at": 1786010379
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 1,
-      "reach": 1,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 16233,
-      "fetched_at": 1786370257
-     },
-     "snap72": {
-      "views": 1,
-      "reach": 1,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 16233,
-      "fetched_at": 1786253995
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786081113,
    "posted_hour_utc": 5,
    "channel": "news",
@@ -13463,7 +13400,8 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
-      "fetched_at": 1796995108
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1797090975
      },
      "snap72": {
       "views": 3,
@@ -13717,9 +13655,21 @@
       "saved": 1,
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 11837,
-      "fetched_at": 1796995108
+      "reels_skip_rate": 75.0,
+      "fetched_at": 1797090975
      },
-     "snap72": null,
+     "snap72": {
+      "views": 5,
+      "reach": 4,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 1,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 11837,
+      "reels_skip_rate": 75.0,
+      "fetched_at": 1797090975
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -13936,7 +13886,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 1,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 994,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1797090975
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14056,6 +14017,70 @@
     "instagram": {
      "id": "17939413218416766",
      "posted_at": 1797078999
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797090894,
+   "posted_hour_utc": 15,
+   "channel": "news",
+   "topic": {
+    "title": "OpenFace \u2013 A permanent archive for open-source AI models",
+    "subject": "OpenFace AI Archive",
+    "url": "https://openface.co/",
+    "source": "hn",
+    "keywords": [
+     "ai",
+     "model",
+     "open-sourc"
+    ],
+    "viral_score": 10.56,
+    "sources": [],
+    "display_title": "AI models now live on BitTorrent",
+    "angle": "OpenFace creates a permanent peer-to-peer archive for AI models using BitTorrent to eliminate central storage reliance.",
+    "insight": "Anyone can help seed endangered open-source AI models using spare disk space without paying central hosting fees.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:blueprint",
+   "format_pack": "motion-explainer",
+   "seed": 1272525058,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "MOTION-BROKEN-ASSUMPTION",
+   "style_epoch": 31,
+   "scene_count": 5,
+   "video_seconds": 28.2,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "unclassified",
+    "signals": []
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.8,
+    "longest_scene_seconds": 7.3,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 31: expected '256 verified and streamhashed in', heard 'minus 256 verified and stream'"
+   },
+   "session": "gh-616fb5",
+   "platforms": {
+    "instagram": {
+     "id": "18120160955163228",
+     "posted_at": 1797090971
     }
    },
    "metrics": {

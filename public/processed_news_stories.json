@@ -2951,5 +2951,16 @@
   ],
   "ts": 1797079002,
   "session": "gh-1243c3"
+ },
+ {
+  "id": "50850418",
+  "title": "OpenFace \u2013 A permanent archive for open-source AI models",
+  "norm": "openface a permanent archive for open source ai models",
+  "subject_norm": "openface ai archive",
+  "entities": [
+   "openface"
+  ],
+  "ts": 1797090975,
+  "session": "gh-616fb5"
  }
 ]
