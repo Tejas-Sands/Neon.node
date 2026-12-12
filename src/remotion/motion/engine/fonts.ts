@@ -80,6 +80,8 @@ import { loadFont as AtkinsonHyperlegible } from "@remotion/google-fonts/Atkinso
 import { loadFont as Lexend } from "@remotion/google-fonts/Lexend";
 import { loadFont as Fredoka } from "@remotion/google-fonts/Fredoka";
 import { loadFont as Rubik } from "@remotion/google-fonts/Rubik";
+import { loadFont as Tiny5 } from "@remotion/google-fonts/Tiny5";
+import { loadFont as PressStart2P } from "@remotion/google-fonts/PressStart2P";
 import { FACES, type FaceKey } from "./faces";
 import { metricsOf, type FaceMetrics } from "./text";
 
@@ -163,6 +165,8 @@ const LOADERS = {
   Lexend,
   Fredoka,
   Rubik,
+  Tiny5,
+  PressStart2P,
 } as unknown as Record<string, Loader>;
 
 export interface Face {

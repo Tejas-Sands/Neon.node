@@ -134,6 +134,12 @@ export const FACES = {
   "Fredoka-500": f("Fredoka", "Fredoka", 500),
   "Rubik-800": f("Rubik", "Rubik", 800),
   "Rubik-500": f("Rubik", "Rubik", 500),
+
+  // --- Dither: pixel display faces (+ Silkscreen-700, PixelifySans-700 above)
+  // and a monospace copy face (+ GeistMono-500 above)
+  "Tiny5-400": f("Tiny5", "TinyFive", 400),
+  "PressStart2P-400": f("PressStart2P", "Press Start TwoP", 400),
+  "GeistMono-400": f("GeistMono", "Geist Mono", 400),
 } as const satisfies Record<string, FaceSpec>;
 
 export type FaceKey = keyof typeof FACES;

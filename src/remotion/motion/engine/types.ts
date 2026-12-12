@@ -11,7 +11,7 @@ import type { SceneSchema } from "../../../../types/constants";
 
 export type SceneData = z.infer<typeof SceneSchema>;
 
-export const STYLE_IDS = ["instrument", "blueprint", "paper", "poster", "terminal", "glass", "neon", "sketch", "transit", "isometric"] as const;
+export const STYLE_IDS = ["instrument", "blueprint", "paper", "poster", "terminal", "glass", "neon", "sketch", "transit", "isometric", "dither"] as const;
 export type StyleId = (typeof STYLE_IDS)[number];
 
 export type BeatKind =

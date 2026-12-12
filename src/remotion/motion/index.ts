@@ -11,6 +11,7 @@ import { sketch } from "./styles/sketch";
 import { terminal } from "./styles/terminal";
 import { transit } from "./styles/transit";
 import { isometric } from "./styles/isometric";
+import { dither } from "./styles/dither";
 
 export { MotionVideo } from "./engine/MotionVideo";
 export { MOTION_EXPLAINER_PACK, resolveStyleId } from "./engine/resolve";
@@ -27,4 +28,5 @@ export const STYLES: Record<StyleId, MotionStyle> = {
   sketch,
   transit,
   isometric,
+  dither,
 };
