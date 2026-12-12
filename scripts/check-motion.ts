@@ -713,6 +713,101 @@ async function library() {
     ["a timeline of events", "social-media"], ["quantum mechanics", "engine"], ["a ruling party", "party"],
   ];
   for (const [text, concept] of IDIOMS) never(text, [concept]);
+
+  // --- shared motion ------------------------------------------------------------
+  const { ENTRANCES, IDLES, REST, enterPose, idlePose, objectPose, poseTransform } = await import(path.join(LIB, "motion.ts"));
+  eq([...ENTRANCES], ["draw", "pop", "drop", "slide", "spin", "flip", "wipe", "flicker", "stamp", "rise"], "entrance vocabulary");
+  eq([...IDLES], ["none", "bob", "sway", "pulse", "wiggle", "drift"], "idle vocabulary");
+  eq(REST, { opacity: 1, x: 0, y: 0, scale: 1, rot: 0, draw: 1, clip: 1 }, "REST pose");
+  const unseen = (p: any) => p.opacity === 0 || p.draw === 0 || p.clip === 0 || p.scale === 0;
+  const visible = (p: any) => p.opacity > 0.5;
+  for (const k of ENTRANCES) {
+    for (const [at, dur, s] of [[0, 12, 1], [17, 9, 2], [-14, 12, 3], [40, 24, 99]] as const) {
+      let rest = true;
+      for (let j = 0; j <= 30; j++) rest &&= JSON.stringify(enterPose(k, at + dur + j, at, dur, s)) === JSON.stringify(REST);
+      ok(rest, `${k} rests exactly from at+dur (at ${at}, dur ${dur})`);
+      ok([1, 5, 30].every((b) => unseen(enterPose(k, at - b, at, dur, s))), `${k} is unseen before at (at ${at})`);
+      ok(unseen(enterPose(k, at, at, dur, s)), `${k} starts unseen at its first frame (at ${at})`);
+      if (k !== "draw" && k !== "wipe") {
+        const firstThird = Array.from({ length: Math.floor(dur / 3) + 1 }, (_, j) => enterPose(k, at + j, at, dur, s));
+        ok(enterPose(k, at, at, dur, s).opacity === 0 && firstThird.some((p) => p.opacity === 1), `${k} fades from 0 to full within its first third (dur ${dur})`);
+      }
+      const all = Array.from({ length: dur + 40 }, (_, j) => enterPose(k, at - 5 + j, at, dur, s));
+      ok(all.every((p: any) => Object.values(p).every((v) => typeof v === "number" && Number.isFinite(v))), `${k} poses are finite numbers`);
+    }
+  }
+  for (const [dur, s] of [[24, 1], [24, 7], [45, 3], [60, 12], [90, 5]]) {
+    let worst = 0;
+    for (let w = 6; w < dur + 30; w++) {
+      let changes = 0;
+      for (let j = w + 1; j < w + 30; j++) if (visible(enterPose("flicker", j, 0, dur, s)) !== visible(enterPose("flicker", j - 1, 0, dur, s))) changes++;
+      worst = Math.max(worst, changes);
+    }
+    ok(worst <= 3, `flicker changes visibility at most 3 times per 30 frames after its first 6 (dur ${dur}, salt ${s}): ${worst}`);
+  }
+  for (const idle of IDLES) {
+    let my = 0, mx = 0, mr = 0, ms = 0, still = true;
+    for (const s of [1, 2, 3, 4, 5]) {
+      for (let f = 0; f < 400; f++) {
+        const p = idlePose(idle, 100 + f, 100, s);
+        my = Math.max(my, Math.abs(p.y)); mx = Math.max(mx, Math.abs(p.x)); mr = Math.max(mr, Math.abs(p.rot)); ms = Math.max(ms, Math.abs(p.scale - 1));
+        still &&= p.opacity === 1 && p.draw === 1 && p.clip === 1;
+      }
+      ok(JSON.stringify(idlePose(idle, 99, 100, s)) === JSON.stringify(REST), `${idle} is at rest before it starts`);
+    }
+    ok(my <= 0.03 && mr <= (idle === "wiggle" ? 2 : 3) && ms <= 0.03 && mx <= 0.04, `${idle} stays within its caps: |y| ${my.toFixed(3)}, |x| ${mx.toFixed(3)}, |rot| ${mr.toFixed(2)}, |scale-1| ${ms.toFixed(3)}`);
+    ok(still, `${idle} never touches opacity, draw or clip`);
+    if (idle !== "none") ok(Array.from({ length: 120 }, (_, f) => idlePose(idle, 100 + f, 100, 3)).some((p) => JSON.stringify(p) !== JSON.stringify(REST)), `${idle} moves`);
+  }
+  eq(objectPose("pop", "bob", 10, 4, 12, 7), enterPose("pop", 10, 4, 12, 7), "objectPose enters before at+dur");
+  eq(objectPose("pop", "bob", 40, 4, 12, 7), idlePose("bob", 40, 16, 7), "objectPose idles from at+dur");
+  eq(poseTransform(REST, 120), "none", "poseTransform(REST) is none");
+  ok(/translate\(.*\) rotate\(.*deg\) scale\(.*\)/.test(poseTransform({ ...REST, x: 0.1, y: -0.2, rot: 5, scale: 1.2 }, 100)), `poseTransform composes translate/rotate/scale: ${poseTransform({ ...REST, x: 0.1, y: -0.2, rot: 5, scale: 1.2 }, 100)}`);
+  eq(poseTransform({ ...REST, x: 0.1 }, 100), "translate(10px, 0px)", "poseTransform translates by fractions of size");
+
+  // --- ornaments ----------------------------------------------------------------
+  const { ORNAMENT_ROLES, ORNAMENT_SHAPES, ornamentPaths, wobblePath } = await import(path.join(LIB, "ornaments.ts"));
+  const { getLength, getBoundingBox } = await import("@remotion/paths");
+  eq([...ORNAMENT_ROLES], ["pointer", "ring", "underline", "accent", "frame"], "ornament roles");
+  eq(ORNAMENT_SHAPES, { pointer: 5, ring: 3, underline: 5, accent: 5, frame: 3 }, "ornament shape counts");
+  for (const role of ORNAMENT_ROLES) {
+    for (let shape = 0; shape < ORNAMENT_SHAPES[role]; shape++) {
+      const shapes = new Set<string>();
+      for (const [w, h] of [[300, 60], [200, 200], [640, 120], [80, 80], [420, 900]]) {
+        for (const hand of [0, 0.5, 1]) {
+          for (const salt of [1, 2, 3]) {
+            const ds: string[] = ornamentPaths(role, shape, w, h, salt, hand);
+            let good = ds.length > 0;
+            for (const d of ds) {
+              try {
+                const b = getBoundingBox(d);
+                good &&= getLength(d) > 0 && b.x1 >= -0.1 * w && b.x2 <= 1.1 * w && b.y1 >= -0.1 * h && b.y2 <= 1.1 * h;
+              } catch {
+                good = false;
+              }
+            }
+            ok(good, `${role} ${shape} (${w}x${h}, hand ${hand}, salt ${salt}): every path parses, has length and stays in the box`);
+            if (hand === 0 && salt === 1 && w === 200) shapes.add(ds.join(" "));
+          }
+        }
+      }
+      eq(JSON.stringify(ornamentPaths(role, shape, 300, 60, 5, 1)), JSON.stringify(ornamentPaths(role, shape, 300, 60, 5, 1)), `${role} ${shape} is deterministic`);
+    }
+    const looks = new Set(Array.from({ length: ORNAMENT_SHAPES[role] }, (_, k) => ornamentPaths(role, k, 200, 200, 1, 0).join(" ")));
+    eq(looks.size, ORNAMENT_SHAPES[role], `${role}: every shape draws differently`);
+  }
+  const base = "M 10 50 L 290 50";
+  eq(wobblePath(base, 4, 3), wobblePath(base, 4, 3), "wobblePath is deterministic");
+  ok(wobblePath(base, 4, 3) !== wobblePath(base, 4, 4), "wobblePath differs across salts");
+  ok(getLength(wobblePath("M 10 10 L 90 10 M 10 40 L 90 40", 2, 1)) < 2 * 80 * 1.2, "wobblePath keeps subpaths apart (no bridge between them)");
+  // A pen wobbles over distance: a 30 px stroke (an arrowhead side) stays
+  // nearly straight, while a 300 px stroke visibly wanders.
+  for (let s = 1; s <= 10; s++) {
+    const shortStroke = wobblePath("M 0 50 L 30 50", 3.3, s);
+    const b = getBoundingBox(shortStroke);
+    ok(b.y2 - b.y1 <= 2 && getLength(shortStroke) <= 31.5, `a short stroke is not squiggled (salt ${s}): height ${(b.y2 - b.y1).toFixed(2)}, length ${getLength(shortStroke).toFixed(1)}`);
+  }
+  ok([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].some((s) => { const b = getBoundingBox(wobblePath("M 0 50 L 300 50", 3.3, s)); return b.y2 - b.y1 > 2.5; }), "a long stroke wobbles visibly");
 }
 
 const SECTIONS: Record<string, () => Promise<void>> = { plan, text, resolve, styles, fx, library };
