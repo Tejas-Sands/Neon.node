@@ -68,6 +68,11 @@ import { loadFont as TiltNeon } from "@remotion/google-fonts/TiltNeon";
 import { loadFont as Comfortaa } from "@remotion/google-fonts/Comfortaa";
 import { loadFont as Quicksand } from "@remotion/google-fonts/Quicksand";
 import { loadFont as Nunito } from "@remotion/google-fonts/Nunito";
+import { loadFont as PermanentMarker } from "@remotion/google-fonts/PermanentMarker";
+import { loadFont as Kalam } from "@remotion/google-fonts/Kalam";
+import { loadFont as CaveatBrush } from "@remotion/google-fonts/CaveatBrush";
+import { loadFont as PatrickHand } from "@remotion/google-fonts/PatrickHand";
+import { loadFont as GochiHand } from "@remotion/google-fonts/GochiHand";
 import { FACES, type FaceKey } from "./faces";
 import { metricsOf, type FaceMetrics } from "./text";
 
@@ -139,6 +144,11 @@ const LOADERS = {
   Comfortaa,
   Quicksand,
   Nunito,
+  PermanentMarker,
+  Kalam,
+  CaveatBrush,
+  PatrickHand,
+  GochiHand,
 } as unknown as Record<string, Loader>;
 
 export interface Face {

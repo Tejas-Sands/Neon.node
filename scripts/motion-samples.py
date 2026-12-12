@@ -84,6 +84,7 @@ SAMPLES = {
 }
 # Round two: styles that share a fixture reuse its narration.
 SAMPLES["neon"] = ("motion-allbeats", "cosmic-synth", 11, SAMPLES["instrument"][3])
+SAMPLES["sketch"] = ("motion-explainer", "lofi-chill", 11, SAMPLES["terminal"][3])
 
 
 def build_props(style: str, seed: int, force: bool) -> Path:

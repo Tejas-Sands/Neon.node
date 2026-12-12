@@ -7,6 +7,7 @@ import { instrument } from "./styles/instrument";
 import { neon } from "./styles/neon";
 import { paper } from "./styles/paper";
 import { poster } from "./styles/poster";
+import { sketch } from "./styles/sketch";
 import { terminal } from "./styles/terminal";
 
 export { MotionVideo } from "./engine/MotionVideo";
@@ -21,4 +22,5 @@ export const STYLES: Record<StyleId, MotionStyle> = {
   terminal,
   glass,
   neon,
+  sketch,
 };

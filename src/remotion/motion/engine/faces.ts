@@ -108,6 +108,14 @@ export const FACES = {
   "Quicksand-600": f("Quicksand", "Quicksand", 600),
   "Nunito-800": f("Nunito", "Nunito", 800),
   "Nunito-700": f("Nunito", "Nunito", 700),
+
+  // --- Sketch: marker and handwriting faces (display) + a legible hand for copy
+  "PermanentMarker-400": f("PermanentMarker", "Permanent Marker", 400),
+  "Kalam-700": f("Kalam", "Kalam", 700),
+  "Kalam-400": f("Kalam", "Kalam", 400),
+  "CaveatBrush-400": f("CaveatBrush", "Caveat Brush", 400),
+  "PatrickHand-400": f("PatrickHand", "Patrick Hand", 400),
+  "GochiHand-400": f("GochiHand", "Gochi Hand", 400),
 } as const satisfies Record<string, FaceSpec>;
 
 export type FaceKey = keyof typeof FACES;
