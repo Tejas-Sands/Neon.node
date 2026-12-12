@@ -7,7 +7,7 @@ renders in) and of main.resolve_motion_style (when a style is chosen at all):
 
   - the pick is a pure function of the seed and its inputs
   - the style posted last is never picked again while alternatives exist
-  - people-types episodes only ever get paper / poster / glass
+  - people-types episodes only ever get paper / poster / glass / neon / sketch
   - learned preference is clamped to [0.5, 2.0] and the epsilon slice stays
     uniform, so no style can be starved or run away with the rotation
   - MOTION_ONLY=false, or a manual render with no override, changes nothing
@@ -40,6 +40,9 @@ def check(name, cond, detail=""):
 
 
 ALL = ms.STYLES
+N = len(ALL)
+ROUND1 = ("instrument", "blueprint", "paper", "poster", "terminal", "glass")
+BATCH1 = ("neon", "sketch", "transit", "isometric", "dither")
 KW = dict(enabled=ALL, epsilon=0.2, min_bucket=3)
 
 
@@ -56,18 +59,18 @@ def draw(n, pack="motion-explainer", topic=None, recent=(), stats=None, seed0=10
 
 
 # --- The registry ------------------------------------------------------------
-check("six styles, instrument first",
-      ALL == ("instrument", "blueprint", "paper", "poster", "terminal", "glass"), f"{ALL}")
+check("append-only: the round-1 six keep their places", ALL[:6] == ROUND1, f"{ALL}")
+check("eleven styles: batch 1 appended in order", ALL == ROUND1 + BATCH1, f"{ALL}")
 check("people-types is limited to the warm styles",
-      ms.PACK_STYLES == {"people-types": ("paper", "poster", "glass")}, f"{ms.PACK_STYLES}")
+      ms.PACK_STYLES == {"people-types": ("paper", "poster", "glass", "neon", "sketch")}, f"{ms.PACK_STYLES}")
 check("ledger label", ms.ledger_label("paper") == "motion:paper")
 
 # --- enabled_styles ----------------------------------------------------------
-check("enabled: unset means all six", ms.enabled_styles(None) == ALL)
-check("enabled: empty means all six", ms.enabled_styles("  ") == ALL)
+check("enabled: unset means all", ms.enabled_styles(None) == ALL)
+check("enabled: empty means all", ms.enabled_styles("  ") == ALL)
 check("enabled: unknown ids are dropped", ms.enabled_styles("paper,bogus") == ("paper",),
       f"{ms.enabled_styles('paper,bogus')}")
-check("enabled: all-invalid means all six", ms.enabled_styles("bogus") == ALL)
+check("enabled: all-invalid means all eleven", ms.enabled_styles("bogus") == ALL and len(ALL) == 11)
 check("enabled: registry order, case and spaces forgiven",
       ms.enabled_styles(" Glass , instrument,glass ") == ("instrument", "glass"),
       f"{ms.enabled_styles(' Glass , instrument,glass ')}")
@@ -85,13 +88,13 @@ picks, modes = draw(3000)
 check("cold start: mode is cold", set(modes) == {"cold"}, f"{modes}")
 check("cold start: every style appears", set(picks) == set(ALL), f"{picks}")
 check("cold start, neutral topic: roughly even",
-      all(0.11 < picks[s] / 3000 < 0.23 for s in ALL), f"{picks}")
+      all(0.66 / N < picks[s] / 3000 < 1.38 / N for s in ALL), f"{picks}")
 
 # --- Anti-repeat -------------------------------------------------------------
 picks, _ = draw(2000, recent=["poster", "glass"])
 check("the style posted last is never repeated", picks["poster"] == 0, f"{picks}")
 check("the one before it is halved, not removed",
-      0 < picks["glass"] < 0.75 * (sum(picks[s] for s in ALL if s not in ("poster", "glass")) / 4),
+      0 < picks["glass"] < 0.75 * (sum(picks[s] for s in ALL if s not in ("poster", "glass")) / (N - 2)),
       f"{picks}")
 picks, _ = draw(2000, recent=["poster", "glass"], stats={"styles": {}}, epsilon=1.0)
 check("anti-repeat holds in the explore slice too", picks["poster"] == 0, f"{picks}")
@@ -101,9 +104,9 @@ picks, _ = draw(500, recent=["royal-violet", "bogus"])
 check("unknown recent names are harmless", set(picks) == set(ALL), f"{picks}")
 
 # --- Pack eligibility --------------------------------------------------------
-warm = {"paper", "poster", "glass"}
+warm = {"paper", "poster", "glass", "neon", "sketch"}
 picks, _ = draw(2000, pack="people-types")
-check("people-types only gets paper/poster/glass", set(picks) == warm, f"{picks}")
+check("people-types only gets the warm five", set(picks) == warm, f"{picks}")
 picks, _ = draw(2000, pack="people-types", enabled=("instrument", "terminal", "blueprint"))
 check("people-types stays warm even when those styles are disabled", set(picks) <= warm and picks,
       f"{picks}")
@@ -113,9 +116,9 @@ picks, _ = draw(2000, pack="people-types", stats={"styles": {"motion:terminal": 
                 epsilon=1.0)
 check("people-types stays warm under exploration", set(picks) <= warm, f"{picks}")
 picks, _ = draw(1500, pack="quiz-reveal")
-check("other packs may use all six", set(picks) == set(ALL), f"{picks}")
+check("other packs may use every style", set(picks) == set(ALL), f"{picks}")
 picks, _ = draw(1500, pack=None)
-check("no pack name: all six", set(picks) == set(ALL), f"{picks}")
+check("no pack name: every style", set(picks) == set(ALL), f"{picks}")
 
 # --- Pins and the enabled list ----------------------------------------------
 picks, modes = draw(300, pinned="terminal")
@@ -133,19 +136,21 @@ runaway = {"styles": {"motion:glass": {"n": 40, "m": 50.0}}}
 picks, modes = draw(6000, stats=runaway, epsilon=0.0)
 share = picks["glass"] / 6000
 check("learned mode is reported", set(modes) == {"learned"}, f"{modes}")
-check("a runaway multiplier is clamped to 2x", 0.23 < share < 0.34, f"share={share:.3f} (2/7=0.286)")
+check("a runaway multiplier is clamped to 2x", 0.80 * 2 / (N + 1) < share < 1.19 * 2 / (N + 1),
+      f"share={share:.3f} (2/(N+1)={2 / (N + 1):.3f})")
 starved = {"styles": {"motion:glass": {"n": 40, "m": 0.0}}}
 picks, _ = draw(6000, stats=starved, epsilon=0.0)
 share = picks["glass"] / 6000
-check("a collapsed multiplier is clamped to 0.5x", 0.06 < share < 0.13, f"share={share:.3f} (0.5/5.5=0.091)")
+check("a collapsed multiplier is clamped to 0.5x", 0.66 * 0.5 / (N - 0.5) < share < 1.43 * 0.5 / (N - 0.5),
+      f"share={share:.3f} (0.5/(N-0.5)={0.5 / (N - 0.5):.3f})")
 thin = {"styles": {"motion:glass": {"n": 2, "m": 50.0}}}
 picks, _ = draw(6000, stats=thin, epsilon=0.0)
 share = picks["glass"] / 6000
-check("a bucket under the minimum sample count is neutral", 0.13 < share < 0.21, f"share={share:.3f}")
+check("a bucket under the minimum sample count is neutral", 0.78 / N < share < 1.26 / N, f"share={share:.3f}")
 legacy = {"styles": {"glass": {"n": 40, "m": 50.0}, "royal-violet": {"n": 40, "m": 50.0}}}
 picks, _ = draw(6000, stats=legacy, epsilon=0.0)
 share = picks["glass"] / 6000
-check("only motion:<id> buckets are read", 0.13 < share < 0.21, f"share={share:.3f}")
+check("only motion:<id> buckets are read", 0.78 / N < share < 1.26 / N, f"share={share:.3f}")
 broken = {"styles": {"motion:glass": {"n": 40, "m": "not a number"}, "motion:paper": None}}
 picks, _ = draw(600, stats=broken, epsilon=0.0)
 check("a malformed bucket is neutral, not fatal", set(picks) == set(ALL), f"{picks}")
@@ -154,10 +159,10 @@ check("a malformed bucket is neutral, not fatal", set(picks) == set(ALL), f"{pic
 picks, modes = draw(3000, stats=starved, epsilon=1.0)
 check("epsilon=1: every pick explores", set(modes) == {"explore"}, f"{modes}")
 check("epsilon=1: every eligible style appears, evenly",
-      all(0.12 < picks[s] / 3000 < 0.22 for s in ALL), f"{picks}")
+      all(0.72 / N < picks[s] / 3000 < 1.32 / N for s in ALL), f"{picks}")
 picks, modes = draw(6000, stats=starved, epsilon=0.2)
 check("the explore slice is about epsilon", 0.16 < modes["explore"] / 6000 < 0.24, f"{modes}")
-check("a starved style keeps at least its epsilon share", picks["glass"] / 6000 > 0.2 / 6 * 0.8,
+check("a starved style keeps at least its epsilon share", picks["glass"] / 6000 > 0.2 / N * 0.8,
       f"{picks['glass'] / 6000:.3f}")
 
 # --- Topic affinity ----------------------------------------------------------
@@ -183,6 +188,17 @@ for label, w in (("security", sec), ("space", space), ("money", money), ("phone"
                  ("mixed", ms.topic_weights({"title": "iPhone security flaw costs Apple a billion dollar chip deal in space"}))):
     check(f"weights stay inside [1.0, 1.8] ({label})",
           set(w) == set(ALL) and all(1.0 <= v <= 1.8 for v in w.values()), f"{w}")
+check("batch 1 leans: security dither 1.5 (terminal stays 1.8)",
+      sec["dither"] == 1.5 and sec["terminal"] == 1.8, f"{sec}")
+check("batch 1 leans: science isometric 1.4", space["isometric"] == 1.4, f"{space}")
+check("batch 1 leans: money transit 1.3", money["transit"] == 1.3, f"{money}")
+check("batch 1 leans: consumer neon 1.6, glass still on top",
+      phone["neon"] == 1.6 and phone["glass"] > phone["neon"], f"{phone}")
+check("batch 1 leans: builders isometric 1.4, dither 1.3",
+      dev["isometric"] == 1.4 and dev["dither"] == 1.3, f"{dev}")
+check("sketch has no lean anywhere", all(w.get("sketch", 1.0) == 1.0 for w in (sec, space, money, phone, dev)))
+check("every affinity weight is a known style inside [1.0, 1.8]",
+      all(st in ALL and 1.0 <= w <= 1.8 for _, ws, _ in ms._AFFINITY for st, w in ws.items()))
 check("word boundaries: 'spaceship' is not 'space', 'chipotle' is not 'chip'",
       ms.topic_weights({"title": "Chipotle opens a rainbowspace cafe"}) == {s: 1.0 for s in ALL})
 check("a non-dict topic is neutral", ms.topic_weights("a string") == {s: 1.0 for s in ALL})

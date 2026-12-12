@@ -1,7 +1,7 @@
 """Which motion-graphics style a video renders in. Pure: no network, no
 persistence, and nothing imported from main.
 
-The render side (src/remotion/motion/) has six styles. This module picks one
+The render side (src/remotion/motion/) has eleven styles. This module picks one
 per video from a seeded stream so a channel's posts rotate through distinct
 looks, leaning toward the style that suits the topic and, once there is
 enough measured performance, toward the styles that do better.
@@ -22,11 +22,13 @@ from typing import Any, Dict, List, Optional, Tuple
 
 # Order is the registry order everywhere (draws iterate it, so it is part of
 # the seed contract: append new styles at the end).
-STYLES = ("instrument", "blueprint", "paper", "poster", "terminal", "glass")
+STYLES = ("instrument", "blueprint", "paper", "poster", "terminal", "glass",
+          "neon", "sketch", "transit", "isometric", "dither")
 
 # Packs that may only use some styles. people-types copy is warm and
-# personal; a technical HUD, a drafting sheet or a console fights it.
-PACK_STYLES = {"people-types": ("paper", "poster", "glass")}
+# personal; a technical HUD, a drafting sheet, a console, a transit map, a
+# toy diagram or a two-ink print fights it.
+PACK_STYLES = {"people-types": ("paper", "poster", "glass", "neon", "sketch")}
 
 LEDGER_PREFIX = "motion:"
 
@@ -43,7 +45,7 @@ def ledger_label(style: str) -> str:
 
 def enabled_styles(env_value: Optional[str]) -> tuple:
     """MOTION_STYLES: a comma list restricting the rotation. Unknown ids are
-    dropped; empty or all-invalid means all six (a typo never empties the
+    dropped; empty or all-invalid means every style (a typo never empties the
     rotation)."""
     wanted = {part.strip().lower() for part in str(env_value or "").split(",")}
     chosen = tuple(s for s in STYLES if s in wanted)
@@ -55,7 +57,7 @@ def enabled_styles(env_value: Optional[str]) -> tuple:
 # unmatched topic is neutral. Keywords are a transparent proxy matched on
 # whole words in the TRUSTED topic title/subject, never on model output.
 _AFFINITY = (
-    ("security", {"terminal": 1.8, "instrument": 1.4}, (
+    ("security", {"terminal": 1.8, "instrument": 1.4, "dither": 1.5}, (
         "vulnerability", "vulnerabilities", "cve", "exploit", "exploits",
         "zero-day", "breach", "breached", "data breach", "hack", "hacked",
         "hacker", "hackers", "malware", "ransomware", "spyware", "phishing",
@@ -63,7 +65,7 @@ _AFFINITY = (
         "passkeys", "encryption", "backdoor", "botnet", "security",
         "cyberattack", "attackers", "privacy",
     )),
-    ("science", {"blueprint": 1.8, "instrument": 1.4}, (
+    ("science", {"blueprint": 1.8, "instrument": 1.4, "isometric": 1.4}, (
         "space", "nasa", "moon", "mars", "jupiter", "saturn", "asteroid",
         "asteroids", "telescope", "webb", "satellite", "satellites", "rocket",
         "rockets", "orbit", "spacex", "starship", "spaceflight", "rover",
@@ -73,7 +75,7 @@ _AFFINITY = (
         "researchers", "discovery", "discovers", "ocean", "oceans", "climate",
         "earthquake",
     )),
-    ("money", {"paper": 1.8, "poster": 1.5}, (
+    ("money", {"paper": 1.8, "poster": 1.5, "transit": 1.3}, (
         "valuation", "funding", "raises", "raised", "ipo", "acquisition",
         "acquires", "acquired", "merger", "billion", "million", "revenue",
         "profit", "profits", "earnings", "stocks", "shares", "stock price",
@@ -81,7 +83,7 @@ _AFFINITY = (
         "tariffs", "price", "prices", "pricing", "investors", "investment",
         "startup", "startups",
     )),
-    ("consumer", {"glass": 1.8, "poster": 1.4, "paper": 1.3}, (
+    ("consumer", {"glass": 1.8, "neon": 1.6, "poster": 1.4, "paper": 1.3}, (
         "iphone", "android", "phone", "phones", "smartphone", "smartphones",
         "whatsapp", "gmail", "instagram", "youtube", "tiktok", "browser",
         "browsers", "chrome", "safari", "app", "apps", "laptop", "laptops",
@@ -90,7 +92,7 @@ _AFFINITY = (
         "subscription", "subscriptions", "wi-fi", "wifi", "camera", "photos",
         "playstation", "xbox", "nintendo", "gaming", "battery life",
     )),
-    ("builders", {"instrument": 1.6, "terminal": 1.5, "blueprint": 1.3}, (
+    ("builders", {"instrument": 1.6, "terminal": 1.5, "isometric": 1.4, "blueprint": 1.3, "dither": 1.3}, (
         "ai", "llm", "llms", "gpt", "language model", "ai model", "neural",
         "gpu", "gpus", "chip", "chips", "cpu", "processor", "processors",
         "semiconductor", "semiconductors", "nvidia", "tsmc", "amd", "intel",
