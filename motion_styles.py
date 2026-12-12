@@ -1,7 +1,7 @@
 """Which motion-graphics style a video renders in. Pure: no network, no
 persistence, and nothing imported from main.
 
-The render side (src/remotion/motion/) has eleven styles. This module picks one
+The render side (src/remotion/motion/) has sixteen styles. This module picks one
 per video from a seeded stream so a channel's posts rotate through distinct
 looks, leaning toward the style that suits the topic and, once there is
 enough measured performance, toward the styles that do better.
@@ -23,12 +23,14 @@ from typing import Any, Dict, List, Optional, Tuple
 # Order is the registry order everywhere (draws iterate it, so it is part of
 # the seed contract: append new styles at the end).
 STYLES = ("instrument", "blueprint", "paper", "poster", "terminal", "glass",
-          "neon", "sketch", "transit", "isometric", "dither")
+          "neon", "sketch", "transit", "isometric", "dither",
+          "brutal", "comic", "riso", "chrome", "studio")
 
 # Packs that may only use some styles. people-types copy is warm and
 # personal; a technical HUD, a drafting sheet, a console, a transit map, a
-# toy diagram or a two-ink print fights it.
-PACK_STYLES = {"people-types": ("paper", "poster", "glass", "neon", "sketch")}
+# toy diagram, a dithered print, liquid metal or a 3D studio fights it.
+PACK_STYLES = {"people-types": ("paper", "poster", "glass", "neon", "sketch",
+                                "brutal", "comic", "riso")}
 
 LEDGER_PREFIX = "motion:"
 
@@ -65,7 +67,7 @@ _AFFINITY = (
         "passkeys", "encryption", "backdoor", "botnet", "security",
         "cyberattack", "attackers", "privacy",
     )),
-    ("science", {"blueprint": 1.8, "instrument": 1.4, "isometric": 1.4}, (
+    ("science", {"blueprint": 1.8, "instrument": 1.4, "isometric": 1.4, "studio": 1.4}, (
         "space", "nasa", "moon", "mars", "jupiter", "saturn", "asteroid",
         "asteroids", "telescope", "webb", "satellite", "satellites", "rocket",
         "rockets", "orbit", "spacex", "starship", "spaceflight", "rover",
@@ -75,7 +77,7 @@ _AFFINITY = (
         "researchers", "discovery", "discovers", "ocean", "oceans", "climate",
         "earthquake",
     )),
-    ("money", {"paper": 1.8, "poster": 1.5, "transit": 1.3}, (
+    ("money", {"paper": 1.8, "poster": 1.5, "brutal": 1.4, "transit": 1.3}, (
         "valuation", "funding", "raises", "raised", "ipo", "acquisition",
         "acquires", "acquired", "merger", "billion", "million", "revenue",
         "profit", "profits", "earnings", "stocks", "shares", "stock price",
@@ -83,7 +85,7 @@ _AFFINITY = (
         "tariffs", "price", "prices", "pricing", "investors", "investment",
         "startup", "startups",
     )),
-    ("consumer", {"glass": 1.8, "neon": 1.6, "poster": 1.4, "paper": 1.3}, (
+    ("consumer", {"glass": 1.8, "neon": 1.6, "chrome": 1.5, "poster": 1.4, "paper": 1.3}, (
         "iphone", "android", "phone", "phones", "smartphone", "smartphones",
         "whatsapp", "gmail", "instagram", "youtube", "tiktok", "browser",
         "browsers", "chrome", "safari", "app", "apps", "laptop", "laptops",

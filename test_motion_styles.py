@@ -7,7 +7,8 @@ renders in) and of main.resolve_motion_style (when a style is chosen at all):
 
   - the pick is a pure function of the seed and its inputs
   - the style posted last is never picked again while alternatives exist
-  - people-types episodes only ever get paper / poster / glass / neon / sketch
+  - people-types episodes only ever get the warm styles (paper, poster,
+    glass, neon, sketch, brutal, comic, riso)
   - learned preference is clamped to [0.5, 2.0] and the epsilon slice stays
     uniform, so no style can be starved or run away with the rotation
   - MOTION_ONLY=false, or a manual render with no override, changes nothing
@@ -43,6 +44,8 @@ ALL = ms.STYLES
 N = len(ALL)
 ROUND1 = ("instrument", "blueprint", "paper", "poster", "terminal", "glass")
 BATCH1 = ("neon", "sketch", "transit", "isometric", "dither")
+BATCH2 = ("brutal", "comic", "riso", "chrome", "studio")
+WARM = ("paper", "poster", "glass", "neon", "sketch", "brutal", "comic", "riso")
 KW = dict(enabled=ALL, epsilon=0.2, min_bucket=3)
 
 
@@ -60,9 +63,9 @@ def draw(n, pack="motion-explainer", topic=None, recent=(), stats=None, seed0=10
 
 # --- The registry ------------------------------------------------------------
 check("append-only: the round-1 six keep their places", ALL[:6] == ROUND1, f"{ALL}")
-check("eleven styles: batch 1 appended in order", ALL == ROUND1 + BATCH1, f"{ALL}")
+check("sixteen styles: batch 1 then batch 2 appended in order", ALL == ROUND1 + BATCH1 + BATCH2, f"{ALL}")
 check("people-types is limited to the warm styles",
-      ms.PACK_STYLES == {"people-types": ("paper", "poster", "glass", "neon", "sketch")}, f"{ms.PACK_STYLES}")
+      ms.PACK_STYLES == {"people-types": WARM}, f"{ms.PACK_STYLES}")
 check("ledger label", ms.ledger_label("paper") == "motion:paper")
 
 # --- enabled_styles ----------------------------------------------------------
@@ -70,7 +73,7 @@ check("enabled: unset means all", ms.enabled_styles(None) == ALL)
 check("enabled: empty means all", ms.enabled_styles("  ") == ALL)
 check("enabled: unknown ids are dropped", ms.enabled_styles("paper,bogus") == ("paper",),
       f"{ms.enabled_styles('paper,bogus')}")
-check("enabled: all-invalid means all eleven", ms.enabled_styles("bogus") == ALL and len(ALL) == 11)
+check("enabled: all-invalid means all sixteen", ms.enabled_styles("bogus") == ALL and len(ALL) == 16)
 check("enabled: registry order, case and spaces forgiven",
       ms.enabled_styles(" Glass , instrument,glass ") == ("instrument", "glass"),
       f"{ms.enabled_styles(' Glass , instrument,glass ')}")
@@ -104,9 +107,9 @@ picks, _ = draw(500, recent=["royal-violet", "bogus"])
 check("unknown recent names are harmless", set(picks) == set(ALL), f"{picks}")
 
 # --- Pack eligibility --------------------------------------------------------
-warm = {"paper", "poster", "glass", "neon", "sketch"}
+warm = set(WARM)
 picks, _ = draw(2000, pack="people-types")
-check("people-types only gets the warm five", set(picks) == warm, f"{picks}")
+check("people-types only gets the warm eight", set(picks) == warm, f"{picks}")
 picks, _ = draw(2000, pack="people-types", enabled=("instrument", "terminal", "blueprint"))
 check("people-types stays warm even when those styles are disabled", set(picks) <= warm and picks,
       f"{picks}")
@@ -196,6 +199,13 @@ check("batch 1 leans: consumer neon 1.6, glass still on top",
       phone["neon"] == 1.6 and phone["glass"] > phone["neon"], f"{phone}")
 check("batch 1 leans: builders isometric 1.4, dither 1.3",
       dev["isometric"] == 1.4 and dev["dither"] == 1.3, f"{dev}")
+check("batch 2 leans: science studio 1.4", space["studio"] == 1.4, f"{space}")
+check("batch 2 leans: money brutal 1.4, paper still on top",
+      money["brutal"] == 1.4 and money["paper"] > money["brutal"], f"{money}")
+check("batch 2 leans: consumer chrome 1.5, glass still on top",
+      phone["chrome"] == 1.5 and phone["glass"] > phone["chrome"], f"{phone}")
+check("comic and riso have no lean anywhere",
+      all(w.get(st, 1.0) == 1.0 for w in (sec, space, money, phone, dev) for st in ("comic", "riso")))
 check("sketch has no lean anywhere", all(w.get("sketch", 1.0) == 1.0 for w in (sec, space, money, phone, dev)))
 check("every affinity weight is a known style inside [1.0, 1.8]",
       all(st in ALL and 1.0 <= w <= 1.8 for _, ws, _ in ms._AFFINITY for st, w in ws.items()))
