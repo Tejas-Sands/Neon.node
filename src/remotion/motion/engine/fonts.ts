@@ -73,6 +73,10 @@ import { loadFont as Kalam } from "@remotion/google-fonts/Kalam";
 import { loadFont as CaveatBrush } from "@remotion/google-fonts/CaveatBrush";
 import { loadFont as PatrickHand } from "@remotion/google-fonts/PatrickHand";
 import { loadFont as GochiHand } from "@remotion/google-fonts/GochiHand";
+import { loadFont as Overpass } from "@remotion/google-fonts/Overpass";
+import { loadFont as RedHatDisplay } from "@remotion/google-fonts/RedHatDisplay";
+import { loadFont as PublicSans } from "@remotion/google-fonts/PublicSans";
+import { loadFont as AtkinsonHyperlegible } from "@remotion/google-fonts/AtkinsonHyperlegible";
 import { FACES, type FaceKey } from "./faces";
 import { metricsOf, type FaceMetrics } from "./text";
 
@@ -149,6 +153,10 @@ const LOADERS = {
   CaveatBrush,
   PatrickHand,
   GochiHand,
+  Overpass,
+  RedHatDisplay,
+  PublicSans,
+  AtkinsonHyperlegible,
 } as unknown as Record<string, Loader>;
 
 export interface Face {

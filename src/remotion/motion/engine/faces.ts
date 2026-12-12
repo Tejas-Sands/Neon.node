@@ -116,6 +116,15 @@ export const FACES = {
   "CaveatBrush-400": f("CaveatBrush", "Caveat Brush", 400),
   "PatrickHand-400": f("PatrickHand", "Patrick Hand", 400),
   "GochiHand-400": f("GochiHand", "Gochi Hand", 400),
+
+  // --- Transit: wayfinding sans faces (signage display, hyperlegible copy)
+  "Overpass-800": f("Overpass", "Overpass", 800),
+  "Overpass-600": f("Overpass", "Overpass", 600),
+  "RedHatDisplay-900": f("RedHatDisplay", "Red Hat Display", 900),
+  "RedHatDisplay-700": f("RedHatDisplay", "Red Hat Display", 700),
+  "PublicSans-800": f("PublicSans", "Public Sans", 800),
+  "AtkinsonHyperlegible-700": f("AtkinsonHyperlegible", "Atkinson Hyperlegible", 700),
+  "AtkinsonHyperlegible-400": f("AtkinsonHyperlegible", "Atkinson Hyperlegible", 400),
 } as const satisfies Record<string, FaceSpec>;
 
 export type FaceKey = keyof typeof FACES;

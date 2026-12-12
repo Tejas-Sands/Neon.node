@@ -22,6 +22,7 @@ export const STREAM = {
   glass: 0xc2b2ae3d,
   neon: 0x428a2f98,
   sketch: 0x71374491,
+  transit: 0xb5c0fbcf,
 } as const;
 
 /** Seeded generator for a style's look. */
