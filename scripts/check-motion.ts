@@ -372,6 +372,28 @@ const FORBIDDEN: [RegExp, string][] = [
   [/correctIndex/, "correctIndex (the answer must never reach a style)"],
 ];
 
+// Styles whose object library (styles/<id>/art.tsx) is built, in adoption
+// order. A style joins this list in the same commit that gives it `art`;
+// every other style must carry none, so a half-built art never ships.
+const ADOPTED: readonly string[] = [];
+
+/** The style registry, as production builds it. three's CommonJS build
+ * warns once when loaded; that one warning is dropped so the check output
+ * stays readable. */
+async function loadStyles(): Promise<Record<string, any>> {
+  const emit = process.emitWarning;
+  process.emitWarning = ((warning: string | Error, ...rest: unknown[]) => {
+    const opts = rest[0];
+    if (opts && typeof opts === "object" && (opts as { code?: unknown }).code === "THREE_CJS_DEPRECATED") return;
+    return (emit as (...a: unknown[]) => void).call(process, warning, ...rest);
+  }) as typeof process.emitWarning;
+  try {
+    return (await import(path.join(MOTION, "index.ts"))).STYLES;
+  } finally {
+    process.emitWarning = emit;
+  }
+}
+
 async function styles() {
   const { STYLE_IDS } = await import(path.join(MOTION, "engine/types.ts"));
   const { STREAM } = await import(path.join(MOTION, "engine/rng.ts"));
@@ -450,6 +472,41 @@ async function styles() {
     }
   }
   ok(built >= 1, "at least one style is built");
+
+  // The object library contract (types.ts StyleArt): an adopted style draws
+  // at least 3 treatments, 3 variants of every ornament role, 3 entrances and
+  // 2 idles from the shared lists, and its hook object (started at
+  // enterAt + 2) has landed by frame 0.
+  const STYLES = await loadStyles();
+  const { ENTRANCES, IDLES } = await import(path.join(MOTION, "engine/library/motion.ts"));
+  const { ORNAMENT_ROLES } = await import(path.join(MOTION, "engine/library/ornaments.ts"));
+  for (const id of ADOPTED) ok((STYLE_IDS as readonly string[]).includes(id), `ADOPTED names a real style: ${id}`);
+  for (const id of STYLE_IDS as readonly string[]) {
+    if (only && id !== only) continue;
+    const style = STYLES[id];
+    const art = style?.art;
+    if (!ADOPTED.includes(id)) {
+      ok(art === undefined, `${id}: not adopted yet, so it carries no art`);
+      continue;
+    }
+    ok(art && typeof art === "object", `${id}: adopted, so it has art`);
+    if (!art || typeof art !== "object") continue;
+    ok(Array.isArray(art.treatments) && art.treatments.length >= 3, `${id}: art has at least 3 treatments (${art.treatments?.length})`);
+    for (const role of ORNAMENT_ROLES as readonly string[]) ok(art.ornaments?.[role] >= 3, `${id}: art has at least 3 ${role} ornaments (${art.ornaments?.[role]})`);
+    ok(Array.isArray(art.entrances) && art.entrances.length >= 3, `${id}: art has at least 3 entrances`);
+    for (const e of art.entrances ?? []) ok(ENTRANCES.includes(e), `${id}: entrance "${e}" is a shared entrance`);
+    ok(Array.isArray(art.idles) && art.idles.length >= 2, `${id}: art has at least 2 idles`);
+    for (const i of art.idles ?? []) ok(IDLES.includes(i), `${id}: idle "${i}" is a shared idle`);
+    ok(Number.isInteger(art.enterDur) && art.enterDur > 0, `${id}: art.enterDur is a positive frame count (${art.enterDur})`);
+    ok(art.enterDur + 2 <= -style.hookEnter, `${id}: a hook object lands by frame 0 (enterDur ${art.enterDur} + 2 <= ${-style.hookEnter})`);
+    ok(typeof art.Object === "function" && typeof art.Ornament === "function", `${id}: art draws objects and ornaments`);
+    ok(typeof art.ground === "function" && typeof art.ground(style.deriveLook(11)) === "string", `${id}: art.ground gives a CSS background`);
+  }
+  // The Gallery's sample columns all resolve (vocabulary or legacy icon).
+  const { GALLERY_OBJECTS } = await import(path.join(MOTION, "dev/Gallery.tsx"));
+  const { ICONS } = await import(path.join(MOTION, "engine/icons.ts"));
+  eq(GALLERY_OBJECTS.length, 8, "the Gallery shows 8 sample objects");
+  for (const id of GALLERY_OBJECTS) ok(id in ICONS, `Gallery object "${id}" is an ICONS name`);
 }
 
 // Shared effects (engine/fx): pure helpers tested here, every file scanned

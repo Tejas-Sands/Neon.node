@@ -8,6 +8,8 @@
 import type React from "react";
 import type { z } from "zod";
 import type { SceneSchema } from "../../../../types/constants";
+import type { Entrance, Idle } from "./library/motion";
+import type { OrnamentRole } from "./library/ornaments";
 
 export type SceneData = z.infer<typeof SceneSchema>;
 
@@ -103,6 +105,51 @@ export interface CaptionProps<L> { look: L; phrase: Phrase; /** seconds */ t: nu
 export interface SfxCue { file: "impact" | "pop" | "riser" | "sting" | "tick" | "whoosh"; at: number; volume: number }
 export interface ContrastPair { fg: string; bg: string; min: number; what: string }
 
+/** One library object (engine/library, beat.objects) in a size x size box. */
+export interface ObjectArtProps<L> {
+  look: L;
+  /** An ICONS name: a library object or a legacy icon. */
+  id: string;
+  size: number;
+  /** Treatment index into art.treatments; scenes pick hash(salt, 1). */
+  variant: number;
+  /** Frame (scene-local) the entrance starts. */
+  at: number;
+  /** Seeds the entrance (hash(salt, 2)) and idle (hash(salt, 3)) picks. */
+  salt: number;
+  /** The beat reads as harm (RISK_RE): the style may ink it in its alarm colour. */
+  risk?: boolean;
+}
+
+/** One ornament in a w x h box. Ornaments point at, circle, underline,
+ * accent or frame words; they never carry words or verdict marks. */
+export interface OrnamentArtProps<L> {
+  look: L;
+  role: OrnamentRole;
+  w: number;
+  h: number;
+  /** Index below art.ornaments[role]; scenes pick hash(salt, 4). */
+  variant: number;
+  at: number;
+  salt: number;
+}
+
+/** A style's object library: how it draws library objects and ornaments,
+ * and which shared entrances and idles they move with. Optional while the
+ * styles adopt it one by one (check-motion ADOPTED). */
+export interface StyleArt<L> {
+  treatments: readonly string[];
+  ornaments: Readonly<Record<OrnamentRole, number>>;
+  entrances: readonly Entrance[];
+  idles: readonly Idle[];
+  /** Frames an object's entrance takes; enterDur + 2 <= -hookEnter. */
+  enterDur: number;
+  /** The CSS background objects are reviewed on (Gallery). */
+  ground: (look: L) => string;
+  Object: React.FC<ObjectArtProps<L>>;
+  Ornament: React.FC<OrnamentArtProps<L>>;
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export interface MotionStyle<L = any> {
   id: StyleId;
@@ -121,4 +168,6 @@ export interface MotionStyle<L = any> {
    * decode the voiceover for levels, so styles that don't use it keep the
    * exact render path they had. */
   usesVoice?: boolean;
+  /** The style's object library; absent until the style adopts it. */
+  art?: StyleArt<L>;
 }

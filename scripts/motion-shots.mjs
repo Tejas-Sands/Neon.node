@@ -13,6 +13,10 @@
 //                       src/remotion/motion/dev/entry-<id>.tsx with an empty
 //                       public dir: one style's code only, so a half-written
 //                       neighbour can never break this bundle
+//   --entry gallery     composition Gallery (dev/Gallery.tsx): one style's
+//                       object library. Needs --style; --page objects (the
+//                       default) or ornaments; no --fixture. --frames auto
+//                       or dense step through the entrances into the idle.
 //   --style / --pack    write theme.motionStyle / theme.formatPack
 //   --frames auto       frame 0 + per scene: start+6, middle, end-8
 //   --frames dense      frame 0 + per scene: start+2, start+10, middle, end-4
@@ -56,7 +60,9 @@ const need = (k) => {
 };
 
 const entry = need("entry");
-const fixturePath = path.resolve(ROOT, need("fixture"));
+const isMain = entry === "main";
+const isGallery = entry === "gallery";
+const fixturePath = isGallery ? null : path.resolve(ROOT, need("fixture"));
 const seeds = need("seed").split(",").map((s) => Number(s.trim()));
 const framesArg = need("frames");
 const outBase = path.resolve(ROOT, need("out"));
@@ -71,20 +77,35 @@ if (seeds.some((s) => !Number.isFinite(s))) {
   process.exit(2);
 }
 
-const isMain = entry === "main";
 const entryPoint = isMain
   ? path.join(ROOT, "src/remotion/index.ts")
   : path.join(ROOT, `src/remotion/motion/dev/entry-${entry}.tsx`);
-const compositionId = isMain ? "MyComp" : "MotionDev";
+const compositionId = isMain ? "MyComp" : isGallery ? "Gallery" : "MotionDev";
 if (!fs.existsSync(entryPoint)) {
   console.error(`motion-shots: no entry file ${path.relative(ROOT, entryPoint)}`);
   process.exit(2);
 }
 
-const baseProps = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
+const GALLERY_LEN = 120; // dev/Gallery.tsx GALLERY_FRAMES
+const GALLERY_PICKS = {
+  auto: [0, 24, 32, 40, 48, 56, 66, 80, 100, 119],
+  dense: [0, 20, 22, 24, 26, 28, 30, 32, 36, 40, 44, 48, 52, 56, 60, 66, 72, 80, 100, 119],
+};
+const page = String(args.page ?? "objects");
+if (isGallery) {
+  need("style");
+  if (page !== "objects" && page !== "ornaments") {
+    console.error(`motion-shots: --page must be objects or ornaments (got "${page}")`);
+    process.exit(2);
+  }
+}
+
+const baseProps = isGallery ? { scenes: [{ durationInFrames: GALLERY_LEN }] } : JSON.parse(fs.readFileSync(fixturePath, "utf8"));
 baseProps.theme = { ...(baseProps.theme ?? {}) };
 if (typeof args.style === "string") baseProps.theme.motionStyle = args.style;
 if (typeof args.pack === "string") baseProps.theme.formatPack = args.pack;
+const propsFor = (seed) =>
+  isGallery ? { style: String(args.style), seed, page } : { ...baseProps, theme: { ...baseProps.theme, seed } };
 
 const durs = (baseProps.scenes ?? []).map((s) => Math.max(1, Math.round(s.durationInFrames)));
 const starts = [0];
@@ -97,6 +118,7 @@ const sceneOf = (f) => {
   return i;
 };
 const pickFrames = () => {
+  if (isGallery && (framesArg === "auto" || framesArg === "dense")) return GALLERY_PICKS[framesArg];
   const set = new Set([0]);
   const add = (f) => set.add(Math.min(total - 1, Math.max(0, Math.round(f))));
   if (framesArg === "auto" || framesArg === "dense") {
@@ -172,7 +194,7 @@ const run = async () => {
       const outDir = seeds.length > 1 ? path.join(outBase, `s${seed}`) : outBase;
       fs.rmSync(outDir, { recursive: true, force: true });
       fs.mkdirSync(outDir, { recursive: true });
-      const inputProps = { ...baseProps, theme: { ...baseProps.theme, seed } };
+      const inputProps = propsFor(seed);
       const composition = await selectComposition({
         serveUrl,
         id: compositionId,
