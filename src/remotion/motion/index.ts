@@ -14,6 +14,7 @@ import { isometric } from "./styles/isometric";
 import { dither } from "./styles/dither";
 import { brutal } from "./styles/brutal";
 import { comic } from "./styles/comic";
+import { riso } from "./styles/riso";
 
 export { MotionVideo } from "./engine/MotionVideo";
 export { MOTION_EXPLAINER_PACK, resolveStyleId } from "./engine/resolve";
@@ -33,4 +34,5 @@ export const STYLES: Record<StyleId, MotionStyle> = {
   dither,
   brutal,
   comic,
+  riso,
 };

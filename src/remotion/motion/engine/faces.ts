@@ -152,6 +152,10 @@ export const FACES = {
   "LuckiestGuy-400": f("LuckiestGuy", "Luckiest Guy", 400),
   "ComicNeue-700": f("ComicNeue", "Comic Neue", 700),
   "ComicNeue-400": f("ComicNeue", "Comic Neue", 400),
+
+  // --- Riso: a poster display face (+ RubikMonoOne-400 above) over Space
+  // Grotesk copy (+ SpaceGrotesk-500/700 above). Anybody failed the proof.
+  "BowlbyOne-400": f("BowlbyOne", "Bowlby One", 400),
 } as const satisfies Record<string, FaceSpec>;
 
 export type FaceKey = keyof typeof FACES;

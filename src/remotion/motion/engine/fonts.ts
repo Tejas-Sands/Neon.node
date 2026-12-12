@@ -86,6 +86,7 @@ import { loadFont as RubikMonoOne } from "@remotion/google-fonts/RubikMonoOne";
 import { loadFont as Bangers } from "@remotion/google-fonts/Bangers";
 import { loadFont as LuckiestGuy } from "@remotion/google-fonts/LuckiestGuy";
 import { loadFont as ComicNeue } from "@remotion/google-fonts/ComicNeue";
+import { loadFont as BowlbyOne } from "@remotion/google-fonts/BowlbyOne";
 import { FACES, type FaceKey } from "./faces";
 import { metricsOf, type FaceMetrics } from "./text";
 
@@ -175,6 +176,7 @@ const LOADERS = {
   Bangers,
   LuckiestGuy,
   ComicNeue,
+  BowlbyOne,
 } as unknown as Record<string, Loader>;
 
 export interface Face {
