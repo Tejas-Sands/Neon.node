@@ -9,6 +9,7 @@
 // chrome words), fx (shared effects: pure helpers + forbidden patterns).
 // Exit code 1 on any failure.
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -537,7 +538,46 @@ async function fx() {
   }
 }
 
-const SECTIONS: Record<string, () => Promise<void>> = { plan, text, resolve, styles, fx };
+// ---------------------------------------------------------------------------
+// library: the object vocabulary (engine/library) and its concept table.
+// ---------------------------------------------------------------------------
+async function library() {
+  const LIB = path.join(MOTION, "engine/library");
+  const { CONCEPTS, DENY_ID } = await import(path.join(LIB, "concepts.ts"));
+  const { OBJECTS, SOLIDS } = await import(path.join(LIB, "objects.ts"));
+  const { ICONS, LEGACY_ICONS } = await import(path.join(MOTION, "engine/icons.ts"));
+
+  ok(CONCEPTS.length >= 160, `the concept table has ${CONCEPTS.length} concepts (>= 160)`);
+  const ids = new Set<string>(CONCEPTS.flatMap((c: any) => c.objects));
+  ok(ids.size >= 450, `the concepts draw ${ids.size} distinct objects (>= 450)`);
+  eq(new Set(CONCEPTS.map((c: any) => c.id)).size, CONCEPTS.length, "concept ids are unique");
+  for (const c of CONCEPTS) {
+    ok(c.re.source.includes("\\b"), `concept ${c.id}: its pattern is word-bounded`);
+    ok(!c.re.global && !c.re.sticky, `concept ${c.id}: its pattern keeps no lastIndex state`);
+    ok(c.objects.length >= 2 && c.objects.length <= 6, `concept ${c.id}: 2-6 objects (has ${c.objects.length})`);
+    for (const id of c.objects) ok(Array.isArray(ICONS[id]) && ICONS[id].length > 0, `concept ${c.id}: object ${id} is drawable`);
+  }
+  for (const id of ids) ok(!DENY_ID.test(id), `object ${id} is not an excluded id`);
+  for (const id of Object.keys(SOLIDS)) ok(id in OBJECTS, `solid ${id} also has an outline`);
+  // Bare words that mean something else in news copy never trigger alone.
+  for (const w of ["watch", "train", "model", "apple", "windows", "charge", "fire", "drive", "plant", "tablet", "python", "spring", "crash"]) {
+    ok(!CONCEPTS.some((c: any) => c.re.test(w)), `the bare word "${w}" matches no concept`);
+  }
+  for (const g of ["robot", "vacuum-cleaner", "battery-charging", "device-mobile", "coffee", "rocket", "car", "brain"]) {
+    ok(ids.has(g), `gallery object ${g} is in the vocabulary`);
+  }
+  // The 16 legacy icons keep their exact paths (sha256 of today's record,
+  // taken 2026-12-12 before the library existed), and win every collision.
+  eq(Object.keys(LEGACY_ICONS).length, 16, "16 legacy icons");
+  eq(createHash("sha256").update(JSON.stringify(LEGACY_ICONS)).digest("hex"),
+    "406ffdf540c51790fd75a83b2ed3421094cba2531bd8e3166f5ed7696f288b0d", "the legacy icons are unchanged");
+  for (const name of Object.keys(LEGACY_ICONS)) ok(ICONS[name] === LEGACY_ICONS[name], `ICONS.${name} is the legacy icon`);
+  // A legacy name's Tabler twin would be dead weight, and its fill would not
+  // line up with the legacy outline drawn under the same name.
+  for (const name of Object.keys(LEGACY_ICONS)) ok(!(name in OBJECTS) && !(name in SOLIDS), `legacy ${name} has no Tabler twin in OBJECTS or SOLIDS`);
+}
+
+const SECTIONS: Record<string, () => Promise<void>> = { plan, text, resolve, styles, fx, library };
 
 async function main() {
   const want = process.argv.slice(2);

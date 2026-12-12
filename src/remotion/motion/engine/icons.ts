@@ -5,9 +5,13 @@
 // Line icons (24x24, stroke-only so they draw on). Circles are written as
 // paths so every element shares the pathLength draw-on trick.
 // ---------------------------------------------------------------------------
+import { OBJECTS } from "./library/objects";
+
 const circ = (cx: number, cy: number, r: number) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
 
-export const ICONS: Record<string, string[]> = {
+/** The original 16 line icons. Legacy plans draw only these, picked by
+ * pickIcon; their paths are pinned by check-motion "library". */
+export const LEGACY_ICONS: Record<string, string[]> = {
   lock: ["M6 11h12v9H6z", "M8.5 11V8a3.5 3.5 0 0 1 7 0v3", "M12 14.5v2.5"],
   shield: ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", "m8.5 12 2.5 2.5L16 9.5"],
   key: [circ(8, 8, 5), "M11.5 11.5 21 21", "M17 17l2-2", "M15 19l2-2"],
@@ -25,6 +29,10 @@ export const ICONS: Record<string, string[]> = {
   chart: ["M4 20V10", "M10 20V4", "M16 20v-7", "M22 20H2"],
   node: ["M12 2l8.7 5v10L12 22l-8.7-5V7z", circ(12, 12, 3), "M12 2v7M12 15v7M3.3 7l6 3.5M14.7 13.5l6 3.5"],
 };
+
+/** Every drawable icon: the object library (engine/library, Tabler) plus the
+ * legacy icons, which win any name collision. */
+export const ICONS: Record<string, string[]> = { ...OBJECTS, ...LEGACY_ICONS };
 
 // Keyword -> icon. First match wins; checked against title + text + subtitle.
 const ICON_RULES: [RegExp, string][] = [
