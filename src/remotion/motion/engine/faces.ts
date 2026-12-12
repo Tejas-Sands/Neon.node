@@ -146,6 +146,12 @@ export const FACES = {
   "RubikMonoOne-400": f("RubikMonoOne", "Rubik Mono One", 400),
   "SpaceGrotesk-500": f("SpaceGrotesk", "Space Grotesk", 500),
   "SpaceGrotesk-700": f("SpaceGrotesk", "Space Grotesk", 700),
+
+  // --- Comic: two lettering display faces and Comic Neue for narration copy
+  "Bangers-400": f("Bangers", "Bangers", 400),
+  "LuckiestGuy-400": f("LuckiestGuy", "Luckiest Guy", 400),
+  "ComicNeue-700": f("ComicNeue", "Comic Neue", 700),
+  "ComicNeue-400": f("ComicNeue", "Comic Neue", 400),
 } as const satisfies Record<string, FaceSpec>;
 
 export type FaceKey = keyof typeof FACES;

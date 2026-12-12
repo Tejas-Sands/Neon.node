@@ -83,6 +83,9 @@ import { loadFont as Rubik } from "@remotion/google-fonts/Rubik";
 import { loadFont as Tiny5 } from "@remotion/google-fonts/Tiny5";
 import { loadFont as PressStart2P } from "@remotion/google-fonts/PressStart2P";
 import { loadFont as RubikMonoOne } from "@remotion/google-fonts/RubikMonoOne";
+import { loadFont as Bangers } from "@remotion/google-fonts/Bangers";
+import { loadFont as LuckiestGuy } from "@remotion/google-fonts/LuckiestGuy";
+import { loadFont as ComicNeue } from "@remotion/google-fonts/ComicNeue";
 import { FACES, type FaceKey } from "./faces";
 import { metricsOf, type FaceMetrics } from "./text";
 
@@ -169,6 +172,9 @@ const LOADERS = {
   Tiny5,
   PressStart2P,
   RubikMonoOne,
+  Bangers,
+  LuckiestGuy,
+  ComicNeue,
 } as unknown as Record<string, Loader>;
 
 export interface Face {

@@ -26,6 +26,7 @@ export const STREAM = {
   isometric: 0xe9b5dba5,
   dither: 0x3956c25b,
   brutal: 0x59f111f1,
+  comic: 0x923f82a4,
 } as const;
 
 /** Seeded generator for a style's look. */
