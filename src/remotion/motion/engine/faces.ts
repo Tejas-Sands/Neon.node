@@ -140,6 +140,12 @@ export const FACES = {
   "Tiny5-400": f("Tiny5", "TinyFive", 400),
   "PressStart2P-400": f("PressStart2P", "Press Start TwoP", 400),
   "GeistMono-400": f("GeistMono", "Geist Mono", 400),
+
+  // --- Brutal: a wide mono display face (+ ArchivoBlack-400, DelaGothicOne-400
+  // above) and Space Grotesk for copy and stickers (+ SpaceGrotesk-600 above)
+  "RubikMonoOne-400": f("RubikMonoOne", "Rubik Mono One", 400),
+  "SpaceGrotesk-500": f("SpaceGrotesk", "Space Grotesk", 500),
+  "SpaceGrotesk-700": f("SpaceGrotesk", "Space Grotesk", 700),
 } as const satisfies Record<string, FaceSpec>;
 
 export type FaceKey = keyof typeof FACES;

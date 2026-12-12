@@ -88,6 +88,7 @@ SAMPLES["sketch"] = ("motion-explainer", "lofi-chill", 11, SAMPLES["terminal"][3
 SAMPLES["transit"] = ("motion-legacy-outro", "ambient-tech", 11, SAMPLES["blueprint"][3])
 SAMPLES["isometric"] = ("motion-rankings", "lofi-chill", 11, SAMPLES["poster"][3])
 SAMPLES["dither"] = ("motion-quiz", "cosmic-synth", 11, SAMPLES["glass"][3])
+SAMPLES["brutal"] = ("motion-people", "cosmic-synth", 11, SAMPLES["paper"][3])
 
 
 def build_props(style: str, seed: int, force: bool) -> Path:

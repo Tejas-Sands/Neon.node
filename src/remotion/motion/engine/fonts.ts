@@ -82,6 +82,7 @@ import { loadFont as Fredoka } from "@remotion/google-fonts/Fredoka";
 import { loadFont as Rubik } from "@remotion/google-fonts/Rubik";
 import { loadFont as Tiny5 } from "@remotion/google-fonts/Tiny5";
 import { loadFont as PressStart2P } from "@remotion/google-fonts/PressStart2P";
+import { loadFont as RubikMonoOne } from "@remotion/google-fonts/RubikMonoOne";
 import { FACES, type FaceKey } from "./faces";
 import { metricsOf, type FaceMetrics } from "./text";
 
@@ -167,6 +168,7 @@ const LOADERS = {
   Rubik,
   Tiny5,
   PressStart2P,
+  RubikMonoOne,
 } as unknown as Record<string, Loader>;
 
 export interface Face {
