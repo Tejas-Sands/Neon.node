@@ -37,6 +37,13 @@ class GrowthReportTests(unittest.TestCase):
         self.assertEqual(ledger, before)
         self.assertEqual(summary["evidence"], "insufficient")
 
+    def test_skip_rate_is_reported_and_low_exposure_does_not_vote(self):
+        report = build_report({"entries": [entry(reels_skip_rate=80.5),
+                                           entry(views=1, reach=1, reels_skip_rate=0)]}, NOW)
+        skip = report["overall"]["skip_rate_3s"]
+        self.assertEqual((skip["median"], skip["n"]), (80.5, 1))
+        self.assertIn("Skip % (3 s)", __import__("growth_report").format_report(report))
+
     def test_missing_is_unknown_and_low_exposure_does_not_vote_on_quality(self):
         report = build_report({"entries": [entry(), entry(views=1, reach=1,
             shares=1, saved=1, ig_reels_avg_watch_time=40000)]}, NOW)

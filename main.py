@@ -9436,12 +9436,17 @@ def _meta_graph_get(path_and_query: str, session_id: str = "Metrics",
 # 'views'), so an invalid-metric error walks this reduced ladder instead of
 # failing the whole run — with a single drift warning so the set gets fixed.
 _IG_INSIGHT_METRIC_SETS = [
-    # Row 0: full set + avg watch time (milliseconds) — the retention signal
+    # Row 0: + reels_skip_rate — the percent of views that left within the
+    # first 3 seconds, i.e. the HOOK's score (the hooks feedback bucket reads
+    # it). Meta marks it "in development", so it rides its own rung: a Graph
+    # version that rejects it costs only the skip rate.
+    "views,reach,likes,comments,shares,saved,total_interactions,ig_reels_avg_watch_time,reels_skip_rate",
+    # Row 1: full set + avg watch time (milliseconds) — the retention signal
     # the feedback loop scores on. Its OWN row above the pre-watch-time set,
     # so a Graph version that drops the metric degrades to row 1 losing ONLY
     # watch time — never shares/saved (silently losing those would gut the
-    # sends-per-reach scoring). Falling off row 0 is an expected degrade;
-    # real drift (alert-worthy) starts when row 1 is rejected too.
+    # sends-per-reach scoring). Falling off rows 0-1 is an expected degrade;
+    # real drift (alert-worthy) starts when row 2 is rejected too.
     "views,reach,likes,comments,shares,saved,total_interactions,ig_reels_avg_watch_time",
     "views,reach,likes,comments,shares,saved,total_interactions",
     "views,reach,likes,comments",
@@ -9471,10 +9476,11 @@ def fetch_instagram_media_metrics(media_id: str, access_token: str,
             if code in (10, 200):
                 raise MetricsAuthError(f"Instagram token lacks insights permission: {msg}")
             if code == 100 and "metric" in low:
-                # Losing row 0 (a Graph version without ig_reels_avg_watch_time)
-                # is an expected degrade — only demotion PAST the historical
-                # full set (row 1) counts as drift and raises the alert.
-                drift = set_idx >= 1
+                # Losing rows 0-1 (a Graph version without reels_skip_rate or
+                # ig_reels_avg_watch_time) is an expected degrade — only
+                # demotion PAST the historical full set (row 2) counts as
+                # drift and raises the alert.
+                drift = set_idx >= 2
                 continue
             if code == 100 or "does not exist" in low or "unsupported get request" in low:
                 return {"deleted": True}
@@ -9485,7 +9491,9 @@ def fetch_instagram_media_metrics(media_id: str, access_token: str,
             values = item.get("values") or []
             if name and values:
                 try:
-                    out[name] = int(values[0].get("value") or 0)
+                    value = values[0].get("value") or 0
+                    # Skip rate is a percentage with decimals (66.7): keep them.
+                    out[name] = round(float(value), 1) if name == "reels_skip_rate" else int(value)
                 except (TypeError, ValueError):
                     pass
         out["_metric_drift"] = drift
@@ -9840,6 +9848,12 @@ def compute_feedback_stats(ledger: dict) -> dict:
                 # Sends-per-reach: Instagram's #1 non-follower ranking signal.
                 if reach > 0 and snap.get("shares") is not None:
                     c["spr"] = int(snap.get("shares") or 0) / reach
+                # 3-second hold = 1 - reels_skip_rate/100. It scores the HOOK
+                # only (the hooks bucket below), never the whole-video perf.
+                skip = snap.get("reels_skip_rate")
+                if isinstance(skip, (int, float)) and not isinstance(skip, bool) \
+                        and 0 <= skip <= 100:
+                    c["hold"] = 1.0 - float(skip) / 100.0
             elif snap.get("ig_reels_avg_watch_time") is not None:
                 low_dist[0] += 1
         else:
@@ -9877,7 +9891,7 @@ def compute_feedback_stats(ledger: dict) -> dict:
         lst = lst[-40:]  # trailing window keeps the baseline current
         med = {"v": _median([c["v"] for c in lst]),
                "er": _median([c["er"] for c in lst])}
-        for term in ("wtr", "spr"):
+        for term in ("wtr", "spr", "hold"):
             vals = [c[term] for c in lst if term in c]
             med[term] = _median(vals) if len(vals) >= _TERM_MIN_SAMPLES else 0.0
         baselines[key] = med
@@ -9896,6 +9910,7 @@ def compute_feedback_stats(ledger: dict) -> dict:
     for e, pcs in per_entry:
         ch = e.get("channel", "tech")
         perfs = []
+        hook_perfs = []
         entry_quality = False
         for platform, c in pcs.items():
             med = baselines.get((platform, ch)) or {}
@@ -9934,9 +9949,16 @@ def compute_feedback_stats(ledger: dict) -> dict:
                 # Zero-engagement ledger: views are the only real signal.
                 perf = c["v"] / v_med
             perfs.append(max(0.25, min(4.0, perf)))
+            # The hook's own score: 3-second hold against the channel median,
+            # under the same clamp. Usable only with a real median (>= the
+            # minimum sample count, distribution floor already applied).
+            h_med = med.get("hold", 0.0)
+            if "hold" in c and h_med > 0:
+                hook_perfs.append(max(0.25, min(4.0, c["hold"] / h_med)))
         if not perfs or e.get("backfilled"):
             continue
         entry_perf = sum(perfs) / len(perfs)
+        hook_perf = sum(hook_perfs) / len(hook_perfs) if hook_perfs else entry_perf
         stats["n_scored"] += 1
         signal_eng += sum(c.get("eng", 0.0) for c in pcs.values())
         if entry_quality:
@@ -9944,18 +9966,18 @@ def compute_feedback_stats(ledger: dict) -> dict:
         age_days = max(0.0, (now - (e.get("ts") or now)) / 86400.0)
         w = 0.5 ** (age_days / FEEDBACK_HALF_LIFE_DAYS)
 
-        def _acc(bucket: str, key) -> None:
+        def _acc(bucket: str, key, perf_value: Optional[float] = None) -> None:
             if key in (None, ""):
                 return
             slot = agg[bucket].setdefault(key, [0.0, 0.0, 0])
-            slot[0] += w * entry_perf
+            slot[0] += w * (entry_perf if perf_value is None else perf_value)
             slot[1] += w
             slot[2] += 1
 
         for kwd in ((e.get("topic") or {}).get("keywords") or []):
             _acc("keywords", kwd)
         _acc("styles", e.get("style_pack"))
-        _acc("hooks", e.get("hook_type"))
+        _acc("hooks", e.get("hook_type"), hook_perf)
         _acc("voices", e.get("voice"))
         _acc("format_packs", e.get("format_pack"))
         # Hour bucket: prefer the ACTUAL publish moment (posted_at, written

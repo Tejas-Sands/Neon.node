@@ -27,7 +27,7 @@ def _metric(values):
 
 
 def _summarize(rows):
-    views, watch, shares, saves, ages = [], [], [], [], []
+    views, watch, skips, shares, saves, ages = [], [], [], [], [], []
     low_exposure = utility = 0
     for row in rows:
         snap = row["snapshot"]
@@ -41,6 +41,10 @@ def _summarize(rows):
         awt = _number(snap.get("ig_reels_avg_watch_time"))
         if awt is not None:
             watch.append(awt / 1000)
+        # Percent of views that left within 3 seconds: the hook's score.
+        skip = _number(snap.get("reels_skip_rate"))
+        if skip is not None and skip <= 100:
+            skips.append(skip)
         if reach is None or reach < MIN_EXPOSURE:
             continue
         sh, sv = _number(snap.get("shares")), _number(snap.get("saved"))
@@ -53,6 +57,7 @@ def _summarize(rows):
     enough = min(len(views), len(watch), len(shares), len(saves)) >= MIN_OBSERVATIONS
     return {"mature_snapshots": len(rows), "views": _metric(views),
             "watch_seconds": _metric(watch),
+            "skip_rate_3s": _metric(skips),
             "shares_per_1000_reached": _metric(shares),
             "saves_per_1000_reached": _metric(saves),
             "snapshot_age_hours": _metric(ages),
@@ -140,14 +145,14 @@ def format_report(report):
              f"Ledger entries: {report['ledger_entries']}; eligible posts: {report['eligible_posts']}; "
              f"missing/invalid mature snapshots: {report['unmeasured_or_invalid_snapshot']}.", "",
              "All metric cells are per-post medians with their own sample counts.", "",
-             "| Cohort | Snapshots | Views | Watch seconds | Shares/1k reached | Saves/1k reached | Evidence |",
-             "| --- | ---: | --- | --- | --- | --- | --- |"]
+             "| Cohort | Snapshots | Views | Watch seconds | Skip % (3 s) | Shares/1k reached | Saves/1k reached | Evidence |",
+             "| --- | ---: | --- | --- | --- | --- | --- | --- |"]
     groups = [("Overall", report["overall"])] + list(report["cohorts"].items())
     groups += [("Experiment: " + key, val) for key, val in report["experiments"].items()]
     groups += [("Retention revision: " + key, val) for key, val in report["retention_revisions"].items()]
     for label, group in groups:
-        cells = [value(group[k]) for k in ("views", "watch_seconds", "shares_per_1000_reached",
-                                         "saves_per_1000_reached")]
+        cells = [value(group[k]) for k in ("views", "watch_seconds", "skip_rate_3s",
+                                         "shares_per_1000_reached", "saves_per_1000_reached")]
         lines.append(f"| {label.replace('|', '/')} | {group['mature_snapshots']} | "
                      + " | ".join(cells) + f" | {group['evidence']} |")
     overall = report["overall"]

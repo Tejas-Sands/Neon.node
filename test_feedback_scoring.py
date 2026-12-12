@@ -56,16 +56,18 @@ def check(name, cond, detail=""):
 
 def entry(style="A", views=100, likes=0, comments=0, shares=0, saved=0, reach=None,
           awt_ms=None, video_seconds=30.0, ledger_rev=None, posted_at=None,
-          posted_hour_utc=None, fmt=None, ts=None):
+          posted_hour_utc=None, fmt=None, ts=None, skip=None, hook="H"):
     snap = {"views": views, "likes": likes, "comments": comments,
             "shares": shares, "saved": saved, "reach": reach if reach is not None else views}
     if awt_ms is not None:
         snap["ig_reels_avg_watch_time"] = awt_ms
+    if skip is not None:
+        snap["reels_skip_rate"] = skip
     e = {
         "ts": int(ts if ts is not None else NOW - 3 * 86400),
         "channel": "news",
         "style_pack": style,
-        "hook_type": "H",
+        "hook_type": hook,
         "voice": "v1",
         "video_seconds": video_seconds,
         "topic": {"keywords": []},
@@ -316,6 +318,77 @@ for e in led_b:
     e["experiment"] = {"name": "runtime", "arm": "short", "assign": "roundrobin"}
 check("an experiment-tagged entry scores identically to an untagged one",
       stats_for(led_a)["styles"] == stats_for(led_b)["styles"])
+
+# --- Hook hold: the hooks bucket scores the first 3 seconds ---------------------
+print("[hook hold]")
+# Instagram's reels_skip_rate = % of views that left within 3 s; hold = 1 - it.
+# The HOOKS bucket is judged on hold (vs the channel median); every other
+# bucket keeps the whole-video perf. Same floors and clamps as wtr/spr.
+led = ([entry(hook="H1", views=100, skip=60.0) for _ in range(3)]
+       + [entry(hook="H2", views=100, skip=90.0) for _ in range(3)])
+s = stats_for(led)
+check("the hook that holds more viewers ranks higher",
+      s["hooks"]["H1"]["m"] > s["hooks"]["H2"]["m"], f"hooks={s['hooks']}")
+plain = stats_for([entry(hook=e["hook_type"], views=100) for e in led])
+check("skip rate moves only the hooks bucket", s["styles"] == plain["styles"]
+      and s["voices"] == plain["voices"], f"{s['styles']} vs {plain['styles']}")
+check("hook perf stays clamped", all(0.25 <= v["m"] <= 4.0 for v in s["hooks"].values()))
+led = ([entry(hook="H1", views=100, skip=0.0) for _ in range(3)]
+       + [entry(hook="H2", views=100, skip=99.0) for _ in range(3)])
+s = stats_for(led)
+check("an extreme hold is clamped to [0.25, 4.0]",
+      s["hooks"]["H1"]["m"] <= 4.0 and s["hooks"]["H2"]["m"] >= 0.25, f"hooks={s['hooks']}")
+low = main.FEEDBACK_MIN_VIEWS - 1
+led = ([entry(hook="H1", views=low, skip=10.0) for _ in range(3)]
+       + [entry(hook="H2", views=low, skip=95.0) for _ in range(3)])
+s = stats_for(led)
+check("below the distribution floor skip rate is ignored",
+      s["hooks"]["H1"]["m"] == s["hooks"]["H2"]["m"], f"hooks={s['hooks']}")
+led = ([entry(hook="H1", views=100, skip=10.0) for _ in range(2)]
+       + [entry(hook="H2", views=100, skip=95.0) for _ in range(2)])
+s = stats_for(led)
+check("under 5 hold samples there is no hold median (falls back to perf)",
+      s["hooks"]["H1"]["m"] == s["hooks"]["H2"]["m"], f"hooks={s['hooks']}")
+led = ([entry(hook="H1", views=100, skip=bad) for bad in (-5, 140, "66.7", True)]
+       + [entry(hook="H2", views=100) for _ in range(4)])
+s = stats_for(led)
+check("junk skip values are ignored", s["hooks"]["H1"]["m"] == s["hooks"]["H2"]["m"],
+      f"hooks={s['hooks']}")
+
+print("[skip-rate fetch]")
+sets = main._IG_INSIGHT_METRIC_SETS
+check("skip rate rides its own top rung", sets[0] == sets[1] + ",reels_skip_rate", f"{sets[:2]}")
+check("the watch-time rung is unchanged",
+      sets[1] == "views,reach,likes,comments,shares,saved,total_interactions,ig_reels_avg_watch_time")
+_real_get = main._meta_graph_get
+
+
+def _fake(responses):
+    calls = []
+
+    def get(path, session_id="", **kw):
+        calls.append(path)
+        return responses[len(calls) - 1]
+    return get, calls
+
+
+try:
+    ok = {"data": [{"name": "views", "values": [{"value": 30}]},
+                   {"name": "reels_skip_rate", "values": [{"value": 66.7}]}]}
+    main._meta_graph_get, calls = _fake([ok])
+    out = main.fetch_instagram_media_metrics("1", "t")
+    check("skip rate keeps its decimals", out.get("reels_skip_rate") == 66.7 and out.get("views") == 30,
+          f"{out}")
+    rej = {"error": {"code": 100, "message": "(#100) metric[7] must be one of the following values"}}
+    main._meta_graph_get, calls = _fake([rej, rej, ok])
+    out = main.fetch_instagram_media_metrics("1", "t")
+    check("losing skip rate and watch time is an expected degrade, not drift",
+          out.get("_metric_drift") is False and len(calls) == 3, f"{out} {len(calls)}")
+    main._meta_graph_get, calls = _fake([rej, rej, rej, ok])
+    out = main.fetch_instagram_media_metrics("1", "t")
+    check("rejecting the historical full set is still drift", out.get("_metric_drift") is True, f"{out}")
+finally:
+    main._meta_graph_get = _real_get
 
 print()
 if FAILURES:
