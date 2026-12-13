@@ -26,6 +26,10 @@ export const FRAME_PAD_Y = 50;
 /** The underline swash under a sign. */
 export const UNDER_GAP = 28;
 export const UNDER_H = 26;
+/** The hook hero (a library object) under the story: gap above it, sizes. */
+const HERO_GAP = 44;
+const HERO_MAX = 240;
+const HERO_MIN = 150;
 
 export interface SignLayout {
   kind: SignKind;
@@ -45,6 +49,10 @@ export interface SignLayout {
   sub: Fitted | null;
   subTop: number;
   subW: number;
+  /** The hook hero's square (left, top, side), under the story; null with
+   * no library object (every legacy plan) or no room left. It only takes
+   * the space the words leave: they never shrink for it. */
+  hero: { x: number; y: number; s: number } | null;
 }
 
 /** Layout of a sign scene; null for any other kind. */
@@ -117,7 +125,10 @@ export function signLayout(look: NeonLook, beat: Beat): SignLayout | null {
     headMaxH,
   );
   const total = padY * 2 + labelPart + head.height + underPart + subPart;
-  const top0 = Math.round(COL.top + Math.max(0, (COL.h - total) / 2));
+  const heroS = kind === "hook" && beat.objects.main ? Math.floor(Math.min(HERO_MAX, COL.h - total - HERO_GAP)) : 0;
+  const hero = heroS >= HERO_MIN ? heroS : 0;
+  const group = total + (hero ? HERO_GAP + hero : 0);
+  const top0 = Math.round(COL.top + Math.max(0, (COL.h - group) / 2));
   const headTop = top0 + padY + labelPart;
   return {
     kind,
@@ -134,6 +145,7 @@ export function signLayout(look: NeonLook, beat: Beat): SignLayout | null {
     sub,
     subTop: headTop + head.height + padY + underPart + (sub ? SUB_GAP : 0),
     subW,
+    hero: hero ? { x: align === "center" ? Math.round(540 - hero / 2) : COL.x, y: top0 + total + HERO_GAP, s: hero } : null,
   };
 }
 

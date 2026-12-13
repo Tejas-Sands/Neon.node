@@ -2,6 +2,7 @@
 // floor. Tubes ignite with a flicker, glow, and hum with the narrator.
 import { clamp } from "../../engine/rng";
 import type { Beat, MotionStyle, SfxCue } from "../../engine/types";
+import { art } from "./art";
 import { Captions } from "./captions";
 import { CHROME_WORDS, contrastPairs, deriveLook, tubeOf, type NeonLook } from "./look";
 import { SCENES, dialPace, gatesPace, logoName, revealLand, stampLand, tickerSettle, versusSecond } from "./scenes";
@@ -89,6 +90,7 @@ export const neon: MotionStyle<NeonLook> = {
   accentOf: (look) => tubeOf(look, 0),
   kindSalt: (look) => look.kindSalt,
   hookEnter: HOOK_ENTER,
+  art,
   Stage,
   scenes: SCENES,
   Captions,

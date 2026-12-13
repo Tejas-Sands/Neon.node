@@ -10,11 +10,24 @@
 //
 // LEGIBILITY: display lines are lit tubes (light cores on the dark wall);
 // body copy is painted, and sits on a dense plate whenever it is small.
+//
+// OBJECTS (art.tsx): the hook hero under the story (layout.ts reserves it
+// from the space the words leave), the icon's object inside its ring, one
+// per list row and one per versus side at the right end of their plates
+// (only when every row keeps its type size and lines) — each left of the
+// rail. Under the current planner the scene's one library ornament replaces
+// an old mark in the old mark's box: the hook's frame or underline, the
+// payoff's underline, the icon and answer rings; the ticker gains a spark by
+// its number and the stamp a pointer at its badge when there is room.
+// Legacy renders keep every old mark.
 import React from "react";
 import { rgba } from "../../engine/color";
 import { IconMorph, ParticleMorph } from "../../engine/fx";
+import type { OrnamentRole } from "../../engine/library/ornaments";
+import { SLOT_MAIN, SLOT_ORNAMENT, slotItem, slotSalt, treatmentPick, variantPick } from "../../engine/library/picks";
 import { WITHHELD, barLabelAt } from "../../engine/plan";
-import { CHANNEL_NAME } from "../../engine/safe";
+import { CHANNEL_NAME, SAFE } from "../../engine/safe";
+import { CurrentPlanContext } from "../../engine/SceneTrack";
 import { textWidth } from "../../engine/text";
 import type { Beat, BeatKind, SceneCtx as EngineCtx } from "../../engine/types";
 import {
@@ -51,12 +64,75 @@ import {
   useKit,
   type Kit,
 } from "./kit";
+import { NeonObject, NeonOrnament, art } from "./art";
 import { PLATE_PAD_X, PLATE_PAD_Y, UNDER_H, signLayout } from "./layout";
 import { plateOf, tubesOf, type NeonLook } from "./look";
 
 type Ctx = EngineCtx<NeonLook>;
 
 const LETTERS = "ABCD";
+
+// ---------------------------------------------------------------------------
+// The object library
+// ---------------------------------------------------------------------------
+const N_TREAT = art.treatments.length;
+/** Objects keep left of the button rail (the column runs under it). */
+const RIGHT = SAFE.W - SAFE.railRight - 10;
+const saltFor = (look: NeonLook, beat: Beat, slot: number) => slotSalt(look.kindSalt, beat.index, slot);
+
+/** A library object in a size x size box (absolute; place it with style),
+ * lit in the scene's `tube`. */
+const Thing: React.FC<{ look: NeonLook; beat: Beat; id: string; size: number; at: number; slot: number; tube: string; salt?: number; variant?: number; style?: React.CSSProperties }> = ({
+  look,
+  beat,
+  id,
+  size,
+  at,
+  slot,
+  tube,
+  salt,
+  variant,
+  style,
+}) => {
+  const s = salt ?? saltFor(look, beat, slot);
+  return (
+    <div style={{ position: "absolute", width: size, height: size, pointerEvents: "none", ...style }}>
+      <NeonObject look={look} id={id} size={size} variant={variant ?? treatmentPick(s, N_TREAT)} at={at} salt={s} risk={beat.risk} tube={tube} />
+    </div>
+  );
+};
+
+/** The scene's one library ornament in a w x h box, lit in `tube`. */
+const Orn: React.FC<{ look: NeonLook; beat: Beat; role: OrnamentRole; w: number; h: number; at: number; tube: string; style?: React.CSSProperties }> = ({ look, beat, role, w, h, at, tube, style }) => {
+  const s = saltFor(look, beat, SLOT_ORNAMENT);
+  return (
+    <div style={{ position: "absolute", width: w, height: h, pointerEvents: "none", ...style }}>
+      <NeonOrnament look={look} role={role} w={w} h={h} variant={variantPick(s, art.ornaments[role])} at={at} salt={s} tube={tube} />
+    </div>
+  );
+};
+
+/** A row object is this much taller than the row's chip (into the plate's
+ * 22 px padding). */
+const ROW_GROW = 16;
+
+/** A list's objects at the right end of its row plates (full column
+ * width, `padX` inside), left of the rail: only when every row has one and
+ * every row's words keep their size and line count in the narrower space.
+ * The words start after the row's `chip` and its 30 px gap. */
+function rowObjects(beat: Beat, items: string[], s: number, padX: number, chip: number, textW: number, fitAt: (it: string, w: number) => { size: number; lines: string[] }) {
+  const ids = beat.objects.items;
+  if (!ids || ids.length !== items.length || !items.length) return null;
+  const left = COL.x + 3 + padX + chip + 30;
+  const right = Math.min(COL.x + COL.w - 3 - padX, RIGHT);
+  const w = right - s - OBJ_GAP - left;
+  for (const it of items) {
+    const a = fitAt(it, textW);
+    const b = fitAt(it, w);
+    if (a.size !== b.size || a.lines.length !== b.lines.length) return null;
+  }
+  return { ids, s, textW: w, x: right - s - (COL.x + 3) };
+}
 
 /** Scene's three tubes: main, second, accent (look.ts). */
 const tubesFor = (look: NeonLook, beat: Beat) => tubesOf(look, beat.index);
@@ -180,6 +256,7 @@ const Deck: React.FC<{
 // ---------------------------------------------------------------------------
 const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const { pal, f } = k;
   const l = signLayout(look, beat)!;
   const at = enterAt + 2;
@@ -211,7 +288,8 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           }}
         />
       )}
-      {l.frame && beat.kind === "hook" && (
+      {l.frame && beat.kind === "hook" && current && <Orn look={look} beat={beat} role="frame" w={l.frame.w} h={l.frame.h} at={at} tube={t2} style={{ left: l.frame.x, top: l.frame.y }} />}
+      {l.frame && beat.kind === "hook" && !current && (
         <Tube
           k={k}
           d={roundRect(l.frame.w, l.frame.h, 34, 6)}
@@ -265,6 +343,9 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
         (() => {
           const w = Math.min(COL.w, Math.max(260, l.head.width * 0.8));
           const h = UNDER_H;
+          // The library underline takes the swash's place, 7 px taller each
+          // way (the gaps round it are 28 px above and 50 below).
+          if (current) return <Orn look={look} beat={beat} role="underline" w={w} h={h + 14} at={headAt + n * STAG} tube={t3} style={{ top: l.underlineY! - 7, left: x(w) }} />;
           return (
             <Tube
               k={k}
@@ -313,6 +394,7 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           </Plate>
         </div>
       )}
+      {l.hero && beat.objects.main && <Thing look={look} beat={beat} id={beat.objects.main} size={l.hero.s} at={at} slot={SLOT_MAIN} tube={t2} style={{ left: l.hero.x, top: l.hero.y }} />}
     </>
   );
 };
@@ -320,8 +402,12 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 // ticker — the number as a sign, counting up; a meter tube under it.
 // ---------------------------------------------------------------------------
+/** The ticker's spark (an accent ornament): side and gap from the number. */
+const SPARK = 96;
+const SPARK_GAP = 14;
 const Ticker: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const { pal, f } = k;
   const c = beat.content;
   const [t1, t2, t3] = tubesFor(look, beat);
@@ -345,6 +431,10 @@ const Ticker: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const i = ignite(f, at, beat.index * 7) * k.power;
   const gain = k.hum + 0.5 * pulse;
   const meterW = COL.w;
+  // A spark off the number's top-right corner when it lands, if it clears
+  // the rail (the row is centred).
+  const rowW = (emTotal * size) / 100 + (num.suffix ? sufGap : 0);
+  const spark = current && 540 + rowW / 2 + SPARK_GAP + SPARK <= RIGHT;
   return (
     <>
       <Wash k={k} tube={t1} at={at} y={COL.cy - 40} />
@@ -353,11 +443,13 @@ const Ticker: React.FC<Ctx> = ({ beat, look, enterAt }) => {
         {lead && <Paint k={k} text={lead} at={at + STAG} maxW={COL.w} base={42} min={30} maxLines={1} color={pal.mute} align="center" />}
         <div
           style={{
+            position: "relative",
             display: "flex",
             alignItems: "baseline",
             justifyContent: "center",
           }}
         >
+          {spark && <Orn look={look} beat={beat} role="accent" w={SPARK} h={SPARK} at={settle} tube={t2} style={{ left: `calc(100% + ${SPARK_GAP}px)`, top: -SPARK * 0.2 }} />}
           {sym && (
             <div
               style={{
@@ -499,8 +591,13 @@ const Dial: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 // versus — two signs on two plates; the second lights later, VS between.
 // ---------------------------------------------------------------------------
+/** Versus objects: largest and smallest side, px; gap from the words. */
+const VS_OBJ = 150;
+const VS_OBJ_MIN = 100;
+const OBJ_GAP = 24;
 const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const { pal, f } = k;
   const c = beat.content;
   const [t1, t2, t3] = tubesFor(look, beat);
@@ -513,10 +610,41 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const innerW = COL.w - padX * 2;
   const vsH = both ? 96 : 0;
   const sideMaxH = both ? Math.floor((COL.h - (c.kicker ? 70 : 0) - vsH - 2 * (70 + 46)) / 2) : COL.h - (c.kicker ? 70 : 0) - 160;
-  const side = (s: { label: string; body: string }, t0: number, tube: string, salt: number) => (
+  const bodyBase = Math.round(84 * look.typeScale);
+  // V: each side's object at the right end of its plate, left of the rail, as
+  // tall as the shorter side's words at most — only when both sides keep
+  // their label size and their body's size beside it (a body may take one
+  // more line: its height budget sideMaxH still holds, or the fit would have
+  // shrunk it).
+  const sideIds = current && both ? beat.objects.sides : null;
+  const vs3 = (() => {
+    if (!sideIds) return null;
+    const left = COL.x + 3 + padX;
+    const right = Math.min(COL.x + COL.w - 3 - padX, RIGHT);
+    const sides = [c.left, c.right];
+    const contentH = sides.map((sd) => {
+      const body = sd.body ? fitBlock(k, "display", sd.body, { maxW: innerW, base: bodyBase, min: 40, maxLines: 4 }, sideMaxH) : null;
+      return (sd.label ? 36 + (sd.body ? 18 : 0) : 0) + (body ? body.height : 0);
+    });
+    const s = Math.floor(Math.min(VS_OBJ, ...contentH));
+    if (s < VS_OBJ_MIN) return null;
+    const textW = right - s - OBJ_GAP - left;
+    for (const sd of sides) {
+      if (sd.label && fitOne(k, "caps", sd.label, textW - 33, 30).size !== fitOne(k, "caps", sd.label, innerW - 33, 30).size) return null;
+      if (sd.body) {
+        const a = fitBlock(k, "display", sd.body, { maxW: innerW, base: bodyBase, min: 40, maxLines: 4 }, sideMaxH);
+        const b = fitBlock(k, "display", sd.body, { maxW: textW, base: bodyBase, min: 40, maxLines: 4 }, sideMaxH);
+        if (a.size !== b.size) return null;
+      }
+    }
+    return { s, textW, x: right - s - (COL.x + 3) };
+  })();
+  const sideTreat = treatmentPick(saltFor(look, beat, slotItem(0)), N_TREAT);
+  const side = (s: { label: string; body: string }, t0: number, tube: string, salt: number, j: number) => (
     <Plate k={k} at={t0} tube={tube} w={COL.w} pad={`36px ${padX}px 40px`} radius={28}>
-      <Label k={k} text={s.label} at={t0 + STAG} tube={tube} maxW={innerW} style={{ marginBottom: s.body ? 18 : 0 }} />
-      <SignText k={k} text={s.body} at={t0 + STAG * 2} maxW={innerW} base={Math.round(84 * look.typeScale)} min={40} maxLines={4} maxH={sideMaxH} tube={tube} salt={salt} />
+      <Label k={k} text={s.label} at={t0 + STAG} tube={tube} maxW={vs3 ? vs3.textW : innerW} style={{ marginBottom: s.body ? 18 : 0 }} />
+      <SignText k={k} text={s.body} at={t0 + STAG * 2} maxW={vs3 ? vs3.textW : innerW} base={bodyBase} min={40} maxLines={4} maxH={sideMaxH} tube={tube} salt={salt} />
+      {vs3 && sideIds && <Thing look={look} beat={beat} id={sideIds[j]} size={vs3.s} at={t0 + STAG * 2} slot={slotItem(j)} variant={sideTreat} tube={tube} style={{ left: vs3.x, top: "50%", marginTop: -vs3.s / 2 }} />}
     </Plate>
   );
   const vsI = ignite(f, bAt - STAG, 61) * k.power;
@@ -527,7 +655,7 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
       {both && <Wash k={k} tube={t2} at={bAt} y={COL.cy + 260} strength={0.8} />}
       <Column align="center" justify="center" gap={0}>
         <Label k={k} text={c.kicker} at={at} tube={t3} style={{ alignSelf: sideOf(look), marginBottom: 30 }} />
-        {hasA && side(c.left, at, t1, 3)}
+        {hasA && side(c.left, at, t1, 3, 0)}
         {both && (
           <div
             style={{
@@ -547,7 +675,7 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
             </div>
           </div>
         )}
-        {hasB && side(c.right, bAt, t2, 9)}
+        {hasB && side(c.right, bAt, t2, 9, 1)}
       </Column>
     </>
   );
@@ -558,6 +686,7 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 const Gates: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const { pal, f } = k;
   const c = beat.content;
   const [t1, t2] = tubesFor(look, beat);
@@ -572,6 +701,11 @@ const Gates: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const textW = COL.w - padX * 2 - chip - 30 - 6;
   const rowMaxH = Math.floor((COL.h - (c.kicker ? 70 : 0) - (n - 1) * gap) / Math.max(1, n)) - 56;
   const numSpec = roleOf(k, "num");
+  const fitAt = (it: string, w: number) => fitBlock(k, "display", it, { maxW: w, base, min: 30, maxLines: n <= 2 ? 5 : 2 }, rowMaxH);
+  // L: one object per row, a little larger than the ordinal, at the plate's
+  // right end.
+  const rows = current ? rowObjects(beat, items, chip + ROW_GROW, padX, chip, textW, fitAt) : null;
+  const rowSalt = saltFor(look, beat, slotItem(0));
   return (
     <>
       <Wash k={k} tube={t1} at={at} strength={0.8} />
@@ -579,7 +713,7 @@ const Gates: React.FC<Ctx> = ({ beat, look, enterAt }) => {
         <Label k={k} text={c.kicker} at={at} tube={t2} style={{ alignSelf: sideOf(look), marginBottom: 12 }} />
         {items.map((it, j) => {
           const t0 = first + j * step;
-          const fit = fitBlock(k, "display", it, { maxW: textW, base, min: 30, maxLines: n <= 2 ? 5 : 2 }, rowMaxH);
+          const fit = fitAt(it, rows ? rows.textW : textW);
           const i = ignite(f, t0 + 2, 400 + j) * k.power;
           const ord = Math.round(chip * 0.5);
           return (
@@ -627,6 +761,7 @@ const Gates: React.FC<Ctx> = ({ beat, look, enterAt }) => {
                   ))}
                 </div>
               </div>
+              {rows && <Thing look={look} beat={beat} id={rows.ids[j]} size={rows.s} at={t0 + 4} slot={slotItem(j)} salt={rowSalt} tube={t2} style={{ left: rows.x, top: "50%", marginTop: -rows.s / 2 }} />}
             </Plate>
           );
         })}
@@ -641,6 +776,7 @@ const Gates: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 const Options: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const { pal, f } = k;
   const c = beat.content;
   const [t1, t2, t3] = tubesFor(look, beat);
@@ -663,14 +799,13 @@ const Options: React.FC<Ctx> = ({ beat, look, enterAt }) => {
     ),
     want,
   );
-  const fits = items.map((it) =>
-    fitRole(k, "display", it, {
-      maxW: textW,
-      base: size,
-      min: size,
-      maxLines: 2,
-    }),
-  );
+  const fitAt = (it: string, w: number) => fitRole(k, "display", it, { maxW: w, base: size, min: size, maxLines: 2 });
+  // L: every option has an object or none (the planner), one size and one
+  // salt, so the rows stay drawn alike; only when every row keeps its lines
+  // at the common size beside it.
+  const rows = current ? rowObjects(beat, items, chip + ROW_GROW, padX, chip, textW, fitAt) : null;
+  const rowSalt = saltFor(look, beat, slotItem(0));
+  const fits = items.map((it) => fitAt(it, rows ? rows.textW : textW));
   const h = Math.max(chip, ...fits.map((x) => Math.round(x.height)));
   const first = at + STAG * 2;
   const rowGap = n <= 3 ? 22 : 18;
@@ -752,6 +887,7 @@ const Options: React.FC<Ctx> = ({ beat, look, enterAt }) => {
                   ))}
                 </div>
               </div>
+              {rows && <Thing look={look} beat={beat} id={rows.ids[j]} size={rows.s} at={first + j * STAG + 4} slot={slotItem(j)} salt={rowSalt} tube={t3} style={{ left: rows.x, top: "50%", marginTop: -rows.s / 2 }} />}
             </Plate>
           );
         })}
@@ -879,6 +1015,7 @@ const MORPH_LAYERS: [number, number, "tube" | "core"][] = [
 
 const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const { pal, f } = k;
   const c = beat.content;
   const [t1, t2, t3] = tubesFor(look, beat);
@@ -890,6 +1027,9 @@ const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const iconI = ignite(f, at + STAG * 2, 73) * k.power;
   const from = beat.icon === "bolt" ? "node" : "bolt";
   const morphAt = at + U + 4;
+  // I: the library object takes the morphing icon's place, inside the ring.
+  const main = current ? beat.objects.main : null;
+  const OBJ = Math.round(D * 0.56);
   const headMaxH = COL.h - D - 40 - (c.kicker ? 70 : 0) - (c.sub ? 220 : 0);
   return (
     <>
@@ -897,8 +1037,13 @@ const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
       <Column align="center" justify="center" gap={36}>
         <Label k={k} text={c.kicker} at={at} tube={t2} />
         <div style={{ position: "relative", width: D, height: D, flexShrink: 0 }}>
-          <Circle k={k} d={D} tube={t3} i={ringI} stroke={5} draw={travel(f, at, at + U * 2)} style={{ position: "absolute", inset: 0 }} />
-          <div
+          {current ? (
+            <Orn look={look} beat={beat} role="ring" w={D} h={D} at={at} tube={t3} style={{ left: 0, top: 0 }} />
+          ) : (
+            <Circle k={k} d={D} tube={t3} i={ringI} stroke={5} draw={travel(f, at, at + U * 2)} style={{ position: "absolute", inset: 0 }} />
+          )}
+          {main && <Thing look={look} beat={beat} id={main} size={OBJ} at={at + STAG * 2} slot={SLOT_MAIN} tube={tube} style={{ left: (D - OBJ) / 2, top: (D - OBJ) / 2 }} />}
+          {!main && <div
             style={{
               position: "absolute",
               left: (D - ICON) / 2,
@@ -921,7 +1066,7 @@ const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
                   />
                 </div>
               ))}
-          </div>
+          </div>}
         </div>
         <SignText
           k={k}
@@ -1030,8 +1175,13 @@ const Excerpt: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // stamp — the call to action as an "open"-style sign in its own tube frame.
 // The glow swells three times; the sign never blinks off.
 // ---------------------------------------------------------------------------
+/** The stamp's pointer (a library ornament): box and gap from the badge. */
+const POINT_W = 150;
+const POINT_H = 80;
+const POINT_GAP = 24;
 const Stamp: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const { pal, f } = k;
   const c = beat.content;
   const [t1, t2, t3] = tubesFor(look, beat);
@@ -1051,6 +1201,8 @@ const Stamp: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const i = ignite(f, land, 13) * k.power;
   const bw = Math.ceil(badge.width) + 120;
   const bh = Math.ceil(badge.height) + 84;
+  // A pointer at the badge once it is lit, when the column has room left of it.
+  const pointer = current && 540 - bw / 2 - POINT_GAP - POINT_W >= COL.x;
   return (
     <>
       <Wash k={k} tube={t1} at={land} y={COL.cy + 120} strength={1 + 0.3 * swell} />
@@ -1079,6 +1231,7 @@ const Stamp: React.FC<Ctx> = ({ beat, look, enterAt }) => {
             }}
           >
             <Tube k={k} d={roundRect(bw, bh, Math.min(bh / 2, 60), 8)} w={bw} h={bh} tube={t1} stroke={5} i={i} gain={1 + 0.35 * swell} style={{ position: "absolute", inset: 0 }} />
+            {pointer && <Orn look={look} beat={beat} role="pointer" w={POINT_W} h={POINT_H} at={land + U} tube={t2} style={{ left: -POINT_W - POINT_GAP, top: bh / 2 - POINT_H / 2 }} />}
             <div
               style={{
                 position: "absolute",
@@ -1115,6 +1268,7 @@ const Stamp: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 const Reveal: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const { pal, f } = k;
   const c = beat.content;
   const [t1, t2, t3] = tubesFor(look, beat);
@@ -1133,7 +1287,11 @@ const Reveal: React.FC<Ctx> = ({ beat, look, enterAt }) => {
         <Label k={k} text={c.kicker} at={at} tube={t2} />
         {letter && (
           <div style={{ position: "relative", width: D, height: D, flexShrink: 0 }}>
-            <Circle k={k} d={D} tube={t3} i={ignite(f, at, 29) * k.power} stroke={5} draw={travel(f, at, at + U * 2)} style={{ position: "absolute", inset: 0 }} />
+            {current ? (
+              <Orn look={look} beat={beat} role="ring" w={D} h={D} at={at} tube={t3} style={{ left: 0, top: 0 }} />
+            ) : (
+              <Circle k={k} d={D} tube={t3} i={ignite(f, at, 29) * k.power} stroke={5} draw={travel(f, at, at + U * 2)} style={{ position: "absolute", inset: 0 }} />
+            )}
             {f < land ? (
               <div style={{ position: "absolute", inset: 0 }}>
                 <ParticleMorph
