@@ -4,6 +4,7 @@
 // last at a hard angle.
 import { clamp } from "../../engine/rng";
 import type { Beat, MotionStyle, SfxCue } from "../../engine/types";
+import { art } from "./art";
 import { Captions } from "./captions";
 import { SLAM, STAG, U } from "./kit";
 import { CHROME_WORDS, contrastPairs, deriveLook, type BrutalLook } from "./look";
@@ -91,6 +92,7 @@ export const brutal: MotionStyle<BrutalLook> = {
   accentOf: (look) => look.fills[0],
   kindSalt: (look) => look.kindSalt,
   hookEnter: HOOK_ENTER,
+  art,
   Stage,
   scenes: SCENES,
   Captions,

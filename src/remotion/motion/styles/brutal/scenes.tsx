@@ -10,11 +10,27 @@
 //
 // LAYOUT: a left-aligned column of outlined cards on the ground. Every
 // headline sits in a card; decks and notes sit beside them on the ground.
+//
+// OBJECTS (art.tsx): the column is a flex column, so free space is computed
+// from the fitted heights (COL.h minus every card, sticker and deck) and an
+// object is added only when that room holds it. The hook's hero (in the
+// bento hook's colour block, else a row under its card) and the accent of a
+// card, slam or payoff (a row under everything), right-aligned left of the
+// rail; the icon's object in place of its card; list rows at the card's
+// right end when every row keeps its words (else the object takes the ink
+// ordinal tile's place and the ordinal is a sticker on its corner); versus
+// sides at their card's right end. Under the current planner the scene's
+// one library ornament: the payoff, stamp arrows and logo star are swapped
+// in their boxes; a slam without an object gets a squiggle under its words
+// and a card a tape frame on its card. Legacy renders keep every old mark.
 import React from "react";
 import { IconMorph, SplitFlap, flapSpec, splitFlapLockAt } from "../../engine/fx";
+import type { OrnamentRole } from "../../engine/library/ornaments";
+import { SLOT_MAIN, SLOT_ORNAMENT, slotItem, slotSalt, treatmentPick, variantPick } from "../../engine/library/picks";
 import { WITHHELD, barLabelAt } from "../../engine/plan";
 import { hash } from "../../engine/rng";
-import { ALERT_LABEL, CHANNEL_NAME } from "../../engine/safe";
+import { ALERT_LABEL, CHANNEL_NAME, SAFE } from "../../engine/safe";
+import { CurrentPlanContext } from "../../engine/SceneTrack";
 import { textWidth } from "../../engine/text";
 import { EASE, prog } from "../../engine/timeline";
 import type { Beat, BeatKind, SceneCtx as EngineCtx } from "../../engine/types";
@@ -55,11 +71,55 @@ import {
   type Fitted,
   type Kit,
 } from "./kit";
+import { art } from "./art";
 import type { BrutalLook } from "./look";
 
 type Ctx = EngineCtx<BrutalLook>;
 
 const LETTERS = "ABCD";
+
+// ---------------------------------------------------------------------------
+// The object library
+// ---------------------------------------------------------------------------
+const Obj = art.Object;
+const OrnArt = art.Ornament;
+const N_TREAT = art.treatments.length;
+/** Objects keep left of the button rail, like the type. */
+const RIGHT = SAFE.W - SAFE.railRight - 10;
+/** A right-aligned row's margin from the column's right edge to the rail. */
+const RAIL_GAP = COL.x + COL.w - RIGHT;
+const saltFor = (look: BrutalLook, beat: Beat, slot: number) => slotSalt(look.kindSalt, beat.index, slot);
+/** Gap above an object row and beside an object, px. */
+const OBJ_GAP = 28;
+
+/** A library object in a size x size box, a flex item (style places it).
+ * `salt` overrides the slot's (a list draws every row alike). */
+const Thing: React.FC<{ look: BrutalLook; beat: Beat; id: string; size: number; at: number; slot: number; variant?: number; salt?: number; style?: React.CSSProperties }> = ({ look, beat, id, size, at, slot, variant, salt, style }) => {
+  const sl = salt ?? saltFor(look, beat, slot);
+  return (
+    <div style={{ position: "relative", width: size, height: size, flexShrink: 0, pointerEvents: "none", ...style }}>
+      <Obj look={look} id={id} size={size} variant={variant ?? treatmentPick(sl, N_TREAT)} at={at} salt={sl} risk={beat.risk} />
+    </div>
+  );
+};
+
+/** The scene's one library ornament in a w x h box (relative unless style
+ * says otherwise). */
+const Orn: React.FC<{ look: BrutalLook; beat: Beat; role: OrnamentRole; w: number; h: number; at: number; style?: React.CSSProperties }> = ({ look, beat, role, w, h, at, style }) => {
+  const sl = saltFor(look, beat, SLOT_ORNAMENT);
+  return (
+    <div style={{ position: "relative", width: w, height: h, flexShrink: 0, pointerEvents: "none", ...style }}>
+      <OrnArt look={look} role={role} w={w} h={h} variant={variantPick(sl, art.ornaments[role])} at={at} salt={sl} />
+    </div>
+  );
+};
+
+/** The largest object (lo..hi px) a row under the content takes, with its
+ * gap, from the room `used` leaves in the column; 0 when it does not fit. */
+const rowObject = (used: number, lo: number, hi: number) => {
+  const s = Math.floor(Math.min(hi, COL.h - used - OBJ_GAP - 12));
+  return s >= lo ? s : 0;
+};
 
 // Landing times, scene-local, shared with the sound cues (index.ts). `at` is
 // the scene's first frame of entrance (enterAt + 2).
@@ -142,6 +202,8 @@ const Meter: React.FC<{ k: Kit; W: number; share: number; at: number; dur: numbe
 // ---------------------------------------------------------------------------
 const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
+  const main = current ? beat.objects.main : null;
   const c = beat.content;
   const kind = beat.kind;
   const at = enterAt + 2;
@@ -175,7 +237,11 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
             <Lines k={k} fit={sub} />
           </Card>
           <Card k={k} fill={k.fills[1]} at={cardAt + U + STAG} W={blockW - Math.abs(k.sx)} pad="0" inner={{ height: "100%", minHeight: blockW - Math.abs(k.sx), display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Star k={k} size={Math.round((blockW - Math.abs(k.sx)) * 0.62)} fill={WHITE} style={{ transform: `rotate(${(k.f * 0.6).toFixed(2)}deg)` }} />
+            {main ? (
+              <Thing look={look} beat={beat} id={main} size={Math.round((blockW - Math.abs(k.sx) - LINE * 2) * 0.8)} at={at} slot={SLOT_MAIN} />
+            ) : (
+              <Star k={k} size={Math.round((blockW - Math.abs(k.sx)) * 0.62)} fill={WHITE} style={{ transform: `rotate(${(k.f * 0.6).toFixed(2)}deg)` }} />
+            )}
           </Card>
         </div>
       </Column>
@@ -186,6 +252,8 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
     const A = 120;
     const sub = c.sub ? fitRole(k, "copy", c.sub, { maxW: COL.w - A - 34, base: 46, min: 30, maxLines: 3 }) : null;
     const head = fitBlock(k, "display", c.head, { maxW: innerW, base, min: 44, maxLines: 5 }, COL.h - labelH - shell - Math.max(sub?.height ?? 0, A) - 70);
+    const usedP = labelH + shell + (label ? TAG_PAD : 0) + head.height + 30 + Math.max(sub?.height ?? 0, Math.round(A * 0.72));
+    const objP = main ? rowObject(usedP, 130, 200) : 0;
     return (
       <Column gap={0}>
         <Tag k={k} text={label} at={at} />
@@ -193,11 +261,16 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           <Lines k={k} fit={head} />
         </Card>
         <div style={{ display: "flex", alignItems: "center", gap: 34, marginTop: 30 }}>
-          <div style={{ ...slamCss(k, impact + STAG) }}>
-            <Arrow k={k} size={A} fill={k.fills[1]} />
-          </div>
+          {current ? (
+            <Orn look={look} beat={beat} role="pointer" w={A} h={Math.round(A * 0.72)} at={impact + STAG} />
+          ) : (
+            <div style={{ ...slamCss(k, impact + STAG) }}>
+              <Arrow k={k} size={A} fill={k.fills[1]} />
+            </div>
+          )}
           {sub && <Lines k={k} fit={sub} at={impact + STAG * 2} />}
         </div>
+        {objP > 0 && main && <Thing look={look} beat={beat} id={main} size={objP} at={impact + STAG * 3} slot={SLOT_MAIN} style={{ alignSelf: "flex-end", marginRight: RAIL_GAP, marginTop: OBJ_GAP }} />}
       </Column>
     );
   }
@@ -210,14 +283,37 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const head = fitBlock(k, "display", c.head, { maxW: innerW, base, min: 40, maxLines: 5 }, COL.h - labelH - shell - subH - 30);
   const key = kind === "slam" ? keyWordIndex(c.head) : -1;
   const keyAt = impact + U;
+  // The card's own height (border box) and what the column holds.
+  const cardH = PAD_Y * 2 + (label ? TAG_PAD : 0) + LINE * 2 + head.height + (sub && subIn ? 22 + sub.height : 0);
+  const used = labelH + cardH + k.sy + (sub && !subIn ? 36 + sub.height : 0);
+  // H (plain hook) and A (card, slam): a row under everything.
+  const obj = main ? rowObject(used, kind === "hook" ? 150 : 130, kind === "hook" ? 240 : 200) : 0;
+  const objAt = kind === "hook" ? at : keyAt + STAG;
+  // A slam with no object: a squiggle under its words (the deck, else the card).
+  const ulW = Math.round(Math.min(520, sub && !subIn ? sub.width : W * 0.6));
+  const squiggle = current && kind === "slam" && !obj && COL.h - used >= 10 + 44 + 12;
+  // A card without a label sticker (it sits on the card's top-left
+  // corner): tape over its card's corners.
+  const tape = current && kind === "card" && !label;
   return (
     <Column gap={0}>
       <Tag k={k} text={label} at={at} dark={alertish} />
-      <Card k={k} fill={fill} at={cardAt} W={W} pad={`${PAD_Y + (label ? TAG_PAD : 0)}px ${PAD_X}px ${PAD_Y}px`} presses={key >= 0 ? [keyAt + SLAM] : []}>
+      <Card
+        k={k}
+        fill={fill}
+        at={cardAt}
+        W={W}
+        pad={`${PAD_Y + (label ? TAG_PAD : 0)}px ${PAD_X}px ${PAD_Y}px`}
+        presses={key >= 0 ? [keyAt + SLAM] : []}
+        inner={tape ? { position: "relative" } : undefined}
+      >
         <Lines k={k} fit={head} keyWord={key} keyFill={k.fills[0]} keyAt={keyAt} />
         {sub && subIn && <Lines k={k} fit={sub} style={{ marginTop: 22 }} />}
+        {tape && <Orn look={look} beat={beat} role="frame" w={W} h={cardH} at={impact + STAG} style={{ position: "absolute", left: -LINE, top: -LINE }} />}
       </Card>
       {sub && !subIn && <Lines k={k} fit={sub} at={keyAt + STAG} style={{ marginTop: 36 }} />}
+      {squiggle && <Orn look={look} beat={beat} role="underline" w={ulW} h={44} at={keyAt + STAG * 2} style={{ marginTop: 10 }} />}
+      {obj > 0 && main && <Thing look={look} beat={beat} id={main} size={obj} at={objAt} slot={SLOT_MAIN} style={{ alignSelf: "flex-end", marginRight: RAIL_GAP, marginTop: OBJ_GAP }} />}
     </Column>
   );
 };
@@ -242,12 +338,18 @@ const Ticker: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const maxH = Math.round(250 * look.typeScale);
   const flap = flapSpec(num, spec.face, false, innerW, maxH, false);
   const cardAt = at + (c.kicker ? STAG : 0);
+  // The scene's ornament: an accent at the card's right end when the board
+  // leaves it room (the board never moves for it).
+  const current = React.useContext(CurrentPlanContext);
+  const ACC = Math.round(Math.min(150, flap.ch));
+  const accent = current && innerW - flap.width >= ACC + 40 && ACC >= 80;
   return (
     <Column gap={0}>
       <Tag k={k} text={c.kicker} at={at} />
       {flap.lead && <Block k={k} role="copy" text={flap.lead} at={cardAt} maxW={COL.w} base={44} min={30} maxLines={1} style={{ marginBottom: 18, marginTop: c.kicker ? 30 : 0 }} />}
-      <Card k={k} at={cardAt} W={W} pad={`${pad + (c.kicker && !flap.lead ? TAG_PAD : 0)}px ${pad}px ${pad}px`} presses={[settle]}>
+      <Card k={k} at={cardAt} W={W} pad={`${pad + (c.kicker && !flap.lead ? TAG_PAD : 0)}px ${pad}px ${pad}px`} presses={[settle]} inner={accent ? { position: "relative" } : undefined}>
         <SplitFlap num={num} face={spec.face.key} maxW={innerW} maxH={maxH} bg={fillOf(k, beat.index)} fg={INK} ground={WHITE} unitColor={INK} at={cardAt} dur={beat.dur} u={U} upper={false} />
+        {accent && <Orn look={look} beat={beat} role="accent" w={ACC} h={ACC} at={settle} style={{ position: "absolute", right: pad, top: `calc(50% - ${ACC / 2}px)` }} />}
       </Card>
       {share < 1 && (
         <div style={{ marginTop: 26 }}>
@@ -335,6 +437,7 @@ const Dial: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const c = beat.content;
   const at = enterAt + 2;
   const hasA = Boolean(c.left.label || c.left.body);
@@ -347,13 +450,43 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const shell = (PAD_Y - 4) * 2 + LINE * 2 + k.sy;
   const labelH = 54;
   const sideMaxH = Math.floor((COL.h - (c.kicker ? KICK_H : 0) - seam) / (both ? 2 : 1)) - shell - labelH;
-  const fitSide = (s: { label: string; body: string }) => (s.body ? fitBlock(k, "display", s.body, { maxW: innerW, base: Math.round(80 * look.typeScale), min: 36, maxLines: 4 }, sideMaxH) : null);
-  const side = (s: { label: string; body: string }, fit: Fitted | null, t0: number, fill: string, tagged = false) => {
+  const fitSide = (s: { label: string; body: string }, maxW = innerW) => (s.body ? fitBlock(k, "display", s.body, { maxW, base: Math.round(80 * look.typeScale), min: 36, maxLines: 4 }, sideMaxH) : null);
+  // V: an object at each card's right end, both or neither, one size: the
+  // body narrows for it only when it keeps its size (a line more is fine:
+  // sideMaxH still bounds it). The object reaches 10 px into the padding.
+  const sideIds = current && both ? beat.objects.sides : null;
+  const VS0 = 160;
+  const sideW = innerW - VS0 - OBJ_GAP;
+  const fA0 = hasA ? fitSide(c.left) : null;
+  const fB0 = hasB ? fitSide(c.right) : null;
+  const fA1 = sideIds && fA0 ? fitSide(c.left, sideW) : null;
+  const fB1 = sideIds && fB0 ? fitSide(c.right, sideW) : null;
+  const contentH = (sd: { label: string }, fit: Fitted | null) => (sd.label ? Math.round(30 * 1.25) + (fit ? 12 : 0) : 0) + (fit ? fit.height : 0);
+  const okA = !fA0 || (fA1 && fA1.size === fA0.size);
+  const okB = !fB0 || (fB1 && fB1.size === fB0.size);
+  const vsS = sideIds && okA && okB ? Math.floor(Math.min(VS0, contentH(c.left, fA1) + 20, contentH(c.right, fB1) + 20)) : 0;
+  const vsObj = vsS >= 110;
+  const fitA = vsObj ? fA1 : fA0;
+  const fitB = vsObj ? fB1 : fB0;
+  const sideTreat = treatmentPick(saltFor(look, beat, slotItem(0)), N_TREAT);
+  const side = (s: { label: string; body: string }, fit: Fitted | null, t0: number, fill: string, tagged = false, j: 0 | 1 = 0) => {
     const lab = s.label ? fitOne(k, "sticker", s.label, innerW, 30) : null;
-    return (
-      <Card k={k} fill={fill} at={t0} W={W} pad={`${PAD_Y - 4 + (tagged ? TAG_PAD : 0)}px ${PAD_X}px ${PAD_Y - 4}px`}>
+    const words = (
+      <>
         {lab && <div style={{ ...typeCss(lab.spec, lab.size), color: INK, marginBottom: fit ? 12 : 0 }}>{lab.text}</div>}
         {fit && <Lines k={k} fit={fit} />}
+      </>
+    );
+    return (
+      <Card k={k} fill={fill} at={t0} W={W} pad={`${PAD_Y - 4 + (tagged ? TAG_PAD : 0)}px ${PAD_X}px ${PAD_Y - 4}px`} inner={vsObj ? { display: "flex", alignItems: "center", gap: OBJ_GAP } : undefined}>
+        {vsObj && sideIds ? (
+          <>
+            <div style={{ flex: 1, minWidth: 0 }}>{words}</div>
+            <Thing look={look} beat={beat} id={sideIds[j]} size={vsS} at={t0 + SLAM} slot={slotItem(j)} variant={sideTreat} style={{ marginTop: -10, marginBottom: -10 }} />
+          </>
+        ) : (
+          words
+        )}
       </Card>
     );
   };
@@ -362,7 +495,7 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   return (
     <Column gap={0}>
       <Tag k={k} text={c.kicker} at={at} />
-      {hasA && side(c.left, fitSide(c.left), at + (c.kicker ? STAG : 0), fillOf(k, beat.index), Boolean(c.kicker))}
+      {hasA && side(c.left, fitA, at + (c.kicker ? STAG : 0), fillOf(k, beat.index), Boolean(c.kicker), 0)}
       {both && (
         <div style={{ position: "relative", height: seam - k.sy, width: W, zIndex: 3 }}>
           <div
@@ -390,7 +523,7 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           </div>
         </div>
       )}
-      {hasB && side(c.right, fitSide(c.right), bAt, fillOf(k, beat.index, 1), Boolean(c.kicker) && !hasA)}
+      {hasB && side(c.right, fitB, bAt, fillOf(k, beat.index, 1), Boolean(c.kicker) && !hasA, 1)}
     </Column>
   );
 };
@@ -401,6 +534,7 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 const Gates: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const c = beat.content;
   const items = c.items;
   const n = items.length;
@@ -416,17 +550,46 @@ const Gates: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const rowMaxH = Math.floor((COL.h - (c.kicker ? KICK_H : 0) - (n - 1) * gap) / Math.max(1, n)) - shell;
   const spec = roleOf(k, "num");
   const ord = Math.round(T * 0.5);
+  const fitAt = (it: string, w: number) => fitBlock(k, "display", it, { maxW: w, base, min: 30, maxLines: n <= 2 ? 4 : 2 }, Math.max(T, rowMaxH));
+  const fits0 = items.map((it) => fitAt(it, textW));
+  // L: an object (T + 12, reaching 6 px into the card's padding) at each
+  // card's right end when every row keeps its size and line count beside
+  // it; else the object takes the ink ordinal tile's place (T) and the
+  // ordinal is a small ink sticker on its corner. Words never change. Every
+  // row draws alike (one salt).
+  const ids = current && beat.objects.items && beat.objects.items.length === items.length ? beat.objects.items : null;
+  const OS = T + 12;
+  const rightW = textW - OS - 24;
+  const fits1 = ids ? items.map((it) => fitAt(it, rightW)) : null;
+  const atRight = Boolean(fits1 && fits1.every((ft, j) => ft.size === fits0[j].size && ft.lines.length === fits0[j].lines.length));
+  const fits = atRight && fits1 ? fits1 : fits0;
+  const rowSalt = saltFor(look, beat, slotItem(0));
+  // In the tile's place the object reaches E px into the card's padding on
+  // every side (the words keep their box) and the ordinal is an ink badge
+  // on its top-left corner.
+  const E = Math.min(24, padY - 4);
+  const BD = Math.max(40, Math.round(T * 0.62));
   return (
     <Column gap={0}>
       <Tag k={k} text={c.kicker} at={at} />
-      {items.map((it, j) => {
+      {items.map((_, j) => {
         const t0 = first + j * step;
-        const fit = fitBlock(k, "display", it, { maxW: textW, base, min: 30, maxLines: n <= 2 ? 4 : 2 }, Math.max(T, rowMaxH));
+        const fit = fits[j];
         const lineH = fit.size * fit.spec.lh;
+        const top = Math.max(0, (lineH - T) / 2);
+        const tile = ids && !atRight ? (
+          <div style={{ position: "relative", width: T, height: T, flexShrink: 0, marginTop: top }}>
+            <Thing look={look} beat={beat} id={ids[j]} size={T + E * 2} at={t0 + SLAM} slot={slotItem(j)} salt={rowSalt} style={{ position: "absolute", left: -E, top: -E }} />
+            <div style={{ position: "absolute", left: -E - 4, top: -E - 4, width: BD, height: BD, borderRadius: "50%", background: INK, color: WHITE, display: "flex", alignItems: "center", justifyContent: "center", ...typeCss(spec, Math.round(BD * 0.6)), transform: `rotate(${-look.tilt}deg)`, visibility: k.f >= t0 + SLAM ? "visible" : "hidden" }}>{j + 1}</div>
+          </div>
+        ) : (
+          <div style={{ width: T, height: T, flexShrink: 0, marginTop: top, borderRadius: Math.min(k.look.radius, 12), background: INK, color: WHITE, display: "flex", alignItems: "center", justifyContent: "center", ...typeCss(spec, ord) }}>{j + 1}</div>
+        );
         return (
           <Card key={j} k={k} fill={fillOf(k, beat.index, j)} at={t0} W={W} pad={`${padY + (j === 0 && c.kicker ? TAG_PAD : 0)}px ${PAD_X}px ${padY}px`} style={{ marginTop: j ? gap : 0 }} inner={{ display: "flex", alignItems: "flex-start", gap: 26 }}>
-            <div style={{ width: T, height: T, flexShrink: 0, marginTop: Math.max(0, (lineH - T) / 2), borderRadius: Math.min(k.look.radius, 12), background: INK, color: WHITE, display: "flex", alignItems: "center", justifyContent: "center", ...typeCss(spec, ord) }}>{j + 1}</div>
+            {tile}
             <Lines k={k} fit={fit} />
+            {ids && atRight && <Thing look={look} beat={beat} id={ids[j]} size={OS} at={t0 + SLAM} slot={slotItem(j)} salt={rowSalt} style={{ marginLeft: "auto", alignSelf: "center", marginTop: -6, marginBottom: -6 }} />}
           </Card>
         );
       })}
@@ -441,6 +604,7 @@ const Gates: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 const Options: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const c = beat.content;
   const items = c.items;
   const n = items.length;
@@ -450,8 +614,20 @@ const Options: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const padY = 16;
   const textW = W - PAD_X * 2 - LINE * 2 - T - 26;
   const want = Math.round((n <= 2 ? 72 : n === 3 ? 64 : 58) * look.typeScale);
-  const size = Math.min(...items.map((it) => fitRole(k, "display", it, { maxW: textW, base: want, min: 28, maxLines: 2 }).size), want);
-  const fits = items.map((it) => fitRole(k, "display", it, { maxW: textW, base: size, min: size, maxLines: 2 }));
+  const sizeAt = (w: number) => Math.min(...items.map((it) => fitRole(k, "display", it, { maxW: w, base: want, min: 28, maxLines: 2 }).size), want);
+  const fitsAt = (w: number, sz: number) => items.map((it) => fitRole(k, "display", it, { maxW: w, base: sz, min: sz, maxLines: 2 }));
+  const size = sizeAt(textW);
+  const fits0 = fitsAt(textW, size);
+  // L: an object at each option's right end only when the options keep
+  // their one size and every line count beside it. NEUTRAL: every option's
+  // object is drawn the same way (one salt, one size, the rows' stagger).
+  const ids = current && beat.objects.items && beat.objects.items.length === items.length ? beat.objects.items : null;
+  const OS = T + 12;
+  const optW = textW - OS - 24;
+  const fits1 = ids && sizeAt(optW) === size ? fitsAt(optW, size) : null;
+  const rows = fits1 && fits1.every((ft, j) => ft.lines.length === fits0[j].lines.length) ? ids : null;
+  const fits = rows && fits1 ? fits1 : fits0;
+  const rowSalt = saltFor(look, beat, slotItem(0));
   const h = Math.max(T, ...fits.map((x) => Math.round(x.height)));
   const first = at + STAG * 3;
   const rowGap = n <= 3 ? 22 : 16;
@@ -466,6 +642,7 @@ const Options: React.FC<Ctx> = ({ beat, look, enterAt }) => {
         <Card key={j} k={k} at={first + j * U} W={W} pad={`${padY}px ${PAD_X}px`} style={{ marginTop: j ? rowGap : 0 }} inner={{ height: rowH - k.sy, display: "flex", alignItems: "center", gap: 26 }}>
           <div style={{ width: T, height: T, flexShrink: 0, boxSizing: "border-box", border: `5px solid ${INK}`, borderRadius: Math.min(k.look.radius, 12), background: WHITE, display: "flex", alignItems: "center", justifyContent: "center", ...typeCss(spec, 38), color: INK }}>{LETTERS[j]}</div>
           <Lines k={k} fit={fits[j]} />
+          {rows && <Thing look={look} beat={beat} id={rows[j]} size={OS} at={first + j * U + SLAM} slot={slotItem(j)} salt={rowSalt} style={{ marginLeft: "auto", marginTop: -6, marginBottom: -6 }} />}
         </Card>
       ))}
     </Column>
@@ -608,6 +785,8 @@ const SHAPES = ["bolt", "node", "globe"];
 
 const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
+  const main = current ? beat.objects.main : null;
   const c = beat.content;
   const at = enterAt + 2;
   const T = 270;
@@ -621,11 +800,18 @@ const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   return (
     <Column gap={0}>
       <Tag k={k} text={c.kicker} at={at} dark={inv} />
-      <Card k={k} fill={inv ? INK : fillOf(k, beat.index)} at={cardAt} W={T} pad="0" inner={{ height: T, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <div style={{ width: ICON, height: ICON }}>
-          <IconMorph from={from} to={beat.icon} color={inv ? WHITE : INK} strokeWidth={2.6} start={morphAt} dur={U * 2} size={ICON} />
-        </div>
-      </Card>
+      {main ? (
+        // I: the library object takes the card's place (and its room).
+        // The label sticker overlaps what is under it by 20 px: the object
+        // drops clear of it in the same height.
+        <Thing look={look} beat={beat} id={main} size={T - (c.kicker ? 24 : 0)} at={cardAt} slot={SLOT_MAIN} style={{ marginTop: c.kicker ? 24 : 0, marginBottom: k.sy }} />
+      ) : (
+        <Card k={k} fill={inv ? INK : fillOf(k, beat.index)} at={cardAt} W={T} pad="0" inner={{ height: T, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: ICON, height: ICON }}>
+            <IconMorph from={from} to={beat.icon} color={inv ? WHITE : INK} strokeWidth={2.6} start={morphAt} dur={U * 2} size={ICON} />
+          </div>
+        </Card>
+      )}
       <Block k={k} text={c.head} at={cardAt + STAG * 3} maxW={COL.w} base={Math.round(80 * look.typeScale)} min={40} maxLines={3} maxH={headMaxH} style={{ marginTop: 36 }} />
       <Deck k={k} text={c.sub} at={cardAt + STAG * 6} style={{ marginTop: 18 }} />
     </Column>
@@ -667,6 +853,7 @@ const Excerpt: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 const Stamp: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const c = beat.content;
   const at = enterAt + 2;
   const hasCard = Boolean(c.head || c.sub);
@@ -685,7 +872,7 @@ const Stamp: React.FC<Ctx> = ({ beat, look, enterAt }) => {
       )}
       {c.badge && (
         <Card k={k} fill={k.fills[0]} at={land - SLAM} W={W} pad={`34px ${padX}px`} presses={[land + U + 4, land + U * 4]} inner={{ display: "flex", alignItems: "center", gap: 34 }}>
-          <Arrow k={k} size={A} fill={WHITE} />
+          {current ? <Orn look={look} beat={beat} role="pointer" w={A} h={Math.round(A * 0.72)} at={land} /> : <Arrow k={k} size={A} fill={WHITE} />}
           <Lines k={k} fit={badge} />
         </Card>
       )}
@@ -732,15 +919,20 @@ const Reveal: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 const Logo: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const at = enterAt + 2;
   const nameAt = logoName(at);
   const W = cardW(k);
   const name = fitOne(k, "display", CHANNEL_NAME, W - PAD_X * 2 - LINE * 2, Math.round(104 * look.typeScale));
   return (
     <Column align="center" gap={0}>
-      <div style={{ ...slamCss(k, nameAt + STAG), marginBottom: -40, position: "relative", zIndex: 2 }}>
-        <Star k={k} size={150} fill={k.fills[1]} style={{ transform: `rotate(${(k.f * 0.8).toFixed(2)}deg)` }} />
-      </div>
+      {current ? (
+        <Orn look={look} beat={beat} role="accent" w={150} h={150} at={nameAt + STAG} style={{ marginBottom: -40, zIndex: 2 }} />
+      ) : (
+        <div style={{ ...slamCss(k, nameAt + STAG), marginBottom: -40, position: "relative", zIndex: 2 }}>
+          <Star k={k} size={150} fill={k.fills[1]} style={{ transform: `rotate(${(k.f * 0.8).toFixed(2)}deg)` }} />
+        </div>
+      )}
       <Card k={k} fill={k.fills[0]} at={nameAt - SLAM} pad={`44px ${PAD_X}px 40px`}>
         <div style={{ ...typeCss(name.spec, name.size), color: INK }}>{name.text}</div>
       </Card>
