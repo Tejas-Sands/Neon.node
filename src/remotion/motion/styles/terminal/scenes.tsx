@@ -11,12 +11,21 @@
 // MOTION: nothing eases. Each scene lays out its final picture once — every
 // block has a fixed height on the row grid — and a Tape decides the frame at
 // which each piece is printed. One cursor rides the print head.
+//
+// OBJECTS (art.tsx), current plans only: the hook's hero prints under the
+// deck when the group leaves whole rows free; the icon beat's pixel grid
+// becomes the library object; checklist and option rows carry their objects
+// at the right end only when the list keeps its size and every line count
+// beside them. One ornament: a typed rule under a slam with no detail.
 import React from "react";
 import { useCurrentFrame } from "remotion";
+import type { OrnamentRole } from "../../engine/library/ornaments";
+import { SLOT_MAIN, SLOT_ORNAMENT, slotItem, slotSalt, treatmentPick, variantPick } from "../../engine/library/picks";
+import { CurrentPlanContext } from "../../engine/SceneTrack";
 import { barLabelAt } from "../../engine/plan";
 import { hash } from "../../engine/rng";
-import { ALERT_LABEL, CHANNEL_NAME } from "../../engine/safe";
-import type { BeatKind, SceneCtx } from "../../engine/types";
+import { ALERT_LABEL, CHANNEL_NAME, SAFE } from "../../engine/safe";
+import type { Beat, BeatKind, SceneCtx } from "../../engine/types";
 import {
   COL_W,
   COL_X,
@@ -59,10 +68,41 @@ import {
   type DFit,
   type Kit,
 } from "./kit";
+import { TerminalObject, TerminalOrnament, art } from "./art";
 import { deadlineOf, introOf, promptLine, type TermLook } from "./look";
 import { Tape, caretOn, countString, decimalsOf, formatValue, frac, on, shown, typeFrames, type Span } from "./tape";
 
 type Ctx = SceneCtx<TermLook>;
+
+// --- The object library ---------------------------------------------------------
+/** Objects keep left of the button rail, like the type. */
+const RIGHT = SAFE.W - SAFE.railRight - 10;
+/** A right-end object's margin from the column's right edge to the rail. */
+const RAIL_GAP = COL_X + COL_W - RIGHT;
+const saltFor = (look: TermLook, beat: Beat, slot: number) => slotSalt(look.kindSalt, beat.index, slot);
+
+/** A library object in a size x size box. */
+const Thing: React.FC<{ look: TermLook; beat: Beat; id: string; size: number; at: number; slot: number; variant?: number; salt?: number; style?: React.CSSProperties }> = ({ look, beat, id, size, at, slot, variant, salt, style }) => {
+  const sl = salt ?? saltFor(look, beat, slot);
+  return (
+    <div style={{ position: "relative", width: size, height: size, flexShrink: 0, pointerEvents: "none", ...style }}>
+      <TerminalObject look={look} id={id} size={size} variant={variant ?? treatmentPick(sl, art.treatments.length)} at={at} salt={sl} risk={beat.risk} />
+    </div>
+  );
+};
+
+/** The scene's one library ornament in a w x h box. */
+const Orn: React.FC<{ look: TermLook; beat: Beat; role: OrnamentRole; w: number; h: number; at: number; style?: React.CSSProperties }> = ({ look, beat, role, w, h, at, style }) => {
+  const sl = saltFor(look, beat, SLOT_ORNAMENT);
+  return (
+    <div style={{ position: "relative", width: w, height: h, flexShrink: 0, pointerEvents: "none", ...style }}>
+      <TerminalOrnament look={look} role={role} w={w} h={h} variant={variantPick(sl, art.ornaments[role])} at={at} salt={sl} />
+    </div>
+  );
+};
+
+/** The first frame step i of a steps() run is printed. */
+const stepAt = (s: Span, i: number) => (s.end - s.at <= 0 ? s.at : Math.floor(s.at - 1 + (i * (s.end - s.at)) / Math.max(1, s.n)) + 1);
 
 /** Rows available to a scene group (prompt line included). */
 const GROUP_ROWS = (GROUP_BOTTOM - GROUP_Y) / RH;
@@ -237,6 +277,10 @@ const HookScene: React.FC<Ctx> = (ctx) => {
   // On the cover the deck is still to come: it types once the video runs.
   if (enterAt < 0) tape.jump(5);
   const sDeck = typeBody(o, deck, 16);
+  // H: the hero prints under the deck, in whole rows the group leaves free.
+  const heroId = React.useContext(CurrentPlanContext) ? beat.objects.main : null;
+  const freeRows = GROUP_ROWS - PROMPT_ROWS - LIFT_ROWS - tagRows - 1.5 - rowsOf(head) - (deck.lines.length ? rowsOf(deck) + 0.25 : 0);
+  const heroRows = heroId ? Math.min(6, Math.floor(freeRows - 0.5)) : 0;
 
   return (
     <Group>
@@ -271,6 +315,12 @@ const HookScene: React.FC<Ctx> = (ctx) => {
         <>
           <Gap rows={0.25} />
           <Body o={o} fit={deck} span={sDeck} />
+        </>
+      )}
+      {heroId && heroRows >= 3 && (
+        <>
+          <Gap rows={0.5} />
+          <Thing look={look} beat={beat} id={heroId} size={heroRows * RH} at={enterAt + 2} slot={SLOT_MAIN} />
         </>
       )}
     </Group>
@@ -567,6 +617,18 @@ const GatesScene: React.FC<Ctx> = (ctx) => {
     [c.items, k, look, c.kicker, gap, n],
   );
 
+  // L: an object at each row's right end (left of the rail) when the list
+  // keeps its size and every line count beside it; one size, one treatment.
+  const ids = React.useContext(CurrentPlanContext) && beat.objects.items && beat.objects.items.length === n ? beat.objects.items : null;
+  const RS = Math.max(78, Math.min(140, Math.floor(list.lh / Q) * Q));
+  const list1 = React.useMemo(
+    () => (ids ? fitList(c.items.map((s) => s.toUpperCase()), k.disp, { maxW: RIGHT - COL_X - RS - k.cw * 2, kMax: scaled(look, n <= 2 ? 13 : n === 3 ? 11 : 10), maxLines: n <= 2 ? 5 : 3, maxH: (GROUP_ROWS - PROMPT_ROWS - LIFT_ROWS - kickRows(c.kicker) - 1.5) * RH, indentEm: checkEm(k.disp), gap }) : null),
+    [ids, c.items, k, look, c.kicker, gap, n, RS],
+  );
+  const rows = ids && list1 && list1.size === list.size && list1.items.every((l, i) => l.length === list.items[i].length) ? ids : null;
+  const rowTreat = treatmentPick(saltFor(look, beat, slotItem(0)), art.treatments.length);
+  const L = rows && list1 ? list1 : list;
+
   const sKick = tape.line(look.linePer);
   const sRows = tape.steps(n, look.linePer);
   const sBar = tape.line(look.linePer);
@@ -584,17 +646,18 @@ const GatesScene: React.FC<Ctx> = (ctx) => {
     <Group>
       <Prompt o={o} />
       <Kicker k={k} text={c.kicker} show={on(sKick, f)} />
-      {list.items.map((lines, i) => {
+      {L.items.map((lines, i) => {
         const ticked = f >= tickAt(i);
         const flash = ticked && f < tickAt(i) + 2;
         return (
-          <div key={i} style={{ display: "flex", marginTop: i ? gap : 0, ...hidden(shown(sRows, f) > i) }}>
-            <div style={{ width: list.indent, flexShrink: 0 }}>
-              <Check face={k.disp} size={list.size} lh={list.lh} ticked={ticked} flash={flash} color={pal.dim} lit={pal.accent} />
+          <div key={i} style={{ position: rows ? "relative" : undefined, alignSelf: rows ? "stretch" : undefined, display: "flex", marginTop: i ? gap : 0, ...hidden(shown(sRows, f) > i) }}>
+            <div style={{ width: L.indent, flexShrink: 0 }}>
+              <Check face={k.disp} size={L.size} lh={L.lh} ticked={ticked} flash={flash} color={pal.dim} lit={pal.accent} />
             </div>
             <div>
-              <Typed lines={lines} face={k.disp} size={list.size} lh={list.lh} color={pal.hot} shadow={shadow} />
+              <Typed lines={lines} face={k.disp} size={L.size} lh={L.lh} color={pal.hot} shadow={shadow} />
             </div>
+            {rows && <Thing look={look} beat={beat} id={rows[i]} size={RS} at={stepAt(sRows, i)} slot={slotItem(i)} variant={rowTreat} style={{ position: "absolute", right: RAIL_GAP, top: (lines.length * L.lh - RS) / 2 }} />}
           </div>
         );
       })}
@@ -632,6 +695,19 @@ const OptionsScene: React.FC<Ctx> = (ctx) => {
     [c.items, k, look, c.kicker, headRows, gap],
   );
 
+  // L: an object at each option's right end only when the options keep
+  // their one size and every line count beside it. NEUTRAL: every option's
+  // object is drawn the same way (one salt, one size, the rows' stagger).
+  const ids = React.useContext(CurrentPlanContext) && beat.objects.items && beat.objects.items.length === n ? beat.objects.items : null;
+  const OS = Math.max(78, Math.min(117, Math.floor(list.lh / Q) * Q));
+  const list1 = React.useMemo(
+    () => (ids ? fitList(c.items.map((s) => s.toUpperCase()), k.disp, { maxW: RIGHT - COL_X - OS - k.cw * 2, kMax: scaled(look, 12), maxLines: 2, maxH: (GROUP_ROWS - PROMPT_ROWS - LIFT_ROWS - kickRows(c.kicker) - headRows - 1.75) * RH, prefix: "A)", gap }) : null),
+    [ids, c.items, k, look, c.kicker, headRows, gap, OS],
+  );
+  const rows = ids && list1 && list1.size === list.size && list1.items.every((l, i) => l.length === list.items[i].length) ? ids : null;
+  const rowSalt = saltFor(look, beat, slotItem(0));
+  const L = rows && list1 ? list1 : list;
+
   const sKick = tape.line(look.linePer);
   const sHead = typeDisplay(o, head, 10);
   const sRows = tape.steps(n, look.linePer);
@@ -653,14 +729,15 @@ const OptionsScene: React.FC<Ctx> = (ctx) => {
           <Gap rows={0.25} />
         </>
       )}
-      {list.items.map((lines, i) => (
-        <div key={i} style={{ display: "flex", marginTop: i ? gap : 0, ...hidden(shown(sRows, f) > i) }}>
-          <div style={{ width: list.indent, flexShrink: 0 }}>
-            <Typed lines={[`${LETTERS[i] ?? ""})`]} face={k.disp} size={list.size} lh={list.lh} color={pal.dim} />
+      {L.items.map((lines, i) => (
+        <div key={i} style={{ position: rows ? "relative" : undefined, alignSelf: rows ? "stretch" : undefined, display: "flex", marginTop: i ? gap : 0, ...hidden(shown(sRows, f) > i) }}>
+          <div style={{ width: L.indent, flexShrink: 0 }}>
+            <Typed lines={[`${LETTERS[i] ?? ""})`]} face={k.disp} size={L.size} lh={L.lh} color={pal.dim} />
           </div>
           <div>
-            <Typed lines={lines} face={k.disp} size={list.size} lh={list.lh} color={pal.hot} shadow={shadow} />
+            <Typed lines={lines} face={k.disp} size={L.size} lh={L.lh} color={pal.hot} shadow={shadow} />
           </div>
+          {rows && <Thing look={look} beat={beat} id={rows[i]} size={OS} at={stepAt(sRows, i)} slot={slotItem(i)} salt={rowSalt} style={{ position: "absolute", right: RAIL_GAP, top: (lines.length * L.lh - OS) / 2 }} />}
         </div>
       ))}
       <Gap rows={0.5} />
@@ -834,6 +911,8 @@ const IconScene: React.FC<Ctx> = (ctx) => {
 
   const sIcon = tape.fork(ICON_N, Math.ceil(ICON_N / 2));
   tape.wait(3);
+  // I: the library object in the pixel grid's place.
+  const main = React.useContext(CurrentPlanContext) ? beat.objects.main : null;
   const sKick = tape.line(look.linePer);
   const sHead = typeDisplay(o, head);
   const sRule = tape.line(look.linePer);
@@ -844,11 +923,15 @@ const IconScene: React.FC<Ctx> = (ctx) => {
     <Group>
       <Prompt o={o} />
       <div style={{ display: "flex", alignItems: "center", gap: k.cw * 2, height: iconPx, flexShrink: 0 }}>
-        {/* The pixel grid the icon is printed on. */}
-        <div style={{ position: "relative", width: iconPx, height: iconPx, flexShrink: 0, ...hidden(on(sIcon, f)) }}>
-          <div style={{ position: "absolute", inset: 0, backgroundImage: `radial-gradient(circle, ${pal.faint} 0, ${pal.faint} 1.5px, transparent 2.2px)`, backgroundSize: `${cell}px ${cell}px` }} />
-          <PixelIcon name={beat.icon} n={ICON_N} size={iconPx} color={tone} glow={bloomOf(pal, tone)} rows={shown(sIcon, f)} />
-        </div>
+        {main ? (
+          <Thing look={look} beat={beat} id={main} size={iconPx} at={sIcon.at} slot={SLOT_MAIN} />
+        ) : (
+          /* The pixel grid the icon is printed on. */
+          <div style={{ position: "relative", width: iconPx, height: iconPx, flexShrink: 0, ...hidden(on(sIcon, f)) }}>
+            <div style={{ position: "absolute", inset: 0, backgroundImage: `radial-gradient(circle, ${pal.faint} 0, ${pal.faint} 1.5px, transparent 2.2px)`, backgroundSize: `${cell}px ${cell}px` }} />
+            <PixelIcon name={beat.icon} n={ICON_N} size={iconPx} color={tone} glow={bloomOf(pal, tone)} rows={shown(sIcon, f)} />
+          </div>
+        )}
         {label && (
           <div style={{ width: sideW, ...hidden(on(sKick, f)) }}>
             <div style={{ width: Math.round(k.cw * 0.7), height: Math.round(k.B * k.body.m.cap), background: pal.accent, boxShadow: glowBox(pal.accent, 0.5) }} />
@@ -976,6 +1059,9 @@ const SlamScene: React.FC<Ctx> = (ctx) => {
   const sRule = tape.line(look.linePer);
   const sSub = typeBody(o, sub);
   tape.fit(o.deadline);
+  // A typed rule under the headline, when there is no detail and a row free.
+  const ruleW = Math.floor(Math.min(560, Math.max(...head.lines.map((l) => widthOf(l, k.disp, head.size)))) / k.cw) * k.cw;
+  const under = React.useContext(CurrentPlanContext) && !sub.lines.length && GROUP_ROWS - PROMPT_ROWS - LIFT_ROWS - kickRows(c.kicker) - rowsOf(head) >= 1.5 && ruleW >= 200;
 
   return (
     <Group>
@@ -986,6 +1072,7 @@ const SlamScene: React.FC<Ctx> = (ctx) => {
       <div style={{ marginLeft: Math.round(head.size * 0.1) }}>
         <Display o={o} fit={head} span={sHead} inv={shown(sInv, f)} hideCaret={on(sInv, f)} />
       </div>
+      {under && <Orn look={look} beat={beat} role="underline" w={ruleW} h={RH} at={sRule.at} style={{ marginTop: RH / 4 }} />}
       <Detail o={o} fit={sub} rule={sRule} span={sSub} />
     </Group>
   );

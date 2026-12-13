@@ -1,6 +1,7 @@
 // styles/terminal/index.ts — the Terminal style: a CRT console that prints
 // every beat. See look.ts for the motion language.
 import type { Beat, MotionStyle, SfxCue } from "../../engine/types";
+import { art } from "./art";
 import { Captions } from "./captions";
 import { CHROME_WORDS, HOOK_ENTER, contrastPairs, cutOf, deadlineOf, deriveLook, introOf, type TermLook } from "./look";
 import { SCENES } from "./scenes";
@@ -49,6 +50,7 @@ export const terminal: MotionStyle<TermLook> = {
   accentOf: (look) => look.palette.accent,
   kindSalt: (look) => look.kindSalt,
   hookEnter: HOOK_ENTER,
+  art,
   Stage,
   scenes: SCENES,
   Captions,
