@@ -12,6 +12,13 @@ export const labelRoom = (label: string) => (label ? stripH(STRIP) + 30 : 0);
 /** The payoff arrow's width, px. */
 export const ARROW = 120;
 const SUB_GAP = 36;
+/** The hook's hero (a library object) under its words: gap above it and
+ * its sizes, px. */
+const HERO_GAP = 44;
+const HERO_MAX = 240;
+const HERO_MIN = 150;
+/** Objects keep left of the button rail, like the type. */
+const RIGHT = SAFE.W - SAFE.railRight - 10;
 
 /** How the first ink sits behind the headline. */
 export type SignShape = "band" | "disc" | "half" | "free";
@@ -34,6 +41,11 @@ export interface SignLayout {
   bRect: Rect | null;
   /** The slam's key word gets a block of ink B. */
   keyWord: boolean;
+  /** The hook's hero square (stage px): left-aligned under its words like
+   * the type, else right of the deck under ink A's band (left of the rail);
+   * null with no object (every legacy plan) or no room. It takes only the
+   * room the words leave: they never shrink or move for it. */
+  hero: { x: number; y: number; s: number } | null;
 }
 
 const box = (x: number, y: number, w: number, h: number): Rect => ({ x, y, w, h });
@@ -56,7 +68,10 @@ export function signLayout(k: Kit, beat: Beat): SignLayout {
   const head = fitBlock(k, "display", c.head, { maxW: COL.w, base, min: 44, maxLines: 5 }, COL.h - labelH - belowOf(base) - pad * 2);
   const below = belowOf(head.size);
   const blockH = head.height + below;
-  const headTop = Math.round(Math.max(COL.top + labelH + pad, COL.top + labelH + (COL.h - labelH - blockH) / 2));
+  const heroRoom = kind === "hook" && beat.objects.main ? Math.floor(Math.min(HERO_MAX, COL.h - labelH - pad * 2 - blockH - HERO_GAP)) : 0;
+  const heroS = heroRoom >= HERO_MIN ? heroRoom : 0;
+  const group = blockH + (heroS ? HERO_GAP + heroS : 0);
+  const headTop = Math.round(Math.max(COL.top + labelH + pad, COL.top + labelH + (COL.h - labelH - group) / 2));
   const headX = COL.x;
   const subTop = Math.round(headTop + head.height + gapOf(head.size));
   const arrowTop = Math.round(subTop + (sub ? sub.height + SUB_GAP : 0));
@@ -65,6 +80,13 @@ export function signLayout(k: Kit, beat: Beat): SignLayout {
   if (label) avoid.push(box(COL.x, COL.top, COL.w * 0.7, stripH(STRIP)));
   if (sub) avoid.push(box(COL.x, subTop, sub.width, sub.height));
   if (arrow) avoid.push(box(COL.x, arrowTop, ARROW, arrowH));
+  // Else beside the deck: right of the deck (and payoff arrow), from under
+  // the band behind the headline down to the content area's foot.
+  const besideTop = Math.round(headTop + head.height + padOf(head.size) + 24);
+  const besideX = COL.x + Math.max(sub ? sub.width : 0, arrow ? ARROW : 0) + HERO_GAP;
+  const besideS = kind === "hook" && beat.objects.main && !heroS ? Math.floor(Math.min(HERO_MAX, RIGHT - besideX, COL.bottom - besideTop)) : 0;
+  const hero = heroS ? { x: COL.x, y: headTop + blockH + HERO_GAP, s: heroS } : besideS >= HERO_MIN ? { x: RIGHT - besideS, y: besideTop, s: besideS } : null;
+  if (hero) avoid.push(box(hero.x, hero.y, hero.s, hero.s));
   const below0 = avoid.filter((r) => r !== headBox && r.y > headTop);
   const pick = hash(look.kindSalt + 11, beat.index);
   // Ink A behind the headline: a full-bleed band, a disc, or a half disc
@@ -143,6 +165,7 @@ export function signLayout(k: Kit, beat: Beat): SignLayout {
     aRound,
     bRect,
     keyWord: kind === "slam",
+    hero,
   };
 }
 
