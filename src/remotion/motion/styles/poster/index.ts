@@ -1,6 +1,7 @@
 // styles/poster/index.ts — the Poster style: flat colour fields, type as the
 // image, colour-block wipes. See look.ts for the motion language.
 import type { Beat, MotionStyle, SfxCue } from "../../engine/types";
+import { art } from "./art";
 import { Captions } from "./captions";
 import { CHROME_WORDS, HOOK_ENTER, STAG, contrastPairs, deriveLook, dialSteps, invertsAt, schemeFor, type PosterLook } from "./look";
 import { LOGO_AT, SCENES, SEAL_AT, tickerLockAt } from "./scenes";
@@ -55,6 +56,7 @@ export const poster: MotionStyle<PosterLook> = {
   accentOf: (look) => schemeFor(look, 0).accent,
   kindSalt: (look) => look.kindSalt,
   hookEnter: HOOK_ENTER,
+  art,
   Stage,
   scenes: SCENES,
   Captions,

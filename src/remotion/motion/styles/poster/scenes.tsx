@@ -13,9 +13,23 @@
 // scene knows how tall its stack is: a short stack (wide faces, few words)
 // is set low and the scene's figure takes the band above it; a tall stack is
 // centred with the figure ghosted behind.
+//
+// OBJECTS (art.tsx), current plans only: the scene's library object takes
+// the figure's band — the hook's hero, the icon's object and the accent of
+// a slam or payoff are drawn flat in that text-free band (inside the
+// column, left of the rail) in place of the oversized figure; a scene with
+// an object asks for the band even when the look has no figure. A tall
+// stack leaves no band: no object, the figure ghosts behind as before. A
+// card's accent sits in the free band above its label. Versus objects sit
+// in each half's free room (above the top side, below the bottom one, on
+// that half's colours). Ornaments, one per scene: a stamp gets a bold arrow
+// beside its seal, a slam with no figure a bar under its words.
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import type { Face } from "../../engine/fonts";
+import type { OrnamentRole } from "../../engine/library/ornaments";
+import { SLOT_MAIN, SLOT_ORNAMENT, slotItem, slotSalt, treatmentPick, variantPick } from "../../engine/library/picks";
+import { CurrentPlanContext } from "../../engine/SceneTrack";
 import { barLabelAt } from "../../engine/plan";
 import { ALERT_LABEL, CHANNEL_NAME, SAFE } from "../../engine/safe";
 import { fitLines } from "../../engine/text";
@@ -63,8 +77,67 @@ import {
 } from "./kit";
 import { STAG, U, VERSUS_HALF_AT, WIPE, dialIndexAt, dialSteps, invert, invertsAt, schemeFor, type PosterLook, type Scheme } from "./look";
 import { Field, Wipe, barColor, wipeDir, wipeP } from "./stage";
+import { LibraryShape, PosterObject, PosterOrnament, art } from "./art";
 
 type Ctx = SceneCtx<PosterLook>;
+
+// --- The object library ---------------------------------------------------------
+/** Objects keep left of the button rail, like the type. */
+const RIGHT = SAFE.W - SAFE.railRight - 10;
+/** A right-aligned item's margin from the column's right edge to the rail. */
+const RAIL_GAP = X0 + W - RIGHT;
+const saltFor = (ctx: Ctx, slot: number) => slotSalt(ctx.look.kindSalt, ctx.beat.index, slot);
+
+/** A library object in a size x size box on scheme `sc`. */
+const Thing: React.FC<{ ctx: Ctx; sc: Scheme; id: string; size: number; at: number; slot: number; variant?: number; style?: React.CSSProperties }> = ({ ctx, sc, id, size, at, slot, variant, style }) => {
+  const sl = saltFor(ctx, slot);
+  return (
+    <div style={{ position: "relative", width: size, height: size, flexShrink: 0, pointerEvents: "none", ...style }}>
+      <PosterObject look={ctx.look} id={id} size={size} variant={variant ?? treatmentPick(sl, art.treatments.length)} at={at} salt={sl} risk={ctx.beat.risk} scheme={sc} />
+    </div>
+  );
+};
+
+/** The scene's one library ornament in a w x h box on scheme `sc`. */
+const Orn: React.FC<{ ctx: Ctx; sc: Scheme; role: OrnamentRole; w: number; h: number; at: number; style?: React.CSSProperties }> = ({ ctx, sc, role, w, h, at, style }) => {
+  const sl = saltFor(ctx, SLOT_ORNAMENT);
+  return (
+    <div style={{ position: "relative", width: w, height: h, flexShrink: 0, pointerEvents: "none", ...style }}>
+      <PosterOrnament look={ctx.look} role={role} w={w} h={h} variant={variantPick(sl, art.ornaments[role])} at={at} salt={sl} scheme={sc} />
+    </div>
+  );
+};
+
+/** The scene's main object under the current planner (null otherwise). */
+const useMain = (ctx: Ctx): string | null => {
+  const current = React.useContext(CurrentPlanContext);
+  return current ? ctx.beat.objects.main : null;
+};
+
+/** The library object as the scene's oversized figure behind the text, in
+ * the ghost colour (ink clears 7:1 on it) — the legacy Giant's icon
+ * geometry and slide, the object's own silhouette. */
+const GhostObject: React.FC<{ id: string; s: Scheme; p: number }> = ({ id, s, p }) => {
+  if (!s.ghost) return null;
+  const size = 980;
+  return (
+    <div style={{ position: "absolute", left: SAFE.W - size + 170, top: 1560 - size, transform: p >= 1 ? undefined : `translateX(${(1 - p) * 560}px)` }}>
+      <LibraryShape id={id} size={size} color={s.ghost} />
+    </div>
+  );
+};
+
+/** The main object drawn flat in a figure band, inside the column: right
+ * of a left-aligned stack (left of the rail), centred over a centred one;
+ * 150..520 px, nothing when the band is smaller. */
+const BandObject: React.FC<{ ctx: Ctx; sc: Scheme; id: string; zone: Zone; at: number }> = ({ ctx, sc, id, zone, at }) => {
+  const top = Math.max(zone.top, Y0);
+  const zh = zone.bottom - top;
+  const size = Math.floor(Math.min(zh, 520));
+  if (size < 150) return null;
+  const left = ctx.look.align === "centre" ? X0 + (W - size) / 2 : RIGHT - size;
+  return <Thing ctx={ctx} sc={sc} id={id} size={size} at={at} slot={SLOT_MAIN} style={{ position: "absolute", left, top: top + (zh - size) / 2 }} />;
+};
 
 const useKit = ({ beat, look }: Ctx) => {
   const frame = useCurrentFrame();
@@ -110,9 +183,11 @@ const figureOf = (look: PosterLook, s: Scheme): "icon" | "numeral" | null =>
 const SceneGiant: React.FC<{ ctx: Ctx; s: Scheme; at: number; f: Face; zone: Zone | null }> = ({ ctx, s, at, f, zone }) => {
   const frame = useCurrentFrame();
   const { beat, look } = ctx;
+  const main = useMain(ctx);
   const fig = figureOf(look, s);
   if (!fig) return null;
   const p = prog(frame, at, at + WIPE, ease);
+  if (fig === "icon" && main && !zone) return <GhostObject id={main} s={s} p={p} />;
   return fig === "icon" ? <Giant icon={beat.icon} f={f} s={s} p={p} zone={zone} /> : <Giant text={String(beat.index + 1)} f={f} s={s} p={p} zone={zone} />;
 };
 
@@ -125,7 +200,8 @@ const HookScene: React.FC<Ctx> = (ctx) => {
   const { beat, look, enterAt } = ctx;
   const { frame, display, label, s, c, ts, align, from } = useKit(ctx);
   const tagText = beat.alert ? ALERT_LABEL : c.via ? `VIA ${c.via}` : "";
-  const figure = look.giant !== "none";
+  const hero = useMain(ctx);
+  const figure = look.giant !== "none" || Boolean(hero);
   const spec = React.useMemo(() => {
     const k = kickerSpec(tagText, look, label, W, beat.alert);
     const deck = bodySpec(c.sub, label, { maxW: W, base: Math.round(52 * ts), maxLines: 3 });
@@ -138,7 +214,13 @@ const HookScene: React.FC<Ctx> = (ctx) => {
   const alertTag = beat.alert && s.accentBody ? { bg: s.accent, fg: s.onAccent } : undefined;
   return (
     <Field s={s} look={look} beat={beat}>
-      {figure && <Giant icon={beat.icon} f={display} s={s} p={prog(frame, enterAt, enterAt + WIPE, ease)} zone={pl.zone} />}
+      {hero && pl.zone ? (
+        <BandObject ctx={ctx} sc={s} id={hero} zone={pl.zone} at={enterAt + 2} />
+      ) : hero && look.giant !== "none" ? (
+        <GhostObject id={hero} s={s} p={prog(frame, enterAt, enterAt + WIPE, ease)} />
+      ) : (
+        look.giant !== "none" && <Giant icon={beat.icon} f={display} s={s} p={prog(frame, enterAt, enterAt + WIPE, ease)} zone={pl.zone} />
+      )}
       <Column align={align} top={pl.top} bottom={pl.bottom} justify={pl.justify}>
         <Kicker k={spec.k} f={label} s={s} at={enterAt} align={align} bg={alertTag?.bg} fg={alertTag?.fg} />
         {spec.k && <Gap h={KICK_GAP} />}
@@ -415,6 +497,7 @@ const Bullet: React.FC<{ color: string; size: number }> = ({ color, size }) => <
 const VersusScene: React.FC<Ctx> = (ctx) => {
   const { beat, look, enterAt } = ctx;
   const { frame, display, label, s, c, ts, align, from } = useKit(ctx);
+  const current = React.useContext(CurrentPlanContext);
   const spec = React.useMemo(() => {
     const k = kickerSpec(c.kicker, look, label);
     const kp = k ? k.h + 30 : 0;
@@ -449,6 +532,16 @@ const VersusScene: React.FC<Ctx> = (ctx) => {
   );
   const topZone = { top: Y0 + spec.kp, bottom: splitY - vsH / 2 - 26 };
   const botZone = { top: splitY + vsH / 2 + 26, bottom: Y1 - 28 };
+  // V: one object per half in the room its side leaves (above the top side,
+  // below the bottom one, away from the VS block on the split), both or
+  // neither, one size; each on its half's colours.
+  const sideIds = current && (c.left.label || c.left.body) && (c.right.label || c.right.body) ? beat.objects.sides : null;
+  const VS_GAP = 30;
+  const roomOf = (zone: { top: number; bottom: number }, x: typeof left) => zone.bottom - zone.top - x.h - VS_GAP;
+  const vsS = sideIds ? Math.floor(Math.min(220, roomOf(topZone, left), roomOf(botZone, right))) : 0;
+  const vsObj = vsS >= 110 ? sideIds : null;
+  const sideTreat = treatmentPick(saltFor(ctx, slotItem(0)), art.treatments.length);
+  const objStyle: React.CSSProperties = { alignSelf: align === "centre" ? "center" : "flex-end", marginRight: align === "centre" ? 0 : RAIL_GAP };
   return (
     <Field s={s} look={look} beat={beat}>
       {/* The lower half: an ink field from the split to the bottom edge. */}
@@ -464,10 +557,12 @@ const VersusScene: React.FC<Ctx> = (ctx) => {
         <Kicker k={spec.k} f={label} s={s} at={enterAt} align={align} />
       </Column>
       <Column align={align} top={topZone.top} bottom={topZone.bottom}>
+        {vsObj && <Thing ctx={ctx} sc={s} id={vsObj[0]} size={vsS} at={enterAt + U} slot={slotItem(0)} variant={sideTreat} style={{ ...objStyle, marginBottom: VS_GAP }} />}
         {sideView(left, s.ink, enterAt + STAG)}
       </Column>
       <Column align={align} top={botZone.top} bottom={botZone.bottom}>
         {sideView(right, s.ground, half + U)}
+        {vsObj && <Thing ctx={ctx} sc={invert(s)} id={vsObj[1]} size={vsS} at={half + 2 * U} slot={slotItem(1)} variant={sideTreat} style={{ ...objStyle, marginTop: VS_GAP }} />}
       </Column>
     </Field>
   );
@@ -738,6 +833,7 @@ const BarsScene: React.FC<Ctx> = (ctx) => {
 const IconScene: React.FC<Ctx> = (ctx) => {
   const { beat, look, enterAt } = ctx;
   const { frame, display, label, s, c, ts, align, from } = useKit(ctx);
+  const main = useMain(ctx);
   const spec = React.useMemo(() => {
     const k = kickerSpec(c.kicker, look, label);
     const sub = bodySpec(c.sub, label, { maxW: W, base: Math.round(SUB * ts), maxLines: 3 });
@@ -750,7 +846,13 @@ const IconScene: React.FC<Ctx> = (ctx) => {
   const { pl } = spec;
   return (
     <Field s={s} look={look} beat={beat}>
-      <Giant icon={beat.icon} f={display} s={s} p={prog(frame, enterAt, enterAt + WIPE, ease)} zone={pl.zone} />
+      {main && pl.zone ? (
+        <BandObject ctx={ctx} sc={s} id={main} zone={pl.zone} at={enterAt + 2} />
+      ) : main ? (
+        <GhostObject id={main} s={s} p={prog(frame, enterAt, enterAt + WIPE, ease)} />
+      ) : (
+        <Giant icon={beat.icon} f={display} s={s} p={prog(frame, enterAt, enterAt + WIPE, ease)} zone={pl.zone} />
+      )}
       <Column align={align} top={pl.top} bottom={pl.bottom} justify={pl.justify}>
         <Kicker k={spec.k} f={label} s={s} at={enterAt + STAG} align={align} />
         {spec.k && <Gap h={KICK_GAP} />}
@@ -811,6 +913,13 @@ const CardScene: React.FC<Ctx> = (ctx) => {
   const tilt = (beat.index % 2 ? 1 : -1) * look.tilt;
   const at = enterAt + STAG;
   const sl = slap(frame, at, tilt);
+  // A: the accent object in the free band above the label (the label is
+  // centred; its tilt and slap need 40 px), left of the rail; it lands
+  // after the label. The figure behind steps aside for it.
+  const main = useMain(ctx);
+  const band0 = (COL_H - spec.h) / 2;
+  const accS = main ? Math.floor(Math.min(240, band0 - 40)) : 0;
+  const acc = accS >= 130;
   const bg = solidAccent ? s.accent : s.ink;
   const fg = solidAccent ? s.onAccent : s.ground;
   const bandColor = s.accent !== bg ? s.accent : fg;
@@ -818,7 +927,11 @@ const CardScene: React.FC<Ctx> = (ctx) => {
   const top = Y0 + (COL_H - spec.h) / 2;
   return (
     <Field s={s} look={look} beat={beat}>
-      <SceneGiant ctx={ctx} s={s} at={enterAt} f={display} zone={null} />
+      {acc && main ? (
+        <Thing ctx={ctx} sc={s} id={main} size={accS} at={at + U + STAG} slot={SLOT_MAIN} style={{ position: "absolute", left: RIGHT - accS, top: Y0 + (band0 - 40 - accS) / 2 }} />
+      ) : (
+        <SceneGiant ctx={ctx} s={s} at={enterAt} f={display} zone={null} />
+      )}
       {sl.visible && (
         <div style={{ position: "absolute", left: (SAFE.W - LABEL_W) / 2, top, width: LABEL_W, height: spec.h, background: bg, transform: sl.transform }}>
           {beat.tone === "alert" && <Hazard width={LABEL_W} height={band} color={bandColor} />}
@@ -907,7 +1020,9 @@ const ExcerptScene: React.FC<Ctx> = (ctx) => {
 const SlamScene: React.FC<Ctx> = (ctx) => {
   const { beat, look, enterAt } = ctx;
   const { display, label, s, c, ts, align, from } = useKit(ctx);
-  const figure = !!figureOf(look, s);
+  const main = useMain(ctx);
+  const current = React.useContext(CurrentPlanContext);
+  const figure = !!figureOf(look, s) || Boolean(main);
   const spec = React.useMemo(() => {
     const k = kickerSpec(c.kicker, look, label);
     const sub = bodySpec(c.sub, label, { maxW: W, base: Math.round(SUB * ts), maxLines: 3 });
@@ -919,15 +1034,22 @@ const SlamScene: React.FC<Ctx> = (ctx) => {
   const lines = spec.head?.lines.length ?? 0;
   // Each word is a hit: half a unit apart while there are few of them.
   const stagger = lines <= 5 ? U / 2 : STAG;
+  const wordsDone = enterAt + STAG + lines * stagger + STAG;
+  // A: the accent object in the figure band. With no band (a tall stack)
+  // and no figure, a bar under the words when the column has room.
+  const stackH = kPart(spec.k) + (spec.head?.height ?? 0) + subPart(spec.sub);
+  const bar = current && !pl.zone && !figureOf(look, s) && COL_H - stackH >= 36 + 30 + 24;
   return (
     <Field s={s} look={look} beat={beat}>
-      <SceneGiant ctx={ctx} s={s} at={enterAt} f={display} zone={pl.zone} />
+      {main && pl.zone ? <BandObject ctx={ctx} sc={s} id={main} zone={pl.zone} at={wordsDone} /> : <SceneGiant ctx={ctx} s={s} at={enterAt} f={display} zone={pl.zone} />}
       <Column align={align} top={pl.top} bottom={pl.bottom} justify={pl.justify}>
         <Kicker k={spec.k} f={label} s={s} at={enterAt} align={align} />
         {spec.k && <Gap h={KICK_GAP} />}
         <TypeBlock b={spec.head} f={display} s={s} at={enterAt + STAG} align={align} from={from} stagger={stagger} />
         {spec.sub && <Gap h={SUB_GAP} />}
-        <Body b={spec.sub} f={label} color={s.ink} at={enterAt + STAG + lines * stagger + STAG} align={align} from={from} />
+        <Body b={spec.sub} f={label} color={s.ink} at={wordsDone} align={align} from={from} />
+        {bar && <Gap h={36} />}
+        {bar && <Orn ctx={ctx} sc={s} role="underline" w={Math.round(Math.min(460, W * 0.5))} h={30} at={wordsDone + U} />}
       </Column>
     </Field>
   );
@@ -942,6 +1064,7 @@ export const SEAL_AT = 2 * U;
 const StampScene: React.FC<Ctx> = (ctx) => {
   const { beat, look, enterAt } = ctx;
   const { frame, display, label, s, c, ts, align, from } = useKit(ctx);
+  const current = React.useContext(CurrentPlanContext);
   const spec = React.useMemo(() => {
     const sub = bodySpec(c.sub, label, { maxW: W, base: Math.round(SUB * ts), maxLines: 2 });
     const hasSeal = !!c.badge.trim();
@@ -962,6 +1085,22 @@ const StampScene: React.FC<Ctx> = (ctx) => {
   const fg = accent ? s.onAccent : s.ground;
   const textH = fit ? (fit.lines.length - 1) * fit.pitch + fit.capH : 0;
   const textW = fit ? Math.ceil(Math.max(...fit.lines.map((l) => emW(l, display) * fit.size))) + 8 : 0;
+  const sealEl =
+    r > 0 && fit ? (
+      <div style={{ position: "relative", width: 2 * r, height: 2 * r, flexShrink: 0, alignSelf: align === "centre" ? "center" : "flex-end", visibility: frame >= at ? "visible" : "hidden", transform: `scale(${(1 + (1 - p) * 0.5).toFixed(4)})` }}>
+        <Seal r={r} color={bg} turn={frame * 0.14} />
+        <div style={{ position: "absolute", left: r - textW / 2, top: r - textH / 2, width: textW, height: textH, transform: `rotate(${(look.tilt * (1 + (1 - p) * 2)).toFixed(3)}deg)` }}>
+          {fit.lines.map((l, i) => (
+            <div key={i} style={{ position: "absolute", left: 0, top: i * fit.pitch }}>
+              <CapLine text={l} f={display} size={fit.size} color={fg} width={textW} align="centre" />
+            </div>
+          ))}
+        </div>
+      </div>
+    ) : null;
+  // A bold arrow beside a right-hung seal when the measure leaves room.
+  const arrowW = Math.round(Math.min(260, W - 2 * r - 80));
+  const pointer = current && align !== "centre" && sealEl !== null && arrowW >= 160;
   return (
     <Field s={s} look={look} beat={beat}>
       <Column align={align}>
@@ -969,18 +1108,16 @@ const StampScene: React.FC<Ctx> = (ctx) => {
         {spec.head && spec.sub && <Gap h={40} />}
         <Body b={spec.sub} f={label} color={s.ink} at={enterAt + U} align={align} from={from} />
         {spec.above > 0 && r > 0 && <Gap h={60} />}
-        {r > 0 && fit && (
-          <div style={{ position: "relative", width: 2 * r, height: 2 * r, flexShrink: 0, alignSelf: align === "centre" ? "center" : "flex-end", visibility: frame >= at ? "visible" : "hidden", transform: `scale(${(1 + (1 - p) * 0.5).toFixed(4)})` }}>
-            <Seal r={r} color={bg} turn={frame * 0.14} />
-            <div style={{ position: "absolute", left: r - textW / 2, top: r - textH / 2, width: textW, height: textH, transform: `rotate(${(look.tilt * (1 + (1 - p) * 2)).toFixed(3)}deg)` }}>
-              {fit.lines.map((l, i) => (
-                <div key={i} style={{ position: "absolute", left: 0, top: i * fit.pitch }}>
-                  <CapLine text={l} f={display} size={fit.size} color={fg} width={textW} align="centre" />
-                </div>
-              ))}
+        {sealEl &&
+          (pointer ? (
+            // The scene's ornament: a bold arrow at the seal, on its left.
+            <div style={{ alignSelf: "stretch", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 40 }}>
+              <Orn ctx={ctx} sc={s} role="pointer" w={arrowW} h={Math.round(arrowW * 0.5)} at={at + U} />
+              {sealEl}
             </div>
-          </div>
-        )}
+          ) : (
+            sealEl
+          ))}
       </Column>
     </Field>
   );
@@ -1071,7 +1208,8 @@ const RevealScene: React.FC<Ctx> = (ctx) => {
 const PayoffScene: React.FC<Ctx> = (ctx) => {
   const { look } = ctx;
   const { display, label, s, c, ts, align, from } = useKit(ctx);
-  const figure = !!figureOf(look, s);
+  const main = useMain(ctx);
+  const figure = !!figureOf(look, s) || Boolean(main);
   const spec = React.useMemo(() => {
     const k = kickerSpec(c.kicker, look, label);
     const sub = bodySpec(c.sub, label, { maxW: W, base: Math.round(SUB * ts), maxLines: 3 });
@@ -1085,7 +1223,7 @@ const PayoffScene: React.FC<Ctx> = (ctx) => {
       ctx={ctx}
       post={(sc, at) => (
         <>
-          <SceneGiant ctx={ctx} s={sc} at={at} f={display} zone={pl.zone} />
+          {main && pl.zone ? <BandObject ctx={ctx} sc={sc} id={main} zone={pl.zone} at={at + U + STAG} /> : <SceneGiant ctx={ctx} s={sc} at={at} f={display} zone={pl.zone} />}
           <Column align={align} top={pl.top} bottom={pl.bottom} justify={pl.justify}>
             <Kicker k={spec.k} f={label} s={sc} at={at} align={align} />
             {spec.k && <Gap h={KICK_GAP} />}
