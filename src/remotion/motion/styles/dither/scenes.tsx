@@ -10,12 +10,23 @@
 //
 // LAYOUT: a left-aligned column on the paper. Type is never set on a dither:
 // it sits on the paper (ink) or on solid ink (paper, inverted).
+//
+// OBJECTS (art.tsx), current plans only: the hook's hero (in place of the
+// look's primitive, or under a plain/band hook when the column leaves room);
+// the icon beat's tile becomes the object; list rows (gates, options) and
+// versus sides carry their objects at the right end, only when the words keep
+// their size and line count beside them. Ornaments, one per scene: a pixel
+// underline under a slam's headline, a pixel star at the right of a card's
+// label row.
 import React from "react";
 import { Freeze } from "remotion";
 import { IconMorph, Scramble } from "../../engine/fx";
+import type { OrnamentRole } from "../../engine/library/ornaments";
+import { SLOT_MAIN, SLOT_ORNAMENT, slotItem, slotSalt, treatmentPick, variantPick } from "../../engine/library/picks";
+import { CurrentPlanContext } from "../../engine/SceneTrack";
 import { WITHHELD, barLabelAt } from "../../engine/plan";
 import { hash } from "../../engine/rng";
-import { ALERT_LABEL, CHANNEL_NAME } from "../../engine/safe";
+import { ALERT_LABEL, CHANNEL_NAME, SAFE } from "../../engine/safe";
 import { textWidth } from "../../engine/text";
 import type { Beat, BeatKind, SceneCtx as EngineCtx } from "../../engine/types";
 import {
@@ -54,11 +65,39 @@ import {
   type Kit,
   type PrimKind,
 } from "./kit";
+import { DitherObject, DitherOrnament, art } from "./art";
 import type { DitherLook } from "./look";
 
 type Ctx = EngineCtx<DitherLook>;
 
 const LETTERS = "ABCD";
+
+// --- The object library ---------------------------------------------------------
+/** Objects keep left of the button rail, like the type. */
+const RIGHT = SAFE.W - SAFE.railRight - 10;
+/** A right-end object's margin from the column's right edge to the rail. */
+const RAIL_GAP = COL.x + COL.w - RIGHT;
+const saltFor = (look: DitherLook, beat: Beat, slot: number) => slotSalt(look.kindSalt, beat.index, slot);
+
+/** A library object in a size x size box. */
+const Thing: React.FC<{ look: DitherLook; beat: Beat; id: string; size: number; at: number; slot: number; variant?: number; salt?: number; style?: React.CSSProperties }> = ({ look, beat, id, size, at, slot, variant, salt, style }) => {
+  const sl = salt ?? saltFor(look, beat, slot);
+  return (
+    <div style={{ position: "relative", width: size, height: size, flexShrink: 0, pointerEvents: "none", ...style }}>
+      <DitherObject look={look} id={id} size={size} variant={variant ?? treatmentPick(sl, art.treatments.length)} at={at} salt={sl} risk={beat.risk} />
+    </div>
+  );
+};
+
+/** The scene's one library ornament in a w x h box. */
+const Orn: React.FC<{ look: DitherLook; beat: Beat; role: OrnamentRole; w: number; h: number; at: number; tone?: "on"; style?: React.CSSProperties }> = ({ look, beat, role, w, h, at, tone, style }) => {
+  const sl = saltFor(look, beat, SLOT_ORNAMENT);
+  return (
+    <div style={{ position: "relative", width: w, height: h, flexShrink: 0, pointerEvents: "none", ...style }}>
+      <DitherOrnament look={look} role={role} w={w} h={h} variant={variantPick(sl, art.ornaments[role])} at={at} salt={sl} tone={tone} />
+    </div>
+  );
+};
 
 // Landing times, scene-local, shared with the sound cues (index.ts). `at` is
 // the scene's first frame of entrance (enterAt + 2).
@@ -116,8 +155,23 @@ const Deck: React.FC<{ k: Kit; text: string; at: number; maxW?: number; style?: 
 
 /** A plate: paper with an ink outline, and either a dithered drop shadow or
  * (with a label) an inverted header bar carrying the label. */
-const Plate: React.FC<{ k: Kit; W: number; at: number; label?: string; labelAt?: number; children?: React.ReactNode; style?: React.CSSProperties }> = ({ k, W, at, label, labelAt, children, style }) => {
+const Plate: React.FC<{ k: Kit; W: number; at: number; label?: string; labelAt?: number; mark?: (onInk: boolean) => React.ReactNode; children?: React.ReactNode; style?: React.CSSProperties }> = ({ k, W, at, label, labelAt, mark, children, style }) => {
   const header = k.look.plate === "header" && Boolean(label);
+  if (mark && label) {
+    // The label row with a mark at its right end (current plans only).
+    return (
+      <div style={{ position: "relative", width: W, marginRight: SHADOW, marginBottom: SHADOW, ...ditherIn(k, at), ...style }}>
+        {k.look.plate === "shadow" && <div style={{ position: "absolute", left: SHADOW, top: SHADOW, right: -SHADOW, bottom: -SHADOW, ...ditherFill(0.5, k.n, k.ink) }} />}
+        <div style={{ position: "relative", background: k.paper, border: `${BORDER}px solid ${k.ink}` }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", ...(header ? { background: k.ink, padding: "12px 28px" } : { margin: "26px 32px 0" }) }}>
+            <Kicker k={k} text={label} at={labelAt ?? at} color={header ? k.paper : undefined} maxW={W - 60} />
+            {mark(header)}
+          </div>
+          {children}
+        </div>
+      </div>
+    );
+  }
   return (
     <div style={{ position: "relative", width: W, marginRight: SHADOW, marginBottom: SHADOW, ...ditherIn(k, at), ...style }}>
       {k.look.plate === "shadow" && <div style={{ position: "absolute", left: SHADOW, top: SHADOW, right: -SHADOW, bottom: -SHADOW, ...ditherFill(0.5, k.n, k.ink) }} />}
@@ -166,10 +220,14 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
     const sub = c.sub ? fitRole(k, "copy", c.sub, { maxW: innerW, base: 42, min: 28, maxLines: 3 }) : null;
     const headMaxH = COL.h - (label ? KICK_H + 30 : 0) - (sub ? sub.height + 24 : 0) - 80 - SHADOW;
     const head = fitBlock(k, "display", c.head, { maxW: innerW, base, min: 40, maxLines: 5 }, headMaxH);
+    // A pixel star at the right of the label row, when the label leaves room.
+    const MARK = 40;
+    const markOn = React.useContext(CurrentPlanContext) && !alertish && Boolean(label) && fitOne(k, "kicker", label, W - 60, 32).width + MARK + 40 <= W - 64;
+    const mark = markOn ? (onInk: boolean) => <Orn look={look} beat={beat} role="accent" w={MARK} h={MARK} at={at + U} tone={onInk ? "on" : undefined} /> : undefined;
     return (
       <Column>
         {alertish && <Kicker k={k} text={label} at={at} invert />}
-        <Plate k={k} W={W} at={at} label={alertish ? "" : label} labelAt={at + STAG}>
+        <Plate k={k} W={W} at={at} label={alertish ? "" : label} labelAt={at + STAG} mark={mark}>
           <div style={{ padding: `26px ${padX}px 32px` }}>
             <Lines k={k} fit={head} color={k.ink} at={at + STAG * 2} />
             {sub && <Lines k={k} fit={sub} color={k.ink} at={at + STAG * 2 + head.lines.length * STAG + 4} style={{ marginTop: 20 }} />}
@@ -194,6 +252,15 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const deckAt = headAt + head.lines.length * STAG + 4;
   const used = labelH + head.height + padB * 2 + subH;
   const heroD = prim ? Math.min(380, Math.floor((COL.h - used - 40) / CELL) * CELL) : 0;
+  const current = React.useContext(CurrentPlanContext);
+  // H: the hook's hero — in the primitive's place, or under a plain/band
+  // hook when the column leaves room.
+  const heroId = current && kind === "hook" ? beat.objects.main : null;
+  const heroS = heroId ? (prim ? heroD : Math.min(340, Math.floor((COL.h - used - 40) / CELL) * CELL)) : 0;
+  const heroObj = heroId && heroS >= 150;
+  // Slam: a pixel underline under the headline when the column has room.
+  const underW = Math.floor(Math.min(head.width, 560) / 8) * 8;
+  const under = current && kind === "slam" && COL.h - used >= 26 + 24 + 40 && underW >= 200;
 
   return (
     <Column gap={0}>
@@ -205,6 +272,7 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
       ) : (
         <Lines k={k} fit={head} color={k.ink} at={headAt} keyWord={key} />
       )}
+      {under && <Orn look={look} beat={beat} role="underline" w={underW} h={24} at={deckAt} style={{ marginTop: 26 }} />}
       {kind === "payoff" ? (
         <div style={{ display: "flex", alignItems: "center", gap: 30, marginTop: 36 }}>
           <DitherIn k={k} at={deckAt}>
@@ -215,10 +283,14 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
       ) : (
         sub && <Lines k={k} fit={sub} color={k.ink} at={deckAt} style={{ marginTop: 36 }} />
       )}
-      {heroD >= 160 && (
-        <div style={{ marginTop: 40 }}>
-          <Hero k={k} D={heroD} at={deckAt} />
-        </div>
+      {heroObj ? (
+        <Thing look={look} beat={beat} id={heroId} size={heroS} at={enterAt + 2} slot={SLOT_MAIN} style={{ marginTop: 40 }} />
+      ) : (
+        heroD >= 160 && (
+          <div style={{ marginTop: 40 }}>
+            <Hero k={k} D={heroD} at={deckAt} />
+          </div>
+        )
       )}
     </Column>
   );
@@ -333,18 +405,33 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const bAt = both ? versusSecond(beat.dur, at) : at;
   const vsH = both ? 130 : 0;
   const sideMaxH = both ? Math.floor((COL.h - (c.kicker ? KICK_H + 20 : 0) - vsH) / 2) - KICK_H : COL.h - (c.kicker ? KICK_H + 20 : 0) - KICK_H - 40;
-  const fitSide = (s: { label: string; body: string }) => (s.body ? fitBlock(k, "display", s.body, { maxW: COL.w, base: Math.round(84 * look.typeScale), min: 36, maxLines: 4 }, sideMaxH) : null);
-  const side = (s: { label: string; body: string }, fit: Fitted | null, t0: number) => (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 14 }}>
+  const fitSide = (s: { label: string; body: string }, w = COL.w) => (s.body ? fitBlock(k, "display", s.body, { maxW: w, base: Math.round(84 * look.typeScale), min: 36, maxLines: 4 }, sideMaxH) : null);
+  // V: each side's object at its right end (left of the rail), when both
+  // sides keep their size and line count beside it; one size, one treatment.
+  const sideIds = React.useContext(CurrentPlanContext) && both ? beat.objects.sides : null;
+  const fa0 = fitSide(c.left);
+  const fb0 = fitSide(c.right);
+  const hOf = (sd: { label: string }, ft: Fitted | null) => (sd.label ? KICK_H : 0) + (sd.label && ft ? 14 : 0) + (ft?.height ?? 0);
+  const vsS = sideIds ? Math.floor(Math.min(170, hOf(c.left, fa0), hOf(c.right, fb0)) / CELL) * CELL : 0;
+  const sideW = RIGHT - COL.x - vsS - 24;
+  const keeps = (a: Fitted | null, b: Fitted | null) => (!a && !b) || (a !== null && b !== null && a.size === b.size && a.lines.length === b.lines.length);
+  const labelFits = (sd: { label: string }) => !sd.label || fitOne(k, "kicker", sd.label, COL.w, 32).width <= sideW;
+  const fa1 = vsS >= 100 ? fitSide(c.left, sideW) : null;
+  const fb1 = vsS >= 100 ? fitSide(c.right, sideW) : null;
+  const vsObj = vsS >= 100 && keeps(fa0, fa1) && keeps(fb0, fb1) && labelFits(c.left) && labelFits(c.right) ? sideIds : null;
+  const sideTreat = treatmentPick(saltFor(look, beat, slotItem(0)), art.treatments.length);
+  const side = (s: { label: string; body: string }, fit: Fitted | null, t0: number, j: 0 | 1) => (
+    <div style={{ position: "relative", alignSelf: vsObj ? "stretch" : undefined, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 14 }}>
       {s.label && <Kicker k={k} text={s.label} at={t0} />}
       {fit && <Lines k={k} fit={fit} color={k.ink} at={t0 + STAG} />}
+      {vsObj && <Thing look={look} beat={beat} id={vsObj[j]} size={vsS} at={t0 + U} slot={slotItem(j)} variant={sideTreat} style={{ position: "absolute", right: RAIL_GAP, top: (hOf(s, fit) - vsS) / 2 }} />}
     </div>
   );
   const vs = fitOne(k, "kicker", "VS", 200, 40);
   return (
     <Column gap={0}>
       {c.kicker && <Kicker k={k} text={c.kicker} at={at} style={{ marginBottom: 24 }} />}
-      {hasA && side(c.left, fitSide(c.left), at + 2)}
+      {hasA && side(c.left, vsObj ? fa1 : fa0, at + 2, 0)}
       {both && (
         <div style={{ height: vsH, alignSelf: "stretch", display: "flex", alignItems: "center", gap: 20, ...ditherIn(k, bAt - 6) }}>
           <div style={{ flex: 1, height: CELL * 3, ...ditherFill(0.5, k.n, k.ink) }} />
@@ -352,7 +439,7 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           <div style={{ flex: 1, height: CELL * 3, ...ditherFill(0.5, k.n, k.ink) }} />
         </div>
       )}
-      {hasB && side(c.right, fitSide(c.right), bAt)}
+      {hasB && side(c.right, vsObj ? fb1 : fb0, bAt, 1)}
     </Column>
   );
 };
@@ -374,17 +461,27 @@ const Gates: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const rowMaxH = Math.floor((COL.h - (c.kicker ? KICK_H + 10 : 0) - (n - 1) * gap) / Math.max(1, n)) - 6;
   const spec = roleOf(k, "num");
   const ord = Math.round(T * 0.5 / 4) * 4;
+  // L: an object at each row's right end (left of the rail) when every row
+  // keeps its size and line count beside it; one size, one treatment.
+  const fitRow = (it: string, w: number) => fitBlock(k, "display", it, { maxW: w, base, min: 30, maxLines: n <= 2 ? 4 : 2 }, rowMaxH);
+  const ids = React.useContext(CurrentPlanContext) && beat.objects.items && beat.objects.items.length === n ? beat.objects.items : null;
+  const RS = clamp(Math.round((base * 1.15) / CELL) * CELL, 72, 112);
+  const fits0 = items.map((it) => fitRow(it, textW));
+  const fits1 = ids ? items.map((it) => fitRow(it, RIGHT - COL.x - T - 30 - RS - 24)) : null;
+  const rows = ids && fits1 && fits1.every((ft, j) => ft.size === fits0[j].size && ft.lines.length === fits0[j].lines.length) ? ids : null;
+  const rowTreat = treatmentPick(saltFor(look, beat, slotItem(0)), art.treatments.length);
   return (
     <Column gap={gap}>
       <Kicker k={k} text={c.kicker} at={at} />
-      {items.map((it, j) => {
+      {items.map((_, j) => {
         const t0 = first + j * step;
-        const fit = fitBlock(k, "display", it, { maxW: textW, base, min: 30, maxLines: n <= 2 ? 4 : 2 }, rowMaxH);
+        const fit = rows && fits1 ? fits1[j] : fits0[j];
         const lineH = fit.size * fit.spec.lh;
         return (
-          <div key={j} style={{ display: "flex", alignItems: "flex-start", gap: 30, alignSelf: "stretch" }}>
+          <div key={j} style={{ position: rows ? "relative" : undefined, display: "flex", alignItems: "flex-start", gap: 30, alignSelf: "stretch" }}>
             <div style={{ width: T, height: T, flexShrink: 0, marginTop: Math.max(0, (lineH - T) / 2), display: "flex", alignItems: "center", justifyContent: "center", ...inverted(k, 0), ...typeCss(spec, ord), ...ditherIn(k, t0) }}>{j + 1}</div>
             <Lines k={k} fit={fit} color={k.ink} at={t0 + 2} />
+            {rows && <Thing look={look} beat={beat} id={rows[j]} size={RS} at={t0 + 6} slot={slotItem(j)} variant={rowTreat} style={{ position: "absolute", right: RAIL_GAP, top: Math.max(0, (Math.max(fit.height, T) - RS) / 2) }} />}
           </div>
         );
       })}
@@ -405,8 +502,20 @@ const Options: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const T = 80;
   const textW = COL.w - T - 30;
   const want = Math.round((n <= 2 ? 84 : n === 3 ? 76 : 68) * look.typeScale);
-  const size = Math.min(...items.map((it) => fitRole(k, "display", it, { maxW: textW, base: want, min: 28, maxLines: 2 }).size), want);
-  const fits = items.map((it) => fitRole(k, "display", it, { maxW: textW, base: size, min: size, maxLines: 2 }));
+  const sizeAt = (w: number) => Math.min(...items.map((it) => fitRole(k, "display", it, { maxW: w, base: want, min: 28, maxLines: 2 }).size), want);
+  const fitsAt = (w: number, sz: number) => items.map((it) => fitRole(k, "display", it, { maxW: w, base: sz, min: sz, maxLines: 2 }));
+  const size = sizeAt(textW);
+  const fits0 = fitsAt(textW, size);
+  // L: an object at each option's right end only when the options keep
+  // their one size and every line count beside it. NEUTRAL: every option's
+  // object is drawn the same way (one salt, one size, the rows' stagger).
+  const ids = React.useContext(CurrentPlanContext) && beat.objects.items && beat.objects.items.length === n ? beat.objects.items : null;
+  const OS = 88;
+  const optW = RIGHT - COL.x - T - 30 - OS - 24;
+  const fits1 = ids && sizeAt(optW) === size ? fitsAt(optW, size) : null;
+  const rows = ids && fits1 && fits1.every((ft, j) => ft.lines.length === fits0[j].lines.length) ? ids : null;
+  const fits = rows && fits1 ? fits1 : fits0;
+  const rowSalt = saltFor(look, beat, slotItem(0));
   const h = Math.max(T, ...fits.map((x) => Math.round(x.height)));
   const first = at + STAG * 3;
   const rowGap = n <= 3 ? 34 : 26;
@@ -419,9 +528,10 @@ const Options: React.FC<Ctx> = ({ beat, look, enterAt }) => {
       {items.map((_, j) => {
         const t0 = first + j * U;
         return (
-          <div key={j} style={{ alignSelf: "stretch", height: h, display: "flex", alignItems: "center", gap: 30 }}>
+          <div key={j} style={{ position: rows ? "relative" : undefined, alignSelf: "stretch", height: h, display: "flex", alignItems: "center", gap: 30 }}>
             <div style={{ width: T, height: T, flexShrink: 0, boxSizing: "border-box", border: `${BORDER}px solid ${k.ink}`, display: "flex", alignItems: "center", justifyContent: "center", ...typeCss(spec, 40), color: k.ink, ...ditherIn(k, t0) }}>{LETTERS[j]}</div>
             <Lines k={k} fit={fits[j]} color={k.ink} at={t0 + 2} />
+            {rows && <Thing look={look} beat={beat} id={rows[j]} size={OS} at={t0 + 6} slot={slotItem(j)} salt={rowSalt} style={{ position: "absolute", right: RAIL_GAP, top: (h - OS) / 2 }} />}
           </div>
         );
       })}
@@ -557,9 +667,14 @@ const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const morphAt = at + U;
   const inv = beat.risk;
   const headMaxH = COL.h - T - SHADOW - 40 - (c.kicker ? KICK_H + 10 : 0) - (c.sub ? 190 : 0);
+  // I: the library object in the tile's place.
+  const main = React.useContext(CurrentPlanContext) ? beat.objects.main : null;
   return (
     <Column gap={38}>
       <Kicker k={k} text={c.kicker} at={at} />
+      {main ? (
+        <Thing look={look} beat={beat} id={main} size={T + SHADOW} at={at + 2} slot={SLOT_MAIN} />
+      ) : (
       <div style={{ position: "relative", width: T + SHADOW, height: T + SHADOW, ...ditherIn(k, at + 2) }}>
         <div style={{ position: "absolute", left: SHADOW, top: SHADOW, width: T, height: T, ...ditherFill(0.5, k.n, k.ink) }} />
         <div style={{ position: "absolute", left: 0, top: 0, width: T, height: T, boxSizing: "border-box", border: `${BORDER}px solid ${k.ink}`, background: inv ? k.ink : k.paper }}>
@@ -570,6 +685,7 @@ const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           </div>
         </div>
       </div>
+      )}
       <Block k={k} text={c.head} at={at + STAG * 3} maxW={COL.w} base={Math.round(84 * look.typeScale)} min={40} maxLines={3} maxH={headMaxH} color={k.ink} />
       <Deck k={k} text={c.sub} at={at + STAG * 6} />
     </Column>
