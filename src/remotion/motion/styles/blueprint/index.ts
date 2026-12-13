@@ -2,6 +2,7 @@
 // everything draws itself, dimension lines measure things, and the camera
 // travels across the sheet at each cut. See look.ts for the motion language.
 import type { Beat, MotionStyle, SfxCue } from "../../engine/types";
+import { art } from "./art";
 import { Captions } from "./captions";
 import { CHROME_WORDS, contrastPairs, deriveLook, type BlueprintLook } from "./look";
 import { ARRIVE, BARS_GROW, LOGO_AT, REVEAL_AT, SCENES, STAMP_AT, TICKER_COUNT, dialTiming } from "./scenes";
@@ -65,6 +66,7 @@ export const blueprint: MotionStyle<BlueprintLook> = {
   accentOf: (look) => look.palette.accent,
   kindSalt: (look) => look.kindSalt,
   hookEnter: HOOK_ENTER,
+  art,
   Stage,
   scenes: SCENES,
   Captions,

@@ -14,11 +14,14 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { rgba } from "../../engine/color";
+import type { OrnamentRole } from "../../engine/library/ornaments";
+import { SLOT_MAIN, SLOT_ORNAMENT, slotItem, slotSalt, treatmentPick, variantPick } from "../../engine/library/picks";
+import { CurrentPlanContext } from "../../engine/SceneTrack";
 import { faceCss } from "../../engine/fonts";
 import { ICONS } from "../../engine/icons";
 import { barLabelAt } from "../../engine/plan";
 import { clamp, hash } from "../../engine/rng";
-import { ALERT_LABEL, CHANNEL_NAME } from "../../engine/safe";
+import { ALERT_LABEL, CHANNEL_NAME, SAFE } from "../../engine/safe";
 import { textWidth } from "../../engine/text";
 import type { Beat, BeatKind, SceneCtx } from "../../engine/types";
 import {
@@ -61,9 +64,41 @@ import {
   type Block,
   type P2,
 } from "./kit";
+import { BlueprintObject, BlueprintOrnament, art } from "./art";
 import { titleBlockRect, type BlueprintLook } from "./look";
 
 type Ctx = SceneCtx<BlueprintLook>;
+
+// --- The object library ---------------------------------------------------------
+// Current plans only (CurrentPlanContext): H the hook's elevation becomes the
+// library object; I the icon beat's exploded wireframe becomes it; V each
+// versus view carries its side's object at its right end when the words keep
+// their size and line count; A an accent object — in a card's locator ring,
+// standing on a slam's rule, inside a payoff's finished box. One ornament:
+// a leader pointing at the stamp.
+/** Objects keep left of the button rail, like the type. */
+const RIGHT = SAFE.W - SAFE.railRight - 10;
+const saltFor = (look: BlueprintLook, beat: Beat, slot: number) => slotSalt(look.kindSalt, beat.index, slot);
+
+/** A library object in a size x size box at frame position (x, y). */
+const Thing: React.FC<{ look: BlueprintLook; beat: Beat; id: string; x: number; y: number; size: number; at: number; slot: number; variant?: number; o?: number }> = ({ look, beat, id, x, y, size, at, slot, variant, o }) => {
+  const sl = saltFor(look, beat, slot);
+  return (
+    <div style={{ position: "absolute", left: Math.round(x), top: Math.round(y), width: size, height: size, pointerEvents: "none", opacity: o }}>
+      <BlueprintObject look={look} id={id} size={size} variant={variant ?? treatmentPick(sl, art.treatments.length)} at={at} salt={sl} risk={beat.risk} />
+    </div>
+  );
+};
+
+/** The scene's one library ornament in a w x h box at frame position (x, y). */
+const Orn: React.FC<{ look: BlueprintLook; beat: Beat; role: OrnamentRole; x: number; y: number; w: number; h: number; at: number }> = ({ look, beat, role, x, y, w, h, at }) => {
+  const sl = saltFor(look, beat, SLOT_ORNAMENT);
+  return (
+    <div style={{ position: "absolute", left: Math.round(x), top: Math.round(y), width: w, height: h, pointerEvents: "none" }}>
+      <BlueprintOrnament look={look} role={role} w={w} h={h} variant={variantPick(sl, art.ornaments[role])} at={at} salt={sl} />
+    </div>
+  );
+};
 
 /** Frames after a scene's start at which its first strokes begin. The camera
  * is still arriving then, so the view is seen being drawn as it slides in. */
@@ -143,6 +178,8 @@ const HookScene: React.FC<Ctx> = (ctx) => {
   const groundY = figY + figS * 0.95;
   const tGround = pr(f, late(46), UNIT);
   const tAxis = pr(f, late(50), UNIT * 1.5);
+  // H: the library object in the elevation's place (drawn for the cover).
+  const heroId = React.useContext(CurrentPlanContext) && hasFig ? beat.objects.main : null;
 
   return (
     <>
@@ -170,11 +207,11 @@ const HookScene: React.FC<Ctx> = (ctx) => {
         {/* the subject as an elevation: drawn for the cover, annotated after it */}
         {hasFig && (
           <g>
-            <IconParts paths={paths} x={figX} y={figY} size={figS} t={(i) => pr(f, t0 + 20 + i * 4, UNIT * 1.5)} color={() => p.ink} w={5} />
+            {!heroId && <IconParts paths={paths} x={figX} y={figY} size={figS} t={(i) => pr(f, t0 + 20 + i * 4, UNIT * 1.5)} color={() => p.ink} w={5} />}
             {figBelow && <Ln x1={figX - 8} y1={groundY} x2={figX + figS + 8} y2={groundY} t={tGround} from="mid" c={p.accent} w={W.thin} />}
             {figBelow && tGround > 0 && <rect x={figCx - (figS / 2 + 8) * tGround} y={groundY + 2} width={(figS + 16) * tGround} height={18} fill={hatchFill("accent")} />}
-            <Ln x1={figCx} y1={figY - 18} x2={figCx} y2={figBelow ? groundY + 34 : figY + figS + 18} t={tAxis} from="mid" c={p.accent} w={W.hair} dash={DASH.centre} march={-f * 0.3} />
-            {figInside && <Ln x1={figX - 18} y1={figCy} x2={figX + figS + 18} y2={figCy} t={tAxis} from="mid" c={p.accent} w={W.hair} dash={DASH.centre} march={-f * 0.3} />}
+            {!heroId && <Ln x1={figCx} y1={figY - 18} x2={figCx} y2={figBelow ? groundY + 34 : figY + figS + 18} t={tAxis} from="mid" c={p.accent} w={W.hair} dash={DASH.centre} march={-f * 0.3} />}
+            {figInside && !heroId && <Ln x1={figX - 18} y1={figCy} x2={figX + figS + 18} y2={figCy} t={tAxis} from="mid" c={p.accent} w={W.hair} dash={DASH.centre} march={-f * 0.3} />}
           </g>
         )}
         {/* the note's arrow, or the label's lead-in rule */}
@@ -186,6 +223,7 @@ const HookScene: React.FC<Ctx> = (ctx) => {
         )}
         {!sub.hand && sub.block.h > 0 && <Ln x1={boxL} y1={lowTop} x2={boxL + 110} y2={lowTop} t={tArrow} c={p.accent} w={W.med} />}
       </Ink>
+      {heroId && <Thing look={look} beat={beat} id={heroId} x={figX} y={figY} size={figS} at={ctx.enterAt + 2} slot={SLOT_MAIN} />}
       <Kicker text={kicker} look={look} fc={fc} frame={f} at={t0} y={KICK_Y} color={beat.alert ? p.alert : undefined} mark={beat.alert ? p.alert : undefined} />
       <Display block={block} f={fc.display} x={boxL + padX} y={boxT + padY} color={p.ink} frame={f} at={t0 + 18} />
       <Sub fit={sub} fc={fc} look={look} x={subX} y={subY} frame={f} at={subAt} />
@@ -414,7 +452,7 @@ const DialScene: React.FC<Ctx> = (ctx) => {
 // full object weight.
 // ---------------------------------------------------------------------------
 const VersusScene: React.FC<Ctx> = (ctx) => {
-  const { f, look, c, p, fc, k, t0 } = useScene(ctx);
+  const { f, look, beat, c, p, fc, k, t0 } = useScene(ctx);
   const D = fc.display;
   const top = topOf(c.kicker, 410, 340);
   const sides = [c.left, c.right];
@@ -427,14 +465,25 @@ const VersusScene: React.FC<Ctx> = (ctx) => {
   const x1 = COL.r;
   const padX = 44;
 
-  const layout = sides.map((s, i) => {
-    const [y0, y1] = span(i);
-    const lab = fitMono(s.label, fc.label, { maxW: 640, cap: 25, track: 0.1 });
-    const labW = lab.w + 36;
-    const body = fitBlock(s.body.toUpperCase(), D, { maxW: x1 - x0 - padX * 2, maxH: y1 - y0 - 96, cap: 92 * k, maxLines: 4, track: TRACK, lead: LEAD });
-    const yc = (y0 + y1) / 2 + (lab.h ? 10 : 0);
-    return { y0, y1, lab, labW, body, yc };
-  });
+  const lay = (bodyW: number) =>
+    sides.map((s, i) => {
+      const [y0, y1] = span(i);
+      const lab = fitMono(s.label, fc.label, { maxW: 640, cap: 25, track: 0.1 });
+      const labW = lab.w + 36;
+      const body = fitBlock(s.body.toUpperCase(), D, { maxW: bodyW, maxH: y1 - y0 - 96, cap: 92 * k, maxLines: 4, track: TRACK, lead: LEAD });
+      const yc = (y0 + y1) / 2 + (lab.h ? 10 : 0);
+      return { y0, y1, lab, labW, body, yc };
+    });
+  const layout0 = lay(x1 - x0 - padX * 2);
+  // V: each view's object at its right end (left of the rail, clear of the
+  // hatched corner), when both bodies keep their size and line count beside
+  // it; one size, one treatment, the hidden-line view's object dimmed.
+  const sideIds = React.useContext(CurrentPlanContext) && both ? beat.objects.sides : null;
+  const vsS = sideIds ? Math.floor(Math.min(170, ...layout0.map((L) => L.y1 - L.y0 - 180))) : 0;
+  const layout1 = vsS >= 100 ? lay(RIGHT - vsS - 24 - (x0 + padX)) : null;
+  const vsObj = layout1 && layout1.every((L, i) => L.body.size === layout0[i].body.size && L.body.lines.length === layout0[i].body.lines.length) ? sideIds : null;
+  const layout = vsObj && layout1 ? layout1 : layout0;
+  const sideTreat = treatmentPick(saltFor(look, beat, slotItem(0)), art.treatments.length);
   const at = [t0 + 6, t0 + 12];
 
   return (
@@ -472,6 +521,7 @@ const VersusScene: React.FC<Ctx> = (ctx) => {
             {L.lab.h > 0 && <Plate x={x0 + 30} y={L.y0 - 8} w={L.labW} h={16} color={p.bg} o={pr(f, at[i] + 4, 4)} />}
             <Mono block={L.lab} f={fc.label} x={x0 + 48} y={L.y0 - L.lab.pitch / 2} color={solid ? p.accent : p.dim} frame={f} at={at[i] + 6} />
             <Display block={L.body} f={D} x={x0 + padX} y={L.yc - L.body.inkH / 2} color={solid ? p.ink : p.dim} frame={f} at={at[i] + 12} />
+            {vsObj && <Thing look={look} beat={beat} id={vsObj[i]} x={RIGHT - vsS} y={L.yc - vsS / 2} size={vsS} at={at[i] + 12} slot={slotItem(i)} variant={sideTreat} o={solid ? undefined : 0.6} />}
           </React.Fragment>
         );
       })}
@@ -739,6 +789,18 @@ const IconScene: React.FC<Ctx> = (ctx) => {
   const tAxis = pr(f, t0 + 14, UNIT * 1.5);
   const headTop = gTop + figH + 56;
   const col = (i: number) => (beat.risk && i === n - 1 ? p.alert : p.ink);
+  // I: the library object in the wireframe's place.
+  const main = React.useContext(CurrentPlanContext) ? beat.objects.main : null;
+  if (main) {
+    return (
+      <>
+        <Thing look={look} beat={beat} id={main} x={fx - S / 2} y={fy - S / 2} size={S} at={t0} slot={SLOT_MAIN} />
+        <Kicker text={c.kicker} look={look} fc={fc} frame={f} at={t0} y={KICK_Y} />
+        <Display block={head} f={D} x={COL.cx} y={headTop} align="center" color={p.ink} frame={f} at={t0 + 20} />
+        <Sub fit={sub} fc={fc} look={look} x={COL.cx} y={headTop + head.inkH + 46} align="center" frame={f} at={t0 + 30} />
+      </>
+    );
+  }
   return (
     <>
       <Ink>
@@ -779,8 +841,10 @@ const CardScene: React.FC<Ctx> = (ctx) => {
     const b = fitBlock(c.head.toUpperCase(), D, { maxW: 2 * Math.sqrt(R * R - (maxH / 2) ** 2) - 56, maxH, cap: 98 * k, maxLines: 6, track: TRACK, lead: LEAD });
     if (b.lines.length && b.size > head.size) head = b;
   }
-  // locator + its two outer tangents to the detail ring
-  const sr = 46;
+  // locator + its two outer tangents to the detail ring. A: with an object
+  // the locator grows to hold it — the subject, enlarged into the statement.
+  const main = React.useContext(CurrentPlanContext) ? beat.objects.main : null;
+  const sr = main ? 72 : 46;
   const sx = flip ? COL.r - sr - 2 : COL.l + sr + 2;
   const sy = top + sr + 2;
   const d = Math.hypot(cx - sx, cy - sy);
@@ -797,13 +861,14 @@ const CardScene: React.FC<Ctx> = (ctx) => {
     <>
       <Ink>
         <Arc cx={sx} cy={sy} r={sr} t={pr(f, t0, UNIT)} c={tone} w={W.thin} dash={DASH.fine} />
-        <Cross x={sx} y={sy} s={12} c={tone} t={pr(f, t0 + 4, 8)} />
+        {!main && <Cross x={sx} y={sy} s={12} c={tone} t={pr(f, t0 + 4, 8)} />}
         {tan.map((l, i) => (
           <Ln key={i} x1={l.a[0]} y1={l.a[1]} x2={l.b[0]} y2={l.b[1]} t={pr(f, t0 + 4 + i * STAG, UNIT * 1.5)} c={p.line} w={W.hair} />
         ))}
         <Arc cx={cx} cy={cy} r={R} a0={flip ? -45 : 225} a1={flip ? -45 + 360 : 225 + 360} t={tRing} c={tone} w={W.obj} />
         <Arc cx={cx} cy={cy} r={R - 16} a0={flip ? -45 : 225} a1={flip ? -45 - 360 : 225 - 360} t={pr(f, t0 + 12, UNIT * 2)} c={p.line} w={1.5} />
       </Ink>
+      {main && <Thing look={look} beat={beat} id={main} x={sx - Math.round(sr * 0.7)} y={sy - Math.round(sr * 0.7)} size={Math.round(sr * 1.4)} at={t0 + 4} slot={SLOT_MAIN} />}
       <Kicker text={c.kicker} look={look} fc={fc} frame={f} at={t0} y={KICK_Y} to={flip ? COL.r - sr * 2 - 30 : COL.r} x={COL.l + (flip ? 0 : c.kicker ? sr * 2 + 26 : 0)} />
       <Plate x={cx - tagW / 2} y={cy + R - 12} w={tagW} h={24} color={p.bg} o={pr(f, t0 + 22, 4)} />
       <Mono block={tag} f={fc.label} x={cx} y={cy + R - tag.pitch / 2} align="center" color={tone === p.ink ? p.accent : tone} frame={f} at={t0 + 24} />
@@ -874,7 +939,7 @@ const ExcerptScene: React.FC<Ctx> = (ctx) => {
 // slam — stencil caps standing on a heavy rule.
 // ---------------------------------------------------------------------------
 const SlamScene: React.FC<Ctx> = (ctx) => {
-  const { f, look, c, p, fc, k, t0 } = useScene(ctx);
+  const { f, look, beat, c, p, fc, k, t0 } = useScene(ctx);
   const D = fc.display;
   const top = topOf(c.kicker, 420, 350);
   const sub = fitSub(c.sub, look, fc, { maxW: 820, maxLines: 3, cap: 36 });
@@ -888,8 +953,28 @@ const SlamScene: React.FC<Ctx> = (ctx) => {
   const slitH = Math.max(4, Math.round(head.cap * 0.05));
   const mask = `linear-gradient(to bottom, #000 0, #000 ${slitY}px, transparent ${slitY}px, transparent ${slitY + slitH}px, #000 ${slitY + slitH}px)`;
   const tRule = pr(f, t0, UNIT * 1.5);
+  // A: the object standing on the rule at its right end, beside the lines it
+  // would sit next to (each keeps 40 px clear of it), never above the label.
+  const main = React.useContext(CurrentPlanContext) ? beat.objects.main : null;
+  let standS = 0;
+  if (main) {
+    for (let S = 220; S >= 110; S -= 10) {
+      const yTop = ruleY - 12 - S;
+      if (yTop < top) continue;
+      const clear = head.lines.every((_, i) => {
+        const l0 = capTop + i * head.pitch - 16;
+        const l1 = capTop + i * head.pitch + head.cap + 16;
+        return l1 < yTop || l0 > ruleY - 12 || COL.l + head.widths[i] + 40 <= RIGHT - S;
+      });
+      if (clear) {
+        standS = S;
+        break;
+      }
+    }
+  }
   return (
     <>
+      {standS > 0 && main && <Thing look={look} beat={beat} id={main} x={RIGHT - standS} y={ruleY - 12 - standS} size={standS} at={t0 + 8} slot={SLOT_MAIN} />}
       <Ink>
         <Ln x1={36} y1={ruleY} x2={COL.r} y2={ruleY} t={tRule} c={p.ink} w={12} />
         <Ln x1={COL.l} y1={ruleY + 20} x2={COL.r} y2={ruleY + 20} t={pr(f, t0 + 4, UNIT * 1.5)} c={p.accent} w={W.thin} />
@@ -914,7 +999,7 @@ const SlamScene: React.FC<Ctx> = (ctx) => {
 export const STAMP_AT = 20;
 
 const StampScene: React.FC<Ctx> = (ctx) => {
-  const { f, look, c, p, fc, k, t0 } = useScene(ctx);
+  const { f, look, beat, c, p, fc, k, t0 } = useScene(ctx);
   const D = fc.display;
   const top = topOf("", 0, 350);
   const head = fitBlock(c.head.toUpperCase(), D, { maxW: COL.w, maxH: 300, cap: 100 * k, maxLines: 3, track: TRACK, lead: LEAD });
@@ -936,8 +1021,13 @@ const StampScene: React.FC<Ctx> = (ctx) => {
   const press = pr(f, at, 8);
   const scale = 1.12 - 0.12 * press;
   const cellW = sw / 3;
+  // A leader pointing at the stamp, when the column leaves room left of it.
+  const room = sx - COL.l - 28;
+  const leadW = Math.min(220, room);
+  const lead = React.useContext(CurrentPlanContext) && leadW >= 140;
   return (
     <>
+      {lead && <Orn look={look} beat={beat} role="pointer" x={sx - 28 - leadW} y={sy + sh / 2 - 30} w={leadW} h={60} at={at + 8} />}
       <Ink>
         {head.h > 0 && <Ln x1={COL.l} y1={gTop + head.inkH + 34} x2={COL.r} y2={gTop + head.inkH + 34} t={pr(f, t0 + 4, UNIT * 1.5)} c={p.line} w={W.hair} />}
         {/* registration ticks where the stamp will land */}
@@ -1036,7 +1126,7 @@ const RevealScene: React.FC<Ctx> = (ctx) => {
 // under the closing line.
 // ---------------------------------------------------------------------------
 const PayoffScene: React.FC<Ctx> = (ctx) => {
-  const { f, look, c, p, fc, k, t0 } = useScene(ctx);
+  const { f, look, beat, c, p, fc, k, t0 } = useScene(ctx);
   const D = fc.display;
   const flip = look.flip;
   const top = topOf(c.kicker, 470, 400);
@@ -1060,8 +1150,13 @@ const PayoffScene: React.FC<Ctx> = (ctx) => {
     [[x0 + arm, y1], [x0, y1], [x0, y1 - arm]],
   ];
   const ruleY = y1 + 40;
+  // A: the object inside the finished box, right of the closing line.
+  const main = React.useContext(CurrentPlanContext) ? beat.objects.main : null;
+  const objR = Math.min(x1 - padX, RIGHT);
+  const objS = main ? Math.floor(Math.min(240, boxH - 60, objR - (x0 + padX + head.w) - 48)) : 0;
   return (
     <>
+      {main && objS >= 110 && <Thing look={look} beat={beat} id={main} x={objR - objS} y={y0 + (boxH - objS) / 2} size={objS} at={t0 + 16} slot={SLOT_MAIN} />}
       <Ink>
         <Poly pts={rectPts(x0, y0, x1, y1)} closed t={pr(f, t0, UNIT * 1.5)} c={p.line} w={W.hair} dash={DASH.hidden} />
         {corners.map((pts, i) => (
