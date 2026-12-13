@@ -2,6 +2,7 @@
 // original motion-explainer film, unchanged in look. Keeps its own fonts,
 // fitter and RNG stream; only its wiring moved onto the engine contract.
 import type { Beat, MotionStyle, SfxCue } from "../../engine/types";
+import { art } from "./art";
 import { Captions } from "./captions";
 import { CHROME_WORDS, contrastPairs, deriveExplainerLook, type ExplainerLook } from "./look";
 import { SCENES } from "./scenes";
@@ -30,6 +31,7 @@ export const instrument: MotionStyle<ExplainerLook> = {
   accentOf: (look) => look.palette.accent,
   kindSalt: (look) => look.kindSalt,
   hookEnter: -9,
+  art,
   Stage,
   scenes: SCENES,
   Captions,

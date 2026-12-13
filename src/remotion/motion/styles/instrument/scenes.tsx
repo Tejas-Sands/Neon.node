@@ -4,12 +4,23 @@
 // planner from the scene's own script fields) plus this style's chrome
 // labels (look.ts CHROME_WORDS), the channel name and the scene index. It
 // chooses only HOW to show them — it never authors copy, numbers or verdicts.
+//
+// OBJECTS (art.tsx), current plans only — a legacy plan renders exactly as
+// before: the hook's hero joins the column under the words when the column
+// has room for it; the icon beat's drawn icon becomes the library object;
+// each versus card carries its side's object at its right end when both
+// bodies keep their size and line count beside it. One ornament per scene:
+// a tick ruler under a slam with room, a blip in a card's header.
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import type { OrnamentRole } from "../../engine/library/ornaments";
+import { SLOT_MAIN, SLOT_ORNAMENT, slotItem, slotSalt, treatmentPick, variantPick } from "../../engine/library/picks";
 import { barLabelAt } from "../../engine/plan";
 import { ALERT_LABEL } from "../../engine/safe";
-import type { BeatKind, SceneCtx as EngineCtx } from "../../engine/types";
-import { fontsOf } from "./fonts";
+import { CurrentPlanContext } from "../../engine/SceneTrack";
+import type { Beat, BeatKind, SceneCtx as EngineCtx } from "../../engine/types";
+import { InstrumentObject, InstrumentOrnament, art } from "./art";
+import { fontsOf, type DisplayFont } from "./fonts";
 import { GlitchBlock, ParticleHero } from "./fx";
 import { Card, Check, DrawIcon, Kicker, Slam, Stamp, Ticker, Typer, backOut, fitLines, hitEnv, prog } from "./kit";
 import { CHANNEL_NAME, clamp, hash, labelFor, type ExplainerLook } from "./look";
@@ -28,6 +39,55 @@ const Column: React.FC<{ children: React.ReactNode; gap?: number; top?: string; 
 
 const glitchAmt = (f: number, at: number) => hitEnv(f, [at, at + 14, at + 30], 0.22) * 0.8;
 
+// --- The object library ---------------------------------------------------------
+/** The Column's box: 15%..67% of the frame, gaps between children. */
+const COL_H = 1920 * (1 - 0.15 - 0.33);
+const saltFor = (look: ExplainerLook, beat: Beat, slot: number) => slotSalt(look.kindSalt, beat.index, slot);
+
+/** Height of a Slam (fitted exactly as Slam fits it). */
+const slamH = (text: string, font: DisplayFont, base: number, maxLines: number, maxW = 860) => {
+  const fit = fitLines(text.toUpperCase(), maxW, base, maxLines, font.charW);
+  return fit.lines.length * fit.size * font.lineHeight;
+};
+/** Height of a Typer, pessimistic: mono advance 0.62em + 0.06em tracking,
+ * whole words, line height 1.35. */
+const typerH = (text: string, size = 30, maxW = 820) => {
+  if (!text) return 0;
+  const cw = size * 0.68;
+  let lines = 1;
+  let cur = 0;
+  for (const w of text.trim().split(/\s+/)) {
+    const ww = w.length * cw;
+    if (cur && cur + cw + ww > maxW) {
+      lines++;
+      cur = ww;
+    } else cur += (cur ? cw : 0) + ww;
+  }
+  return lines * size * 1.35;
+};
+/** A Kicker's line box, pessimistic across the mono faces. */
+const kickH = (size = 26) => size * 1.5;
+
+/** A library object in a size x size box. */
+const Thing: React.FC<{ look: ExplainerLook; beat: Beat; id: string; size: number; at: number; slot: number; variant?: number; style?: React.CSSProperties }> = ({ look, beat, id, size, at, slot, variant, style }) => {
+  const sl = saltFor(look, beat, slot);
+  return (
+    <div style={{ position: "relative", width: size, height: size, flexShrink: 0, pointerEvents: "none", ...style }}>
+      <InstrumentObject look={look} id={id} size={size} variant={variant ?? treatmentPick(sl, art.treatments.length)} at={at} salt={sl} risk={beat.risk} />
+    </div>
+  );
+};
+
+/** The scene's one library ornament in a w x h box. */
+const Orn: React.FC<{ look: ExplainerLook; beat: Beat; role: OrnamentRole; w: number; h: number; at: number; style?: React.CSSProperties }> = ({ look, beat, role, w, h, at, style }) => {
+  const sl = saltFor(look, beat, SLOT_ORNAMENT);
+  return (
+    <div style={{ position: "relative", width: w, height: h, flexShrink: 0, pointerEvents: "none", ...style }}>
+      <InstrumentOrnament look={look} role={role} w={w} h={h} variant={variantPick(sl, art.ornaments[role])} at={at} salt={sl} />
+    </div>
+  );
+};
+
 // ---------------------------------------------------------------------------
 
 const HookScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
@@ -38,6 +98,11 @@ const HookScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const head = c.head;
   const sub = c.sub;
   const kicker = beat.alert ? ALERT_LABEL : c.via ? `VIA ${c.via}` : labelFor(beat, look);
+  // H: the hero joins the column under the words when the column has room.
+  const heroId = React.useContext(CurrentPlanContext) ? beat.objects.main : null;
+  const base = Math.round(190 * look.typeScale);
+  const used = kickH() + slamH(head, display, base, 3) + (sub ? 34 + typerH(sub, 32) : 0);
+  const heroS = heroId ? Math.min(260, Math.floor(COL_H - used - 34 - 40)) : 0;
   return (
     <>
       <ParticleHero kind={look.hero} accent={pal.accent} ink={pal.ink} alert={pal.alert} size={980} glow={0.28} cy={760} />
@@ -46,9 +111,10 @@ const HookScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
           <span style={{ opacity: 0.5 + 0.5 * Math.round((Math.sin(f / 5) + 1) / 2) }}>●</span> {kicker}
         </Kicker>
         <GlitchBlock amt={glitchAmt(f, enterAt)} style={look.glitch} seed={look.kindSalt}>
-          <Slam text={head} at={enterAt} font={display} pal={pal} entrance={look.entrance} base={Math.round(190 * look.typeScale)} maxLines={3} />
+          <Slam text={head} at={enterAt} font={display} pal={pal} entrance={look.entrance} base={base} maxLines={3} />
         </GlitchBlock>
         <Typer text={sub} at={Math.max(0, enterAt + 12)} mono={mono} pal={pal} size={32} />
+        {heroId && heroS >= 150 && <Thing look={look} beat={beat} id={heroId} size={heroS} at={enterAt + 2} slot={SLOT_MAIN} />}
       </Column>
     </>
   );
@@ -118,26 +184,47 @@ const VersusScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const bAt = enterAt + 16;
   const bIn = prog(f, bAt, bAt + 10, backOut);
   const dimA = prog(f, bAt + 6, bAt + 16);
-  const side = (label: string, body: string, tone: "quiet" | "accent", inP: number, dim: number, from: number) => (
+  // V: each card carries its side's object at its right end, one size, both
+  // or neither — only when both bodies keep their size and line count in
+  // the narrower measure and both labels clear the object.
+  const vb = Math.round(84 * look.typeScale);
+  const both = !!(c.left.label || c.left.body) && !!(c.right.label || c.right.body);
+  const ids = React.useContext(CurrentPlanContext) && both && beat.objects.sides ? beat.objects.sides : null;
+  const sideTreat = treatmentPick(saltFor(look, beat, slotItem(0)), art.treatments.length);
+  const textH = (label: string, body: string) => (label ? kickH(24) + (body ? 14 : 0) : 0) + (body ? slamH(body, display, vb, 2, 740) : 0);
+  const vsS = ids ? Math.min(170, Math.floor(Math.min(textH(c.left.label, c.left.body), textH(c.right.label, c.right.body)) + 16)) : 0;
+  const narrow = 740 - vsS - 24;
+  const holds = (label: string, body: string) => {
+    if (label.length * 24 * 0.8 > narrow) return false;
+    if (!body) return true;
+    const a = fitLines(body.toUpperCase(), 740, vb, 2, display.charW);
+    const b = fitLines(body.toUpperCase(), narrow, vb, 2, display.charW);
+    return a.size === b.size && a.lines.length === b.lines.length;
+  };
+  const vsOn = !!ids && vsS >= 100 && holds(c.left.label, c.left.body) && holds(c.right.label, c.right.body);
+  const side = (label: string, body: string, tone: "quiet" | "accent", inP: number, dim: number, from: number, k: 0 | 1, at: number) => (
     <div style={{ transform: `translateX(${(1 - inP) * from}px)`, opacity: clamp(inP * 2) }}>
       <Card pal={pal} tone={tone} dim={dim}>
-        {label && <Kicker mono={mono} color={tone === "accent" ? pal.accent : pal.hud} size={24}>{label}</Kicker>}
-        {body && (
-          <div style={{ marginTop: label ? 14 : 0 }}>
-            <Slam text={body} at={-100} font={display} pal={pal} entrance="scale" maxW={740} base={Math.round(84 * look.typeScale)} maxLines={2} align="left" />
-          </div>
-        )}
+        <div style={{ position: "relative" }}>
+          {label && <Kicker mono={mono} color={tone === "accent" ? pal.accent : pal.hud} size={24}>{label}</Kicker>}
+          {body && (
+            <div style={{ marginTop: label ? 14 : 0 }}>
+              <Slam text={body} at={-100} font={display} pal={pal} entrance="scale" maxW={vsOn ? narrow : 740} base={vb} maxLines={2} align="left" />
+            </div>
+          )}
+          {vsOn && ids && <Thing look={look} beat={beat} id={ids[k]} size={vsS} at={at} slot={slotItem(k)} variant={sideTreat} style={{ position: "absolute", right: 0, top: "50%", marginTop: -vsS / 2 }} />}
+        </div>
       </Card>
     </div>
   );
   return (
     <Column gap={26}>
       <Kicker mono={mono} color={pal.hud}>{c.kicker || labelFor(beat, look)}</Kicker>
-      {side(c.left.label, c.left.body, "quiet", aIn, dimA, -260)}
+      {side(c.left.label, c.left.body, "quiet", aIn, dimA, -260, 0, enterAt)}
       <GlitchBlock amt={hitEnv(f, [bAt - 4], 0.3)} style={look.glitch} seed={look.kindSalt + 5}>
         <div style={{ whiteSpace: "nowrap", fontFamily: display.family, fontWeight: display.weight, fontSize: 64, color: pal.alert, letterSpacing: display.tracking, opacity: clamp(prog(f, enterAt + 8, enterAt + 14) * 2) }}>VS</div>
       </GlitchBlock>
-      {side(c.right.label, c.right.body, "accent", bIn, 0, 260)}
+      {side(c.right.label, c.right.body, "accent", bIn, 0, 260, 1, bAt)}
     </Column>
   );
 };
@@ -232,11 +319,17 @@ const IconScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const crackAt = Math.round(dur * 0.42);
   const crack = beat.risk ? prog(f, crackAt, crackAt + 10) : 0;
   const shake = beat.risk ? hitEnv(f, [crackAt], 0.25) * 10 : 0;
+  // I: the library object in the drawn icon's place.
+  const main = React.useContext(CurrentPlanContext) ? beat.objects.main : null;
   return (
     <Column gap={30}>
       <Kicker mono={mono} color={pal.hud}>{c.kicker || labelFor(beat, look)}</Kicker>
       <div style={{ transform: `translate(${(hash(f, 1) - 0.5) * shake}px, ${(hash(f, 2) - 0.5) * shake}px) scale(${1 + 0.02 * Math.sin(f / 14)})` }}>
-        <DrawIcon name={beat.icon} size={300} color={pal.ink} alert={pal.alert} draw={draw} crack={crack} glow={0.6 + crack} />
+        {main ? (
+          <Thing look={look} beat={beat} id={main} size={300} at={enterAt} slot={SLOT_MAIN} />
+        ) : (
+          <DrawIcon name={beat.icon} size={300} color={pal.ink} alert={pal.alert} draw={draw} crack={crack} glow={0.6 + crack} />
+        )}
       </div>
       <Slam text={c.head} at={enterAt + 6} font={display} pal={pal} entrance={look.entrance} base={Math.round(120 * look.typeScale)} maxLines={3} />
       <Typer text={c.sub} at={enterAt + 18} mono={mono} pal={pal} />
@@ -253,13 +346,21 @@ const CardScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const detail = c.sub;
   const tone = beat.tone === "alert" ? "alert" : "accent";
   const toneColor = tone === "alert" ? pal.alert : pal.accent;
+  const blip = !!React.useContext(CurrentPlanContext);
   return (
     <Column>
       <div style={{ transform: `translateY(${(1 - inP) * 120}px) rotateX(${(1 - inP) * 30}deg)`, opacity: clamp(inP * 2) }}>
         <Card pal={pal} tone={tone}>
           <div style={{ display: "flex", justifyContent: "space-between" }}>
             <Kicker mono={mono} color={toneColor} size={24}>{c.kicker || labelFor(beat, look)}</Kicker>
-            <Kicker mono={mono} color={pal.mute} size={22}>{pad2(beat.index + 1)} / {pad2(beat.total)}</Kicker>
+            {blip ? (
+              <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                <Orn look={look} beat={beat} role="accent" w={28} h={28} at={enterAt + 10} />
+                <Kicker mono={mono} color={pal.mute} size={22}>{pad2(beat.index + 1)} / {pad2(beat.total)}</Kicker>
+              </div>
+            ) : (
+              <Kicker mono={mono} color={pal.mute} size={22}>{pad2(beat.index + 1)} / {pad2(beat.total)}</Kicker>
+            )}
           </div>
           <div style={{ marginTop: 18 }}>
             <Slam text={c.head} at={enterAt + 6} font={display} pal={pal} entrance={look.entrance} maxW={760} base={Math.round(112 * look.typeScale)} maxLines={3} align="left" />
@@ -280,12 +381,19 @@ const SlamScene: React.FC<SceneCtx> = ({ beat, look, enterAt }) => {
   const pal = look.palette;
   const { display, mono } = fontsOf(look);
   const c = beat.content;
+  // A tick ruler under the headline when the column has room for it.
+  const sb = Math.round(170 * look.typeScale);
+  const sfit = fitLines(c.head.toUpperCase(), 860, sb, 4, display.charW);
+  const ruleW = Math.min(560, Math.round(Math.max(0, ...sfit.lines.map((l) => l.join(" ").length)) * display.charW * sfit.size));
+  const room = COL_H - kickH() - slamH(c.head, display, sb, 4) - (c.sub ? 34 + typerH(c.sub) : 0) - 34;
+  const ruler = !!React.useContext(CurrentPlanContext) && room >= 24 + 34 + 20 && ruleW >= 200;
   return (
     <Column>
       <Kicker mono={mono} color={pal.hud}>{c.kicker || labelFor(beat, look)}</Kicker>
       <GlitchBlock amt={hitEnv(f, [enterAt], 0.28) * 0.7} style={look.glitch} seed={look.kindSalt + 9}>
-        <Slam text={c.head} at={enterAt} font={display} pal={pal} entrance={look.entrance} base={Math.round(170 * look.typeScale)} maxLines={4} />
+        <Slam text={c.head} at={enterAt} font={display} pal={pal} entrance={look.entrance} base={sb} maxLines={4} />
       </GlitchBlock>
+      {ruler && <Orn look={look} beat={beat} role="underline" w={ruleW} h={24} at={enterAt + 10} />}
       <Typer text={c.sub} at={enterAt + 14} mono={mono} pal={pal} />
     </Column>
   );
