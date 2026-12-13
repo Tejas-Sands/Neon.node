@@ -13,11 +13,22 @@
 // copy is light on the studio (7:1); anything on a plate or a coin is dark
 // ink (7:1 on a plate, 4.5:1 on a coin's darkest band). Glints are small and
 // land after the type has, never over copy.
+//
+// OBJECTS (art.tsx), current plans only: the hook's hero stands under its
+// headline (the sign block and the hero re-centred together in the room the
+// block leaves; no room, no hero); the icon beat's coin becomes the library
+// object; versus sides each get their object in their half's free room
+// (above the top side, below the bottom one), both or neither. Ornaments,
+// one per scene: a bevel underline under a slam's headline (the deck moves
+// down for it), a star glint opposite a card's label.
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { IconMorph, ParticleMorph } from "../../engine/fx";
+import type { OrnamentRole } from "../../engine/library/ornaments";
+import { SLOT_MAIN, SLOT_ORNAMENT, slotItem, slotSalt, treatmentPick, variantPick } from "../../engine/library/picks";
 import { WITHHELD, barLabelAt } from "../../engine/plan";
-import { CHANNEL_NAME } from "../../engine/safe";
+import { CHANNEL_NAME, SAFE } from "../../engine/safe";
+import { CurrentPlanContext } from "../../engine/SceneTrack";
 import { textWidth } from "../../engine/text";
 import type { Beat, BeatKind, SceneCtx as EngineCtx } from "../../engine/types";
 import {
@@ -64,12 +75,38 @@ import {
   type Fitted,
   type Kit,
 } from "./kit";
+import { ChromeObject, ChromeOrnament, art } from "./art";
 import { ARROW, labelRoom, signLayout } from "./layout";
 import type { ChromeLook } from "./look";
 
 type Ctx = EngineCtx<ChromeLook>;
 
 const LETTERS = "ABCD";
+
+// --- The object library ---------------------------------------------------------
+/** Objects keep left of the button rail, like the type. */
+const RIGHT = SAFE.W - SAFE.railRight - 10;
+const saltFor = (look: ChromeLook, beat: Beat, slot: number) => slotSalt(look.kindSalt, beat.index, slot);
+
+/** A library object in a size x size box at (x, y). */
+const Thing: React.FC<{ look: ChromeLook; beat: Beat; id: string; size: number; at: number; slot: number; x: number; y: number; variant?: number }> = ({ look, beat, id, size, at, slot, x, y, variant }) => {
+  const sl = saltFor(look, beat, slot);
+  return (
+    <At x={x} y={y} w={size} h={size} style={{ pointerEvents: "none" }}>
+      <ChromeObject look={look} id={id} size={size} variant={variant ?? treatmentPick(sl, art.treatments.length)} at={at} salt={sl} risk={beat.risk} />
+    </At>
+  );
+};
+
+/** The scene's one library ornament in a w x h box at (x, y). */
+const Orn: React.FC<{ look: ChromeLook; beat: Beat; role: OrnamentRole; w: number; h: number; at: number; x: number; y: number }> = ({ look, beat, role, w, h, at, x, y }) => {
+  const sl = saltFor(look, beat, SLOT_ORNAMENT);
+  return (
+    <At x={x} y={y} w={w} h={h} style={{ pointerEvents: "none" }}>
+      <ChromeOrnament look={look} role={role} w={w} h={h} variant={variantPick(sl, art.ornaments[role])} at={at} salt={sl} />
+    </At>
+  );
+};
 
 // Landing times, scene-local, shared with the sound cues (index.ts). `at` is
 // the scene's first frame of entrance (enterAt + 2).
@@ -198,15 +235,41 @@ const countText = (f: number, at: number, number: string) => {
 // ---------------------------------------------------------------------------
 // hook / slam / card / payoff
 // ---------------------------------------------------------------------------
+const HERO_GAP = 44;
+const UNDER_GAP = 26;
+const UNDER_H = 24;
+
 const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
   const at = enterAt + 2;
-  const L = signLayout(k, beat);
-  const n = L.head.lines.length;
+  const L0 = signLayout(k, beat);
+  const n = L0.head.lines.length;
   const land = arrived(at + STAG + (n - 1) * STAG);
+  const current = React.useContext(CurrentPlanContext);
+  // The room the sign block leaves (the block is centred in it).
+  const lab = labelRoom(L0.label);
+  const PAD = 30;
+  const blockH = L0.sub ? L0.subTop - L0.headTop + L0.sub.height : L0.head.height;
+  const free = L0.arrow ? 0 : COL.h - lab - 2 * PAD - blockH;
+  // H: the hero under the hook's block. Slam: an underline under the head.
+  const heroId = current && beat.kind === "hook" ? beat.objects.main : null;
+  const heroS = heroId ? Math.floor(Math.min(360, free - HERO_GAP)) : 0;
+  const hero = heroId && heroS >= 150 ? heroId : null;
+  const underW = Math.round(Math.min(Math.max(0, ...L0.head.widths), 560));
+  const under = current && beat.kind === "slam" && free >= UNDER_GAP + UNDER_H && underW >= 200;
+  const extra = hero ? HERO_GAP + heroS : under ? UNDER_GAP + UNDER_H : 0;
+  const headTop = extra ? Math.round(COL.top + lab + Math.max(PAD, (COL.h - lab - blockH - extra) / 2)) : L0.headTop;
+  const L = { ...L0, headTop, subTop: L0.subTop + (headTop - L0.headTop) + (under ? UNDER_GAP + UNDER_H : 0) };
+  // Card: a star glint opposite the label, in the label's row.
+  const GL = 72;
+  const labW = L0.label ? fitOne(k, "label", L0.label, COL.w - 44, 28).width + 44 : 0;
+  const glint = current && beat.kind === "card" && L0.label && labW + 40 + GL <= COL.w;
   return (
     <AbsoluteFill>
       {L.label && <Kicker k={k} text={L.label} at={at} />}
+      {glint && <Orn look={look} beat={beat} role="accent" w={GL} h={GL} at={at + U} x={RIGHT - GL} y={COL.top + (labelH() - GL) / 2} />}
+      {hero && <Thing look={look} beat={beat} id={hero} size={heroS} at={enterAt + 2} slot={SLOT_MAIN} x={COL.x} y={headTop + blockH + HERO_GAP} />}
+      {under && <Orn look={look} beat={beat} role="underline" w={underW} h={UNDER_H} at={land + STAG} x={(W - underW) / 2} y={headTop + L0.head.height + UNDER_GAP} />}
       <At x={L.headX} y={L.headTop} w={COL.w}>
         <Metal k={k} fit={L.head} align={L.align} at={at + STAG} />
       </At>
@@ -379,11 +442,22 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const railP = arriveP(k.f, at + STAG, U + 6);
   const vs = fitOne(k, "label", "VS", D * 0.6, 50);
   const vsAt = arrived(at + STAG) - 2;
+  // V: each side's object in its half's free room — above the top side,
+  // below the bottom one — both or neither, one size, one treatment.
+  const sideIds = React.useContext(CurrentPlanContext) && both ? beat.objects.sides : null;
+  const hA = (c.left.label ? lab : 0) + (fitA?.height ?? 0);
+  const hB = (c.right.label ? lab : 0) + (fitB?.height ?? 0);
+  const OBJ_GAP = 30;
+  const vsS = sideIds ? Math.floor(Math.min(240, aBottom - hA - top - OBJ_GAP, bottom - bTop - hB - OBJ_GAP)) : 0;
+  const vsObj = vsS >= 110 ? sideIds : null;
+  const sideTreat = treatmentPick(saltFor(look, beat, slotItem(0)), art.treatments.length);
   return (
     <AbsoluteFill>
       <Kicker k={k} text={c.kicker} at={at} />
       {hasA && side(c.left, fitA, top, aBottom, at, both)}
       {hasB && side(c.right, fitB, bTop, bottom, bAt, false)}
+      {vsObj && <Thing look={look} beat={beat} id={vsObj[0]} size={vsS} at={at + U} slot={slotItem(0)} variant={sideTreat} x={COL.x} y={aBottom - hA - OBJ_GAP - vsS} />}
+      {vsObj && <Thing look={look} beat={beat} id={vsObj[1]} size={vsS} at={bAt + U} slot={slotItem(1)} variant={sideTreat} x={COL.x} y={bTop + hB + OBJ_GAP} />}
       {both && (
         <>
           <At x={0} y={mid - 9} w={W} h={18} style={{ background: `linear-gradient(180deg, ${look.metal.stops[0]} 0%, ${look.metal.stops[1]} 40%, ${look.metal.stops[2]} 55%, ${look.metal.stops[4]} 100%)`, boxShadow: "0 8px 20px rgba(0,0,0,0.5)", transform: `scaleX(${railP.toFixed(4)})`, visibility: k.f < at + STAG ? "hidden" : undefined }}>
@@ -648,16 +722,24 @@ const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const land = arrived(at);
   const coin: React.CSSProperties = coinCss(look);
   if (beat.risk) coin.boxShadow = `inset 0 0 0 6px ${look.metal.stops[3]}, inset 0 -10px 18px rgba(0,0,0,0.25), 0 0 0 10px ${k.accent}, 0 24px 50px rgba(0,0,0,0.5)`;
+  // I: the library object in the coin's place.
+  const main = React.useContext(CurrentPlanContext) ? beat.objects.main : null;
   return (
     <AbsoluteFill>
       <Kicker k={k} text={c.kicker} at={at} />
-      <At x={cx - D / 2} y={cy - D / 2} w={D} h={D} style={{ ...coin, ...growCss(k.f, at, 0.7, U + 4) }}>
-        <BoxSweep k={k} land={land} radius="50%" />
-        <div style={{ position: "absolute", left: (D - ICON) / 2, top: (D - ICON) / 2 }}>
-          <IconMorph from={from} to={beat.icon} color={INK} strokeWidth={2.8} start={land + 2} dur={U * 2} size={ICON} />
-        </div>
-      </At>
-      <Glint k={k} x={cx - D * 0.28} y={cy - D * 0.3} at={land + U * 2 + 4} size={80} />
+      {main ? (
+        <Thing look={look} beat={beat} id={main} size={D} at={at} slot={SLOT_MAIN} x={cx - D / 2} y={cy - D / 2} />
+      ) : (
+        <>
+          <At x={cx - D / 2} y={cy - D / 2} w={D} h={D} style={{ ...coin, ...growCss(k.f, at, 0.7, U + 4) }}>
+            <BoxSweep k={k} land={land} radius="50%" />
+            <div style={{ position: "absolute", left: (D - ICON) / 2, top: (D - ICON) / 2 }}>
+              <IconMorph from={from} to={beat.icon} color={INK} strokeWidth={2.8} start={land + 2} dur={U * 2} size={ICON} />
+            </div>
+          </At>
+          <Glint k={k} x={cx - D * 0.28} y={cy - D * 0.3} at={land + U * 2 + 4} size={80} />
+        </>
+      )}
       {head && (
         <At x={COL.x} y={textTop} w={COL.w}>
           <Metal k={k} fit={head} at={at + U} />
