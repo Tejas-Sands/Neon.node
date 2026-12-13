@@ -2,6 +2,7 @@
 // behind floating panes of glass. Calm, premium, clear.
 import { clamp } from "../../engine/rng";
 import type { Beat, MotionStyle, SfxCue } from "../../engine/types";
+import { art } from "./art";
 import { Captions } from "./captions";
 import { CHROME_WORDS, contrastPairs, deriveLook, type GlassLook } from "./look";
 import { SCENES, dialPace, gatesPace, logoName, stampLand, tickerSettle, versusSecond } from "./scenes";
@@ -90,6 +91,7 @@ export const glass: MotionStyle<GlassLook> = {
   accentOf: (look) => look.palette.accent,
   kindSalt: (look) => look.kindSalt,
   hookEnter: HOOK_ENTER,
+  art,
   Stage,
   scenes: SCENES,
   Captions,

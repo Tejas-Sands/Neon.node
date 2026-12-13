@@ -10,12 +10,26 @@
 // CONTRAST: body text and labels always sit on glass (a pane, a pill, a
 // disc). Only display type of 80px and up is ever set straight on the
 // fields, and those blocks carry `min: 80`.
+//
+// OBJECTS (art.tsx), current plans only, at the mid depth the style keeps
+// for one object: the hook's hero is drawn into the orb tucked behind the
+// slab's shoulder (its line art raised into the part that clears the
+// glass); the icon beat's orb becomes the library object; list rows (gates,
+// options) carry their objects at the pill's right end when the rows keep
+// their one size and line count beside them; versus panes each carry their
+// side's object at the right end, both or neither, one size. Ornaments, one
+// per scene: a light-sweep underline under a slam's headline, a soft arrow
+// at the call-to-action pill, a glass chip in a card's free corner.
 import React from "react";
 import { rgba } from "../../engine/color";
+import type { OrnamentRole } from "../../engine/library/ornaments";
+import { SLOT_MAIN, SLOT_ORNAMENT, slotItem, slotSalt, treatmentPick, variantPick } from "../../engine/library/picks";
 import { barLabelAt } from "../../engine/plan";
-import { ALERT_LABEL, CHANNEL_NAME } from "../../engine/safe";
+import { ALERT_LABEL, CHANNEL_NAME, SAFE } from "../../engine/safe";
+import { CurrentPlanContext } from "../../engine/SceneTrack";
 import { textWidth } from "../../engine/text";
-import type { BeatKind, SceneCtx as EngineCtx } from "../../engine/types";
+import type { Beat, BeatKind, SceneCtx as EngineCtx } from "../../engine/types";
+import { GlassObject, GlassOrnament, art } from "./art";
 import {
   Bloom, CamContext, COL, Column, Depth, LineIcon, Lines, Orb, OrbGlow, Pane, Ring, STAG, Sweep, Tag, U,
   arrive, blockH, clamp, decimalsOf, enter, fitBlock, fitFew, fitOne, fitRole, formatLike, formatValue, glassEdge, glassFill, numShape, outsidePane, ring, roleOf, travel, typeCss, useKit,
@@ -26,6 +40,31 @@ import { TONE_GLOW, type GlassLook } from "./look";
 type Ctx = EngineCtx<GlassLook>;
 
 const LETTERS = "ABCD";
+
+// --- The object library ---------------------------------------------------------
+/** Objects keep left of the button rail, like the type. */
+const RIGHT = SAFE.W - SAFE.railRight - 10;
+const saltFor = (look: GlassLook, beat: Beat, slot: number) => slotSalt(look.kindSalt, beat.index, slot);
+
+/** A library object in a size x size box. */
+const Thing: React.FC<{ look: GlassLook; beat: Beat; id: string; size: number; at: number; slot: number; variant?: number; salt?: number; style?: React.CSSProperties }> = ({ look, beat, id, size, at, slot, variant, salt, style }) => {
+  const sl = salt ?? saltFor(look, beat, slot);
+  return (
+    <div style={{ position: "relative", width: size, height: size, flexShrink: 0, pointerEvents: "none", ...style }}>
+      <GlassObject look={look} id={id} size={size} variant={variant ?? treatmentPick(sl, art.treatments.length)} at={at} salt={sl} risk={beat.risk} />
+    </div>
+  );
+};
+
+/** The scene's one library ornament in a w x h box. */
+const Orn: React.FC<{ look: GlassLook; beat: Beat; role: OrnamentRole; w: number; h: number; at: number; style?: React.CSSProperties }> = ({ look, beat, role, w, h, at, style }) => {
+  const sl = saltFor(look, beat, SLOT_ORNAMENT);
+  return (
+    <div style={{ position: "relative", width: w, height: h, flexShrink: 0, pointerEvents: "none", ...style }}>
+      <GlassOrnament look={look} role={role} w={w} h={h} variant={variantPick(sl, art.ornaments[role])} at={at} salt={sl} />
+    </div>
+  );
+};
 
 // Landing times, scene-local, shared with the sound cues (index.ts) so a cue
 // can never drift from the motion it marks. `at` is the scene's first frame
@@ -70,7 +109,7 @@ const Rule: React.FC<{ k: Kit; at: number; align?: "left" | "center"; colour?: s
 /** An orb tucked behind the top edge of a pane (the parent box must be the
  * pane's own size). Sharp where it clears the glass; inside, only its glow
  * comes through. */
-const TuckedOrb: React.FC<{ k: Kit; at: number; w: number; radius: number; size: number; peek: number; out: number; right: boolean; tint?: string; tint2?: string }> = ({ k, at, w, radius, size, peek, out, right, tint, tint2 }) => {
+const TuckedOrb: React.FC<{ k: Kit; at: number; w: number; radius: number; size: number; peek: number; out: number; right: boolean; tint?: string; tint2?: string; hero?: { id: string; at: number } }> = ({ k, at, w, radius, size, peek, out, right, tint, tint2, hero }) => {
   const move = useShift(-0.6, Math.sin((k.f + 40) / 46) * 8);
   const e = enter(k.f, at, { rise: 36, from: 0.86, blur: 10, dur: U * 1.5 });
   const glow = size * 1.9;
@@ -83,7 +122,14 @@ const TuckedOrb: React.FC<{ k: Kit; at: number; w: number; radius: number; size:
       <div style={{ position: "absolute", inset: 0, clipPath: outsidePane(w, radius) }}>
         <div style={{ position: "absolute", top: -peek, [edge]: -out, transform: move }}>
           <div style={e}>
-            <Orb pal={k.pal} size={size} glow={0} tint={tint} tint2={tint2} />
+            <Orb pal={k.pal} size={size} glow={0} tint={tint} tint2={tint2}>
+              {/* The hero's line art, raised into the cap that clears the pane. */}
+              {hero && (
+                <div style={{ transform: `translateY(${Math.round(peek / 2 - size / 2 + 6)}px)` }}>
+                  <LineIcon name={hero.id} size={Math.round(Math.min(size * 0.42, peek * 0.62))} color={k.pal.dark ? "#ffffff" : k.pal.ink} draw={travel(k.f, hero.at, hero.at + U)} width={1.7} />
+                </div>
+              )}
+            </Orb>
           </div>
         </div>
       </div>
@@ -118,11 +164,13 @@ const Hook: React.FC<Ctx> = ({ beat, look, enterAt }) => {
     deckH = blockH(k, "body", c.sub, deckOpts(deckBase));
   }
   const headMaxH = budget(deckH);
+  const current = React.useContext(CurrentPlanContext);
+  const hero = current && beat.objects.main ? { id: beat.objects.main, at: enterAt + 2 } : undefined;
   return (
     <Column align="center" justify="center">
       <div style={{ position: "relative", width: COL.w }}>
-        {/* Mid depth: an orb behind the slab's shoulder, on the side the text does not start. */}
-        <TuckedOrb k={k} at={at - 4} w={COL.w} radius={look.radius} size={320} peek={218} out={36} right={left} />
+        {/* Mid depth: an orb behind the slab's shoulder, on the side the text does not start (H: holding the hero). */}
+        <TuckedOrb k={k} at={at - 4} w={COL.w} radius={look.radius} size={320} peek={218} out={36} right={left} hero={hero} tint={hero && beat.risk ? pal.alert : undefined} />
         <Pane k={k} at={at} w={COL.w} pad={`60px ${padX}px 64px`} sweepAt={Math.max(3, at + 8)}>
           <div style={{ display: "flex", flexDirection: "column", alignItems: sideOf(look) }}>
             {label && (
@@ -302,10 +350,30 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const base = Math.round(96 * look.typeScale);
   // Each side gets its share of the column (labels, padding and the overlap taken off).
   const sideMaxH = both ? Math.floor((COL.h - (c.kicker ? 80 : 0) + 34 - 210 - 2 * 46) / 2) : COL.h - (c.kicker ? 80 : 0) - 140;
+  // V: each pane carries its side's object at its right end, in the room its
+  // words leave when they keep their size and line count beside it; both
+  // or neither, one size, one treatment.
+  const sideIds = React.useContext(CurrentPlanContext) && both ? beat.objects.sides : null;
+  const fitAt = (sd: { label: string; body: string }, w: number) => {
+    const body = sd.body ? fitBlock(k, "display", sd.body, { maxW: w, base, min: 40, maxLines: 4 }, sideMaxH) : null;
+    const label = sd.label ? fitOne(k, "caps", sd.label, w, 26) : null;
+    return { body, label, h: (label ? Math.round(26 * 1.2) + (body ? 18 : 0) : 0) + (body?.height ?? 0) };
+  };
+  const keeps = (a: ReturnType<typeof fitAt>, b: ReturnType<typeof fitAt>) =>
+    (!a.body || (b.body !== null && b.body.size === a.body.size && b.body.lines.length === a.body.lines.length)) && (!a.label || (b.label !== null && b.label.size === a.label.size && b.label.text === a.label.text));
+  const full = [fitAt(c.left, innerW), fitAt(c.right, innerW)];
+  const VS_GAP = 30;
+  const vsS = sideIds ? Math.floor(Math.min(170, full[0].h, full[1].h)) : 0;
+  const narrowW = innerW - vsS - VS_GAP;
+  const vsObj = vsS >= 100 && sideIds && keeps(full[0], fitAt(c.left, narrowW)) && keeps(full[1], fitAt(c.right, narrowW)) ? sideIds : null;
+  const sideW = vsObj ? narrowW : innerW;
+  const sideTreat = treatmentPick(saltFor(look, beat, slotItem(0)), art.treatments.length);
+  const sideThing = (j: 0 | 1, t0: number, padTop: number) =>
+    vsObj && <Thing look={look} beat={beat} id={vsObj[j]} size={vsS} at={t0 + U} slot={slotItem(j)} variant={sideTreat} style={{ position: "absolute", right: padX, top: padTop + (full[j].h - vsS) / 2 }} />;
   const side = (s: { label: string; body: string }, t0: number, accent: boolean) => (
     <>
-      <Tag k={k} at={t0 + STAG} text={s.label} bare color={accent ? pal.accent : pal.mute} maxW={innerW} style={{ marginBottom: s.body ? 18 : 0 }} />
-      <Lines k={k} role="display" text={s.body} at={t0 + STAG * 2} maxW={innerW} base={base} min={40} maxLines={4} maxH={sideMaxH} />
+      <Tag k={k} at={t0 + STAG} text={s.label} bare color={accent ? pal.accent : pal.mute} maxW={sideW} style={{ marginBottom: s.body ? 18 : 0 }} />
+      <Lines k={k} role="display" text={s.body} at={t0 + STAG * 2} maxW={sideW} base={base} min={40} maxLines={4} maxH={sideMaxH} />
     </>
   );
   return (
@@ -315,6 +383,7 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
         {hasA && (
           <Pane k={k} at={at} w={PW} pad={`44px ${padX}px ${both ? 70 : 48}px`} recede={rec} style={{ alignSelf: "flex-start", transformOrigin: "0% 0%" }}>
             {side(c.left, at, false)}
+            {sideThing(0, at, 44)}
           </Pane>
         )}
         {hasB && (
@@ -328,6 +397,7 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
             )}
             <Pane k={k} at={bAt} w={PW} pad={`46px ${padX}px 50px`} tone="accent" lift={lift} sweepAt={bAt + 8} style={{ transformOrigin: "100% 100%" }}>
               {side(c.right, bAt, true)}
+              {sideThing(1, bAt, 46)}
             </Pane>
           </div>
         )}
@@ -355,12 +425,22 @@ const Gates: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const textW = COL.w - padX * 2 - chip - 30;
   const ordinal = roleOf(k, "num");
   const rowMaxH = Math.floor((COL.h - (c.kicker ? 74 : 0) - (n - 1) * gap) / Math.max(1, n)) - 60;
+  // L: an object at each pill's right end (left of the rail) when every row
+  // keeps its size and line count beside it; one size, one treatment.
+  const fitRow = (it: string, w: number) => fitBlock(k, "display", it, { maxW: w, base, min: 30, maxLines: n <= 2 ? 5 : 2 }, rowMaxH);
+  const ids = React.useContext(CurrentPlanContext) && beat.objects.items && beat.objects.items.length === n ? beat.objects.items : null;
+  const RS = Math.min(n <= 3 ? 120 : 96, minH - 40);
+  const rowW = RIGHT - COL.x - RS - 24 - (padX + chip + 30);
+  const fits0 = items.map((it) => fitRow(it, textW));
+  const fits1 = ids ? items.map((it) => fitRow(it, rowW)) : null;
+  const rows = ids && fits1 && fits1.every((ft, j) => ft.size === fits0[j].size && ft.lines.length === fits0[j].lines.length) ? ids : null;
+  const rowTreat = treatmentPick(saltFor(look, beat, slotItem(0)), art.treatments.length);
   return (
     <Column align="center" justify="center" gap={gap}>
       <Tag k={k} at={at} text={c.kicker} dot={pal.accent} style={{ alignSelf: sideOf(look), marginBottom: 14 }} />
       {items.map((it, i) => {
         const t0 = first + i * step;
-        const fit = fitBlock(k, "display", it, { maxW: textW, base, min: 30, maxLines: n <= 2 ? 5 : 2 }, rowMaxH);
+        const fit = rows && fits1 ? fits1[i] : fits0[i];
         const h = Math.max(minH, Math.round(fit.height + 60));
         const fill = travel(f, t0 + 4, t0 + 4 + U * 1.5);
         const lit = fill > 0.1;
@@ -396,6 +476,7 @@ const Gates: React.FC<Ctx> = ({ beat, look, enterAt }) => {
                 ))}
               </div>
             </div>
+            {rows && <Thing look={look} beat={beat} id={rows[i]} size={RS} at={t0 + 8} slot={slotItem(i)} variant={rowTreat} style={{ position: "absolute", left: RIGHT - COL.x - RS, top: (h - RS) / 2 }} />}
           </div>
         );
       })}
@@ -420,8 +501,20 @@ const Options: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const textW = COL.w - padX * 2 - chip - 30;
   const want = Math.round((n <= 2 ? 72 : n === 3 ? 66 : 58) * look.typeScale);
   // One size and one height for every row: the smallest fit wins.
-  const size = Math.min(...items.map((it) => fitRole(k, "display", it, { maxW: textW, base: want, min: 30, maxLines: 2 }).size), want);
-  const fits = items.map((it) => fitRole(k, "display", it, { maxW: textW, base: size, min: size, maxLines: 2 }));
+  const sizeAt = (w: number) => Math.min(...items.map((it) => fitRole(k, "display", it, { maxW: w, base: want, min: 30, maxLines: 2 }).size), want);
+  const fitsAt = (w: number, sz: number) => items.map((it) => fitRole(k, "display", it, { maxW: w, base: sz, min: sz, maxLines: 2 }));
+  const size = sizeAt(textW);
+  const fits0 = fitsAt(textW, size);
+  // L: an object at each option's right end only when the options keep
+  // their one size and every line count beside it. NEUTRAL: every option's
+  // object is drawn the same way (one salt, one size, the rows' stagger).
+  const ids = React.useContext(CurrentPlanContext) && beat.objects.items && beat.objects.items.length === n ? beat.objects.items : null;
+  const OS = n <= 3 ? 104 : 92;
+  const optW = RIGHT - COL.x - OS - 24 - (padX + chip + 30);
+  const fits1 = ids && sizeAt(optW) === size ? fitsAt(optW, size) : null;
+  const rows = ids && fits1 && fits1.every((ft, j) => ft.lines.length === fits0[j].lines.length) ? ids : null;
+  const fits = rows && fits1 ? fits1 : fits0;
+  const rowSalt = saltFor(look, beat, slotItem(0));
   const h = Math.max(n <= 3 ? 150 : 132, ...fits.map((x) => Math.round(x.height + 56)));
   const first = at + STAG * 2;
   const letter = roleOf(k, "num");
@@ -448,6 +541,7 @@ const Options: React.FC<Ctx> = ({ beat, look, enterAt }) => {
                 ))}
               </div>
             </div>
+            {rows && <Thing look={look} beat={beat} id={rows[i]} size={OS} at={first + i * STAG + 6} slot={slotItem(i)} salt={rowSalt} style={{ position: "absolute", left: RIGHT - COL.x - OS, top: (h - OS) / 2 }} />}
           </div>
         );
       })}
@@ -560,6 +654,7 @@ const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const tint = beat.risk ? pal.alert : pal.accent;
   const orbMove = useShift(0.7, Math.sin((f + 20) / 44) * 6);
   const draw = travel(f, at + 6, at + 6 + U * 2);
+  const main = React.useContext(CurrentPlanContext) ? beat.objects.main : null;
   const subH = blockH(k, "body", c.sub, { maxW: innerW, base: 40, min: 28, maxLines: 3 });
   const headMaxH = COL.h - Math.round(ORB * 0.56) - (Math.round(ORB * 0.44) + 40) - 60 - (c.kicker ? 54 : 0) - (c.sub ? 58 + subH : 0);
   return (
@@ -579,13 +674,17 @@ const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
             )}
           </div>
         </Pane>
-        {/* The orb rides in front of the pane's top edge. */}
+        {/* The orb rides in front of the pane's top edge (I: the library object in its place). */}
         <div style={{ position: "absolute", top: 0, left: center ? (COL.w - ORB) / 2 : padX - 8, transform: orbMove }}>
-          <div style={enter(f, at, { rise: 30, from: 0.84, blur: 10, dur: U * 1.5 })}>
-            <Orb pal={pal} size={ORB} tint={tint} glow={0.8}>
-              <LineIcon name={beat.icon} size={Math.round(ORB * 0.46)} color={pal.dark ? "#ffffff" : pal.ink} draw={draw} width={1.6} />
-            </Orb>
-          </div>
+          {main ? (
+            <Thing look={look} beat={beat} id={main} size={ORB} at={at} slot={SLOT_MAIN} />
+          ) : (
+            <div style={enter(f, at, { rise: 30, from: 0.84, blur: 10, dur: U * 1.5 })}>
+              <Orb pal={pal} size={ORB} tint={tint} glow={0.8}>
+                <LineIcon name={beat.icon} size={Math.round(ORB * 0.46)} color={pal.dark ? "#ffffff" : pal.ink} draw={draw} width={1.6} />
+              </Orb>
+            </div>
+          )}
         </div>
       </div>
     </Column>
@@ -614,6 +713,11 @@ const Card: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const headMaxH = COL.h - 128 - (c.kicker ? 76 : 36) - 44 - (c.sub ? 60 + subH : 0);
   const headH = fitBlock(k, "display", c.head, { maxW: innerW, base: headBase, min: 46, maxLines: 5 }, headMaxH).height;
   const minH = clamp(Math.round(headH + (c.sub ? 300 : 210)), 380, 560);
+  // The scene's ornament: a glass chip in the card's free top corner (a
+  // left-set card; the kicker must leave it room).
+  const CHIP = 76;
+  const kickW = c.kicker ? fitOne(k, "caps", c.kicker, innerW, 26).width : 0;
+  const chipOn = React.useContext(CurrentPlanContext) && look.align === "left" && Math.max(84, kickW) + 40 + CHIP <= innerW;
   return (
     <Column align={look.align} justify="center">
       <div style={{ position: "relative", width: PW }}>
@@ -622,6 +726,7 @@ const Card: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           <OrbGlow pal={pal} size={860} colour={colour} strength={tone === "neutral" ? 0.6 : TONE_GLOW} />
         </div>
         <Pane k={k} at={at} w={PW} pad={`62px ${padX}px 66px`} tone={tone} sweepAt={at + 8}>
+          {chipOn && <Orn look={look} beat={beat} role="accent" w={CHIP} h={CHIP} at={at + U} style={{ position: "absolute", right: padX, top: 48 }} />}
           <div style={{ display: "flex", flexDirection: "column", alignItems: sideOf(look), justifyContent: "space-between", minHeight: minH }}>
             <div style={{ display: "flex", flexDirection: "column", alignItems: sideOf(look), gap: 26, alignSelf: "stretch" }}>
               <div style={{ width: 84, height: 10, borderRadius: 5, background: tone === "alert" ? pal.alert : `linear-gradient(90deg, ${pal.accent2}, ${pal.accent})`, boxShadow: `0 0 18px ${rgba(colour, 0.6)}`, transformOrigin: look.align === "center" ? "center" : "left", transform: `scaleX(${arrive(f, at + STAG, U * 1.5).toFixed(4)})` }} />
@@ -708,6 +813,12 @@ const Slam: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const right = look.align === "left";
   const subH = blockH(k, "body", c.sub, { maxW: COL.w - 120, base: 40, min: 28, maxLines: 3 });
   const headMaxH = COL.h - (c.kicker ? 82 : 0) - (c.sub ? 36 + 50 + subH : 0);
+  // The scene's ornament: a light-sweep underline under the headline when
+  // the column has room for it (the column's gap above, 24 px, and slack).
+  const headFit = fitBlock(k, "display", c.head, { maxW: COL.w, base: Math.round(178 * look.typeScale), min: 80, maxLines: 5 }, headMaxH);
+  const used = (c.kicker ? 82 : 0) + headFit.height + (c.sub ? 36 + 50 + subH : 0);
+  const underW = Math.round(Math.min(headFit.width, 520));
+  const under = React.useContext(CurrentPlanContext) && c.head && COL.h - used >= 36 + 24 + 40 && underW >= 200;
   return (
     <>
       {/* Mid depth: a large hoop of glass behind the type. */}
@@ -731,6 +842,7 @@ const Slam: React.FC<Ctx> = ({ beat, look, enterAt }) => {
       <Column align={look.align} justify="center" gap={36}>
         <Tag k={k} at={at} text={c.kicker} dot={pal.accent} />
         <Lines k={k} role="display" text={c.head} at={at + STAG} maxW={COL.w} base={Math.round(178 * look.typeScale)} min={80} maxLines={5} maxH={headMaxH} align={look.align} keyWord shadow blur={10} rise={24} />
+        {under && <Orn look={look} beat={beat} role="underline" w={underW} h={24} at={at + STAG * (1 + headFit.lines.length) + U} />}
         {c.sub && (
           <Pane k={k} at={at + STAG * 5} pad="24px 40px" radius={Math.min(look.radius, 40)}>
             <Lines k={k} role="body" text={c.sub} at={at + STAG * 6} maxW={COL.w - 120} base={40} min={28} maxLines={3} align={look.align} />
@@ -757,6 +869,12 @@ const Stamp: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const badge = fitRole(k, "caps", c.badge, { maxW: COL.w - 200, base: hasCard ? 40 : 52, min: 26, maxLines: 3 });
   const oneLine = badge.lines.length <= 1;
   const r = oneLine ? 999 : 46;
+  // The scene's ornament: a soft arrow at the pill from its left, clear of
+  // the pulse rings (they spread 50 px), when the pill leaves the room.
+  const pillW = badge.width + 2 * (oneLine ? 62 : 54);
+  const ARROW_GAP = 64;
+  const arrowW = Math.round(Math.min(220, (COL.w - pillW) / 2 - ARROW_GAP - 8));
+  const arrow = React.useContext(CurrentPlanContext) && c.badge && arrowW >= 140;
   // Three pulses, then rest.
   const pulses = [0, 1, 2].map((j) => {
     const start = land + 8 + j * U * 2;
@@ -776,6 +894,7 @@ const Stamp: React.FC<Ctx> = ({ beat, look, enterAt }) => {
       )}
       {c.badge && (
         <div style={{ position: "relative", marginTop: hasCard ? -58 : 0, zIndex: 2, ...enter(f, land, { rise: 24, from: 0.9, blur: 10 }) }}>
+          {arrow && <Orn look={look} beat={beat} role="pointer" w={arrowW} h={Math.round(arrowW * 0.42)} at={land + U} style={{ position: "absolute", left: -(arrowW + ARROW_GAP), top: "50%", marginTop: -Math.round(arrowW * 0.21) }} />}
           {pulses.map((t, j) =>
             t < 0 ? null : (
               <div key={j} style={{ position: "absolute", inset: -(6 + t * 44), borderRadius: oneLine ? 999 : r + 6 + t * 44, border: `2.5px solid ${rgba(pal.accent, 0.75 * (1 - t) * (1 - t))}`, pointerEvents: "none" }} />
