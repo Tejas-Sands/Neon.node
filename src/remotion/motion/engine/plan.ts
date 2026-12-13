@@ -268,13 +268,12 @@ function pickEach(texts: string[], salt: number, used: ReadonlySet<string>): str
   return out;
 }
 
-/** The library objects for one beat. Adds what it picks to `used`. */
+/** The library objects for one beat. Adds what it picks to `used`. The
+ * parts (list rows, versus sides) pick first and the beat's main object
+ * takes what is left: the main reads the same words, and picked first it
+ * took the one drawing a part has (a laptop side drew a keyboard). */
 function objectsFor(kind: BeatKind, content: BeatContent, blob: string, salt: number, pack: string, used: Set<string>): BeatObjects {
   const o = noObjects();
-  // A versus beat's own words include its side labels ("Phone", "Laptop").
-  const words = kind === "versus" ? `${content.left.label} ${content.right.label} ${blob}` : blob;
-  if (kind !== "logo" && kind !== "reveal") o.main = pickObject(words, salt, used);
-  if (o.main) used.add(o.main);
   if (kind === "gates" || kind === "options") o.items = pickEach(content.items, salt, used);
   if (kind === "bars" && pack !== RANKINGS_PACK) o.items = pickEach(content.data.map((d) => d.label), salt, used);
   if (kind === "versus") {
@@ -282,6 +281,10 @@ function objectsFor(kind: BeatKind, content: BeatContent, blob: string, salt: nu
     if (sides) o.sides = [sides[0], sides[1]];
   }
   for (const id of [...(o.items ?? []), ...(o.sides ?? [])]) used.add(id);
+  // A versus beat's own words include its side labels ("Phone", "Laptop").
+  const words = kind === "versus" ? `${content.left.label} ${content.right.label} ${blob}` : blob;
+  if (kind !== "logo" && kind !== "reveal") o.main = pickObject(words, salt, used);
+  if (o.main) used.add(o.main);
   return o;
 }
 

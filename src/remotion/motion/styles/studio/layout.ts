@@ -26,9 +26,18 @@ export interface SignLayout {
   arrowTop: number;
   /** The hero's floor band, or null (no hero, or the words fill the column). */
   set: Band | null;
+  /** The text column the words were fitted to. */
+  col: TextCol;
 }
 
-export function signLayout(k: Kit, beat: Beat, hero = false): SignLayout {
+/** The text column a sign scene sets its words in: the content column, or
+ * (a framed card) a narrower one inside the frame. */
+export interface TextCol {
+  x: number;
+  w: number;
+}
+
+export function signLayout(k: Kit, beat: Beat, hero = false, col: TextCol = { x: COL.x, w: COL.w }): SignLayout {
   const look = k.look;
   const c = beat.content;
   const kind = beat.kind as "hook" | "slam" | "card" | "payoff";
@@ -42,10 +51,10 @@ export function signLayout(k: Kit, beat: Beat, hero = false): SignLayout {
   const above = labelBelow ? 0 : lab;
   const arrow = kind === "payoff";
   const arrowH = Math.round(ARROW * 0.6);
-  const sub = c.sub ? fitRole(k, "copy", c.sub, { maxW: Math.round(COL.w * 0.92), base: kind === "card" ? 44 : 46, min: 30, maxLines: 3 }) : null;
+  const sub = c.sub ? fitRole(k, "copy", c.sub, { maxW: Math.round(col.w * 0.92), base: kind === "card" ? 44 : 46, min: 30, maxLines: 3 }) : null;
   const below = (sub ? SUB_GAP + sub.height : 0) + (arrow ? SUB_GAP + arrowH : 0) + (labelBelow ? lab : 0);
   const room = COL.h - above - below - 20;
-  const spec = { maxW: COL.w, base, min: 44, maxLines: 5 };
+  const spec = { maxW: col.w, base, min: 44, maxLines: 5 };
   let head = fitBlock(k, "display", c.head, spec, hero ? room - MIN_BAND : room);
   if (hero && head.height > room - MIN_BAND) head = fitBlock(k, "display", c.head, spec, room);
   const blockH = above + 20 + head.height + below;
@@ -60,5 +69,5 @@ export function signLayout(k: Kit, beat: Beat, hero = false): SignLayout {
   // The floor stays clear of the caption band below the column.
   const h = Math.min(540, COL.bottom + 30 - top);
   const set = hero && h >= MIN_BAND ? band(0, top, W, h, h - 40) : null;
-  return { label, labelTop, head, align, headTop, sub, subTop, arrow, arrowTop, set };
+  return { label, labelTop, head, align, headTop, sub, subTop, arrow, arrowTop, set, col };
 }

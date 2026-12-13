@@ -5,6 +5,7 @@
 // WebGL: renders with --gl=swangle (main.py WEBGL_MOTION_STYLES).
 import { clamp } from "../../engine/rng";
 import type { Beat, MotionStyle, SfxCue } from "../../engine/types";
+import { art } from "./art";
 import { Captions } from "./captions";
 import { STAG, TUMBLE, U, arrived } from "./kit";
 import { CHROME_WORDS, contrastPairs, deriveLook, type StudioLook } from "./look";
@@ -98,4 +99,5 @@ export const studio: MotionStyle<StudioLook> = {
   sfxFor,
   chromeWords: CHROME_WORDS,
   contrastPairs,
+  art,
 };

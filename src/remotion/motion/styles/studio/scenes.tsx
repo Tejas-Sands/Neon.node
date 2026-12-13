@@ -14,18 +14,31 @@
 // plates (7:1); 3D numerals and the leader are the deep set colour (4.5:1 on
 // the cyclorama's floor tone, its darkest point); type on the deep button or
 // coin is plate-white (4.5:1). 3D type is only numerals, letters and VS.
+//
+// OBJECTS (art.tsx, current-rules plans only): the hook hero on the floor
+// band under the words (where the subject's coin stood), the icon scene's
+// object in place of its coin, the versus pair standing on the rail either
+// side of the VS, and an accent object on the floor band of a slam, card or
+// payoff when the words keep their size. The scene's one library ornament:
+// a clay ring round the ticker's number, dots beside the icon's object, a
+// clay underline under a slam, a frame round a card, the payoff's pointer
+// (in place of its flat arrow). Legacy renders keep every old piece.
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { IconMorph, ParticleMorph } from "../../engine/fx";
+import type { OrnamentRole } from "../../engine/library/ornaments";
+import { SLOT_MAIN, SLOT_ORNAMENT, slotItem, slotSalt, treatmentPick, variantPick } from "../../engine/library/picks";
 import { findNumber } from "../../engine/parse";
 import { WITHHELD, barLabelAt } from "../../engine/plan";
-import { CHANNEL_NAME } from "../../engine/safe";
+import { CHANNEL_NAME, SAFE } from "../../engine/safe";
+import { CurrentPlanContext } from "../../engine/SceneTrack";
 import { textWidth } from "../../engine/text";
 import type { Beat, BeatKind, SceneCtx as EngineCtx } from "../../engine/types";
 import {
   At,
   COL,
   Clay,
+  DEPTH,
   INK,
   Label,
   Lines,
@@ -54,6 +67,7 @@ import {
   plateCss,
   roleOf,
   slabGeometry,
+  span3d,
   toPx,
   typeCss,
   useKit,
@@ -63,10 +77,42 @@ import {
   type Fitted,
   type Kit,
 } from "./kit";
-import { ARROW, labelRoom, signLayout } from "./layout";
+import { FLOOR, FRAME_PAD, art } from "./art";
+import { ARROW, labelRoom, signLayout, type SignLayout } from "./layout";
 import type { StudioLook } from "./look";
 
 type Ctx = EngineCtx<StudioLook>;
+
+// ---------------------------------------------------------------------------
+// The object library
+// ---------------------------------------------------------------------------
+const Obj = art.Object;
+const OrnArt = art.Ornament;
+const N_TREAT = art.treatments.length;
+/** Objects and ornaments keep left of the button rail. */
+const RIGHT = SAFE.W - SAFE.railRight - 10;
+const saltFor = (look: StudioLook, beat: Beat, slot: number) => slotSalt(look.kindSalt, beat.index, slot);
+
+/** A library object in a size x size box (absolute; place it with style).
+ * Its floor is at FLOOR of the box height. */
+const Thing: React.FC<{ look: StudioLook; beat: Beat; id: string; size: number; at: number; slot: number; variant?: number; style?: React.CSSProperties }> = ({ look, beat, id, size, at, slot, variant, style }) => {
+  const s = saltFor(look, beat, slot);
+  return (
+    <div style={{ position: "absolute", width: size, height: size, pointerEvents: "none", ...style }}>
+      <Obj look={look} id={id} size={size} variant={variant ?? treatmentPick(s, N_TREAT)} at={at} salt={s} risk={beat.risk} />
+    </div>
+  );
+};
+
+/** The scene's one library ornament in a w x h box. */
+const Orn: React.FC<{ look: StudioLook; beat: Beat; role: OrnamentRole; w: number; h: number; at: number; style?: React.CSSProperties }> = ({ look, beat, role, w, h, at, style }) => {
+  const s = saltFor(look, beat, SLOT_ORNAMENT);
+  return (
+    <div style={{ position: "absolute", width: w, height: h, pointerEvents: "none", ...style }}>
+      <OrnArt look={look} role={role} w={w} h={h} variant={variantPick(s, art.ornaments[role])} at={at} salt={s} />
+    </div>
+  );
+};
 
 const LETTERS = "ABCD";
 
@@ -144,7 +190,7 @@ function numText(sym: string, number: string, suffix: string): string | null {
 // ---------------------------------------------------------------------------
 // hook / slam / card / payoff
 // ---------------------------------------------------------------------------
-type Hero = { num: string } | { icon: string } | null;
+type Hero = { num: string } | { icon: string } | { obj: string } | null;
 
 /** What a sign scene shows under its words: the scene's own number in 3D;
  * on the hook without one, the subject's icon on a coin (unless the engine
@@ -201,30 +247,79 @@ const CoinHero: React.FC<{ k: Kit; b: Band; icon: string; risk: boolean; at: num
   );
 };
 
+/** A library object standing on the band's floor, centred, as large as the
+ * band allows (its box's floor on the band's floor, the box inside the band). */
+const ObjHero: React.FC<{ look: StudioLook; beat: Beat; b: Band; id: string; at: number }> = ({ look, beat, b, id, at }) => {
+  const S = Math.floor(Math.min(330, b.floor / FLOOR - 10, (b.h - b.floor) / (1 - FLOOR)));
+  return <Thing look={look} beat={beat} id={id} size={S} at={at} slot={SLOT_MAIN} style={{ left: W / 2 - S / 2, top: b.y + b.floor - S * FLOOR }} />;
+};
+
+/** The framed card's text column: inside a frame from the column's left edge
+ * to the rail, inset FRAME_PAD and a little more. */
+const FRAME_IN = FRAME_PAD + 8;
+const FRAMED = { x: COL.x + FRAME_IN, w: RIGHT - COL.x - FRAME_IN * 2 };
+
 const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const at = enterAt + 2;
-  const hero = heroOf(beat);
-  const L = signLayout(k, beat, hero !== null);
+  const kind = beat.kind;
+  const main = current ? beat.objects.main : null;
+  let hero = heroOf(beat);
+  // H / A: the library object takes the floor band when the scene has no
+  // number of its own. The hook's object shrinks the words like the coin it
+  // replaces; an accent (slam, card, payoff) only comes when the words keep
+  // their size.
+  if (main && !(hero && "num" in hero)) hero = { obj: main };
+  let L: SignLayout = signLayout(k, beat, hero !== null);
+  if (hero && "obj" in hero && kind !== "hook") {
+    const plain = signLayout(k, beat, false);
+    if (!L.set || L.head.size < plain.head.size) {
+      hero = null;
+      L = plain;
+    }
+  }
+  // The card's frame (current plan, no hero): the words refit inside it,
+  // only when they keep their size and the frame stays inside the column.
+  let framed = false;
+  if (current && kind === "card" && !L.set) {
+    const F = signLayout(k, beat, false, FRAMED);
+    const end = F.sub ? F.subTop + F.sub.height : F.headTop + F.head.height;
+    if (F.head.size >= L.head.size && end + FRAME_IN <= COL.bottom) {
+      L = F;
+      framed = true;
+    }
+  }
   const n = L.head.lines.length;
-  // The hook's hero lands with its words, so frame 0 (the cover) is whole.
-  const heroAt = beat.kind === "hook" ? at + STAG : at + STAG * 2 + n * STAG;
+  // The hook's hero lands with its words, so frame 0 (the cover) is whole;
+  // the hook's library object starts with the scene (enterAt + 2).
+  const heroAt = kind === "hook" ? (hero && "obj" in hero ? at : at + STAG) : at + STAG * 2 + n * STAG;
+  const arrowAt = at + STAG * 3 + n * STAG;
+  const textEnd = L.sub ? L.subTop + L.sub.height : L.headTop + L.head.height;
+  const frameBox = framed ? { x: COL.x, y: L.headTop - FRAME_IN, w: RIGHT - COL.x, h: textEnd - L.headTop + FRAME_IN * 2 } : null;
+  // The slam's underline, centred under the words (no deck, no hero).
+  const ulW = Math.round(Math.min(2 * (RIGHT - W / 2), Math.max(220, L.head.width * 0.72)));
+  const underline = current && kind === "slam" && !L.set && !L.sub && L.headTop + L.head.height + 56 <= COL.bottom;
   return (
     <AbsoluteFill>
       {L.set && hero && "num" in hero && <NumberHero k={k} b={L.set} text={hero.num} at={heroAt} salt={beat.index} />}
       {L.set && hero && "icon" in hero && <CoinHero k={k} b={L.set} icon={hero.icon} risk={beat.risk} at={heroAt} />}
+      {L.set && hero && "obj" in hero && <ObjHero look={look} beat={beat} b={L.set} id={hero.obj} at={heroAt} />}
+      {frameBox && <Orn look={look} beat={beat} role="frame" w={frameBox.w} h={frameBox.h} at={at} style={{ left: frameBox.x, top: frameBox.y }} />}
       {L.label && <Kicker k={k} text={L.label} at={at} y={L.labelTop} />}
-      <At x={COL.x} y={L.headTop} w={COL.w}>
+      <At x={L.col.x} y={L.headTop} w={L.col.w}>
         <Lines k={k} fit={L.head} align={L.align} at={at + STAG} />
       </At>
+      {underline && <Orn look={look} beat={beat} role="underline" w={ulW} h={44} at={at + STAG * 2 + n * STAG} style={{ left: W / 2 - ulW / 2, top: L.headTop + L.head.height + 10 }} />}
       {L.sub && (
-        <At x={COL.x} y={L.subTop} w={COL.w}>
+        <At x={L.col.x} y={L.subTop} w={L.col.w}>
           <Lines k={k} fit={L.sub} align={L.align} at={at + STAG * 2 + n * STAG} />
         </At>
       )}
-      {L.arrow && (
-        <At x={COL.x} y={L.arrowTop} style={arriveCss(k.f, at + STAG * 3 + n * STAG, 0)}>
-          <svg width={ARROW} height={ARROW * 0.6} viewBox="0 0 100 60" style={{ display: "block", transform: `translateX(${((1 - arriveP(k.f, at + STAG * 3 + n * STAG)) * -50).toFixed(1)}px)` }}>
+      {L.arrow && current && <Orn look={look} beat={beat} role="pointer" w={Math.round(ARROW * 1.3)} h={Math.round(ARROW * 0.6)} at={arrowAt} style={{ left: COL.x, top: L.arrowTop }} />}
+      {L.arrow && !current && (
+        <At x={COL.x} y={L.arrowTop} style={arriveCss(k.f, arrowAt, 0)}>
+          <svg width={ARROW} height={ARROW * 0.6} viewBox="0 0 100 60" style={{ display: "block", transform: `translateX(${((1 - arriveP(k.f, arrowAt)) * -50).toFixed(1)}px)` }}>
             <path d="M4 22 H58 V4 L96 30 L58 56 V38 H4 Z" fill={k.deep} />
           </svg>
         </At>
@@ -270,6 +365,29 @@ const Ticker: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const b = band(0, Math.max(COL.top - 60, numTop - numH * 1.4), W, 0);
   b.h = Math.round(floorY + 40 - b.y);
   b.floor = floorY - b.y;
+  // The ring (current plan): round the number's picture (the back top edge
+  // to the front bottom edge), clear of the kicker, the meter and the words,
+  // left of the rail; with no lead line over the number.
+  const current = React.useContext(CurrentPlanContext);
+  let ring: { x: number; y: number; w: number; h: number } | null = null;
+  if (current && text3 && !leadFit) {
+    const [lo, hi] = span3d(text3);
+    // The glyphs' true extent, plus a little for the side faces a turned set
+    // shows.
+    const x0 = W / 2 + lo * size * ZOOM - 8;
+    const x1 = W / 2 + hi * size * ZOOM + 8;
+    const dz = (DEPTH * size) / 2;
+    // The glyphs' bevel (kit glyph3d: ~0.02-0.035 of the size) reaches past
+    // the cap height, the baseline and both faces.
+    const yTop = toPx(b, 0, (cap3d() + 0.03) * size, -dz - 0.04 * size)[1];
+    const yBot = toPx(b, 0, -0.03 * size, dz + 0.04 * size)[1];
+    // As much side room as the rail allows (the ring's rope is ~18 px deep
+    // inside its box), never less than 36 px.
+    const padX = Math.min(52, RIGHT - x1, x0 - (COL.x - 30));
+    const box = { x: Math.round(x0 - padX), y: Math.round(yTop - 40), w: Math.round(x1 - x0 + padX * 2), h: Math.round(yBot - yTop + 80) };
+    const below = share < 1 ? numTop + blockNumH + 40 - 26 : head || sub ? textTop : COL.bottom;
+    if (padX >= 36 && box.y >= COL.top + kickH && box.y + box.h <= below - 8) ring = box;
+  }
   return (
     <AbsoluteFill>
       {text3 && (
@@ -277,6 +395,7 @@ const Ticker: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           <Type3D k={k} text={text3} size={size} color={k.deep} tumble={{ at: at + STAG, stag: 2, salt: beat.index }} />
         </Set3D>
       )}
+      {ring && <Orn look={look} beat={beat} role="ring" w={ring.w} h={ring.h} at={tickerLock(at)} style={{ left: ring.x, top: ring.y }} />}
       <Kicker k={k} text={c.kicker} at={at} />
       {leadFit && (
         <At x={COL.x} y={numTop - leadH} w={COL.w} style={{ display: "flex", justifyContent: "center" }}>
@@ -425,6 +544,16 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const b = band(0, floorY - 260, W, 300, 260);
   const vsSize = sizeFor("VS", 260, vsH);
   const railP = arriveP(k.f, at + STAG, U);
+  // V (current plan): the pair stands on the rail either side of the VS, in
+  // one treatment, between side A's words and side B's label.
+  const current = React.useContext(CurrentPlanContext);
+  const sideIds = current && both ? beat.objects.sides : null;
+  const vsW = width3d("VS") * vsSize * ZOOM;
+  const spanL: [number, number] = [COL.x, W / 2 - vsW / 2 - 24];
+  const spanR: [number, number] = [W / 2 + vsW / 2 + 24, RIGHT];
+  const VS_S = Math.floor(Math.min(180, (floorY - aBottom - 4) / FLOOR, (bTop - 8 - floorY) / (1 - FLOOR), spanL[1] - spanL[0], spanR[1] - spanR[0]));
+  const pair = sideIds && VS_S >= 110 ? sideIds : null;
+  const sideTreat = treatmentPick(saltFor(look, beat, slotItem(0)), N_TREAT);
   return (
     <AbsoluteFill>
       {both && (
@@ -438,6 +567,10 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           <Type3D k={k} text="VS" size={vsSize} color={k.deep} tumble={{ at: at + STAG * 2, stag: 3, salt: beat.index }} />
         </Set3D>
       )}
+      {pair &&
+        [spanL, spanR].map((sp, i) => (
+          <Thing key={i} look={look} beat={beat} id={pair[i]} size={VS_S} at={i === 0 ? at + STAG * 2 : bAt + STAG} slot={slotItem(i)} variant={sideTreat} style={{ left: (sp[0] + sp[1]) / 2 - VS_S / 2, top: floorY - VS_S * FLOOR }} />
+        ))}
       <Kicker k={k} text={c.kicker} at={at} />
       {hasA && side(c.left, fitA, top, aBottom, at, both)}
       {hasB && side(c.right, fitB, bTop, bottom, bAt, false)}
@@ -730,6 +863,31 @@ const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const x = -(1 - p) * look.side * 4.2;
   const [cx, cy] = toPx(b, 0, R, thick / 2);
   const coin = beat.risk ? INK : k.deep;
+  // I (current plan): the library object stands where the coin would, its
+  // box's floor on the coin's floor; dots beside it.
+  const current = React.useContext(CurrentPlanContext);
+  const main = current ? beat.objects.main : null;
+  if (main) {
+    const S = 380;
+    const oTop = floorY - S * FLOOR;
+    return (
+      <AbsoluteFill>
+        <Thing look={look} beat={beat} id={main} size={S} at={at} slot={SLOT_MAIN} style={{ left: W / 2 - S / 2, top: oTop }} />
+        <Orn look={look} beat={beat} role="accent" w={110} h={110} at={at + TUMBLE} style={{ left: W / 2 + S * 0.36, top: Math.max(top, oTop + 20) }} />
+        <Kicker k={k} text={c.kicker} at={at} />
+        {head && (
+          <At x={COL.x} y={textTop} w={COL.w}>
+            <Lines k={k} fit={head} at={at + U} />
+          </At>
+        )}
+        {sub && (
+          <At x={COL.x} y={textTop + (head ? head.height + 18 : 0)} w={COL.w}>
+            <Lines k={k} fit={sub} at={at + U + STAG * 2} />
+          </At>
+        )}
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill>
       <Set3D k={k} r={b}>

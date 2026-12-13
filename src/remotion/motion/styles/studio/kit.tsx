@@ -354,6 +354,27 @@ const advance3d = (ch: string) => {
 /** Width of a string in the 3D face at size 1 (advances). */
 export const width3d = (text: string) => [...text].reduce((a, ch) => a + advance3d(ch), 0);
 
+/** The horizontal extent of a string's glyph boxes at size 1, relative to
+ * its centre, laid out exactly as Type3D lays it (a glyph's box can reach
+ * past its advance: the "B" of "1 TB"). */
+export function span3d(text: string): [number, number] {
+  const total = width3d(text);
+  let pen = -total / 2;
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const ch of text) {
+    const g = glyph3d(ch);
+    const adv = advance3d(ch);
+    const left = pen;
+    pen += adv;
+    if (!g) continue;
+    const gx = left + (adv < g.ha - 1e-6 ? adv / 2 : g.cx);
+    lo = Math.min(lo, gx - g.w / 2);
+    hi = Math.max(hi, gx + g.w / 2);
+  }
+  return Number.isFinite(lo) ? [lo, hi] : [-total / 2, total / 2];
+}
+
 /** The 3D face has these characters (digits, capitals, number signs). */
 export const has3d = (text: string) => [...text].every((ch) => ch === " " || Boolean(GLYPHS[ch]));
 

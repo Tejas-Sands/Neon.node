@@ -236,7 +236,7 @@ async function plan() {
     eq(ids.length, new Set(ids).size, `no object repeats in a video (salt ${salt}): ${ids.join(" ")}`);
     eq(planBeats(objScenes, { salt, formatPack: "motion-explainer" }).map((b: any) => b.objects), beats.map((b: any) => b.objects), `same salt, same objects (salt ${salt})`);
     const vs = beats.find((b: any) => b.kind === "versus");
-    ok(vs && drawsFrom("smartphone").includes(vs.objects.sides?.[0]) && drawsFrom("computer").includes(vs.objects.sides?.[1]), `fixture versus draws a phone and a laptop (salt ${salt}): ${JSON.stringify(vs?.objects.sides)}`);
+    ok(vs && drawsFrom("smartphone").includes(vs.objects.sides?.[0]) && vs.objects.sides?.[1] === "device-laptop", `fixture versus draws a phone and the laptop (salt ${salt}): ${JSON.stringify(vs?.objects.sides)}`);
     ok(vs && [...drawsFrom("smartphone"), ...drawsFrom("computer")].includes(vs.objects.main), `a versus main reads its own side labels, not an incidental "desk" (salt ${salt}): ${vs?.objects.main}`);
   }
   const plainHook = sc("hero", { title: "Three choices", text: "Pick one" });
@@ -375,7 +375,7 @@ const FORBIDDEN: [RegExp, string][] = [
 // Styles whose object library (styles/<id>/art.tsx) is built, in adoption
 // order. A style joins this list in the same commit that gives it `art`;
 // every other style must carry none, so a half-built art never ships.
-const ADOPTED: readonly string[] = ["paper", "sketch"];
+const ADOPTED: readonly string[] = ["paper", "sketch", "studio"];
 
 /** The style registry, as production builds it. three's CommonJS build
  * warns once when loaded; that one warning is dropped so the check output
@@ -665,13 +665,17 @@ async function library() {
   const { ICONS, LEGACY_ICONS } = await import(path.join(MOTION, "engine/icons.ts"));
 
   ok(CONCEPTS.length >= 160, `the concept table has ${CONCEPTS.length} concepts (>= 160)`);
+  const SINGLE_DRAWING = new Set(["laptop"]);
   const ids = new Set<string>(CONCEPTS.flatMap((c: any) => c.objects));
   ok(ids.size >= 450, `the concepts draw ${ids.size} distinct objects (>= 450)`);
   eq(new Set(CONCEPTS.map((c: any) => c.id)).size, CONCEPTS.length, "concept ids are unique");
   for (const c of CONCEPTS) {
     ok(c.re.source.includes("\\b"), `concept ${c.id}: its pattern is word-bounded`);
     ok(!c.re.global && !c.re.sticky, `concept ${c.id}: its pattern keeps no lastIndex state`);
-    ok(c.objects.length >= 2 && c.objects.length <= 6, `concept ${c.id}: 2-6 objects (has ${c.objects.length})`);
+    // A subject with one faithful drawing lists just that one (a laptop is
+    // never drawn as a desktop tower for the sake of variety).
+    const least = SINGLE_DRAWING.has(c.id) ? 1 : 2;
+    ok(c.objects.length >= least && c.objects.length <= 6, `concept ${c.id}: ${least}-6 objects (has ${c.objects.length})`);
     for (const id of c.objects) ok(Array.isArray(ICONS[id]) && ICONS[id].length > 0, `concept ${c.id}: object ${id} is drawable`);
   }
   for (const id of ids) ok(!DENY_ID.test(id), `object ${id} is not an excluded id`);
@@ -710,6 +714,12 @@ async function library() {
   picksFrom("A password of 123456 exposed Danish ID numbers", "password");
   picksFrom("Your phone can now check a text for scams", "smartphone");
   picksFrom("Solar just passed nuclear power worldwide", "solar");
+  // A named machine draws that machine: a laptop is never a desktop tower.
+  picksFrom("Laptop", "laptop");
+  picksFrom("The new MacBook ships with 32 GB", "laptop");
+  picksFrom("A desktop that fits under the TV", "desktop");
+  picksFrom("Apple's new iMac", "desktop");
+  for (let salt = 0; salt < 8; salt++) ok(pickObject("Laptops outsold tablets", salt, none) === "device-laptop", `a laptop story draws the laptop (salt ${salt})`);
   const never = (text: string, concepts: string[]) => {
     for (const id of concepts) ok(byId(id) !== undefined, `concept ${id} exists (a typo would pass silently)`);
     const hit = matchConcepts(text).map((c: any) => c.id).filter((id: string) => concepts.includes(id));

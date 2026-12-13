@@ -68,6 +68,10 @@ export const CONCEPTS: readonly Concept[] = [
   c("data-center", /\b(data ?cent(er|re)s?|server farms?|servers?|server racks?|hyperscalers?|supercomputers?|compute clusters?)\b/i, "server", "server-2", "cloud-computing", "server-bolt", "building-warehouse"),
   c("robot", /\b(robots?|robotic\w*|robot arms?)\b/i, "robot", "robot-face"),
   c("drone", /\b(drones?|quadcopters?|uavs?|unmanned aerial)\b/i, "drone", "propeller", "radar"),
+  // A named machine draws that machine (a laptop is never a desktop tower).
+  // Tabler has one laptop drawing; the style's treatments give the variety.
+  c("laptop", /\b(laptops?|macbooks?|chromebooks?|notebook (computers?|pcs?))\b/i, "device-laptop"),
+  c("desktop", /\b(desktops?(?! apps?\b)|desktop (computers?|pcs?)|imacs?|workstations?|gaming pcs?|tower pcs?)\b/i, "device-desktop", "device-imac", "devices-pc", "device-workstation"),
   c("computer", /\b(computers?(?! (fraud|crimes?|misuse|science|scientists?|vision))|pcs?|laptops?|desktops?|macbooks?|chromebooks?|workstations?|imacs?)\b/i, "device-laptop", "device-desktop", "device-imac", "devices-pc", "device-workstation", "keyboard"),
   c("smartphone", /\b(smartphones?|iphones?|android phones?|phones?|mobile phones?|cell ?phones?|handsets?|foldables?)\b/i, "device-mobile", "device-mobile-vibration", "device-mobile-message", "device-mobile-rotated", "phone", "device-camera-phone"),
   c("smartwatch", /\b(smart ?watch(es)?|apple watch|wearables?|fitness trackers?|smart rings?|wristbands?)\b/i, "device-watch", "heart-rate-monitor", "activity-heartbeat"),
