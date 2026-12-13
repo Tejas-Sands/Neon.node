@@ -11,8 +11,19 @@
 // LAYOUT: every scene draws the route line down its own gutter (so a recap
 // tile shows it too); content sits in the column right of it and puts its
 // stations on the line.
+//
+// OBJECTS (art.tsx), current plans only: the hook's hero is a sign on a spur
+// under the headline when the column leaves room; the icon beat's tile
+// becomes the library object; list rows (gates, options) carry their
+// objects at the right end, and versus sides theirs at each side's right
+// end, only when the words keep their size and line count beside them.
+// Ornaments, one per scene: a platform stripe under a slam's headline, a
+// station mark at the right of a card's header strip.
 import React from "react";
 import { IconMorph, Odometer } from "../../engine/fx";
+import type { OrnamentRole } from "../../engine/library/ornaments";
+import { SLOT_MAIN, SLOT_ORNAMENT, slotItem, slotSalt, treatmentPick, variantPick } from "../../engine/library/picks";
+import { CurrentPlanContext } from "../../engine/SceneTrack";
 import { WITHHELD, barLabelAt } from "../../engine/plan";
 import { hash } from "../../engine/rng";
 import { ALERT_LABEL, CHANNEL_NAME, SAFE } from "../../engine/safe";
@@ -50,12 +61,40 @@ import {
   type Fitted,
   type Kit,
 } from "./kit";
+import { TransitObject, TransitOrnament, art } from "./art";
 import type { TransitLook } from "./look";
 import { TERMINUS_Y } from "./stage";
 
 type Ctx = EngineCtx<TransitLook>;
 
 const LETTERS = "ABCD";
+
+// --- The object library ---------------------------------------------------------
+/** Objects keep left of the button rail, like the type. */
+const RIGHT = SAFE.W - SAFE.railRight - 10;
+/** A right-end object's margin from the column's right edge to the rail. */
+const RAIL_GAP = COL.x + COL.w - RIGHT;
+const saltFor = (look: TransitLook, beat: Beat, slot: number) => slotSalt(look.kindSalt, beat.index, slot);
+
+/** A library object in a size x size box. */
+const Thing: React.FC<{ look: TransitLook; beat: Beat; id: string; size: number; at: number; slot: number; variant?: number; salt?: number; style?: React.CSSProperties }> = ({ look, beat, id, size, at, slot, variant, salt, style }) => {
+  const sl = salt ?? saltFor(look, beat, slot);
+  return (
+    <div style={{ position: "relative", width: size, height: size, flexShrink: 0, pointerEvents: "none", ...style }}>
+      <TransitObject look={look} id={id} size={size} variant={variant ?? treatmentPick(sl, art.treatments.length)} at={at} salt={sl} risk={beat.risk} />
+    </div>
+  );
+};
+
+/** The scene's one library ornament in a w x h box. */
+const Orn: React.FC<{ look: TransitLook; beat: Beat; role: OrnamentRole; w: number; h: number; at: number; tone?: "on"; style?: React.CSSProperties }> = ({ look, beat, role, w, h, at, tone, style }) => {
+  const sl = saltFor(look, beat, SLOT_ORNAMENT);
+  return (
+    <div style={{ position: "relative", width: w, height: h, flexShrink: 0, pointerEvents: "none", ...style }}>
+      <TransitOrnament look={look} role={role} w={w} h={h} variant={variantPick(sl, art.ornaments[role])} at={at} salt={sl} tone={tone} />
+    </div>
+  );
+};
 
 // Landing times, scene-local, shared with the sound cues (index.ts). `at` is
 // the scene's first frame of entrance (enterAt + 2).
@@ -170,6 +209,28 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const deckAt = headAt + lineCount * STAG + 6;
   const ink = panel ? look.ground.panelInk : k.ink;
   const bar = kind === "hook" && look.hookMark === "bar";
+  const current = React.useContext(CurrentPlanContext);
+  // The column the sign leaves free (it is centred in the column).
+  const panelOnlyH = (strip ? 76 : 0) + padY * 2 + head.height + (subFit ? subFit.height + 24 : 0);
+  const used = panel ? (!strip && label ? 72 : 0) + panelOnlyH : labelH + head.height + (bar ? 60 : 0) + (subFit ? subFit.height + (bar ? 26 : 40) : 0) + (kind === "payoff" ? 140 : 0);
+  const HERO_GAP = 44;
+  // H: the hook's hero, a sign on a spur under it.
+  const heroId = current && kind === "hook" ? beat.objects.main : null;
+  const heroS = heroId ? Math.floor(Math.min(340, COL.h - used - HERO_GAP - 20)) : 0;
+  const heroEl =
+    heroId && heroS >= 150 ? (
+      <div style={{ position: "relative", alignSelf: "stretch", height: heroS, marginTop: panel ? HERO_GAP - 26 : HERO_GAP }}>
+        <Spur k={k} y={heroS / 2} at={enterAt + 2} />
+        <Thing look={look} beat={beat} id={heroId} size={heroS} at={enterAt + 2} slot={SLOT_MAIN} style={{ position: "absolute", left: 0, top: 0 }} />
+      </div>
+    ) : null;
+  // Slam: a platform stripe under the headline when the column has room.
+  const underW = Math.round(Math.min(head.width, 560));
+  const under = current && kind === "slam" && COL.h - used >= 26 + 24 + 40 && underW >= 200;
+  // Card: a station mark at the right of the header strip.
+  const MARK_W = 92;
+  const MARK_H = 44;
+  const markOn = current && strip && fitOne(k, "kicker", label, innerW, 38).width + MARK_W + 40 <= innerW;
 
   const headline = <Lines k={k} fit={head} color={ink} at={headAt} keyWord={key} keyMode="pill" />;
 
@@ -185,8 +246,9 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           <Spur k={k} y={stripH ? stripH / 2 : padY + firstLineY(head)} at={at} />
           <Arrive f={k.f} at={at} dx={-48} style={{ width: COL.w, height: panelH, background: look.ground.panel, borderRadius: 18, overflow: "hidden" }}>
             {strip && (
-              <div style={{ height: stripH, background: k.accent, display: "flex", alignItems: "center", paddingLeft: padX }}>
+              <div style={{ position: "relative", height: stripH, background: k.accent, display: "flex", alignItems: "center", paddingLeft: padX }}>
                 <Kicker k={k} text={label} at={at + STAG} color={k.on} maxW={innerW} />
+                {markOn && <Orn look={look} beat={beat} role="accent" w={MARK_W} h={MARK_H} at={at + U} tone="on" style={{ position: "absolute", right: padX, top: (stripH - MARK_H) / 2 }} />}
               </div>
             )}
             <div style={{ padding: `${padY}px ${padX}px`, display: "flex", flexDirection: "column", gap: 24 }}>
@@ -196,6 +258,7 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           </Arrive>
           <Stop k={k} y={stripH ? stripH / 2 : padY + firstLineY(head)} at={at} major />
         </div>
+        {heroEl}
       </Column>
     );
   }
@@ -211,6 +274,7 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
             <Spur k={k} y={34} at={deckAt - 6} to={Math.max(240, head.width * 0.8)} />
           </div>
         )}
+        {under && <Orn look={look} beat={beat} role="underline" w={underW} h={24} at={deckAt} style={{ marginTop: 26 }} />}
       </div>
       {kind === "payoff" ? (
         <div style={{ display: "flex", alignItems: "center", gap: 30, marginTop: 44 }}>
@@ -220,6 +284,7 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
       ) : (
         subFit && <Lines k={k} fit={subFit} color={k.soft} at={deckAt} style={{ marginTop: bar ? 26 : 40 }} />
       )}
+      {heroEl}
     </Column>
   );
 };
@@ -353,9 +418,24 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const forkH = both ? 190 : 0;
   const sideMaxH = both ? Math.floor((COL.h - (c.kicker ? 72 : 0) - forkH - 2 * 70) / 2) : COL.h - (c.kicker ? 72 : 0) - 120;
   const fitSide = (s: { label: string; body: string }, w: number) => (s.body ? fitBlock(k, "display", s.body, { maxW: w, base: Math.round(96 * look.typeScale), min: 40, maxLines: 4 }, sideMaxH) : null);
-  const fa = fitSide(c.left, COL.w);
-  const fb = fitSide(c.right, COL.w - BR);
   const labelH = 56;
+  // V: each side's object at its right end (left of the rail), when both
+  // sides keep their size and line count beside it; one size, one treatment.
+  const sideIds = React.useContext(CurrentPlanContext) && both ? beat.objects.sides : null;
+  const fa0 = fitSide(c.left, COL.w);
+  const fb0 = fitSide(c.right, COL.w - BR);
+  const hOf = (sd: { label: string }, ft: Fitted | null) => (sd.label ? labelH : 0) + (ft?.height ?? 0);
+  const vsS = sideIds ? Math.floor(Math.min(170, hOf(c.left, fa0), hOf(c.right, fb0))) : 0;
+  const keeps = (a: Fitted | null, b: Fitted | null) => (!a && !b) || (a !== null && b !== null && a.size === b.size && a.lines.length === b.lines.length);
+  const labelFits = (sd: { label: string }, w: number) => !sd.label || fitOne(k, "kicker", sd.label, COL.w, 38).width <= w;
+  const wA = RIGHT - COL.x - vsS - 24;
+  const wB = RIGHT - COL.x - BR - vsS - 24;
+  const fa1 = vsS >= 100 ? fitSide(c.left, wA) : null;
+  const fb1 = vsS >= 100 ? fitSide(c.right, wB) : null;
+  const vsObj = vsS >= 100 && keeps(fa0, fa1) && keeps(fb0, fb1) && labelFits(c.left, wA) && labelFits(c.right, wB) ? sideIds : null;
+  const fa = vsObj ? fa1 : fa0;
+  const fb = vsObj ? fb1 : fb0;
+  const sideTreat = treatmentPick(saltFor(look, beat, slotItem(0)), art.treatments.length);
   const route2 = look.route2;
   const side = (s: { label: string; body: string }, fit: Fitted | null, t0: number, color: string) => {
     const y = s.label ? labelH / 2 - 4 : fit ? firstLineY(fit) : 0;
@@ -385,6 +465,7 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
         <div style={{ position: "relative", alignSelf: "stretch" }}>
           <Stop k={k} y={A.y} at={at + 2} major />
           {A.el}
+          {vsObj && <Thing look={look} beat={beat} id={vsObj[0]} size={vsS} at={at + U} slot={slotItem(0)} variant={sideTreat} style={{ position: "absolute", right: RAIL_GAP, top: (hOf(c.left, fa) - vsS) / 2 }} />}
         </div>
       )}
       {both && (
@@ -397,6 +478,7 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           </div>
           <div style={{ position: "relative", marginLeft: BR, ...arriving(f, bAt, U, -24) }}>
             {B.el}
+            {vsObj && <Thing look={look} beat={beat} id={vsObj[1]} size={vsS} at={bAt + U} slot={slotItem(1)} variant={sideTreat} style={{ position: "absolute", right: RAIL_GAP, top: (hOf(c.right, fb) - vsS) / 2 }} />}
           </div>
           <StopAt k={k} x={xb} y={forkH + B.y} at={bAt + 2} />
         </div>
@@ -440,16 +522,26 @@ const Gates: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const gap = n <= 3 ? 60 : n === 4 ? 48 : 32;
   const rowMaxH = Math.floor((COL.h - (c.kicker ? 72 : 0) - (n - 1) * gap) / Math.max(1, n)) - 6;
   const ord = n <= 3 ? 48 : 42;
+  // L: an object at each row's right end (left of the rail) when every row
+  // keeps its size and line count beside it; one size, one treatment.
+  const fitRow = (it: string, w: number) => fitBlock(k, "display", it, { maxW: w, base, min: 30, maxLines: n <= 2 ? 4 : 2 }, rowMaxH);
+  const ids = React.useContext(CurrentPlanContext) && beat.objects.items && beat.objects.items.length === n ? beat.objects.items : null;
+  const RS = clamp(Math.round(base * 1.15), 84, 120);
+  const fits0 = items.map((it) => fitRow(it, COL.w));
+  const fits1 = ids ? items.map((it) => fitRow(it, RIGHT - COL.x - RS - 24)) : null;
+  const rows = ids && fits1 && fits1.every((ft, j) => ft.size === fits0[j].size && ft.lines.length === fits0[j].lines.length) ? ids : null;
+  const rowTreat = treatmentPick(saltFor(look, beat, slotItem(0)), art.treatments.length);
   return (
     <Column gap={gap}>
       <Kicker k={k} text={c.kicker} at={at} />
-      {items.map((it, j) => {
+      {items.map((_, j) => {
         const t0 = first + j * step;
-        const fit = fitBlock(k, "display", it, { maxW: COL.w, base, min: 30, maxLines: n <= 2 ? 4 : 2 }, rowMaxH);
+        const fit = rows && fits1 ? fits1[j] : fits0[j];
         const y = firstLineY(fit);
         return (
           <div key={j} style={{ position: "relative", alignSelf: "stretch" }}>
             <Lines k={k} fit={fit} color={k.ink} at={t0 + 2} />
+            {rows && <Thing look={look} beat={beat} id={rows[j]} size={RS} at={t0 + 6} slot={slotItem(j)} variant={rowTreat} style={{ position: "absolute", right: RAIL_GAP, top: (fit.height - RS) / 2 }} />}
             <div style={{ position: "absolute", left: TO_LINE, top: y, transform: "translate(-50%, -50%)" }}>
               <Badge k={k} text={String(j + 1)} size={ord} at={t0} />
             </div>
@@ -471,8 +563,20 @@ const Options: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const n = items.length;
   const at = enterAt + 2;
   const want = Math.round((n <= 2 ? 100 : n === 3 ? 90 : 82) * look.typeScale);
-  const size = Math.min(...items.map((it) => fitRole(k, "display", it, { maxW: COL.w, base: want, min: 30, maxLines: 2 }).size), want);
-  const fits = items.map((it) => fitRole(k, "display", it, { maxW: COL.w, base: size, min: size, maxLines: 2 }));
+  const sizeAt = (w: number) => Math.min(...items.map((it) => fitRole(k, "display", it, { maxW: w, base: want, min: 30, maxLines: 2 }).size), want);
+  const fitsAt = (w: number, sz: number) => items.map((it) => fitRole(k, "display", it, { maxW: w, base: sz, min: sz, maxLines: 2 }));
+  const size = sizeAt(COL.w);
+  const fits0 = fitsAt(COL.w, size);
+  // L: an object at each option's right end only when the options keep
+  // their one size and every line count beside it. NEUTRAL: every option's
+  // object is drawn the same way (one salt, one size, the rows' stagger).
+  const ids = React.useContext(CurrentPlanContext) && beat.objects.items && beat.objects.items.length === n ? beat.objects.items : null;
+  const OS = 100;
+  const optW = RIGHT - COL.x - OS - 24;
+  const fits1 = ids && sizeAt(optW) === size ? fitsAt(optW, size) : null;
+  const rows = ids && fits1 && fits1.every((ft, j) => ft.lines.length === fits0[j].lines.length) ? ids : null;
+  const fits = rows && fits1 ? fits1 : fits0;
+  const rowSalt = saltFor(look, beat, slotItem(0));
   const h = Math.max(84, ...fits.map((x) => Math.round(x.height)));
   const first = at + STAG * 3;
   const rowGap = n <= 3 ? 40 : 30;
@@ -489,6 +593,7 @@ const Options: React.FC<Ctx> = ({ beat, look, enterAt }) => {
             <div style={{ position: "absolute", left: TO_LINE, top: h / 2, transform: "translate(-50%, -50%)" }}>
               <Badge k={k} text={LETTERS[j]} size={44} at={t0} />
             </div>
+            {rows && <Thing look={look} beat={beat} id={rows[j]} size={OS} at={t0 + 6} slot={slotItem(j)} salt={rowSalt} style={{ position: "absolute", right: RAIL_GAP, top: (h - OS) / 2 }} />}
           </div>
         );
       })}
@@ -589,16 +694,22 @@ const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const from = pool[Math.floor(hash(look.kindSalt + 3, beat.index) * pool.length) % pool.length];
   const morphAt = at + U;
   const headMaxH = COL.h - D - 40 - (c.kicker ? 72 : 0) - (c.sub ? 200 : 0);
+  // I: the library object in the tile's place.
+  const main = React.useContext(CurrentPlanContext) ? beat.objects.main : null;
   return (
     <Column gap={38}>
       <Kicker k={k} text={c.kicker} at={at} />
       <div style={{ position: "relative", alignSelf: "stretch", height: D }}>
         <Spur k={k} y={D / 2} at={at} />
-        <Arrive f={k.f} at={at + 2} dx={-50} style={{ position: "absolute", left: 0, top: 0, width: D, height: D, borderRadius: Math.round(D * 0.16), background: beat.risk ? look.ground.panel : k.accent }}>
-          <div style={{ position: "absolute", left: (D - ICON) / 2, top: (D - ICON) / 2, width: ICON, height: ICON }}>
-            <IconMorph from={from} to={beat.icon} color={beat.risk ? look.ground.panelInk : k.on} strokeWidth={1.9} start={morphAt} dur={U + 4} size={ICON} />
-          </div>
-        </Arrive>
+        {main ? (
+          <Thing look={look} beat={beat} id={main} size={D} at={at + 2} slot={SLOT_MAIN} style={{ position: "absolute", left: 0, top: 0 }} />
+        ) : (
+          <Arrive f={k.f} at={at + 2} dx={-50} style={{ position: "absolute", left: 0, top: 0, width: D, height: D, borderRadius: Math.round(D * 0.16), background: beat.risk ? look.ground.panel : k.accent }}>
+            <div style={{ position: "absolute", left: (D - ICON) / 2, top: (D - ICON) / 2, width: ICON, height: ICON }}>
+              <IconMorph from={from} to={beat.icon} color={beat.risk ? look.ground.panelInk : k.on} strokeWidth={1.9} start={morphAt} dur={U + 4} size={ICON} />
+            </div>
+          </Arrive>
+        )}
         <Stop k={k} y={D / 2} at={at} major />
       </div>
       <Block k={k} text={c.head} at={at + STAG * 3} maxW={COL.w} base={Math.round(92 * look.typeScale)} min={44} maxLines={3} maxH={headMaxH} color={k.ink} />

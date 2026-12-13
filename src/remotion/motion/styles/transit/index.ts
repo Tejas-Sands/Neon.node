@@ -4,6 +4,7 @@
 // behind a train dot.
 import { clamp } from "../../engine/rng";
 import type { Beat, MotionStyle, SfxCue } from "../../engine/types";
+import { art } from "./art";
 import { Captions } from "./captions";
 import { U } from "./kit";
 import { CHROME_WORDS, contrastPairs, deriveLook, type TransitLook } from "./look";
@@ -91,6 +92,7 @@ export const transit: MotionStyle<TransitLook> = {
   accentOf: (look) => look.route.line,
   kindSalt: (look) => look.kindSalt,
   hookEnter: HOOK_ENTER,
+  art,
   Stage,
   scenes: SCENES,
   Captions,
