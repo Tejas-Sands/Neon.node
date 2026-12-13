@@ -2962,5 +2962,17 @@
   ],
   "ts": 1797090975,
   "session": "gh-616fb5"
+ },
+ {
+  "id": "50864336",
+  "title": "Apple Store subscription trial sign-ups",
+  "norm": "apple store subscription trial sign ups",
+  "subject_norm": "apple store subscription sign ups",
+  "entities": [
+   "apple",
+   "store"
+  ],
+  "ts": 1797154840,
+  "session": "gh-161a2c"
  }
 ]

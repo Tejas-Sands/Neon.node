@@ -2,70 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786081113,
-   "posted_hour_utc": 5,
-   "channel": "news",
-   "topic": {
-    "title": "Launch HN: ProvenMetal (YC S26) delivers circuit boards in days instead of weeks",
-    "subject": "ProvenMetal",
-    "url": "https://provenmetal.com",
-    "source": "hn",
-    "keywords": [
-     "launch",
-     "meta"
-    ],
-    "viral_score": 8.63,
-    "sources": [],
-    "display_title": "Get custom circuit boards in five days",
-    "angle": "ProvenMetal is disrupting hardware prototyping by promising custom circuit board delivery in as few as five days using domestic US suppliers.",
-    "insight": "By vertically integrating domestic sourcing, fabrication, and testing, hardware startups can finally iterate at software-like speeds.",
-    "judge": "plan"
-   },
-   "style_pack": "ocean-breeze",
-   "format_pack": "legacy-news",
-   "seed": 168116872,
-   "voice": "en-US-AvaMultilingualNeural",
-   "hook_type": "BREAKING-NEWS",
-   "scene_count": 6,
-   "video_seconds": 48.2,
-   "ledger_rev": 2,
-   "session": "gh-0604f8",
-   "platforms": {
-    "instagram": {
-     "id": "18164820094460453",
-     "posted_at": 1786081202
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 9,
-      "reach": 8,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 10010,
-      "fetched_at": 1786713685
-     },
-     "snap72": {
-      "views": 9,
-      "reach": 8,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 11156,
-      "fetched_at": 1786334185
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786110585,
    "posted_hour_utc": 13,
    "channel": "news",
@@ -12810,7 +12746,8 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
-      "fetched_at": 1797066841
+      "reels_skip_rate": 74.6,
+      "fetched_at": 1797154840
      },
      "snap72": {
       "views": 152,
@@ -12896,7 +12833,8 @@
       "saved": 0,
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
-      "fetched_at": 1797066841
+      "reels_skip_rate": 65.2,
+      "fetched_at": 1797154840
      },
      "snap72": {
       "views": 154,
@@ -12979,7 +12917,8 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
-      "fetched_at": 1797066841
+      "reels_skip_rate": 73.1,
+      "fetched_at": 1797154840
      },
      "snap72": {
       "views": 26,
@@ -13064,7 +13003,8 @@
       "saved": 0,
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
-      "fetched_at": 1797066841
+      "reels_skip_rate": 71.4,
+      "fetched_at": 1797154840
      },
      "snap72": {
       "views": 116,
@@ -13149,7 +13089,8 @@
       "saved": 0,
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
-      "fetched_at": 1797066841
+      "reels_skip_rate": 71.2,
+      "fetched_at": 1797154840
      },
      "snap72": {
       "views": 75,
@@ -13232,7 +13173,8 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
-      "fetched_at": 1797066841
+      "reels_skip_rate": 50.0,
+      "fetched_at": 1797154840
      },
      "snap72": {
       "views": 11,
@@ -13316,7 +13258,8 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
-      "fetched_at": 1797066841
+      "reels_skip_rate": 75.0,
+      "fetched_at": 1797154840
      },
      "snap72": {
       "views": 5,
@@ -13483,7 +13426,8 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
-      "fetched_at": 1797066841
+      "reels_skip_rate": 66.7,
+      "fetched_at": 1797154840
      },
      "snap72": {
       "views": 6,
@@ -13568,7 +13512,8 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4391,
-      "fetched_at": 1797066841
+      "reels_skip_rate": 33.3,
+      "fetched_at": 1797154840
      },
      "snap72": {
       "views": 3,
@@ -13744,9 +13689,21 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3020,
-      "fetched_at": 1797066841
+      "reels_skip_rate": 78.6,
+      "fetched_at": 1797154840
      },
-     "snap72": null,
+     "snap72": {
+      "views": 14,
+      "reach": 14,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3020,
+      "reels_skip_rate": 78.6,
+      "fetched_at": 1797154840
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -13820,9 +13777,21 @@
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6223,
-      "fetched_at": 1797066841
+      "reels_skip_rate": 78.1,
+      "fetched_at": 1797154840
      },
-     "snap72": null,
+     "snap72": {
+      "views": 41,
+      "reach": 31,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 6223,
+      "reels_skip_rate": 78.1,
+      "fetched_at": 1797154840
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -13959,7 +13928,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 8,
+      "reach": 5,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 2999,
+      "reels_skip_rate": 66.7,
+      "fetched_at": 1797154840
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14081,6 +14061,70 @@
     "instagram": {
      "id": "18120160955163228",
      "posted_at": 1797090971
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797154623,
+   "posted_hour_utc": 9,
+   "channel": "news",
+   "topic": {
+    "title": "Apple Store subscription trial sign-ups",
+    "subject": "Apple Store subscription sign-ups",
+    "url": "https://consumerrights.wiki/w/Apple_Store_subscription_trial_sign-ups",
+    "source": "hn",
+    "keywords": [
+     "apple"
+    ],
+    "viral_score": 8.45,
+    "sources": [],
+    "display_title": "Apple Store staff signed up trials",
+    "angle": "An investigation revealed that some Apple Store employees were bypassing customer consent to hit subscription sign-up targets.",
+    "insight": "Device buyers in US Apple Stores might find auto-renewing subscriptions activated without their consent due to aggressive employee targets, though Apple has since removed the 40% metric.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:sketch",
+   "format_pack": "motion-explainer",
+   "seed": 1325324355,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "MOTION-SPECIFIC-GAP",
+   "style_epoch": 31,
+   "scene_count": 5,
+   "video_seconds": 27.4,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "subscription"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.167,
+    "longest_scene_seconds": 6.7,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 6: expected 'agree on autorenewing subscription trials', heard 'a gris on auto renewing'"
+   },
+   "session": "gh-161a2c",
+   "platforms": {
+    "instagram": {
+     "id": "18124194803120156",
+     "posted_at": 1797154837
     }
    },
    "metrics": {
