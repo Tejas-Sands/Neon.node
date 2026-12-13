@@ -5,6 +5,7 @@
 // impact hold.
 import { clamp } from "../../engine/rng";
 import type { Beat, MotionStyle, SfxCue } from "../../engine/types";
+import { art } from "./art";
 import { Captions } from "./captions";
 import { STAG, U, popHit } from "./kit";
 import { CHROME_WORDS, contrastPairs, deriveLook, type ComicLook } from "./look";
@@ -92,6 +93,7 @@ export const comic: MotionStyle<ComicLook> = {
   accentOf: (look) => look.accent,
   kindSalt: (look) => look.kindSalt,
   hookEnter: HOOK_ENTER,
+  art,
   Stage,
   scenes: SCENES,
   Captions,

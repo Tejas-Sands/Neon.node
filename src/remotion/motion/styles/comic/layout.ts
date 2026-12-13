@@ -14,6 +14,10 @@ export const labelRoom = (label: string) => (label ? narrH(LABEL) + 18 : 0);
 /** The payoff arrow's width, px. */
 export const ARROW = 120;
 const SUB_GAP = 34;
+/** A library object under the words in the first panel: the hook's hero,
+ * or the accent of a slam, card or payoff. Gap above it and sizes, px. */
+const OBJ_GAP = 36;
+const OBJ = { hook: [150, 240], slam: [130, 200], card: [130, 200], payoff: [130, 200] } as const;
 
 export interface SignLayout {
   /** Stage px. The first panel holds the label and the headline. */
@@ -33,6 +37,12 @@ export interface SignLayout {
   arrow: boolean;
   /** Focus lines round the headline (hook and slam). */
   rays: boolean;
+  /** The library object's square (stage px) under the words in the first
+   * panel; null with no object (every legacy plan) or no room. It takes only
+   * the room the words leave: they never shrink for it. */
+  obj: { x: number; y: number; s: number } | null;
+  /** Height of the words' block in the first panel (head, deck, arrow). */
+  blockH: number;
 }
 
 export function signLayout(k: Kit, beat: Beat): SignLayout {
@@ -64,7 +74,11 @@ export function signLayout(k: Kit, beat: Beat): SignLayout {
   const subIn = Boolean(sub) && panels.length === 1;
   const inA = innerOf(k, panels[0]);
   const blockH = head.height + (subIn && sub ? SUB_GAP + sub.height : 0) + (arrow && panels.length === 1 ? SUB_GAP + arrowH : 0);
-  const headTop = Math.round(Math.max(inA.y + labelH, inA.y + (inA.h - blockH) / 2));
+  const [oMin, oMax] = OBJ[kind];
+  const oS = beat.objects.main ? Math.floor(Math.min(oMax, inA.h - labelH - blockH - OBJ_GAP)) : 0;
+  const objS = oS >= oMin ? oS : 0;
+  const group = blockH + (objS ? OBJ_GAP + objS : 0);
+  const headTop = Math.round(Math.max(inA.y + labelH, inA.y + (inA.h - group) / 2));
   return {
     panels,
     label,
@@ -76,6 +90,8 @@ export function signLayout(k: Kit, beat: Beat): SignLayout {
     subTop: Math.round(headTop + head.height + SUB_GAP),
     arrow,
     rays: kind === "hook" || kind === "slam",
+    obj: objS ? { x: Math.round(inA.x + inA.w / 2 - objS / 2), y: headTop + blockH + OBJ_GAP, s: objS } : null,
+    blockH,
   };
 }
 

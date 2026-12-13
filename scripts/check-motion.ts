@@ -375,7 +375,7 @@ const FORBIDDEN: [RegExp, string][] = [
 // Styles whose object library (styles/<id>/art.tsx) is built, in adoption
 // order. A style joins this list in the same commit that gives it `art`;
 // every other style must carry none, so a half-built art never ships.
-const ADOPTED: readonly string[] = ["paper", "sketch", "studio", "neon"];
+const ADOPTED: readonly string[] = ["paper", "sketch", "studio", "neon", "comic"];
 
 /** The style registry, as production builds it. three's CommonJS build
  * warns once when loaded; that one warning is dropped so the check output

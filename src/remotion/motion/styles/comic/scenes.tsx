@@ -12,11 +12,23 @@
 // LAYOUT: every scene is a page: its panels tile the content area in tiers
 // with white gutters between them. Positions are stage px; inside a panel,
 // panel-local px.
+//
+// OBJECTS (art.tsx): the hook hero, and the slam / card / payoff accent,
+// under the words in the first panel (layout.ts reserves them from the room
+// the words leave); the icon's object in the burst's place; one object per
+// versus side beside or under its words. Under the current planner the
+// scene's one library ornament replaces an old mark in its box: the payoff
+// and stamp arrows; the slam gains speed lines under its words, the card
+// panel corners round them and the ticker a burst ring round its number,
+// each only with room. Legacy renders keep every old mark.
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { IconMorph, ParticleMorph } from "../../engine/fx";
+import type { OrnamentRole } from "../../engine/library/ornaments";
+import { SLOT_MAIN, SLOT_ORNAMENT, slotItem, slotSalt, treatmentPick, variantPick } from "../../engine/library/picks";
 import { WITHHELD, barLabelAt } from "../../engine/plan";
-import { CHANNEL_NAME } from "../../engine/safe";
+import { CHANNEL_NAME, SAFE } from "../../engine/safe";
+import { CurrentPlanContext } from "../../engine/SceneTrack";
 import { textWidth } from "../../engine/text";
 import type { Beat, BeatKind, SceneCtx as EngineCtx } from "../../engine/types";
 import {
@@ -66,6 +78,7 @@ import {
   type Rect,
   type Tint,
 } from "./kit";
+import { FRAME_PAD, art } from "./art";
 import { ARROW, LABEL, labelRoom, signLayout } from "./layout";
 import type { ComicLook } from "./look";
 
@@ -73,6 +86,36 @@ type Ctx = EngineCtx<ComicLook>;
 
 const LETTERS = "ABCD";
 const FULL: Rect = { x: COL.x, y: COL.top, w: COL.w, h: COL.h };
+
+// ---------------------------------------------------------------------------
+// The object library
+// ---------------------------------------------------------------------------
+const Obj = art.Object;
+const OrnArt = art.Ornament;
+const N_TREAT = art.treatments.length;
+/** Objects keep left of the button rail, like the type. */
+const RIGHT = SAFE.W - SAFE.railRight - 10;
+const saltFor = (look: ComicLook, beat: Beat, slot: number) => slotSalt(look.kindSalt, beat.index, slot);
+
+/** A library object in a size x size box (absolute; place it with style). */
+const Thing: React.FC<{ look: ComicLook; beat: Beat; id: string; size: number; at: number; slot: number; variant?: number; style?: React.CSSProperties }> = ({ look, beat, id, size, at, slot, variant, style }) => {
+  const s = saltFor(look, beat, slot);
+  return (
+    <div style={{ position: "absolute", width: size, height: size, pointerEvents: "none", ...style }}>
+      <Obj look={look} id={id} size={size} variant={variant ?? treatmentPick(s, N_TREAT)} at={at} salt={s} risk={beat.risk} />
+    </div>
+  );
+};
+
+/** The scene's one library ornament in a w x h box. */
+const Orn: React.FC<{ look: ComicLook; beat: Beat; role: OrnamentRole; w: number; h: number; at: number; style?: React.CSSProperties }> = ({ look, beat, role, w, h, at, style }) => {
+  const s = saltFor(look, beat, SLOT_ORNAMENT);
+  return (
+    <div style={{ position: "absolute", width: w, height: h, pointerEvents: "none", ...style }}>
+      <OrnArt look={look} role={role} w={w} h={h} variant={variantPick(s, art.ornaments[role])} at={at} salt={s} />
+    </div>
+  );
+};
 
 // Landing times, scene-local, shared with the sound cues (index.ts). `at` is
 // the scene's first frame of entrance (enterAt + 2).
@@ -177,6 +220,7 @@ function numberSet(k: Kit, num: { prefix: string; number: string; suffix: string
 // ---------------------------------------------------------------------------
 const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const c = beat.content;
   const kind = beat.kind;
   const at = enterAt + 2;
@@ -190,10 +234,23 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const subH = L.subIn && L.sub ? L.subTop - L.headTop + L.sub.height : L.head.height;
   const wide = Math.max(L.head.width, L.subIn && L.sub ? L.sub.width : 0);
   const arrowH = Math.round(ARROW * 0.72);
+  // The focus lines keep clear of the words and of the object under them.
+  const clearTop = L.headTop;
+  const clearBot = L.obj ? L.obj.y + L.obj.s : L.headTop + subH;
+  const clearW = Math.max(wide, L.obj ? L.obj.s : 0);
+  const objAt = kind === "hook" ? at : kind === "slam" ? popDone(keyAt) : at + U;
+  // The slam's speed lines under its words, and the card's panel corners
+  // round them: only without an object, inside the panel's inner box.
+  const ulW = Math.round(Math.min(inA.w, Math.max(240, L.head.width * 0.7)));
+  const ulTop = L.headTop + L.head.height + 10;
+  const speed = current && kind === "slam" && !L.subIn && !L.obj && ulTop + 44 <= inA.y + inA.h;
+  const FP = FRAME_PAD + 10;
+  const cardBox = { x: Math.round(L.headCx - L.head.width / 2 - FP), y: L.headTop - FP, w: Math.round(L.head.width + 2 * FP), h: Math.round(L.head.height + 2 * FP) };
+  const corners = current && kind === "card" && !L.obj && cardBox.x >= A.x + k.line + 6 && cardBox.x + cardBox.w <= A.x + A.w - k.line - 6 && cardBox.y >= inA.y + labelRoom(L.label) - 10 && cardBox.y + cardBox.h <= A.y + A.h - k.line - 6;
   return (
     <AbsoluteFill>
       <Panel k={k} r={A} tint={tA} dots={L.rays ? "edge" : "corner"} salt={beat.index}>
-        {L.rays && <Rays k={k} w={A.w} h={A.h} cx={L.headCx - A.x} cy={L.headTop - A.y + subH / 2} rx={wide / 2} ry={subH / 2} at={kind === "slam" ? popHit(keyAt) : at + STAG} salt={beat.index + 1} />}
+        {L.rays && <Rays k={k} w={A.w} h={A.h} cx={L.headCx - A.x} cy={(clearTop + clearBot) / 2 - A.y} rx={clearW / 2} ry={(clearBot - clearTop) / 2} at={kind === "slam" ? popHit(keyAt) : at + STAG} salt={beat.index + 1} />}
         <Label k={k} r={A} text={L.label} at={at + STAG} dark={alertish} />
         <At x={inA.x - A.x} y={L.headTop - A.y} w={inA.w}>
           <Lines k={k} fit={L.head} align="center" keyWord={key} keyAt={key >= 0 ? keyAt : undefined} />
@@ -205,21 +262,35 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
         )}
         {L.arrow && !B && (
           <At x={inA.x - A.x} y={L.headTop - A.y + L.head.height + 34} w={inA.w} style={{ display: "flex", justifyContent: "center" }}>
-            <div style={popCss(k.f, at + U, 1.5)}>
-              <Arrow size={ARROW} fill={look.box} />
-            </div>
+            {current ? (
+              <div style={{ position: "relative", width: ARROW, height: arrowH }}>
+                <Orn look={look} beat={beat} role="pointer" w={ARROW} h={arrowH} at={at + U} style={{ left: 0, top: 0 }} />
+              </div>
+            ) : (
+              <div style={popCss(k.f, at + U, 1.5)}>
+                <Arrow size={ARROW} fill={look.box} />
+              </div>
+            )}
           </At>
         )}
+        {speed && <Orn look={look} beat={beat} role="underline" w={ulW} h={44} at={popDone(keyAt)} style={{ left: L.headCx - A.x - ulW / 2, top: ulTop - A.y }} />}
+        {corners && <Orn look={look} beat={beat} role="frame" w={cardBox.w} h={cardBox.h} at={at + U} style={{ left: cardBox.x - A.x, top: cardBox.y - A.y }} />}
+        {L.obj && beat.objects.main && <Thing look={look} beat={beat} id={beat.objects.main} size={L.obj.s} at={objAt} slot={SLOT_MAIN} style={{ left: L.obj.x - A.x, top: L.obj.y - A.y }} />}
       </Panel>
       {B && L.sub && (
         <Panel k={k} r={B} tint={tintOf(k, beat.index, 1)} at={at + U} dots="corner" salt={beat.index + 7}>
           <Inside k={k} r={B}>
             <div style={{ display: "flex", alignItems: "center", gap: 34 }}>
-              {L.arrow && (
-                <div style={popCss(k.f, at + U + STAG * 2, 1.5)}>
-                  <Arrow size={ARROW} fill={look.box} style={{ height: arrowH }} />
-                </div>
-              )}
+              {L.arrow &&
+                (current ? (
+                  <div style={{ position: "relative", width: ARROW, height: arrowH, flexShrink: 0 }}>
+                    <Orn look={look} beat={beat} role="pointer" w={ARROW} h={arrowH} at={at + U + STAG * 2} style={{ left: 0, top: 0 }} />
+                  </div>
+                ) : (
+                  <div style={popCss(k.f, at + U + STAG * 2, 1.5)}>
+                    <Arrow size={ARROW} fill={look.box} style={{ height: arrowH }} />
+                  </div>
+                ))}
               <Lines k={k} fit={L.sub} align={L.arrow ? "left" : "center"} at={at + U + STAG} />
             </div>
           </Inside>
@@ -236,6 +307,7 @@ const SignScene: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 const Ticker: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const c = beat.content;
   const num = c.num ?? { prefix: "", number: "", suffix: "", rest: "" };
   const at = enterAt + 2;
@@ -260,6 +332,13 @@ const Ticker: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const [A, B] = hasB ? stack(k, [aMin, bMin], [2.2, 1]) : [FULL];
   const inA = innerOf(k, A);
   const numTop = inA.y - A.y + labelH + Math.max(0, (inA.h - labelH - leadH - N.height - meterH) / 2) + leadH;
+  // A burst ring round the number when it lands, inside the panel, left of
+  // the rail and clear of the lead line above and the meter below.
+  const ringPadY = leadFit ? 10 : 24;
+  const ringW = Math.round(Math.min(N.width, innerW) + 2 * 44);
+  const ringBox = { x: Math.round(A.w / 2 - ringW / 2), y: Math.round(numTop - ringPadY), w: ringW, h: Math.round(N.height + 2 * ringPadY) };
+  const ringOk =
+    current && ringBox.x >= k.line + 6 && A.x + ringBox.x + ringBox.w <= Math.min(A.x + A.w - k.line - 6, RIGHT) && ringBox.y >= inA.y - A.y + labelH - 6 && ringBox.y + ringBox.h <= (share < 1 ? numTop + N.height + 30 : A.h - k.line - 6);
   return (
     <AbsoluteFill>
       <Panel k={k} r={A} tint={tintOf(k, beat.index)} dots="edge" salt={beat.index}>
@@ -273,6 +352,7 @@ const Ticker: React.FC<Ctx> = ({ beat, look, enterAt }) => {
         <At x={inA.x - A.x} y={numTop} w={inA.w} style={popCss(k.f, numAt, 1.9)}>
           {N.row(num.number, k.accent)}
         </At>
+        {ringOk && <Orn look={look} beat={beat} role="ring" w={ringBox.w} h={ringBox.h} at={hit} style={{ left: ringBox.x, top: ringBox.y }} />}
         {share < 1 && (
           <At x={inA.x - A.x} y={numTop + N.height + 34} w={inA.w}>
             <Meter k={k} W={inA.w} share={share} at={hit + 2} dur={U * 3} tint={tintOf(k, beat.index)} />
@@ -357,8 +437,13 @@ const Dial: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // versus — two panels split by a slanted gutter; the second slams in after
 // the first; a VS burst lands across the seam.
 // ---------------------------------------------------------------------------
+/** Versus objects: largest and smallest side, px; gap from the words. */
+const VS_OBJ = 190;
+const VS_OBJ_MIN = 110;
+const VS_GAP = 28;
 const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const c = beat.content;
   const at = enterAt + 2;
   const hasA = Boolean(c.left.label || c.left.body);
@@ -376,20 +461,22 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const labelH = labelRoom("x");
   const kickH = c.kicker ? labelRoom(c.kicker) : 0;
   const halfH = (both ? mid - Math.abs(s) / 2 - g / 2 : COL.h) - shellOf(k);
-  const fitSide = (sd: { label: string; body: string }, room: number) => (sd.body ? fitBlock(k, "display", sd.body, { maxW: innerW, base: Math.round(96 * look.typeScale), min: 38, maxLines: 4 }, Math.max(60, room)) : null);
-  const fitA = hasA ? fitSide(c.left, halfH - (c.left.label ? labelH : 0) - kickH - 30) : null;
-  const fitB = hasB ? fitSide(c.right, halfH - (c.right.label ? labelH : 0) - (hasA ? 0 : kickH) - 30) : null;
+  const fitSide = (sd: { label: string; body: string }, room: number, maxW = innerW) => (sd.body ? fitBlock(k, "display", sd.body, { maxW, base: Math.round(96 * look.typeScale), min: 38, maxLines: 4 }, Math.max(60, room)) : null);
+  const roomA = halfH - (c.left.label ? labelH : 0) - kickH - 30;
+  const roomB = halfH - (c.right.label ? labelH : 0) - (hasA ? 0 : kickH) - 30;
+  const fitA0 = hasA ? fitSide(c.left, roomA) : null;
+  const fitB0 = hasB ? fitSide(c.right, roomB) : null;
   const polyA: [number, number][] = both ? [[0, 0], [w, 0], [w, yR - g / 2], [0, yL - g / 2]] : [[0, 0], [w, 0], [w, COL.h], [0, COL.h]];
   const polyB: [number, number][] = both ? [[0, yL + g / 2], [w, yR + g / 2], [w, COL.h], [0, COL.h]] : [[0, 0], [w, 0], [w, COL.h], [0, COL.h]];
   const lowLeft = yL >= yR;
   // A side's labels sit in its top corner; under a slanted seam, in the
   // corner where the seam is lower (the box never crosses the border).
-  const sideBody = (sd: { label: string; body: string }, fit: Fitted | null, top: number, bottom: number, t0: number, kick: string, right: boolean) => (
+  const sideBody = (sd: { label: string; body: string }, fit: Fitted | null, top: number, bottom: number, t0: number, kick: string, right: boolean, tw = innerW) => (
     <>
       {kick && <Label k={k} r={FULL} text={kick} at={t0 + STAG} dy={top - k.line} right={right} />}
       {sd.label && <Label k={k} r={FULL} text={sd.label} at={t0 + STAG * 2} dy={top - k.line + (kick ? kickH : 0)} right={right} />}
       {fit && (
-        <At x={k.line + PAD_X} y={top + (sd.label ? labelH : 0) + (kick ? kickH : 0)} w={innerW} h={Math.max(0, bottom - top - (sd.label ? labelH : 0) - (kick ? kickH : 0))} style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <At x={k.line + PAD_X} y={top + (sd.label ? labelH : 0) + (kick ? kickH : 0)} w={tw} h={Math.max(0, bottom - top - (sd.label ? labelH : 0) - (kick ? kickH : 0))} style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
           <Lines k={k} fit={fit} align="center" />
         </At>
       )}
@@ -397,16 +484,51 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   );
   const vs = fitOne(k, "display", "VS", 120, 64);
   const D = 190;
+  // V: one object per side, panel-local, one size for both: at the right
+  // of the side's words, which narrow to make room only when they keep their
+  // type size (they may take another line inside their height budget), else
+  // in the band under them (right corner, away from the VS burst at the
+  // seam's middle and from a side label in its top corner). None unless
+  // both sides have room.
+  const sideIds = current && both ? beat.objects.sides : null;
+  const topA = k.line;
+  const botA = Math.min(yL, yR) - g / 2 - k.line;
+  const topB = Math.max(yL, yR) + g / 2 + k.line;
+  const botB = COL.h - k.line;
+  const objRight = Math.min(w - k.line - PAD_X, RIGHT - COL.x);
+  const spot = (sd: { label: string; body: string }, fit: Fitted | null, top: number, bottom: number, kick: string, room: number) => {
+    const t = top + (sd.label ? labelH : 0) + (kick ? kickH : 0);
+    const areaH = bottom - t;
+    const sB = Math.floor(Math.min(VS_OBJ, areaH - 20));
+    const tw = objRight - sB - VS_GAP - (k.line + PAD_X);
+    const nf = fit ? fitSide(sd, room, tw) : null;
+    if (sB >= VS_OBJ_MIN && (!fit || (nf && nf.size === fit.size))) return { s: sB, x: objRight - sB, cy: t + areaH / 2, fit: nf, tw };
+    const under = Math.floor(Math.min(VS_OBJ, (areaH - (fit ? fit.height : 0)) / 2 - 16));
+    return { s: under, x: objRight - under, cy: bottom - 8 - under / 2, fit, tw: innerW };
+  };
+  const spots0 = sideIds ? [spot(c.left, fitA0, topA, botA, c.kicker, roomA), spot(c.right, fitB0, topB, botB, "", roomB)] : null;
+  const vsS = spots0 ? Math.min(spots0[0].s, spots0[1].s) : 0;
+  const spots = vsS >= VS_OBJ_MIN ? spots0 : null;
+  const fitA = spots ? spots[0].fit : fitA0;
+  const fitB = spots ? spots[1].fit : fitB0;
+  const sideTreat = treatmentPick(saltFor(look, beat, slotItem(0)), N_TREAT);
+  const sideObj = (j: number, t0: number) => {
+    if (!spots || !sideIds) return null;
+    const sp = spots[j];
+    return <Thing look={look} beat={beat} id={sideIds[j]} size={vsS} at={t0} slot={slotItem(j)} variant={sideTreat} style={{ left: sp.x + (sp.s - vsS), top: sp.cy - vsS / 2 }} />;
+  };
   return (
     <AbsoluteFill>
       {hasA && (
         <Panel k={k} r={FULL} tint={tintOf(k, beat.index)} poly={polyA} dots="corner" salt={beat.index}>
-          {sideBody(c.left, fitA, k.line, both ? Math.min(yL, yR) - g / 2 - k.line : COL.h - k.line, at, c.kicker, false)}
+          {sideBody(c.left, fitA, k.line, both ? Math.min(yL, yR) - g / 2 - k.line : COL.h - k.line, at, c.kicker, false, spots ? spots[0].tw : innerW)}
+          {sideObj(0, at + U)}
         </Panel>
       )}
       {hasB && (
         <Panel k={k} r={FULL} tint={tintOf(k, beat.index, 1)} poly={polyB} at={both ? bAt : undefined} dots="corner" salt={beat.index + 9}>
-          {sideBody(c.right, fitB, both ? Math.max(yL, yR) + g / 2 + k.line : k.line, COL.h - k.line, bAt, hasA ? "" : c.kicker, both && !lowLeft)}
+          {sideBody(c.right, fitB, both ? Math.max(yL, yR) + g / 2 + k.line : k.line, COL.h - k.line, bAt, hasA ? "" : c.kicker, both && !lowLeft, spots ? spots[1].tw : innerW)}
+          {sideObj(1, popDone(bAt))}
         </Panel>
       )}
       {both && (
@@ -656,6 +778,7 @@ const SHAPES = ["bolt", "node", "globe"];
 
 const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const c = beat.content;
   const at = enterAt + 2;
   const D = 330;
@@ -672,19 +795,23 @@ const Icon: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const [A, B] = head || sub ? stack(k, [aMin, shellOf(k) + (head?.height ?? 0) + (sub ? sub.height + 16 : 0)], [1.4, 1]) : [FULL];
   const burstAt = at + STAG;
   const morphAt = popDone(burstAt) + 2;
+  // I: the library object takes the burst's place (its own treatment may be
+  // the burst).
+  const main = current ? beat.objects.main : null;
   const cy = kickH + (A.h - kickH) / 2;
   return (
     <AbsoluteFill>
       <Panel k={k} r={A} tint={tintOf(k, beat.index)} dots="edge" salt={beat.index}>
         <Rays k={k} w={A.w} h={A.h} cx={A.w / 2} cy={cy} rx={D * 0.42} ry={D * 0.42} at={popHit(burstAt)} salt={beat.index + 3} />
         <Label k={k} r={A} text={c.kicker} at={at + U} dark={inv} />
-        <At x={A.w / 2 - D / 2} y={cy - D / 2} style={popCss(k.f, burstAt, 1.7, U, look.side * 14)}>
+        {main && <Thing look={look} beat={beat} id={main} size={D} at={burstAt} slot={SLOT_MAIN} style={{ left: A.w / 2 - D / 2, top: cy - D / 2 }} />}
+        {!main && <At x={A.w / 2 - D / 2} y={cy - D / 2} style={popCss(k.f, burstAt, 1.7, U, look.side * 14)}>
           <Burst size={D} fill={inv ? INK : WHITE} salt={beat.index + 11} points={16} inner={0.82}>
             <div style={{ width: ICON, height: ICON }}>
               <IconMorph from={from} to={beat.icon} color={inv ? WHITE : INK} strokeWidth={2.8} start={morphAt} dur={U * 2} size={ICON} />
             </div>
           </Burst>
-        </At>
+        </At>}
       </Panel>
       {B && (
         <Panel k={k} r={B} tint={tintOf(k, beat.index, 1)} at={at + U} dots="corner" salt={beat.index + 5}>
@@ -739,6 +866,7 @@ const Excerpt: React.FC<Ctx> = ({ beat, look, enterAt }) => {
 // ---------------------------------------------------------------------------
 const Stamp: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const k = useKit(look);
+  const current = React.useContext(CurrentPlanContext);
   const c = beat.content;
   const at = enterAt + 2;
   const hasCard = Boolean(c.head || c.sub);
@@ -773,7 +901,13 @@ const Stamp: React.FC<Ctx> = ({ beat, look, enterAt }) => {
           <Inside k={k} r={R}>
             <div style={{ transform: s > 1 ? `scale(${s.toFixed(4)})` : undefined }}>
               <div style={{ display: "flex", alignItems: "center", gap: 34, background: WHITE, border: `${BOX_LINE + 2}px solid ${INK}`, padding: `34px ${padX}px`, ...popCss(k.f, boxAt, 1.6, U, look.side * -6) }}>
-                <Arrow size={A0} fill={k.accent} />
+                {current ? (
+                  <div style={{ position: "relative", width: A0, height: Math.round(A0 * 0.72), flexShrink: 0 }}>
+                    <Orn look={look} beat={beat} role="pointer" w={A0} h={Math.round(A0 * 0.72)} at={popDone(boxAt)} style={{ left: 0, top: 0 }} />
+                  </div>
+                ) : (
+                  <Arrow size={A0} fill={k.accent} />
+                )}
                 <Lines k={k} fit={badge} />
               </div>
             </div>
