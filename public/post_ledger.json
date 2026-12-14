@@ -13271,16 +13271,16 @@
    "metrics": {
     "instagram": {
      "latest": {
-      "views": 3,
-      "reach": 3,
+      "views": 0,
+      "reach": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
-      "reels_skip_rate": 100.0,
-      "fetched_at": 1797090975
+      "reels_skip_rate": 0.0,
+      "fetched_at": 1797222912
      },
      "snap72": {
       "views": 3,
@@ -13529,15 +13529,15 @@
     "instagram": {
      "latest": {
       "views": 5,
-      "reach": 4,
+      "reach": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 1,
-      "total_interactions": 1,
-      "ig_reels_avg_watch_time": 11837,
-      "reels_skip_rate": 75.0,
-      "fetched_at": 1797090975
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 0,
+      "reels_skip_rate": 0.0,
+      "fetched_at": 1797222912
      },
      "snap72": {
       "views": 5,
@@ -13792,18 +13792,29 @@
    "metrics": {
     "instagram": {
      "latest": {
-      "views": 1,
+      "views": 0,
       "reach": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 994,
-      "reels_skip_rate": 100.0,
-      "fetched_at": 1797090975
+      "ig_reels_avg_watch_time": 0,
+      "reels_skip_rate": 0.0,
+      "fetched_at": 1797222912
      },
-     "snap72": null,
+     "snap72": {
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 0,
+      "reels_skip_rate": 0.0,
+      "fetched_at": 1797222912
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14012,7 +14023,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 0,
+      "reach": 0,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 0,
+      "reels_skip_rate": 0.0,
+      "fetched_at": 1797222912
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
