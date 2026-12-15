@@ -2,70 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786184940,
-   "posted_hour_utc": 10,
-   "channel": "news",
-   "topic": {
-    "title": "Oracle bans AI-generated code from OpenJDK",
-    "subject": "Oracle bans AI code",
-    "url": "https://app.dealroom.co/news/feed/oracle-bans-ai-generated-code-from-openjdk-despite-ellison-s-claim-oracle-isn-t-writing-its-own-code",
-    "source": "hn",
-    "keywords": [
-     "ai",
-     "ban"
-    ],
-    "viral_score": 10.78,
-    "sources": [],
-    "display_title": "Oracle bans AI code from Java",
-    "angle": "Oracle strictly banned AI-generated code contributions to OpenJDK to protect intellectual property and maintain quality.",
-    "insight": "Enterprise gatekeepers will increasingly reject AI contributions over copyright and liability risks.",
-    "judge": "plan"
-   },
-   "style_pack": "mono-brutalist",
-   "format_pack": "legacy-news",
-   "seed": 1589518883,
-   "voice": "en-US-AvaMultilingualNeural",
-   "hook_type": "URGENCY",
-   "scene_count": 6,
-   "video_seconds": 47.5,
-   "ledger_rev": 2,
-   "session": "gh-8a6c05",
-   "platforms": {
-    "instagram": {
-     "id": "18122802280737919",
-     "posted_at": 1786184994
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 0,
-      "reach": 0,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1755,
-      "fetched_at": 1786443554
-     },
-     "snap72": {
-      "views": 0,
-      "reach": 0,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1755,
-      "fetched_at": 1786443554
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786200453,
    "posted_hour_utc": 14,
    "channel": "news",
@@ -13208,16 +13144,16 @@
    "metrics": {
     "instagram": {
      "latest": {
-      "views": 0,
-      "reach": 0,
+      "views": 3,
+      "reach": 3,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
-      "reels_skip_rate": 0.0,
-      "fetched_at": 1797222912
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1797334924
      },
      "snap72": {
       "views": 3,
@@ -13466,15 +13402,15 @@
     "instagram": {
      "latest": {
       "views": 5,
-      "reach": 0,
+      "reach": 4,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 1,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 0,
-      "reels_skip_rate": 0.0,
-      "fetched_at": 1797222912
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 11837,
+      "reels_skip_rate": 75.0,
+      "fetched_at": 1797334924
      },
      "snap72": {
       "views": 5,
@@ -13729,16 +13665,16 @@
    "metrics": {
     "instagram": {
      "latest": {
-      "views": 0,
+      "views": 1,
       "reach": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 0,
-      "reels_skip_rate": 0.0,
-      "fetched_at": 1797222912
+      "ig_reels_avg_watch_time": 1063,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1797334924
      },
      "snap72": {
       "views": 0,
@@ -13983,18 +13919,29 @@
    "metrics": {
     "instagram": {
      "latest": {
-      "views": 0,
-      "reach": 0,
+      "views": 12,
+      "reach": 11,
       "likes": 1,
       "comments": 0,
       "shares": 0,
       "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 0,
-      "reels_skip_rate": 0.0,
-      "fetched_at": 1797222912
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 7896,
+      "reels_skip_rate": 60.0,
+      "fetched_at": 1797334924
      },
-     "snap72": null,
+     "snap72": {
+      "views": 12,
+      "reach": 11,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 7896,
+      "reels_skip_rate": 60.0,
+      "fetched_at": 1797334924
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14206,6 +14153,68 @@
     "instagram": {
      "id": "18006890277002081",
      "posted_at": 1797317227
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797334626,
+   "posted_hour_utc": 11,
+   "channel": "news",
+   "topic": {
+    "title": "Simulating iOS and Android",
+    "subject": "Peach mobile app simulator",
+    "url": "https://peachsim.com/why",
+    "source": "hn",
+    "keywords": [],
+    "viral_score": 6.28,
+    "sources": [],
+    "display_title": "Apps run without phone hardware",
+    "angle": "Peach is a clean-room simulator that runs unmodified iOS and Android apps directly on computers and browsers by replacing platform frameworks rather than emulating hardware.",
+    "insight": "Developers and testers can run hundreds of real mobile apps simultaneously on computers and web browsers without needing actual phone hardware or operating system kernels.",
+    "source_excerpt": "Peach is a clean-room iOS and Android simulator.",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:blueprint",
+   "format_pack": "motion-explainer",
+   "seed": 1237564565,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SHOCK-STAT",
+   "style_epoch": 32,
+   "scene_count": 5,
+   "video_seconds": 27.3,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "android"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 2.467,
+    "longest_scene_seconds": 7.633,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-e7fde3",
+   "platforms": {
+    "instagram": {
+     "id": "18124774177991573",
+     "posted_at": 1797334921
     }
    },
    "metrics": {
