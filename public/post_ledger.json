@@ -2,69 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786165910,
-   "posted_hour_utc": 5,
-   "channel": "news",
-   "topic": {
-    "title": "Managing AI Coding Costs at Scale",
-    "subject": "Databricks AI Coding Costs",
-    "url": "https://www.databricks.com/blog/managing-ai-coding-costs-scale",
-    "source": "hn",
-    "keywords": [
-     "ai"
-    ],
-    "viral_score": 8.5,
-    "sources": [],
-    "display_title": "How Companies Fix Exploding AI Coding Costs",
-    "angle": "Databricks and other tech giants reveal how they manage exploding AI coding costs without cutting off developer access.",
-    "insight": "Scaling AI safely requires shifting focus from peak model intelligence to the efficiency frontier where price meets everyday coding needs.",
-    "judge": "plan"
-   },
-   "style_pack": "burgundy-luxe",
-   "format_pack": "legacy-news",
-   "seed": 489750249,
-   "voice": "en-US-EmmaMultilingualNeural",
-   "hook_type": "HIGH-STAKES BENCHMARK",
-   "scene_count": 5,
-   "video_seconds": 41.9,
-   "ledger_rev": 2,
-   "session": "gh-626a9e",
-   "platforms": {
-    "instagram": {
-     "id": "18623101996007535",
-     "posted_at": 1786165969
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 12,
-      "reach": 13,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2642,
-      "fetched_at": 1788707516
-     },
-     "snap72": {
-      "views": 11,
-      "reach": 12,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1217,
-      "fetched_at": 1786370257
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786184940,
    "posted_hour_utc": 10,
    "channel": "news",
@@ -12683,7 +12620,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
       "reels_skip_rate": 74.6,
-      "fetched_at": 1797154840
+      "fetched_at": 1797317230
      },
      "snap72": {
       "views": 152,
@@ -12770,7 +12707,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
       "reels_skip_rate": 65.2,
-      "fetched_at": 1797154840
+      "fetched_at": 1797317230
      },
      "snap72": {
       "views": 154,
@@ -12854,7 +12791,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
       "reels_skip_rate": 73.1,
-      "fetched_at": 1797154840
+      "fetched_at": 1797317230
      },
      "snap72": {
       "views": 26,
@@ -12940,7 +12877,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1797154840
+      "fetched_at": 1797317230
      },
      "snap72": {
       "views": 116,
@@ -13026,7 +12963,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
       "reels_skip_rate": 71.2,
-      "fetched_at": 1797154840
+      "fetched_at": 1797317230
      },
      "snap72": {
       "views": 75,
@@ -13110,7 +13047,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1797154840
+      "fetched_at": 1797317230
      },
      "snap72": {
       "views": 11,
@@ -13195,7 +13132,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797154840
+      "fetched_at": 1797317230
      },
      "snap72": {
       "views": 5,
@@ -13363,7 +13300,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797154840
+      "fetched_at": 1797317230
      },
      "snap72": {
       "views": 6,
@@ -13447,9 +13384,9 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 4391,
+      "ig_reels_avg_watch_time": 4179,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1797154840
+      "fetched_at": 1797317230
      },
      "snap72": {
       "views": 3,
@@ -13626,7 +13563,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3020,
       "reels_skip_rate": 78.6,
-      "fetched_at": 1797154840
+      "fetched_at": 1797317230
      },
      "snap72": {
       "views": 14,
@@ -13712,9 +13649,9 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 6223,
+      "ig_reels_avg_watch_time": 6084,
       "reels_skip_rate": 78.1,
-      "fetched_at": 1797154840
+      "fetched_at": 1797317230
      },
      "snap72": {
       "views": 41,
@@ -13883,11 +13820,22 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2999,
+      "ig_reels_avg_watch_time": 6773,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797154840
+      "fetched_at": 1797317230
      },
-     "snap72": null,
+     "snap72": {
+      "views": 8,
+      "reach": 5,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 6773,
+      "reels_skip_rate": 66.7,
+      "fetched_at": 1797317230
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -13958,9 +13906,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2422,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797166844
+      "fetched_at": 1797317230
      },
-     "snap72": null,
+     "snap72": {
+      "views": 8,
+      "reach": 7,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 2422,
+      "reels_skip_rate": 75.0,
+      "fetched_at": 1797317230
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14098,7 +14057,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 5,
+      "reach": 5,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 6141,
+      "reels_skip_rate": 40.0,
+      "fetched_at": 1797317230
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14158,6 +14128,84 @@
     "instagram": {
      "id": "18110787146346895",
      "posted_at": 1797166842
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": {
+      "views": 148,
+      "reach": 127,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 6252,
+      "reels_skip_rate": 65.4,
+      "fetched_at": 1797317230
+     },
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797317166,
+   "posted_hour_utc": 6,
+   "channel": "news",
+   "topic": {
+    "title": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive",
+    "subject": "ChatGPT Skydive AI interface",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
+    "source": "rss:theverge",
+    "keywords": [
+     "ai",
+     "gpt",
+     "chatgpt",
+     "openai"
+    ],
+    "viral_score": 7.52,
+    "sources": [],
+    "display_title": "ChatGPT controls computers 17x faster",
+    "angle": "OpenAI introduces Skydive, a speedier macOS desktop interface powered by GPT-6.1 Terra that controls your computer faster than a human.",
+    "insight": "Mac Pro and business users can let ChatGPT click through apps and edit files at 17 times past speeds, though it still waits for apps to respond and is not available in the EU.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:studio",
+   "format_pack": "motion-explainer",
+   "seed": 2051051110,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-BROKEN-ASSUMPTION",
+   "style_epoch": 32,
+   "scene_count": 5,
+   "video_seconds": 25.1,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "chatgpt"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.8,
+    "longest_scene_seconds": 6.667,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-d3ca5d",
+   "platforms": {
+    "instagram": {
+     "id": "18006890277002081",
+     "posted_at": 1797317227
     }
    },
    "metrics": {

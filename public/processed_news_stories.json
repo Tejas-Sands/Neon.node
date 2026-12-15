@@ -2994,5 +2994,17 @@
   ],
   "ts": 1797222912,
   "session": "gh-9cdab5"
+ },
+ {
+  "id": "rss:a88f38f77d6d",
+  "title": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive",
+  "norm": "openai claims chatgpt will use your computer faster than you can with skydive",
+  "subject_norm": "chatgpt skydive ai interface",
+  "entities": [
+   "openai",
+   "skydive"
+  ],
+  "ts": 1797317230,
+  "session": "gh-d3ca5d"
  }
 ]
