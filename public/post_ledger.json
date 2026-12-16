@@ -2,59 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786253880,
-   "posted_hour_utc": 5,
-   "channel": "news",
-   "topic": {
-    "title": "Fastmail offers EU data region",
-    "subject": "Fastmail EU data region",
-    "url": "https://www.fastmail.com/blog/fastmail-offers-eu-data-region/",
-    "source": "hn",
-    "keywords": [
-     "ai"
-    ],
-    "viral_score": 8.94,
-    "sources": [],
-    "display_title": "Fastmail now lets you store email in Europe",
-    "angle": "Fastmail opens a new server center in Amsterdam, giving users the choice between US and EU data residency.",
-    "insight": "Instead of relying on big cloud providers, independent email hosts must build bare-metal infrastructure abroad to win compliance-conscious users.",
-    "judge": "plan"
-   },
-   "style_pack": "slate-editorial",
-   "format_pack": "legacy-news",
-   "seed": 314094300,
-   "voice": "en-US-EmmaMultilingualNeural",
-   "hook_type": "BREAKING-NEWS",
-   "scene_count": 5,
-   "video_seconds": 44.6,
-   "ledger_rev": 2,
-   "session": "gh-82833a",
-   "platforms": {
-    "instagram": {
-     "id": "18111571630792622",
-     "posted_at": 1786253991
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 2,
-      "reach": 2,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1600,
-      "fetched_at": 1786351303
-     },
-     "snap72": null,
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786264726,
    "posted_hour_utc": 8,
    "channel": "news",
@@ -12502,7 +12449,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
       "reels_skip_rate": 74.6,
-      "fetched_at": 1797317230
+      "fetched_at": 1797405605
      },
      "snap72": {
       "views": 152,
@@ -12589,7 +12536,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
       "reels_skip_rate": 65.2,
-      "fetched_at": 1797317230
+      "fetched_at": 1797405605
      },
      "snap72": {
       "views": 154,
@@ -12673,7 +12620,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
       "reels_skip_rate": 73.1,
-      "fetched_at": 1797317230
+      "fetched_at": 1797405605
      },
      "snap72": {
       "views": 26,
@@ -12759,7 +12706,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1797317230
+      "fetched_at": 1797405605
      },
      "snap72": {
       "views": 116,
@@ -12845,7 +12792,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
       "reels_skip_rate": 71.2,
-      "fetched_at": 1797317230
+      "fetched_at": 1797405605
      },
      "snap72": {
       "views": 75,
@@ -12929,7 +12876,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1797317230
+      "fetched_at": 1797405605
      },
      "snap72": {
       "views": 11,
@@ -13014,7 +12961,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797317230
+      "fetched_at": 1797405605
      },
      "snap72": {
       "views": 5,
@@ -13182,7 +13129,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797317230
+      "fetched_at": 1797405605
      },
      "snap72": {
       "views": 6,
@@ -13268,7 +13215,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4179,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1797317230
+      "fetched_at": 1797405605
      },
      "snap72": {
       "views": 3,
@@ -13436,16 +13383,16 @@
    "metrics": {
     "instagram": {
      "latest": {
-      "views": 14,
+      "views": 15,
       "reach": 14,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3020,
-      "reels_skip_rate": 78.6,
-      "fetched_at": 1797317230
+      "ig_reels_avg_watch_time": 2938,
+      "reels_skip_rate": 80.0,
+      "fetched_at": 1797405605
      },
      "snap72": {
       "views": 14,
@@ -13533,7 +13480,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6084,
       "reels_skip_rate": 78.1,
-      "fetched_at": 1797317230
+      "fetched_at": 1797405605
      },
      "snap72": {
       "views": 41,
@@ -13704,7 +13651,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6773,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797317230
+      "fetched_at": 1797405605
      },
      "snap72": {
       "views": 8,
@@ -13788,7 +13735,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2422,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797317230
+      "fetched_at": 1797405605
      },
      "snap72": {
       "views": 8,
@@ -13951,18 +13898,29 @@
    "metrics": {
     "instagram": {
      "latest": {
-      "views": 5,
-      "reach": 5,
+      "views": 6,
+      "reach": 6,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 6141,
-      "reels_skip_rate": 40.0,
-      "fetched_at": 1797317230
+      "ig_reels_avg_watch_time": 6909,
+      "reels_skip_rate": 33.3,
+      "fetched_at": 1797405605
      },
-     "snap72": null,
+     "snap72": {
+      "views": 6,
+      "reach": 6,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 6909,
+      "reels_skip_rate": 33.3,
+      "fetched_at": 1797405605
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14103,7 +14061,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 19,
+      "reach": 15,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 5290,
+      "reels_skip_rate": 87.5,
+      "fetched_at": 1797405605
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14228,6 +14197,70 @@
     "instagram": {
      "id": "18118502831270490",
      "posted_at": 1797392925
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797405480,
+   "posted_hour_utc": 7,
+   "channel": "news",
+   "topic": {
+    "title": "Arctic saw record greening, worsening ocean acidification in 2026",
+    "subject": "Arctic greening and ocean acidification",
+    "url": "https://arstechnica.com/science/2026/12/arctic-saw-record-greening-worsening-ocean-acidification-in-2026/",
+    "source": "rss:arstechnica",
+    "keywords": [
+     "record"
+    ],
+    "viral_score": 5.09,
+    "sources": [],
+    "display_title": "Arctic warming twice as fast",
+    "angle": "Explaining how the Arctic's rapid warming is driving record tundra greening and dangerous ocean acidification in 2026.",
+    "insight": "Commercial fisheries and Alaska residents face disrupted food chains as the Pacific Arctic basin acidifies rapidly.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:isometric",
+   "format_pack": "motion-explainer",
+   "seed": 1888411371,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SHOCK-STAT",
+   "style_epoch": 32,
+   "scene_count": 5,
+   "video_seconds": 28.8,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "ocean"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.433,
+    "longest_scene_seconds": 7.5,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-99b314",
+   "platforms": {
+    "instagram": {
+     "id": "17986108623132046",
+     "posted_at": 1797405601
     }
    },
    "metrics": {

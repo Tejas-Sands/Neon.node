@@ -3030,5 +3030,16 @@
   ],
   "ts": 1797392928,
   "session": "gh-a0ecee"
+ },
+ {
+  "id": "rss:0563364490af",
+  "title": "Arctic saw record greening, worsening ocean acidification in 2026",
+  "norm": "arctic saw record greening worsening ocean acidification in 2026",
+  "subject_norm": "arctic greening and ocean acidification",
+  "entities": [
+   "arctic"
+  ],
+  "ts": 1797405605,
+  "session": "gh-99b314"
  }
 ]
