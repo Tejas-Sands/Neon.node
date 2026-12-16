@@ -3019,5 +3019,16 @@
   ],
   "ts": 1797334924,
   "session": "gh-e7fde3"
+ },
+ {
+  "id": "50912948",
+  "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
+  "norm": "rtings discovers tv firmware mentioning their name used to cheat during testing video",
+  "subject_norm": "rtings tv testing firmware cheat",
+  "entities": [
+   "rtings"
+  ],
+  "ts": 1797392928,
+  "session": "gh-a0ecee"
  }
 ]

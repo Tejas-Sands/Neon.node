@@ -2,60 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786200453,
-   "posted_hour_utc": 14,
-   "channel": "news",
-   "topic": {
-    "title": "U.S. Department of Energy Launches the Genesis Open Models Initiative",
-    "subject": "Genesis Open Models Initiative",
-    "url": "https://genesisopenmodels.anl.gov/",
-    "source": "hn",
-    "keywords": [
-     "model",
-     "launch"
-    ],
-    "viral_score": 8.42,
-    "sources": [],
-    "display_title": "US Government Launches Open AI Models",
-    "angle": "The Department of Energy is launching the Genesis Open Models Initiative to push open-source artificial intelligence in the public sector.",
-    "insight": "Federal backing of open models legitimizes them for enterprise use, shifting momentum away from closed-source tech giants.",
-    "judge": "plan"
-   },
-   "style_pack": "forest-moss",
-   "format_pack": "legacy-news",
-   "seed": 527027902,
-   "voice": "en-US-AvaMultilingualNeural",
-   "hook_type": "NEGATIVE WARNING",
-   "scene_count": 5,
-   "video_seconds": 41.8,
-   "ledger_rev": 2,
-   "session": "gh-438f97",
-   "platforms": {
-    "instagram": {
-     "id": "18151179412446515",
-     "posted_at": 1786200507
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 3,
-      "reach": 2,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1405,
-      "fetched_at": 1786334185
-     },
-     "snap72": null,
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786253880,
    "posted_hour_utc": 5,
    "channel": "news",
@@ -14215,6 +14161,73 @@
     "instagram": {
      "id": "18124774177991573",
      "posted_at": 1797334921
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797392819,
+   "posted_hour_utc": 3,
+   "channel": "news",
+   "topic": {
+    "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
+    "subject": "Rtings TV testing firmware cheat",
+    "url": "https://www.youtube.com/watch?v=1Lka-hNXP74",
+    "source": "hn",
+    "keywords": [
+     "discover"
+    ],
+    "viral_score": 9.39,
+    "sources": [
+     "hackernews",
+     "lobsters"
+    ],
+    "display_title": "TV firmware cheats lab tests",
+    "angle": "Rtings discovered TV firmware specifically mentioning their testing company to manipulate performance during reviews.",
+    "insight": "Lab testers found proof that television firmware detects testing equipment to boost performance, meaning benchmark scores might not match real living room viewing.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:poster",
+   "format_pack": "motion-explainer",
+   "seed": 225175790,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "MOTION-SHOCK-STAT",
+   "style_epoch": 32,
+   "scene_count": 5,
+   "video_seconds": 27.8,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "discovers"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 2,
+    "hook_seconds": 2.0,
+    "longest_scene_seconds": 6.667,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 8: expected 'rtings discovered tv firmware specifically', heard 'artings discovered tv firmware specifically'"
+   },
+   "session": "gh-a0ecee",
+   "platforms": {
+    "instagram": {
+     "id": "18118502831270490",
+     "posted_at": 1797392925
     }
    },
    "metrics": {
