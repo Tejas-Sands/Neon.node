@@ -2,59 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786269406,
-   "posted_hour_utc": 9,
-   "channel": "news",
-   "topic": {
-    "title": "Open-source interactive map for the Aug 12 total solar eclipse",
-    "subject": "Solar Eclipse Interactive Map",
-    "url": "https://eclipsefan.org/?v=2&t=max&layers=eclipse%2Cbesselian%2Cumbra-live%2Cshadow-3d%2Ccloud-projection%2Cosm&lat=43.4623&lon=-3.8099&opacity=besselian%3A0.2%2Cumbra-live%3A0.2&zoom=6&palier=minute",
-    "source": "hn",
-    "keywords": [
-     "open-sourc"
-    ],
-    "viral_score": 7.75,
-    "sources": [],
-    "display_title": "Track the upcoming total solar eclipse",
-    "angle": "An open-source interactive map launched for the August 12 total solar eclipse, helping users track its path.",
-    "insight": "Open-source geospatial tools are becoming the standard for tracking major astronomical events with precision.",
-    "judge": "plan"
-   },
-   "style_pack": "desert-dune",
-   "format_pack": "legacy-news",
-   "seed": 758383358,
-   "voice": "en-US-AriaNeural",
-   "hook_type": "SENIOR VS JUNIOR",
-   "scene_count": 5,
-   "video_seconds": 43.3,
-   "ledger_rev": 2,
-   "session": "gh-6bfd1f",
-   "platforms": {
-    "instagram": {
-     "id": "18065401442725546",
-     "posted_at": 1786269464
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 3,
-      "reach": 3,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1316,
-      "fetched_at": 1786370257
-     },
-     "snap72": null,
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786271208,
    "posted_hour_utc": 10,
    "channel": "news",
@@ -12386,7 +12333,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
       "reels_skip_rate": 74.6,
-      "fetched_at": 1797405605
+      "fetched_at": 1797493775
      },
      "snap72": {
       "views": 152,
@@ -12473,7 +12420,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
       "reels_skip_rate": 65.2,
-      "fetched_at": 1797405605
+      "fetched_at": 1797493775
      },
      "snap72": {
       "views": 154,
@@ -12557,7 +12504,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
       "reels_skip_rate": 73.1,
-      "fetched_at": 1797405605
+      "fetched_at": 1797493775
      },
      "snap72": {
       "views": 26,
@@ -12643,7 +12590,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1797405605
+      "fetched_at": 1797493775
      },
      "snap72": {
       "views": 116,
@@ -12729,7 +12676,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
       "reels_skip_rate": 71.2,
-      "fetched_at": 1797405605
+      "fetched_at": 1797493775
      },
      "snap72": {
       "views": 75,
@@ -12813,7 +12760,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1797405605
+      "fetched_at": 1797493775
      },
      "snap72": {
       "views": 11,
@@ -12898,7 +12845,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797405605
+      "fetched_at": 1797493775
      },
      "snap72": {
       "views": 5,
@@ -13066,7 +13013,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797405605
+      "fetched_at": 1797493775
      },
      "snap72": {
       "views": 6,
@@ -13152,7 +13099,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4179,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1797405605
+      "fetched_at": 1797493775
      },
      "snap72": {
       "views": 3,
@@ -13329,7 +13276,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2938,
       "reels_skip_rate": 80.0,
-      "fetched_at": 1797405605
+      "fetched_at": 1797493775
      },
      "snap72": {
       "views": 14,
@@ -13417,7 +13364,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6084,
       "reels_skip_rate": 78.1,
-      "fetched_at": 1797405605
+      "fetched_at": 1797493775
      },
      "snap72": {
       "views": 41,
@@ -13588,7 +13535,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6773,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797405605
+      "fetched_at": 1797493775
      },
      "snap72": {
       "views": 8,
@@ -13672,7 +13619,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2422,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797405605
+      "fetched_at": 1797493775
      },
      "snap72": {
       "views": 8,
@@ -13844,7 +13791,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6909,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1797405605
+      "fetched_at": 1797493775
      },
      "snap72": {
       "views": 6,
@@ -14235,7 +14182,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 0,
+      "reels_skip_rate": 0.0,
+      "fetched_at": 1797493775
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14296,6 +14254,73 @@
     "instagram": {
      "id": "18200894008401797",
      "posted_at": 1797480937
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797493677,
+   "posted_hour_utc": 7,
+   "channel": "news",
+   "topic": {
+    "title": "Google\u2019s hard stance on AI search in schools just cost it $1 billion",
+    "subject": "Google Gemini COPPA settlement",
+    "url": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/",
+    "source": "rss:arstechnica",
+    "keywords": [
+     "ai",
+     "$",
+     "billion",
+     "google"
+    ],
+    "viral_score": 7.23,
+    "sources": [],
+    "display_title": "Google paid one billion for Gemini",
+    "angle": "Google paid a record one billion dollar FTC penalty for forcing Gemini AI search on children under 13 without a way to turn it off.",
+    "insight": "Parents and schools can now use Google search without forced AI mode following the record FTC penalty.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:paper",
+   "format_pack": "motion-explainer",
+   "seed": 628658500,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-BROKEN-ASSUMPTION",
+   "style_epoch": 32,
+   "scene_count": 5,
+   "video_seconds": 27.2,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "ai search"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.0,
+    "longest_scene_seconds": 6.4,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-d82c76",
+   "platforms": {
+    "instagram": {
+     "id": "18119561428852385",
+     "posted_at": 1797493771
     }
    },
    "metrics": {

@@ -3050,5 +3050,17 @@
   "entities": [],
   "ts": 1797480939,
   "session": "gh-a789ab"
+ },
+ {
+  "id": "rss:0b0d32334bf4",
+  "title": "Google\u2019s hard stance on AI search in schools just cost it $1 billion",
+  "norm": "google s hard stance on ai search in schools just cost it 1 billion",
+  "subject_norm": "google gemini coppa settlement",
+  "entities": [
+   "google",
+   "coppa"
+  ],
+  "ts": 1797493775,
+  "session": "gh-d82c76"
  }
 ]
