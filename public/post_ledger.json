@@ -2,69 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786264726,
-   "posted_hour_utc": 8,
-   "channel": "news",
-   "topic": {
-    "title": "The original URL for this prediction will no longer be available in 11 years (2011)",
-    "subject": "Long Bets link rot wager",
-    "url": "http://longbets.org/601/",
-    "source": "hn",
-    "keywords": [
-     "ai"
-    ],
-    "viral_score": 7.98,
-    "sources": [],
-    "display_title": "Can a single web URL survive 11 years?",
-    "angle": "A high-stakes 2011 bet on link rot tests whether a simple prediction URL can survive eleven years on the web.",
-    "insight": "Even with mature 301 redirect strategies, the digital entropy of link rot remains a constant threat to web history.",
-    "judge": "plan"
-   },
-   "style_pack": "ice-electric",
-   "format_pack": "legacy-news",
-   "seed": 366457404,
-   "voice": "en-US-AvaMultilingualNeural",
-   "hook_type": "CURIOSITY GAP",
-   "scene_count": 6,
-   "video_seconds": 49.5,
-   "ledger_rev": 2,
-   "session": "gh-c501a5",
-   "platforms": {
-    "instagram": {
-     "id": "18117659959829915",
-     "posted_at": 1786264784
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 16,
-      "reach": 17,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1496,
-      "fetched_at": 1788707516
-     },
-     "snap72": {
-      "views": 16,
-      "reach": 17,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1541,
-      "fetched_at": 1786514379
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786269406,
    "posted_hour_utc": 9,
    "channel": "news",
@@ -13046,7 +12983,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797334924
+      "fetched_at": 1797480939
      },
      "snap72": {
       "views": 3,
@@ -13303,7 +13240,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 11837,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797334924
+      "fetched_at": 1797480939
      },
      "snap72": {
       "views": 5,
@@ -13567,7 +13504,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1063,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797334924
+      "fetched_at": 1797480939
      },
      "snap72": {
       "views": 0,
@@ -13821,7 +13758,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 7896,
       "reels_skip_rate": 60.0,
-      "fetched_at": 1797334924
+      "fetched_at": 1797480939
      },
      "snap72": {
       "views": 12,
@@ -13993,9 +13930,20 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6252,
       "reels_skip_rate": 65.4,
-      "fetched_at": 1797317230
+      "fetched_at": 1797480939
      },
-     "snap72": null,
+     "snap72": {
+      "views": 148,
+      "reach": 127,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 6252,
+      "reels_skip_rate": 65.4,
+      "fetched_at": 1797480939
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14134,7 +14082,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 4,
+      "reach": 4,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 696,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1797480939
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14201,7 +14160,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 8,
+      "reach": 6,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 6867,
+      "reels_skip_rate": 66.7,
+      "fetched_at": 1797480939
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14261,6 +14231,71 @@
     "instagram": {
      "id": "17986108623132046",
      "posted_at": 1797405601
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797480823,
+   "posted_hour_utc": 4,
+   "channel": "news",
+   "topic": {
+    "title": "Own Your Phone",
+    "subject": "Phone Bootloader Locks",
+    "url": "https://www.ownyourphone.org/",
+    "source": "hn",
+    "keywords": [],
+    "viral_score": 9.45,
+    "sources": [
+     "hackernews",
+     "lobsters"
+    ],
+    "display_title": "Locked phones steal your ownership",
+    "angle": "Manufacturers are locking down phone bootloaders, blocking alternative operating systems and forcing unnecessary upgrades.",
+    "insight": "Consumers and developers across Europe are pushing for an EU initiative to force unconditional bootloader unlocking, protecting repairability and device lifespan.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:instrument",
+   "format_pack": "motion-explainer",
+   "seed": 110058665,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SHOCK-STAT",
+   "style_epoch": 32,
+   "scene_count": 5,
+   "video_seconds": 20.0,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "phone"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 2.167,
+    "longest_scene_seconds": 5.067,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-a789ab",
+   "platforms": {
+    "instagram": {
+     "id": "18200894008401797",
+     "posted_at": 1797480937
     }
    },
    "metrics": {
