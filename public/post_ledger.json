@@ -2,68 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786271208,
-   "posted_hour_utc": 10,
-   "channel": "news",
-   "topic": {
-    "title": "My server is a phone now",
-    "subject": "CMF Phone 1 server",
-    "url": "https://seg6.space/posts/phone-server/",
-    "source": "hn",
-    "keywords": [],
-    "viral_score": 7.19,
-    "sources": [],
-    "display_title": "Why I replaced my cloud server with a",
-    "angle": "A developer stopped paying for a Hetzner VPS and repurposed an old CMF Phone 1 into a home server, learning why keeping Android beats flashing raw Linux.",
-    "insight": "Using old smartphones as edge servers via Android containers instead of custom Linux distros provides free hardware with built-in battery backup and working drivers.",
-    "judge": "plan"
-   },
-   "style_pack": "cherry-blossom",
-   "format_pack": "legacy-news",
-   "seed": 1324734319,
-   "voice": "en-US-AriaNeural",
-   "hook_type": "CHALLENGE-DARE",
-   "style_epoch": 0,
-   "scene_count": 6,
-   "video_seconds": 45.2,
-   "ledger_rev": 2,
-   "session": "gh-cebf38",
-   "platforms": {
-    "instagram": {
-     "id": "18279094462288211",
-     "posted_at": 1786271267
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 79,
-      "reach": 70,
-      "likes": 0,
-      "comments": 0,
-      "shares": 2,
-      "saved": 0,
-      "total_interactions": 2,
-      "ig_reels_avg_watch_time": 7981,
-      "fetched_at": 1788771875
-     },
-     "snap72": {
-      "views": 79,
-      "reach": 70,
-      "likes": 0,
-      "comments": 0,
-      "shares": 2,
-      "saved": 0,
-      "total_interactions": 2,
-      "ig_reels_avg_watch_time": 8084,
-      "fetched_at": 1786527197
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786284146,
    "posted_hour_utc": 14,
    "channel": "news",
@@ -13964,11 +13902,22 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 5290,
+      "ig_reels_avg_watch_time": 5064,
       "reels_skip_rate": 87.5,
-      "fetched_at": 1797405605
+      "fetched_at": 1797511831
      },
-     "snap72": null,
+     "snap72": {
+      "views": 19,
+      "reach": 15,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 5064,
+      "reels_skip_rate": 87.5,
+      "fetched_at": 1797511831
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14321,6 +14270,72 @@
     "instagram": {
      "id": "18119561428852385",
      "posted_at": 1797493771
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797511497,
+   "posted_hour_utc": 12,
+   "channel": "news",
+   "topic": {
+    "title": "ChatGPT helped a man fight Airbnb. But his use of AI could cost him.",
+    "subject": "ChatGPT legal document sanctions",
+    "url": "https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence/",
+    "source": "rss:arstechnica",
+    "keywords": [
+     "ai",
+     "gpt",
+     "chatgpt"
+    ],
+    "viral_score": 7.04,
+    "sources": [],
+    "display_title": "ChatGPT use in lawsuit costs man",
+    "angle": "A pro se litigant used ChatGPT to draft legal arguments and connect AI to confidential files, resulting in court sanctions.",
+    "insight": "Anyone representing themselves in court who shares confidential legal documents with AI tools risks severe sanctions and paying opposing counsel's expenses.",
+    "source_excerpt": "The case involves 44-year-old Alan Tillman, a small-business owner from Overland Park, Kansas.",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:blueprint",
+   "format_pack": "motion-explainer",
+   "seed": 1675053757,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SPECIFIC-GAP",
+   "style_epoch": 32,
+   "scene_count": 6,
+   "video_seconds": 30.9,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "chatgpt"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.467,
+    "longest_scene_seconds": 6.667,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-9179fa",
+   "platforms": {
+    "instagram": {
+     "id": "18183592096384388",
+     "posted_at": 1797511761
     }
    },
    "metrics": {

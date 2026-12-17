@@ -3062,5 +3062,17 @@
   ],
   "ts": 1797493775,
   "session": "gh-d82c76"
+ },
+ {
+  "id": "rss:cae0bbd1e356",
+  "title": "ChatGPT helped a man fight Airbnb. But his use of AI could cost him.",
+  "norm": "chatgpt helped a man fight airbnb but his use of ai could cost him",
+  "subject_norm": "chatgpt legal document sanctions",
+  "entities": [
+   "openai",
+   "airbnb"
+  ],
+  "ts": 1797511831,
+  "session": "gh-9179fa"
  }
 ]
