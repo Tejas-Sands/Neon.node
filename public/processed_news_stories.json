@@ -3074,5 +3074,17 @@
   ],
   "ts": 1797511831,
   "session": "gh-9179fa"
+ },
+ {
+  "id": null,
+  "title": "Critical security update in Home Assistant 2026.12.2",
+  "norm": "critical security update in home assistant 2026 12 2",
+  "subject_norm": null,
+  "entities": [
+   "home",
+   "assistant"
+  ],
+  "ts": 1797567717,
+  "session": "gh-75f7b1"
  }
 ]

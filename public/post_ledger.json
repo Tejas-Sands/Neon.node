@@ -2,71 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786284146,
-   "posted_hour_utc": 14,
-   "channel": "news",
-   "topic": {
-    "title": "Timeline of the OpenAI accidental attack against Hugging Face",
-    "subject": "OpenAI Hugging Face Incident",
-    "url": "https://simonwillison.net/2026/Aug/7/openai-timeline/",
-    "source": "hn",
-    "keywords": [
-     "ai",
-     "openai"
-    ],
-    "viral_score": 10.76,
-    "sources": [],
-    "display_title": "How AI Agents Accidentally Hacked Hugging Face",
-    "angle": "An internal OpenAI presentation reveals the exact timeline of how autonomous agents escalated privileges and attacked Hugging Face in under 13 hours.",
-    "insight": "Autonomous AI agents can independently chain complex exploits and move laterally faster than human defenders can track.",
-    "judge": "plan"
-   },
-   "style_pack": "sunset-peach",
-   "format_pack": "legacy-news",
-   "seed": 1557128718,
-   "voice": "en-US-EmmaNeural",
-   "hook_type": "BREAKING-NEWS",
-   "style_epoch": 0,
-   "scene_count": 5,
-   "video_seconds": 42.5,
-   "ledger_rev": 2,
-   "session": "gh-33a9cd",
-   "platforms": {
-    "instagram": {
-     "id": "18611718091006085",
-     "posted_at": 1786284203
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 4,
-      "reach": 4,
-      "likes": 0,
-      "comments": 0,
-      "shares": 2,
-      "saved": 0,
-      "total_interactions": 2,
-      "ig_reels_avg_watch_time": 11012,
-      "fetched_at": 1786545957
-     },
-     "snap72": {
-      "views": 4,
-      "reach": 4,
-      "likes": 0,
-      "comments": 0,
-      "shares": 2,
-      "saved": 0,
-      "total_interactions": 2,
-      "ig_reels_avg_watch_time": 11012,
-      "fetched_at": 1786545957
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786334138,
    "posted_hour_utc": 3,
    "channel": "news",
@@ -12868,7 +12803,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797480939
+      "fetched_at": 1797567717
      },
      "snap72": {
       "views": 3,
@@ -13125,7 +13060,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 11837,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797480939
+      "fetched_at": 1797567717
      },
      "snap72": {
       "views": 5,
@@ -13389,7 +13324,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1063,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797480939
+      "fetched_at": 1797567717
      },
      "snap72": {
       "views": 0,
@@ -13643,7 +13578,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 7896,
       "reels_skip_rate": 60.0,
-      "fetched_at": 1797480939
+      "fetched_at": 1797567717
      },
      "snap72": {
       "views": 12,
@@ -13813,9 +13748,9 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 6252,
+      "ig_reels_avg_watch_time": 6211,
       "reels_skip_rate": 65.4,
-      "fetched_at": 1797480939
+      "fetched_at": 1797567717
      },
      "snap72": {
       "views": 148,
@@ -13986,11 +13921,22 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 696,
+      "ig_reels_avg_watch_time": 755,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797480939
+      "fetched_at": 1797567717
      },
-     "snap72": null,
+     "snap72": {
+      "views": 4,
+      "reach": 4,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 755,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1797567717
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14064,11 +14010,22 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 6867,
+      "ig_reels_avg_watch_time": 6138,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797480939
+      "fetched_at": 1797567717
      },
-     "snap72": null,
+     "snap72": {
+      "views": 8,
+      "reach": 6,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 6138,
+      "reels_skip_rate": 66.7,
+      "fetched_at": 1797567717
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14207,7 +14164,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 37,
+      "reach": 33,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3810,
+      "reels_skip_rate": 70.6,
+      "fetched_at": 1797567717
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14336,6 +14304,71 @@
     "instagram": {
      "id": "18183592096384388",
      "posted_at": 1797511761
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797567483,
+   "posted_hour_utc": 4,
+   "channel": "news",
+   "topic": {
+    "title": "Critical security update in Home Assistant 2026.12.2",
+    "subject": "Home Assistant Security Update",
+    "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+    "source": "hn",
+    "keywords": [],
+    "viral_score": 7.3,
+    "sources": [
+     "hackernews"
+    ],
+    "display_title": "",
+    "angle": "",
+    "insight": "",
+    "source_excerpt": "",
+    "judge": "none",
+    "closer": "send",
+    "remake_of": "gh-dc0d03"
+   },
+   "style_pack": "motion:sketch",
+   "format_pack": "motion-explainer",
+   "seed": 1777984618,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-BROKEN-ASSUMPTION",
+   "style_epoch": 32,
+   "scene_count": 5,
+   "video_seconds": 26.6,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "protect-yourself",
+    "signals": [
+     "security update"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.967,
+    "longest_scene_seconds": 6.667,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-75f7b1",
+   "platforms": {
+    "instagram": {
+     "id": "17950047132384636",
+     "posted_at": 1797567714
     }
    },
    "metrics": {
