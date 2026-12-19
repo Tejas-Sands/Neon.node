@@ -2,75 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786429262,
-   "posted_hour_utc": 6,
-   "channel": "news",
-   "topic": {
-    "title": "Mark Zuckerberg attacks 'closed' AI rivals as Meta returns to open models",
-    "subject": "Meta open source AI",
-    "url": "https://www.ft.com/content/4e3957f8-ea7c-4c46-a3de-cdce8e526878",
-    "source": "hn",
-    "keywords": [
-     "ai",
-     "model",
-     "meta"
-    ],
-    "viral_score": 10.63,
-    "sources": [
-     "hackernews"
-    ],
-    "display_title": "Meta returns to open AI",
-    "angle": "Meta is aggressively pushing open-source models while taking direct shots at closed AI competitors.",
-    "insight": "By commoditizing foundational models through open releases, Meta aims to break the proprietary lock-in held by rivals like OpenAI.",
-    "judge": "plan"
-   },
-   "style_pack": "toxic-lime",
-   "format_pack": "legacy-news",
-   "seed": 1760831954,
-   "voice": "en-US-EmmaNeural",
-   "hook_type": "STORY-TEASE",
-   "style_epoch": 0,
-   "scene_count": 6,
-   "video_seconds": 55.3,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-e2b91d",
-   "platforms": {
-    "instagram": {
-     "id": "17861262837669509",
-     "posted_at": 1786429323
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 22,
-      "reach": 21,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3616,
-      "fetched_at": 1788934151
-     },
-     "snap72": {
-      "views": 22,
-      "reach": 21,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3714,
-      "fetched_at": 1786636069
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786443499,
    "posted_hour_utc": 10,
    "channel": "news",
@@ -12072,7 +12003,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
       "reels_skip_rate": 74.6,
-      "fetched_at": 1797587318
+      "fetched_at": 1797683191
      },
      "snap72": {
       "views": 152,
@@ -12159,7 +12090,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
       "reels_skip_rate": 65.2,
-      "fetched_at": 1797587318
+      "fetched_at": 1797683191
      },
      "snap72": {
       "views": 154,
@@ -12243,7 +12174,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
       "reels_skip_rate": 73.1,
-      "fetched_at": 1797587318
+      "fetched_at": 1797683191
      },
      "snap72": {
       "views": 26,
@@ -12329,7 +12260,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1797587318
+      "fetched_at": 1797683191
      },
      "snap72": {
       "views": 116,
@@ -12415,7 +12346,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
       "reels_skip_rate": 71.2,
-      "fetched_at": 1797587318
+      "fetched_at": 1797683191
      },
      "snap72": {
       "views": 75,
@@ -12499,7 +12430,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1797587318
+      "fetched_at": 1797683191
      },
      "snap72": {
       "views": 11,
@@ -12584,7 +12515,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797587318
+      "fetched_at": 1797683191
      },
      "snap72": {
       "views": 5,
@@ -12752,7 +12683,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797587318
+      "fetched_at": 1797683191
      },
      "snap72": {
       "views": 6,
@@ -12838,7 +12769,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4179,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1797587318
+      "fetched_at": 1797683191
      },
      "snap72": {
       "views": 3,
@@ -13015,7 +12946,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2938,
       "reels_skip_rate": 80.0,
-      "fetched_at": 1797587318
+      "fetched_at": 1797683191
      },
      "snap72": {
       "views": 14,
@@ -13103,7 +13034,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6084,
       "reels_skip_rate": 78.1,
-      "fetched_at": 1797587318
+      "fetched_at": 1797683191
      },
      "snap72": {
       "views": 41,
@@ -13274,7 +13205,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6773,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797587318
+      "fetched_at": 1797683191
      },
      "snap72": {
       "views": 8,
@@ -13358,7 +13289,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2422,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797587318
+      "fetched_at": 1797683191
      },
      "snap72": {
       "views": 8,
@@ -13530,7 +13461,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6626,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1797587318
+      "fetched_at": 1797683191
      },
      "snap72": {
       "views": 6,
@@ -14356,7 +14287,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 6,
+      "reach": 6,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 2054,
+      "reels_skip_rate": 83.3,
+      "fetched_at": 1797683191
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14416,6 +14358,68 @@
     "instagram": {
      "id": "18227440933347725",
      "posted_at": 1797667245
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797683039,
+   "posted_hour_utc": 12,
+   "channel": "news",
+   "topic": {
+    "title": "\u201cReject all\u201d didn\u2019t stop tracking on popular websites where the click worked",
+    "subject": "\u201cReject all\u201d didn\u2019t stop tracking on popular websites where the click worked",
+    "url": "https://opendingo.com/research/2026-11-popular-websites",
+    "source": "hn",
+    "keywords": [],
+    "viral_score": 7.86,
+    "sources": [],
+    "display_title": "",
+    "angle": "",
+    "insight": "",
+    "source_excerpt": "",
+    "judge": "none",
+    "closer": "send"
+   },
+   "style_pack": "motion:blueprint",
+   "format_pack": "motion-explainer",
+   "seed": 1717106809,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "MOTION-SPECIFIC-GAP",
+   "style_epoch": 33,
+   "scene_count": 5,
+   "video_seconds": 25.7,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "protect-yourself",
+    "signals": [
+     "tracking"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.033,
+    "longest_scene_seconds": 6.0,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 13: expected 'thousand eu websites to see', heard 'zero eu websites to see'"
+   },
+   "session": "gh-1f47fd",
+   "platforms": {
+    "instagram": {
+     "id": "18135815701802179",
+     "posted_at": 1797683187
     }
    },
    "metrics": {
