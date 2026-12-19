@@ -3117,5 +3117,18 @@
   "entities": [],
   "ts": 1797683191,
   "session": "gh-1f47fd"
+ },
+ {
+  "id": "rss:2fe628f83eba",
+  "title": "ChatGPT\u2019s Skydive voice control is now on Windows",
+  "norm": "chatgpt s skydive voice control is now on windows",
+  "subject_norm": "chatgpt skydive windows",
+  "entities": [
+   "openai",
+   "microsoft",
+   "skydive"
+  ],
+  "ts": 1797693779,
+  "session": "gh-a73c25"
  }
 ]
