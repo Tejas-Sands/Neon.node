@@ -2,74 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786351244,
-   "posted_hour_utc": 8,
-   "channel": "news",
-   "topic": {
-    "title": "Auto mode is now the default in Claude Code",
-    "subject": "Claude Code auto mode",
-    "url": "https://claude.com/blog/auto-mode-default-in-claude-code",
-    "source": "hn",
-    "keywords": [
-     "claude"
-    ],
-    "viral_score": 9.95,
-    "sources": [
-     "hackernews",
-     "rss:techcrunch"
-    ],
-    "display_title": "Claude Code Auto Mode Default",
-    "angle": "Anthropic is making auto mode the default for Claude Code on Pro, Max, and Team plans starting August 14, removing the classifier fee and letting developers ship 25% more PRs.",
-    "insight": "Manual review is broken because humans reflexively approve 97 percent of prompts, meaning automated classifiers actually catch more dangerous commands than tired developers.",
-    "judge": "plan"
-   },
-   "style_pack": "golden-hour",
-   "format_pack": "facts-explainer",
-   "seed": 651678422,
-   "voice": "en-US-AriaNeural",
-   "hook_type": "PACK-FACTS-EXPLAINER",
-   "style_epoch": 0,
-   "scene_count": 5,
-   "video_seconds": 29.4,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-c85fec",
-   "platforms": {
-    "instagram": {
-     "id": "18111806057052896",
-     "posted_at": 1786351299
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 2,
-      "reach": 2,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1239,
-      "fetched_at": 1787048454
-     },
-     "snap72": {
-      "views": 2,
-      "reach": 2,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1239,
-      "fetched_at": 1786604319
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786429262,
    "posted_hour_utc": 6,
    "channel": "news",
@@ -12737,7 +12669,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797567717
+      "fetched_at": 1797667248
      },
      "snap72": {
       "views": 3,
@@ -12994,7 +12926,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 11837,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797567717
+      "fetched_at": 1797667248
      },
      "snap72": {
       "views": 5,
@@ -13258,7 +13190,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1063,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797567717
+      "fetched_at": 1797667248
      },
      "snap72": {
       "views": 0,
@@ -13512,7 +13444,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 7896,
       "reels_skip_rate": 60.0,
-      "fetched_at": 1797567717
+      "fetched_at": 1797667248
      },
      "snap72": {
       "views": 12,
@@ -13684,7 +13616,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6211,
       "reels_skip_rate": 65.4,
-      "fetched_at": 1797567717
+      "fetched_at": 1797667248
      },
      "snap72": {
       "views": 148,
@@ -13773,7 +13705,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5064,
       "reels_skip_rate": 87.5,
-      "fetched_at": 1797511831
+      "fetched_at": 1797667248
      },
      "snap72": {
       "views": 19,
@@ -13857,7 +13789,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 755,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797567717
+      "fetched_at": 1797667248
      },
      "snap72": {
       "views": 4,
@@ -13946,7 +13878,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6138,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797567717
+      "fetched_at": 1797667248
      },
      "snap72": {
       "views": 8,
@@ -14030,11 +13962,22 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 0,
+      "ig_reels_avg_watch_time": 12774,
       "reels_skip_rate": 0.0,
-      "fetched_at": 1797493775
+      "fetched_at": 1797667248
      },
-     "snap72": null,
+     "snap72": {
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 12774,
+      "reels_skip_rate": 0.0,
+      "fetched_at": 1797667248
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14108,9 +14051,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3810,
       "reels_skip_rate": 70.6,
-      "fetched_at": 1797567717
+      "fetched_at": 1797667248
      },
-     "snap72": null,
+     "snap72": {
+      "views": 37,
+      "reach": 33,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3810,
+      "reels_skip_rate": 70.6,
+      "fetched_at": 1797667248
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14253,7 +14207,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 2,
+      "reach": 2,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 717,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1797667248
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14318,7 +14283,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 7,
+      "reach": 5,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 964,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1797667248
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14376,6 +14352,70 @@
     "instagram": {
      "id": "18103243553423277",
      "posted_at": 1797587314
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797666822,
+   "posted_hour_utc": 7,
+   "channel": "news",
+   "topic": {
+    "title": "Space Technology Early Stage Innovations Smallsat Technology Partnerships Released",
+    "subject": "NASA SmallSat Swarm Grants",
+    "url": "https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/",
+    "source": "rss:nasa",
+    "keywords": [
+     "releas"
+    ],
+    "viral_score": 5.27,
+    "sources": [],
+    "display_title": "NASA funds tiny satellite swarms",
+    "angle": "NASA is funding university research to build autonomous fault detection for small satellite swarms operating in cislunar space.",
+    "insight": "US university researchers can apply for NASA grants to study distributed fault detection for small spacecraft swarms, with preliminary proposals due January 19, 2027.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:chrome",
+   "format_pack": "motion-explainer",
+   "seed": 1589076964,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-BROKEN-ASSUMPTION",
+   "style_epoch": 33,
+   "scene_count": 5,
+   "video_seconds": 29.9,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "space"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.233,
+    "longest_scene_seconds": 7.0,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-c0737b",
+   "platforms": {
+    "instagram": {
+     "id": "18227440933347725",
+     "posted_at": 1797667245
     }
    },
    "metrics": {
