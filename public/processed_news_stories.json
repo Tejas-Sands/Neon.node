@@ -3141,5 +3141,19 @@
   ],
   "ts": 1797742404,
   "session": "gh-0736b9"
+ },
+ {
+  "id": "50965782",
+  "title": "1Password to stop using Linux devices after fake job interview led to breach",
+  "norm": "1password to stop using linux devices after fake job interview led to breach",
+  "subject_norm": "1password linux fleet retirement",
+  "entities": [
+   "linux",
+   "password",
+   "fleet",
+   "retirement"
+  ],
+  "ts": 1797775011,
+  "session": "gh-08c1ea"
  }
 ]

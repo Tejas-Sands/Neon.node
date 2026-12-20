@@ -2,73 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786455505,
-   "posted_hour_utc": 13,
-   "channel": "news",
-   "topic": {
-    "title": "France to ban unsolicited telemarketing calls",
-    "subject": "France telemarketing ban",
-    "url": "https://www.lemonde.fr/en/france/article/2026/08/06/france-to-ban-unsolicited-telemarketing-calls-from-august-11_6756208_7.html",
-    "source": "hn",
-    "keywords": [
-     "ban"
-    ],
-    "viral_score": 10.05,
-    "sources": [
-     "hackernews"
-    ],
-    "display_title": "France Bans Cold Calls",
-    "angle": "France introduces a nationwide ban on unsolicited cold calls to protect consumers from aggressive telemarketing tactics.",
-    "insight": "Regulators are shifting the burden of compliance entirely onto carriers and companies, signaling that spam calls are now treated as a legal offense rather than an annoyance.",
-    "judge": "plan"
-   },
-   "style_pack": "rosewood-vintage",
-   "format_pack": "legacy-news",
-   "seed": 111930183,
-   "voice": "en-US-GuyNeural",
-   "hook_type": "TWO-WORD COLD OPEN",
-   "style_epoch": 0,
-   "scene_count": 4,
-   "video_seconds": 37.1,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-558385",
-   "platforms": {
-    "instagram": {
-     "id": "17960636235174143",
-     "posted_at": 1786455567
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 16,
-      "reach": 16,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2967,
-      "fetched_at": 1789027967
-     },
-     "snap72": {
-      "views": 16,
-      "reach": 16,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1624,
-      "fetched_at": 1786684424
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786514291,
    "posted_hour_utc": 5,
    "channel": "news",
@@ -11935,7 +11868,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
       "reels_skip_rate": 74.6,
-      "fetched_at": 1797683191
+      "fetched_at": 1797775011
      },
      "snap72": {
       "views": 152,
@@ -12532,7 +12465,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797667248
+      "fetched_at": 1797775011
      },
      "snap72": {
       "views": 3,
@@ -12789,7 +12722,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 11837,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797667248
+      "fetched_at": 1797775011
      },
      "snap72": {
       "views": 5,
@@ -13053,7 +12986,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1063,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797667248
+      "fetched_at": 1797775011
      },
      "snap72": {
       "views": 0,
@@ -13307,7 +13240,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 7896,
       "reels_skip_rate": 60.0,
-      "fetched_at": 1797667248
+      "fetched_at": 1797775011
      },
      "snap72": {
       "views": 12,
@@ -13479,7 +13412,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6211,
       "reels_skip_rate": 65.4,
-      "fetched_at": 1797667248
+      "fetched_at": 1797775011
      },
      "snap72": {
       "views": 148,
@@ -13568,7 +13501,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5064,
       "reels_skip_rate": 87.5,
-      "fetched_at": 1797667248
+      "fetched_at": 1797775011
      },
      "snap72": {
       "views": 19,
@@ -13652,7 +13585,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 755,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797667248
+      "fetched_at": 1797775011
      },
      "snap72": {
       "views": 4,
@@ -13741,7 +13674,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6138,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797667248
+      "fetched_at": 1797775011
      },
      "snap72": {
       "views": 8,
@@ -13827,7 +13760,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 12774,
       "reels_skip_rate": 0.0,
-      "fetched_at": 1797667248
+      "fetched_at": 1797775011
      },
      "snap72": {
       "views": 0,
@@ -13914,7 +13847,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3810,
       "reels_skip_rate": 70.6,
-      "fetched_at": 1797667248
+      "fetched_at": 1797775011
      },
      "snap72": {
       "views": 37,
@@ -14091,9 +14024,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 717,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797667248
+      "fetched_at": 1797775011
      },
-     "snap72": null,
+     "snap72": {
+      "views": 2,
+      "reach": 2,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 717,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1797775011
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14167,9 +14111,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 964,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797667248
+      "fetched_at": 1797775011
      },
-     "snap72": null,
+     "snap72": {
+      "views": 7,
+      "reach": 5,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 964,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1797775011
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14305,7 +14260,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 23,
+      "reach": 19,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 2387,
+      "reels_skip_rate": 81.8,
+      "fetched_at": 1797775011
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14367,7 +14333,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 3,
+      "reach": 3,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 1412,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1797775011
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14425,6 +14402,71 @@
     "instagram": {
      "id": "18037038371876210",
      "posted_at": 1797742401
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797774891,
+   "posted_hour_utc": 13,
+   "channel": "news",
+   "topic": {
+    "title": "1Password to stop using Linux devices after fake job interview led to breach",
+    "subject": "1Password Linux Fleet Retirement",
+    "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+    "source": "hn",
+    "keywords": [
+     "breach",
+     "stop using"
+    ],
+    "viral_score": 10.66,
+    "sources": [
+     "hackernews"
+    ],
+    "display_title": "1Password bans Linux after fake interview",
+    "angle": "A fake job interview on LinkedIn allowed hackers to steal source code, forcing 1Password to completely retire Linux from its internal device fleet.",
+    "insight": "Remote developers and tech workers targeted by fake recruiters on LinkedIn need to be wary of executing unknown coding exercises on personal devices that connect to work networks.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:neon",
+   "format_pack": "motion-explainer",
+   "seed": 168187211,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SPECIFIC-GAP",
+   "style_epoch": 33,
+   "scene_count": 5,
+   "video_seconds": 30.2,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "unclassified",
+    "signals": []
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.6,
+    "longest_scene_seconds": 7.0,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-08c1ea",
+   "platforms": {
+    "instagram": {
+     "id": "18122939252106139",
+     "posted_at": 1797775008
     }
    },
    "metrics": {
