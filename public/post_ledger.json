@@ -2,74 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786443499,
-   "posted_hour_utc": 10,
-   "channel": "news",
-   "topic": {
-    "title": "Muse Glimmer: 30B-parameter model optimized for always-on local agent workflows",
-    "subject": "Muse Glimmer",
-    "url": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model",
-    "source": "hn",
-    "keywords": [
-     "agent",
-     "model"
-    ],
-    "viral_score": 10.34,
-    "sources": [
-     "hackernews"
-    ],
-    "display_title": "Muse Glimmer Local AI Model",
-    "angle": "Meta Superintelligence Labs released Muse Glimmer, a 30-billion-parameter open-weights model designed specifically to run always-on autonomous agents locally on consumer hardware.",
-    "insight": "By distilling agentic reasoning into a 30B footprint with Apache 2.0 weights, Meta makes private, always-on local automation practical on standard consumer GPUs without cloud dependencies.",
-    "judge": "plan"
-   },
-   "style_pack": "toxic-lime",
-   "format_pack": "legacy-news",
-   "seed": 740708236,
-   "voice": "en-US-EmmaNeural",
-   "hook_type": "STORY-TEASE",
-   "style_epoch": 0,
-   "scene_count": 5,
-   "video_seconds": 41.2,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-2aa699",
-   "platforms": {
-    "instagram": {
-     "id": "18274842859292465",
-     "posted_at": 1786443551
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 6,
-      "reach": 5,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1827,
-      "fetched_at": 1789027967
-     },
-     "snap72": {
-      "views": 6,
-      "reach": 5,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1827,
-      "fetched_at": 1786684424
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786455505,
    "posted_hour_utc": 13,
    "channel": "news",
@@ -14431,6 +14363,68 @@
     "instagram": {
      "id": "18135815701802179",
      "posted_at": 1797683187
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797742235,
+   "posted_hour_utc": 4,
+   "channel": "news",
+   "topic": {
+    "title": "Chemists turn carbon dioxide from the air into recyclable plastic",
+    "subject": "CO2 recyclable plastic",
+    "url": "https://arstechnica.com/science/2026/12/chemists-turn-carbon-dioxide-from-the-air-into-recyclable-plastic/",
+    "source": "rss:arstechnica",
+    "keywords": [],
+    "viral_score": 3.33,
+    "sources": [],
+    "display_title": "Air turns straight into recyclable plastic",
+    "angle": "Chemists turn carbon dioxide from air into solid plastic at room temperature without heat or pressure.",
+    "insight": "Researchers discovered a reaction that pulls carbon dioxide straight from ordinary air to form solid plastic at room temperature within hours, though it remains a laboratory study.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:transit",
+   "format_pack": "motion-explainer",
+   "seed": 1088656704,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SHOCK-STAT",
+   "style_epoch": 33,
+   "scene_count": 5,
+   "video_seconds": 28.2,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "plastic"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.1,
+    "longest_scene_seconds": 6.667,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-0736b9",
+   "platforms": {
+    "instagram": {
+     "id": "18037038371876210",
+     "posted_at": 1797742401
     }
    },
    "metrics": {

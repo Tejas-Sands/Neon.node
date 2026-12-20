@@ -3130,5 +3130,16 @@
   ],
   "ts": 1797693779,
   "session": "gh-a73c25"
+ },
+ {
+  "id": "rss:6a4469b64a5f",
+  "title": "Chemists turn carbon dioxide from the air into recyclable plastic",
+  "norm": "chemists turn carbon dioxide from the air into recyclable plastic",
+  "subject_norm": "co2 recyclable plastic",
+  "entities": [
+   "co2"
+  ],
+  "ts": 1797742404,
+  "session": "gh-0736b9"
  }
 ]
