@@ -3155,5 +3155,18 @@
   ],
   "ts": 1797775011,
   "session": "gh-08c1ea"
+ },
+ {
+  "id": "50994007",
+  "title": "Google Antigravity on Android and iOS",
+  "norm": "google antigravity on android and ios",
+  "subject_norm": "google antigravity mobile app",
+  "entities": [
+   "google",
+   "apple",
+   "antigravity"
+  ],
+  "ts": 1797949589,
+  "session": "gh-5ec95a"
  }
 ]

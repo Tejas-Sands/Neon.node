@@ -2,74 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786514291,
-   "posted_hour_utc": 5,
-   "channel": "news",
-   "topic": {
-    "title": "OpenAI\u2019s head of ethics leaves less than a year after joining",
-    "subject": "OpenAI ethics head leaves",
-    "url": "https://www.ft.com/content/e49dfb75-f841-4466-a577-f7aaff8779a0",
-    "source": "hn",
-    "keywords": [
-     "ai",
-     "openai"
-    ],
-    "viral_score": 10.71,
-    "sources": [
-     "hackernews"
-    ],
-    "display_title": "OpenAI Ethics Chief Quits",
-    "angle": "OpenAI loses another key safety leader in under a year, raising serious questions about internal AI alignment priorities.",
-    "insight": "High turnover among safety leaders signals that commercial pressures at AI labs are continuing to override internal ethics oversight.",
-    "judge": "plan"
-   },
-   "style_pack": "forest-moss",
-   "format_pack": "legacy-news",
-   "seed": 2010115722,
-   "voice": "en-US-AriaNeural",
-   "hook_type": "STOP-SCROLLING TECH",
-   "style_epoch": 0,
-   "scene_count": 6,
-   "video_seconds": 47.6,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-8210a4",
-   "platforms": {
-    "instagram": {
-     "id": "18123854365699783",
-     "posted_at": 1786514375
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 4,
-      "reach": 5,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 6899,
-      "fetched_at": 1786700301
-     },
-     "snap72": {
-      "views": 4,
-      "reach": 5,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 6899,
-      "fetched_at": 1786700301
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786527098,
    "posted_hour_utc": 9,
    "channel": "news",
@@ -11955,7 +11887,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
       "reels_skip_rate": 65.2,
-      "fetched_at": 1797683191
+      "fetched_at": 1797949589
      },
      "snap72": {
       "views": 154,
@@ -12039,7 +11971,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
       "reels_skip_rate": 73.1,
-      "fetched_at": 1797683191
+      "fetched_at": 1797949589
      },
      "snap72": {
       "views": 26,
@@ -12125,7 +12057,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1797683191
+      "fetched_at": 1797949589
      },
      "snap72": {
       "views": 116,
@@ -12211,7 +12143,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
       "reels_skip_rate": 71.2,
-      "fetched_at": 1797683191
+      "fetched_at": 1797949589
      },
      "snap72": {
       "views": 75,
@@ -12295,7 +12227,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1797683191
+      "fetched_at": 1797949589
      },
      "snap72": {
       "views": 11,
@@ -12380,7 +12312,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797683191
+      "fetched_at": 1797949589
      },
      "snap72": {
       "views": 5,
@@ -12548,7 +12480,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797683191
+      "fetched_at": 1797949589
      },
      "snap72": {
       "views": 6,
@@ -12634,7 +12566,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4179,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1797683191
+      "fetched_at": 1797949589
      },
      "snap72": {
       "views": 3,
@@ -12811,7 +12743,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2938,
       "reels_skip_rate": 80.0,
-      "fetched_at": 1797683191
+      "fetched_at": 1797949589
      },
      "snap72": {
       "views": 14,
@@ -12899,7 +12831,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6084,
       "reels_skip_rate": 78.1,
-      "fetched_at": 1797683191
+      "fetched_at": 1797949589
      },
      "snap72": {
       "views": 41,
@@ -13070,7 +13002,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6773,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797683191
+      "fetched_at": 1797949589
      },
      "snap72": {
       "views": 8,
@@ -13154,7 +13086,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2422,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797683191
+      "fetched_at": 1797949589
      },
      "snap72": {
       "views": 8,
@@ -13326,7 +13258,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6626,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1797683191
+      "fetched_at": 1797949589
      },
      "snap72": {
       "views": 6,
@@ -14406,8 +14338,30 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
-     "snap72": null,
+     "latest": {
+      "views": 49,
+      "reach": 41,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 4435,
+      "reels_skip_rate": 71.4,
+      "fetched_at": 1797949589
+     },
+     "snap72": {
+      "views": 49,
+      "reach": 41,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 4435,
+      "reels_skip_rate": 71.4,
+      "fetched_at": 1797949589
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14467,6 +14421,92 @@
     "instagram": {
      "id": "18122939252106139",
      "posted_at": 1797775008
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": {
+      "views": 20,
+      "reach": 20,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 2583,
+      "reels_skip_rate": 90.0,
+      "fetched_at": 1797949589
+     },
+     "snap72": {
+      "views": 20,
+      "reach": 20,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 2583,
+      "reels_skip_rate": 90.0,
+      "fetched_at": 1797949589
+     },
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1797949423,
+   "posted_hour_utc": 14,
+   "channel": "news",
+   "topic": {
+    "title": "Google Antigravity on Android and iOS",
+    "subject": "Google Antigravity mobile app",
+    "url": "https://antigravity.google/blog/antigravity-mobile/",
+    "source": "hn",
+    "keywords": [
+     "google"
+    ],
+    "viral_score": 8.43,
+    "sources": [],
+    "display_title": "Google Antigravity controls AI from phone",
+    "angle": "Google Antigravity launches native mobile apps for iOS and Android, allowing users to monitor, guide, and review remote coding agents directly from their phones.",
+    "insight": "Developers and power users can leave their desks and manage remote coding agents on the go, receiving push notifications only when an agent needs input or finishes a task.",
+    "source_excerpt": "Google Antigravity is now available as a native mobile app on Android and iOS.",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:sketch",
+   "format_pack": "motion-explainer",
+   "seed": 1691766939,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SPECIFIC-GAP",
+   "style_epoch": 33,
+   "scene_count": 5,
+   "video_seconds": 26.7,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "android"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.9,
+    "longest_scene_seconds": 6.1,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-5ec95a",
+   "platforms": {
+    "instagram": {
+     "id": "17924741550245888",
+     "posted_at": 1797949574
     }
    },
    "metrics": {
