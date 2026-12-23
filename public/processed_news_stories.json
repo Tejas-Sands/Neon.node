@@ -3168,5 +3168,16 @@
   ],
   "ts": 1797949589,
   "session": "gh-5ec95a"
+ },
+ {
+  "id": "51008586",
+  "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+  "norm": "mistral discovery frontier ai in the hands of scientists",
+  "subject_norm": "mistral discovery ai",
+  "entities": [
+   "mistral"
+  ],
+  "ts": 1798017309,
+  "session": "gh-a3e1d4"
  }
 ]

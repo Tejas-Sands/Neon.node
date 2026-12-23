@@ -2,73 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786527098,
-   "posted_hour_utc": 9,
-   "channel": "news",
-   "topic": {
-    "title": "How Claude marks AI-generated content",
-    "subject": "Anthropic EU AI Act marking",
-    "url": "https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content",
-    "source": "hn",
-    "keywords": [
-     "ai",
-     "claude",
-     "how"
-    ],
-    "viral_score": 10.7,
-    "sources": [],
-    "display_title": "Anthropic Watermarks Every Claude Output",
-    "angle": "Anthropic is complying with the EU AI Act by embedding watermarks and provenance metadata into all Claude outputs starting in 2026.",
-    "insight": "Mandatory AI watermarking is shifting from a theoretical compliance debate into an enforced global reality for enterprise builders.",
-    "judge": "plan"
-   },
-   "style_pack": "ember-gold",
-   "format_pack": "legacy-news",
-   "seed": 902110664,
-   "voice": "en-US-JennyNeural",
-   "hook_type": "PAIN-POINT 'YOU'",
-   "style_epoch": 0,
-   "scene_count": 6,
-   "video_seconds": 51.5,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-f22266",
-   "platforms": {
-    "instagram": {
-     "id": "18339442738250523",
-     "posted_at": 1786527193
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 28,
-      "reach": 27,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2349,
-      "fetched_at": 1789047033
-     },
-     "snap72": {
-      "views": 28,
-      "reach": 27,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2349,
-      "fetched_at": 1786773508
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786545896,
    "posted_hour_utc": 14,
    "channel": "news",
@@ -11800,7 +11733,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
       "reels_skip_rate": 74.6,
-      "fetched_at": 1797775011
+      "fetched_at": 1798017309
      },
      "snap72": {
       "views": 152,
@@ -12397,7 +12330,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797775011
+      "fetched_at": 1798017309
      },
      "snap72": {
       "views": 3,
@@ -12654,7 +12587,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 11837,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797775011
+      "fetched_at": 1798017309
      },
      "snap72": {
       "views": 5,
@@ -12918,7 +12851,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1063,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797775011
+      "fetched_at": 1798017309
      },
      "snap72": {
       "views": 0,
@@ -13172,7 +13105,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 7896,
       "reels_skip_rate": 60.0,
-      "fetched_at": 1797775011
+      "fetched_at": 1798017309
      },
      "snap72": {
       "views": 12,
@@ -13344,7 +13277,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6211,
       "reels_skip_rate": 65.4,
-      "fetched_at": 1797775011
+      "fetched_at": 1798017309
      },
      "snap72": {
       "views": 148,
@@ -13433,7 +13366,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5064,
       "reels_skip_rate": 87.5,
-      "fetched_at": 1797775011
+      "fetched_at": 1798017309
      },
      "snap72": {
       "views": 19,
@@ -13517,7 +13450,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 755,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797775011
+      "fetched_at": 1798017309
      },
      "snap72": {
       "views": 4,
@@ -13606,7 +13539,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6138,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797775011
+      "fetched_at": 1798017309
      },
      "snap72": {
       "views": 8,
@@ -13692,7 +13625,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 12774,
       "reels_skip_rate": 0.0,
-      "fetched_at": 1797775011
+      "fetched_at": 1798017309
      },
      "snap72": {
       "views": 0,
@@ -13779,7 +13712,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3810,
       "reels_skip_rate": 70.6,
-      "fetched_at": 1797775011
+      "fetched_at": 1798017309
      },
      "snap72": {
       "views": 37,
@@ -13868,7 +13801,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3991,
       "reels_skip_rate": 81.3,
-      "fetched_at": 1797693779
+      "fetched_at": 1798017309
      },
      "snap72": {
       "views": 21,
@@ -13956,7 +13889,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 717,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797775011
+      "fetched_at": 1798017309
      },
      "snap72": {
       "views": 2,
@@ -14043,7 +13976,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 964,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797775011
+      "fetched_at": 1798017309
      },
      "snap72": {
       "views": 7,
@@ -14125,11 +14058,22 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2054,
+      "ig_reels_avg_watch_time": 1844,
       "reels_skip_rate": 83.3,
-      "fetched_at": 1797683191
+      "fetched_at": 1798017309
      },
-     "snap72": null,
+     "snap72": {
+      "views": 6,
+      "reach": 6,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 1844,
+      "reels_skip_rate": 83.3,
+      "fetched_at": 1798017309
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14507,6 +14451,73 @@
     "instagram": {
      "id": "17924741550245888",
      "posted_at": 1797949574
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798017239,
+   "posted_hour_utc": 9,
+   "channel": "news",
+   "topic": {
+    "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+    "subject": "Mistral Discovery AI",
+    "url": "https://mistral.ai/news/mistral-discovery/",
+    "source": "hn",
+    "keywords": [
+     "ai",
+     "discover"
+    ],
+    "viral_score": 11.01,
+    "sources": [
+     "hackernews"
+    ],
+    "display_title": "Mistral AI launches open science team",
+    "angle": "Mistral AI formed a new research team called Discovery to build open models for quantum physics and scientific reasoning.",
+    "insight": "Mistral Discovery is building open-access AI models and simulation methods for scientists worldwide, rather than keeping frontier reasoning behind closed doors.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:instrument",
+   "format_pack": "motion-explainer",
+   "seed": 562382829,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-BROKEN-ASSUMPTION",
+   "style_epoch": 34,
+   "scene_count": 5,
+   "video_seconds": 25.8,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "discovery"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.733,
+    "longest_scene_seconds": 6.6,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-a3e1d4",
+   "platforms": {
+    "instagram": {
+     "id": "17902352142413127",
+     "posted_at": 1798017294
     }
    },
    "metrics": {
