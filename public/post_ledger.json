@@ -2,63 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786545896,
-   "posted_hour_utc": 14,
-   "channel": "news",
-   "topic": {
-    "title": "Apple Silicon and macOS VMs: Faster LLM Inference with llama.cpp",
-    "subject": "Lume macOS virtualization",
-    "url": "https://github.com/trycua/cua/blob/main/blog/gpu-passthrough-macos-vms.md",
-    "source": "hn",
-    "keywords": [
-     "llm",
-     "llama",
-     "apple"
-    ],
-    "viral_score": 9.99,
-    "sources": [],
-    "display_title": "Mac VMs Run LLMs 16x Faster",
-    "angle": "Cua researchers built a process-scoped compatibility layer that tricks macOS virtual machines into using newer Metal kernels, boosting llama.cpp performance on Apple Silicon up to 16 times.",
-    "insight": "Virtualization layers often lie about hardware capabilities to guests, but injecting targeted capability probes unlocks near bare-metal GPU performance without sacrificing isolation.",
-    "judge": "plan"
-   },
-   "style_pack": "mono-brutalist",
-   "format_pack": "facts-explainer",
-   "seed": 852022420,
-   "voice": "en-US-GuyNeural",
-   "hook_type": "PACK-FACTS-EXPLAINER",
-   "style_epoch": 0,
-   "scene_count": 4,
-   "video_seconds": 24.5,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-a5c252",
-   "platforms": {
-    "instagram": {
-     "id": "18172876264439093",
-     "posted_at": 1786545954
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 4,
-      "reach": 4,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2261,
-      "fetched_at": 1786636069
-     },
-     "snap72": null,
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786604264,
    "posted_hour_utc": 6,
    "channel": "news",
@@ -11820,7 +11763,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
       "reels_skip_rate": 65.2,
-      "fetched_at": 1797949589
+      "fetched_at": 1798091678
      },
      "snap72": {
       "views": 154,
@@ -11904,7 +11847,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
       "reels_skip_rate": 73.1,
-      "fetched_at": 1797949589
+      "fetched_at": 1798091678
      },
      "snap72": {
       "views": 26,
@@ -11990,7 +11933,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1797949589
+      "fetched_at": 1798091678
      },
      "snap72": {
       "views": 116,
@@ -12076,7 +12019,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
       "reels_skip_rate": 71.2,
-      "fetched_at": 1797949589
+      "fetched_at": 1798091678
      },
      "snap72": {
       "views": 75,
@@ -12160,7 +12103,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1797949589
+      "fetched_at": 1798091678
      },
      "snap72": {
       "views": 11,
@@ -12245,7 +12188,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797949589
+      "fetched_at": 1798091678
      },
      "snap72": {
       "views": 5,
@@ -12413,7 +12356,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797949589
+      "fetched_at": 1798091678
      },
      "snap72": {
       "views": 6,
@@ -12499,7 +12442,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4179,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1797949589
+      "fetched_at": 1798091678
      },
      "snap72": {
       "views": 3,
@@ -12676,7 +12619,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2938,
       "reels_skip_rate": 80.0,
-      "fetched_at": 1797949589
+      "fetched_at": 1798091678
      },
      "snap72": {
       "views": 14,
@@ -12764,7 +12707,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6084,
       "reels_skip_rate": 78.1,
-      "fetched_at": 1797949589
+      "fetched_at": 1798091678
      },
      "snap72": {
       "views": 41,
@@ -12935,7 +12878,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6773,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1797949589
+      "fetched_at": 1798091678
      },
      "snap72": {
       "views": 8,
@@ -13019,7 +12962,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2422,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1797949589
+      "fetched_at": 1798091678
      },
      "snap72": {
       "views": 8,
@@ -14144,11 +14087,22 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 1,
-      "ig_reels_avg_watch_time": 2387,
+      "ig_reels_avg_watch_time": 2713,
       "reels_skip_rate": 81.8,
-      "fetched_at": 1797775011
+      "fetched_at": 1798091678
      },
-     "snap72": null,
+     "snap72": {
+      "views": 23,
+      "reach": 19,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 2713,
+      "reels_skip_rate": 81.8,
+      "fetched_at": 1798091678
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14217,11 +14171,22 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1412,
+      "ig_reels_avg_watch_time": 1355,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1797775011
+      "fetched_at": 1798091678
      },
-     "snap72": null,
+     "snap72": {
+      "views": 3,
+      "reach": 3,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 1355,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1798091678
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14455,7 +14420,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 7,
+      "reach": 4,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 4314,
+      "reels_skip_rate": 75.0,
+      "fetched_at": 1798091678
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14518,6 +14494,71 @@
     "instagram": {
      "id": "17902352142413127",
      "posted_at": 1798017294
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798091598,
+   "posted_hour_utc": 5,
+   "channel": "news",
+   "topic": {
+    "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+    "subject": "HN AI sentiment tracker",
+    "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+    "source": "hn",
+    "keywords": [
+     "ai",
+     "model"
+    ],
+    "viral_score": 8.98,
+    "sources": [],
+    "display_title": "AI models beat their own labs",
+    "angle": "An analysis of Hacker News comments reveals that people praise individual AI models while heavily criticizing the companies that build them.",
+    "insight": "Tech enthusiasts judge AI products separately from their corporate creators, leading to positive model ratings despite negative company scores over time.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:comic",
+   "format_pack": "motion-explainer",
+   "seed": 210283199,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SPECIFIC-GAP",
+   "style_epoch": 34,
+   "scene_count": 5,
+   "video_seconds": 26.3,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "protect-yourself",
+    "signals": [
+     "tracking"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.233,
+    "longest_scene_seconds": 7.8,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-96a8c3",
+   "platforms": {
+    "instagram": {
+     "id": "18104838974438761",
+     "posted_at": 1798091675
     }
    },
    "metrics": {
