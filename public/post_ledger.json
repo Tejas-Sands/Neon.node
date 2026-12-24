@@ -2,63 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786604264,
-   "posted_hour_utc": 6,
-   "channel": "news",
-   "topic": {
-    "title": "Someone is running mass vulnerability scans, spoofing AI bots like ClaudeBot",
-    "subject": "ClaudeBot vulnerability scans",
-    "url": "https://knownagents.com/insights",
-    "source": "hn",
-    "keywords": [
-     "ai",
-     "claude",
-     "vulnerab"
-    ],
-    "viral_score": 10.71,
-    "sources": [],
-    "display_title": "AI Bots Spoofed In Mass Scans",
-    "angle": "Attackers are running mass vulnerability scans while impersonating popular AI bots like ClaudeBot to bypass security filters.",
-    "insight": "Blocking standard AI bot user agents is no longer safe because attackers can easily spoof those exact identities to hide their scans.",
-    "judge": "plan"
-   },
-   "style_pack": "editorial-serif",
-   "format_pack": "facts-explainer",
-   "seed": 1746726847,
-   "voice": "en-US-EmmaNeural",
-   "hook_type": "PACK-FACTS-EXPLAINER",
-   "style_epoch": 1,
-   "scene_count": 5,
-   "video_seconds": 29.8,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-3a5d88",
-   "platforms": {
-    "instagram": {
-     "id": "18424520716197761",
-     "posted_at": 1786604316
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 8,
-      "reach": 7,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1172,
-      "fetched_at": 1786700301
-     },
-     "snap72": null,
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786618861,
    "posted_hour_utc": 11,
    "channel": "news",
@@ -11676,7 +11619,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
       "reels_skip_rate": 74.6,
-      "fetched_at": 1798017309
+      "fetched_at": 1798109801
      },
      "snap72": {
       "views": 152,
@@ -12273,7 +12216,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798017309
+      "fetched_at": 1798109801
      },
      "snap72": {
       "views": 3,
@@ -12530,7 +12473,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 11837,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798017309
+      "fetched_at": 1798109801
      },
      "snap72": {
       "views": 5,
@@ -12794,7 +12737,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1063,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798017309
+      "fetched_at": 1798109801
      },
      "snap72": {
       "views": 0,
@@ -13048,7 +12991,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 7896,
       "reels_skip_rate": 60.0,
-      "fetched_at": 1798017309
+      "fetched_at": 1798109801
      },
      "snap72": {
       "views": 12,
@@ -13134,7 +13077,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6626,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1797949589
+      "fetched_at": 1798109801
      },
      "snap72": {
       "views": 6,
@@ -13220,7 +13163,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6211,
       "reels_skip_rate": 65.4,
-      "fetched_at": 1798017309
+      "fetched_at": 1798109801
      },
      "snap72": {
       "views": 148,
@@ -13309,7 +13252,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5064,
       "reels_skip_rate": 87.5,
-      "fetched_at": 1798017309
+      "fetched_at": 1798109801
      },
      "snap72": {
       "views": 19,
@@ -13393,7 +13336,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 755,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798017309
+      "fetched_at": 1798109801
      },
      "snap72": {
       "views": 4,
@@ -13482,7 +13425,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6138,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798017309
+      "fetched_at": 1798109801
      },
      "snap72": {
       "views": 8,
@@ -13568,7 +13511,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 12774,
       "reels_skip_rate": 0.0,
-      "fetched_at": 1798017309
+      "fetched_at": 1798109801
      },
      "snap72": {
       "views": 0,
@@ -13655,7 +13598,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3810,
       "reels_skip_rate": 70.6,
-      "fetched_at": 1798017309
+      "fetched_at": 1798109801
      },
      "snap72": {
       "views": 37,
@@ -14257,7 +14200,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4435,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1797949589
+      "fetched_at": 1798109801
      },
      "snap72": {
       "views": 49,
@@ -14344,7 +14287,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2583,
       "reels_skip_rate": 90.0,
-      "fetched_at": 1797949589
+      "fetched_at": 1798109801
      },
      "snap72": {
       "views": 20,
@@ -14498,7 +14441,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 17,
+      "reach": 14,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3422,
+      "reels_skip_rate": 87.5,
+      "fetched_at": 1798109801
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14559,6 +14513,68 @@
     "instagram": {
      "id": "18104838974438761",
      "posted_at": 1798091675
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798109731,
+   "posted_hour_utc": 10,
+   "channel": "news",
+   "topic": {
+    "title": "Migrating off Gmail in 14 easy steps",
+    "subject": "Gmail SMTP feature removal",
+    "url": "https://leahneukirchen.org/blog/archive/2026/12/migrating-off-gmail-in-14-easy-steps.html",
+    "source": "lobsters",
+    "keywords": [],
+    "viral_score": 4.82,
+    "sources": [],
+    "display_title": "Gmail drops essential email feature",
+    "angle": "A long-time Gmail user migrates off the platform after Google deprecates sending mail via foreign SMTP servers.",
+    "insight": "Power users who rely on custom outgoing email addresses are forced to migrate to alternative IMAP providers like mailbox.org.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:dither",
+   "format_pack": "motion-explainer",
+   "seed": 1190067294,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-BROKEN-ASSUMPTION",
+   "style_epoch": 34,
+   "scene_count": 5,
+   "video_seconds": 24.6,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "gmail"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.367,
+    "longest_scene_seconds": 5.467,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-9de049",
+   "platforms": {
+    "instagram": {
+     "id": "18115657730266609",
+     "posted_at": 1798109799
     }
    },
    "metrics": {
