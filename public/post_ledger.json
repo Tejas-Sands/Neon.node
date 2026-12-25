@@ -2,72 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786636003,
-   "posted_hour_utc": 15,
-   "channel": "news",
-   "topic": {
-    "title": "AI agents lie, cheat and steal. That is putting off users",
-    "subject": "AI agents lie, cheat and steal. That is putting off users",
-    "url": "https://www.economist.com/business/2026/08/12/ai-agents-lie-cheat-and-steal-that-is-putting-off-users",
-    "source": "hn",
-    "keywords": [
-     "ai",
-     "agent"
-    ],
-    "viral_score": 9.59,
-    "sources": [],
-    "display_title": "",
-    "angle": "",
-    "insight": "",
-    "judge": "none"
-   },
-   "style_pack": "sage-botanical",
-   "format_pack": "facts-explainer",
-   "seed": 215279651,
-   "voice": "en-US-EmmaNeural",
-   "hook_type": "PACK-FACTS-EXPLAINER",
-   "style_epoch": 1,
-   "scene_count": 5,
-   "video_seconds": 27.2,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-cc87ef",
-   "platforms": {
-    "instagram": {
-     "id": "18098744243217616",
-     "posted_at": 1786636066
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 4,
-      "reach": 4,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2318,
-      "fetched_at": 1789188705
-     },
-     "snap72": {
-      "views": 4,
-      "reach": 4,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2318,
-      "fetched_at": 1786876392
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786684367,
    "posted_hour_utc": 5,
    "channel": "news",
@@ -11562,7 +11496,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
       "reels_skip_rate": 74.6,
-      "fetched_at": 1798109801
+      "fetched_at": 1798211223
      },
      "snap72": {
       "views": 152,
@@ -12159,7 +12093,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798109801
+      "fetched_at": 1798211223
      },
      "snap72": {
       "views": 3,
@@ -12416,7 +12350,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 11837,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798109801
+      "fetched_at": 1798211223
      },
      "snap72": {
       "views": 5,
@@ -12680,7 +12614,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1063,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798109801
+      "fetched_at": 1798211223
      },
      "snap72": {
       "views": 0,
@@ -12764,7 +12698,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6773,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798091678
+      "fetched_at": 1798211223
      },
      "snap72": {
       "views": 8,
@@ -12848,7 +12782,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2422,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798091678
+      "fetched_at": 1798211223
      },
      "snap72": {
       "views": 8,
@@ -12934,7 +12868,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 7896,
       "reels_skip_rate": 60.0,
-      "fetched_at": 1798109801
+      "fetched_at": 1798211223
      },
      "snap72": {
       "views": 12,
@@ -13020,7 +12954,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6626,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1798109801
+      "fetched_at": 1798211223
      },
      "snap72": {
       "views": 6,
@@ -13106,7 +13040,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6211,
       "reels_skip_rate": 65.4,
-      "fetched_at": 1798109801
+      "fetched_at": 1798211223
      },
      "snap72": {
       "views": 148,
@@ -13195,7 +13129,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5064,
       "reels_skip_rate": 87.5,
-      "fetched_at": 1798109801
+      "fetched_at": 1798211223
      },
      "snap72": {
       "views": 19,
@@ -13279,7 +13213,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 755,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798109801
+      "fetched_at": 1798211223
      },
      "snap72": {
       "views": 4,
@@ -13975,7 +13909,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 2713,
       "reels_skip_rate": 81.8,
-      "fetched_at": 1798091678
+      "fetched_at": 1798211223
      },
      "snap72": {
       "views": 23,
@@ -14059,7 +13993,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1355,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798091678
+      "fetched_at": 1798211223
      },
      "snap72": {
       "views": 3,
@@ -14316,9 +14250,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4314,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798091678
+      "fetched_at": 1798211223
      },
-     "snap72": null,
+     "snap72": {
+      "views": 7,
+      "reach": 4,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 4314,
+      "reels_skip_rate": 75.0,
+      "fetched_at": 1798211223
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14533,7 +14478,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 111,
+      "reach": 97,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3714,
+      "reels_skip_rate": 79.0,
+      "fetched_at": 1798211223
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14595,6 +14551,70 @@
     "instagram": {
      "id": "18664168105045198",
      "posted_at": 1798188944
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798211098,
+   "posted_hour_utc": 15,
+   "channel": "news",
+   "topic": {
+    "title": "We made some big predictions for 2026 in spaceflight. How did we do?",
+    "subject": "Artemis II Moon mission",
+    "url": "https://arstechnica.com/space/2026/12/we-made-some-big-predictions-for-2026-in-spaceflight-how-did-we-do/",
+    "source": "rss:arstechnica",
+    "keywords": [
+     "how"
+    ],
+    "viral_score": 3.66,
+    "sources": [],
+    "display_title": "Artemis II humans reach Moon",
+    "angle": "SpaceX caught its rocket, but most 2026 space predictions failed.",
+    "insight": "Space explorers and agencies learned that crewed lunar flybys succeeded while complex orbital refueling slipped to 2027.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:terminal",
+   "format_pack": "motion-explainer",
+   "seed": 2071492934,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "MOTION-BROKEN-ASSUMPTION",
+   "style_epoch": 34,
+   "scene_count": 5,
+   "video_seconds": 23.7,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "spaceflight"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 2.333,
+    "longest_scene_seconds": 6.9,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 49: expected 'flybys succeeded while orbital refueling', heard 'flyby succeeded while orbital refueling'"
+   },
+   "session": "gh-f89492",
+   "platforms": {
+    "instagram": {
+     "id": "18116561696268688",
+     "posted_at": 1798211220
     }
    },
    "metrics": {
