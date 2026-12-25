@@ -3202,5 +3202,18 @@
   ],
   "ts": 1798109801,
   "session": "gh-9de049"
+ },
+ {
+  "id": "rss:ff1d0d2ea57e",
+  "title": "Popular to-do app Things now works with ChatGPT and Claude",
+  "norm": "popular to do app things now works with chatgpt and claude",
+  "subject_norm": "things app ai integration",
+  "entities": [
+   "openai",
+   "anthropic",
+   "things"
+  ],
+  "ts": 1798188947,
+  "session": "gh-1a28f7"
  }
 ]

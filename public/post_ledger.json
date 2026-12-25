@@ -2,63 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786618861,
-   "posted_hour_utc": 11,
-   "channel": "news",
-   "topic": {
-    "title": "DeepSeek V4 Pro 0813",
-    "subject": "DeepSeek V4 Pro 0813",
-    "url": "https://openrouter.ai/deepseek/deepseek-v4-pro-0813",
-    "source": "hn",
-    "keywords": [
-     "deepseek"
-    ],
-    "viral_score": 9.82,
-    "sources": [
-     "hackernews"
-    ],
-    "display_title": "DeepSeek V4 Pro Released",
-    "angle": "DeepSeek V4 Pro 0813 has officially launched as a large-scale mixture-of-experts model with direct hosting and OpenAI-compatible API integration.",
-    "insight": "Real-world AI costs are dropping significantly below sticker prices due to hidden provider caching and automated fallback routing.",
-    "judge": "plan"
-   },
-   "style_pack": "forest-moss",
-   "format_pack": "facts-explainer",
-   "seed": 1268857744,
-   "voice": "en-US-AriaNeural",
-   "hook_type": "PACK-FACTS-EXPLAINER",
-   "style_epoch": 1,
-   "scene_count": 5,
-   "video_seconds": 35.4,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-e6fcc1",
-   "platforms": {
-    "instagram": {
-     "id": "17938756164343753",
-     "posted_at": 1786618921
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 7,
-      "reach": 7,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1280,
-      "fetched_at": 1786713685
-     },
-     "snap72": null,
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786636003,
    "posted_hour_utc": 15,
    "channel": "news",
@@ -11706,7 +11649,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
       "reels_skip_rate": 65.2,
-      "fetched_at": 1798091678
+      "fetched_at": 1798188947
      },
      "snap72": {
       "views": 154,
@@ -11790,7 +11733,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
       "reels_skip_rate": 73.1,
-      "fetched_at": 1798091678
+      "fetched_at": 1798188947
      },
      "snap72": {
       "views": 26,
@@ -11876,7 +11819,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1798091678
+      "fetched_at": 1798188947
      },
      "snap72": {
       "views": 116,
@@ -11962,7 +11905,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
       "reels_skip_rate": 71.2,
-      "fetched_at": 1798091678
+      "fetched_at": 1798188947
      },
      "snap72": {
       "views": 75,
@@ -12046,7 +11989,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1798091678
+      "fetched_at": 1798188947
      },
      "snap72": {
       "views": 11,
@@ -12131,7 +12074,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798091678
+      "fetched_at": 1798188947
      },
      "snap72": {
       "views": 5,
@@ -12299,7 +12242,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798091678
+      "fetched_at": 1798188947
      },
      "snap72": {
       "views": 6,
@@ -12385,7 +12328,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4179,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1798091678
+      "fetched_at": 1798188947
      },
      "snap72": {
       "views": 3,
@@ -12562,7 +12505,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2938,
       "reels_skip_rate": 80.0,
-      "fetched_at": 1798091678
+      "fetched_at": 1798188947
      },
      "snap72": {
       "views": 14,
@@ -12650,7 +12593,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6084,
       "reels_skip_rate": 78.1,
-      "fetched_at": 1798091678
+      "fetched_at": 1798188947
      },
      "snap72": {
       "views": 41,
@@ -13687,7 +13630,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3991,
       "reels_skip_rate": 81.3,
-      "fetched_at": 1798017309
+      "fetched_at": 1798188947
      },
      "snap72": {
       "views": 21,
@@ -13775,7 +13718,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 717,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798017309
+      "fetched_at": 1798188947
      },
      "snap72": {
       "views": 2,
@@ -13862,7 +13805,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 964,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798017309
+      "fetched_at": 1798188947
      },
      "snap72": {
       "views": 7,
@@ -13946,7 +13889,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1844,
       "reels_skip_rate": 83.3,
-      "fetched_at": 1798017309
+      "fetched_at": 1798188947
      },
      "snap72": {
       "views": 6,
@@ -14517,7 +14460,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 5,
+      "reach": 3,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 6428,
+      "reels_skip_rate": 40.0,
+      "fetched_at": 1798188947
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14575,6 +14529,72 @@
     "instagram": {
      "id": "18115657730266609",
      "posted_at": 1798109799
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798188852,
+   "posted_hour_utc": 8,
+   "channel": "news",
+   "topic": {
+    "title": "Popular to-do app Things now works with ChatGPT and Claude",
+    "subject": "Things app AI integration",
+    "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+    "source": "rss:techcrunch",
+    "keywords": [
+     "gpt",
+     "chatgpt",
+     "claude"
+    ],
+    "viral_score": 7.35,
+    "sources": [],
+    "display_title": "Things app now uses Claude",
+    "angle": "Popular to-do app Things adds public beta support for MCP, letting ChatGPT and Claude create and query tasks.",
+    "insight": "Productivity app users on Mac can now manage schedules and tasks directly through third-party AI assistants like Claude and ChatGPT.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:instrument",
+   "format_pack": "motion-explainer",
+   "seed": 350000736,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-STAKES-REVEAL",
+   "style_epoch": 34,
+   "scene_count": 5,
+   "video_seconds": 27.9,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "chatgpt"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.1,
+    "longest_scene_seconds": 7.333,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-1a28f7",
+   "platforms": {
+    "instagram": {
+     "id": "18664168105045198",
+     "posted_at": 1798188944
     }
    },
    "metrics": {
