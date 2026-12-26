@@ -2,73 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786684367,
-   "posted_hour_utc": 5,
-   "channel": "news",
-   "topic": {
-    "title": "Gemini 3.7 Flash",
-    "subject": "Gemini 3.7 Flash",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/",
-    "source": "hn",
-    "keywords": [
-     "gemini"
-    ],
-    "viral_score": 10.46,
-    "sources": [
-     "hackernews"
-    ],
-    "display_title": "Gemini 3.7 Flash drops pricing",
-    "angle": "Google launched Gemini 3.7 Flash with massive coding gains and half-price tokens just weeks after 3.6.",
-    "insight": "AI pricing deflation is now moving so fast that minor version updates are cutting enterprise agent costs in half.",
-    "judge": "plan"
-   },
-   "style_pack": "forest-moss",
-   "format_pack": "quiz-reveal",
-   "seed": 1130061511,
-   "voice": "en-US-AriaNeural",
-   "hook_type": "PACK-QUIZ-REVEAL",
-   "style_epoch": 1,
-   "scene_count": 4,
-   "video_seconds": 20.0,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-9ab2fa",
-   "platforms": {
-    "instagram": {
-     "id": "17872301100568002",
-     "posted_at": 1786684421
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 22,
-      "reach": 22,
-      "likes": 1,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 1,
-      "ig_reels_avg_watch_time": 1887,
-      "fetched_at": 1789223702
-     },
-     "snap72": {
-      "views": 22,
-      "reach": 22,
-      "likes": 1,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 1,
-      "ig_reels_avg_watch_time": 1887,
-      "fetched_at": 1786876392
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786700242,
    "posted_hour_utc": 9,
    "channel": "news",
@@ -11583,7 +11516,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
       "reels_skip_rate": 65.2,
-      "fetched_at": 1798188947
+      "fetched_at": 1798279530
      },
      "snap72": {
       "views": 154,
@@ -11667,7 +11600,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
       "reels_skip_rate": 73.1,
-      "fetched_at": 1798188947
+      "fetched_at": 1798279530
      },
      "snap72": {
       "views": 26,
@@ -11753,7 +11686,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1798188947
+      "fetched_at": 1798279530
      },
      "snap72": {
       "views": 116,
@@ -11839,7 +11772,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
       "reels_skip_rate": 71.2,
-      "fetched_at": 1798188947
+      "fetched_at": 1798279530
      },
      "snap72": {
       "views": 75,
@@ -11923,7 +11856,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1798188947
+      "fetched_at": 1798279530
      },
      "snap72": {
       "views": 11,
@@ -12008,7 +11941,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798188947
+      "fetched_at": 1798279530
      },
      "snap72": {
       "views": 5,
@@ -12176,7 +12109,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798188947
+      "fetched_at": 1798279530
      },
      "snap72": {
       "views": 6,
@@ -12262,7 +12195,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4179,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1798188947
+      "fetched_at": 1798279530
      },
      "snap72": {
       "views": 3,
@@ -13302,7 +13235,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6138,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798109801
+      "fetched_at": 1798279530
      },
      "snap72": {
       "views": 8,
@@ -13388,7 +13321,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 12774,
       "reels_skip_rate": 0.0,
-      "fetched_at": 1798109801
+      "fetched_at": 1798279530
      },
      "snap72": {
       "views": 0,
@@ -13475,7 +13408,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3810,
       "reels_skip_rate": 70.6,
-      "fetched_at": 1798109801
+      "fetched_at": 1798279530
      },
      "snap72": {
       "views": 37,
@@ -14077,7 +14010,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4435,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1798109801
+      "fetched_at": 1798279530
      },
      "snap72": {
       "views": 49,
@@ -14164,7 +14097,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2583,
       "reels_skip_rate": 90.0,
-      "fetched_at": 1798109801
+      "fetched_at": 1798279530
      },
      "snap72": {
       "views": 20,
@@ -14330,18 +14263,29 @@
    "metrics": {
     "instagram": {
      "latest": {
-      "views": 17,
-      "reach": 14,
+      "views": 20,
+      "reach": 15,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3422,
-      "reels_skip_rate": 87.5,
-      "fetched_at": 1798109801
+      "ig_reels_avg_watch_time": 3760,
+      "reels_skip_rate": 83.3,
+      "fetched_at": 1798279530
      },
-     "snap72": null,
+     "snap72": {
+      "views": 20,
+      "reach": 15,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3760,
+      "reels_skip_rate": 83.3,
+      "fetched_at": 1798279530
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14555,7 +14499,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 10,
+      "reach": 6,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 1112,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1798279530
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14615,6 +14570,69 @@
     "instagram": {
      "id": "18116561696268688",
      "posted_at": 1798211220
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798279436,
+   "posted_hour_utc": 10,
+   "channel": "news",
+   "topic": {
+    "title": "Coinbase Hack \u2013 $80M+ Stolen",
+    "subject": "Coinbase Hack",
+    "url": "https://crypto.news/coinbase-confirms-corporate-funds-theft/",
+    "source": "hn",
+    "keywords": [
+     "hack",
+     "$"
+    ],
+    "viral_score": 10.01,
+    "sources": [],
+    "display_title": "Coinbase Lost 80 Million Dollars",
+    "angle": "Coinbase confirms a platform vulnerability allowed thieves to steal corporate cash, while customer funds remained untouched.",
+    "insight": "Corporate funds were targeted via a software bug, but customer custodial funds and accounts remained unaffected.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:sketch",
+   "format_pack": "motion-explainer",
+   "seed": 102828860,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-STAKES-REVEAL",
+   "style_epoch": 34,
+   "scene_count": 5,
+   "video_seconds": 27.1,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "unclassified",
+    "signals": []
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.7,
+    "longest_scene_seconds": 6.367,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-b689a5",
+   "platforms": {
+    "instagram": {
+     "id": "18200325466394644",
+     "posted_at": 1798279527
     }
    },
    "metrics": {
