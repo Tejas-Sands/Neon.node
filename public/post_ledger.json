@@ -2,72 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786700242,
-   "posted_hour_utc": 9,
-   "channel": "news",
-   "topic": {
-    "title": "Codex in ChatGPT desktop app for Linux is now in preview",
-    "subject": "ChatGPT Linux Desktop App",
-    "url": "https://community.openai.com/t/codex-in-chatgpt-desktop-app-for-linux-is-now-in-preview/1390027",
-    "source": "hn",
-    "keywords": [
-     "gpt",
-     "chatgpt"
-    ],
-    "viral_score": 11.02,
-    "sources": [],
-    "display_title": "ChatGPT Linux App Released",
-    "angle": "OpenAI finally brings the native ChatGPT and Codex desktop experience to Linux in preview.",
-    "insight": "Native desktop integration brings workspace tools and Codex directly to Linux, though early users may need explicit Wayland IME flags for non-English input.",
-    "judge": "plan"
-   },
-   "style_pack": "cosmic-fantasy",
-   "format_pack": "legacy-news",
-   "seed": 1303689104,
-   "voice": "en-US-JennyNeural",
-   "hook_type": "URGENCY",
-   "style_epoch": 1,
-   "scene_count": 6,
-   "video_seconds": 45.3,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-9598ac",
-   "platforms": {
-    "instagram": {
-     "id": "18108067501847546",
-     "posted_at": 1786700298
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 115,
-      "reach": 110,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1069,
-      "fetched_at": 1789188705
-     },
-     "snap72": {
-      "views": 115,
-      "reach": 110,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1069,
-      "fetched_at": 1786888324
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786773424,
    "posted_hour_utc": 5,
    "channel": "news",
@@ -11429,7 +11363,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
       "reels_skip_rate": 74.6,
-      "fetched_at": 1798211223
+      "fetched_at": 1798300423
      },
      "snap72": {
       "views": 152,
@@ -12026,7 +11960,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798211223
+      "fetched_at": 1798300423
      },
      "snap72": {
       "views": 3,
@@ -12283,7 +12217,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 11837,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798211223
+      "fetched_at": 1798300423
      },
      "snap72": {
       "views": 5,
@@ -12372,7 +12306,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2938,
       "reels_skip_rate": 80.0,
-      "fetched_at": 1798188947
+      "fetched_at": 1798300423
      },
      "snap72": {
       "views": 14,
@@ -12460,7 +12394,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6084,
       "reels_skip_rate": 78.1,
-      "fetched_at": 1798188947
+      "fetched_at": 1798300423
      },
      "snap72": {
       "views": 41,
@@ -12547,7 +12481,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1063,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798211223
+      "fetched_at": 1798300423
      },
      "snap72": {
       "views": 0,
@@ -12631,7 +12565,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6773,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798211223
+      "fetched_at": 1798300423
      },
      "snap72": {
       "views": 8,
@@ -12715,7 +12649,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2422,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798211223
+      "fetched_at": 1798300423
      },
      "snap72": {
       "views": 8,
@@ -12801,7 +12735,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 7896,
       "reels_skip_rate": 60.0,
-      "fetched_at": 1798211223
+      "fetched_at": 1798300423
      },
      "snap72": {
       "views": 12,
@@ -13497,7 +13431,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3991,
       "reels_skip_rate": 81.3,
-      "fetched_at": 1798188947
+      "fetched_at": 1798300423
      },
      "snap72": {
       "views": 21,
@@ -13585,7 +13519,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 717,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798188947
+      "fetched_at": 1798300423
      },
      "snap72": {
       "views": 2,
@@ -13672,7 +13606,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 964,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798188947
+      "fetched_at": 1798300423
      },
      "snap72": {
       "views": 7,
@@ -13756,7 +13690,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1844,
       "reels_skip_rate": 83.3,
-      "fetched_at": 1798188947
+      "fetched_at": 1798300423
      },
      "snap72": {
       "views": 6,
@@ -14357,11 +14291,22 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 6428,
+      "ig_reels_avg_watch_time": 5654,
       "reels_skip_rate": 40.0,
-      "fetched_at": 1798188947
+      "fetched_at": 1798300423
      },
-     "snap72": null,
+     "snap72": {
+      "views": 5,
+      "reach": 3,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 5654,
+      "reels_skip_rate": 40.0,
+      "fetched_at": 1798300423
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14574,7 +14519,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 6,
+      "reach": 6,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3064,
+      "reels_skip_rate": 50.0,
+      "fetched_at": 1798300423
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14633,6 +14589,68 @@
     "instagram": {
      "id": "18200325466394644",
      "posted_at": 1798279527
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798300096,
+   "posted_hour_utc": 15,
+   "channel": "news",
+   "topic": {
+    "title": "World's largest telescope dome perform its first half-turn",
+    "subject": "Extremely Large Telescope dome",
+    "url": "https://nautil.us/check-out-the-worlds-largest-telescope-dome-perform-its-first-ever-half-turn-1287912",
+    "source": "hn",
+    "keywords": [],
+    "viral_score": 6.22,
+    "sources": [],
+    "display_title": "Giant telescope dome rotates half-turn",
+    "angle": "How engineers rotated the world's largest telescope dome 180 degrees using an upside-down railroad system.",
+    "insight": "Engineers successfully rotated the Extremely Large Telescope dome 180 degrees in Chile, marking a major milestone before it becomes fully operational in 2029 to search for Earth-like planets.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:poster",
+   "format_pack": "motion-explainer",
+   "seed": 2145177775,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "MOTION-STAKES-REVEAL",
+   "style_epoch": 34,
+   "scene_count": 5,
+   "video_seconds": 24.5,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "telescope"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 2,
+    "hook_seconds": 2.967,
+    "longest_scene_seconds": 7.433,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 1: expected 'thirteen million pound telescope dome', heard 'a thirteenmillionpound telescope dome needs'"
+   },
+   "session": "gh-bccca4",
+   "platforms": {
+    "instagram": {
+     "id": "17916744507571364",
+     "posted_at": 1798300420
     }
    },
    "metrics": {

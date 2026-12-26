@@ -3236,5 +3236,18 @@
   "entities": [],
   "ts": 1798279530,
   "session": "gh-b689a5"
+ },
+ {
+  "id": "51051998",
+  "title": "World's largest telescope dome perform its first half-turn",
+  "norm": "world s largest telescope dome perform its first half turn",
+  "subject_norm": "extremely large telescope dome",
+  "entities": [
+   "extremely",
+   "large",
+   "telescope"
+  ],
+  "ts": 1798300423,
+  "session": "gh-bccca4"
  }
 ]
