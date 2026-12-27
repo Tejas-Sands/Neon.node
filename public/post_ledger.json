@@ -2,74 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786862908,
-   "posted_hour_utc": 6,
-   "channel": "news",
-   "topic": {
-    "title": "Going Dark, and the era of law enforcement hacking",
-    "subject": "Going Dark, and the era of law enforcement hacking",
-    "url": "https://blog.cryptographyengineering.com/2026/08/14/everything-is-about-to-go-dark/",
-    "source": "hn",
-    "keywords": [
-     "hack"
-    ],
-    "viral_score": 9.96,
-    "sources": [
-     "hackernews",
-     "lobsters"
-    ],
-    "display_title": "",
-    "angle": "",
-    "insight": "",
-    "judge": "none"
-   },
-   "style_pack": "toxic-lime",
-   "format_pack": "legacy-news",
-   "seed": 981175819,
-   "voice": "en-US-EmmaNeural",
-   "hook_type": "STORY-TEASE",
-   "style_epoch": 1,
-   "scene_count": 6,
-   "video_seconds": 48.2,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-b3917c",
-   "platforms": {
-    "instagram": {
-     "id": "18096661301035188",
-     "posted_at": 1786862967
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 29,
-      "reach": 28,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2513,
-      "fetched_at": 1789376390
-     },
-     "snap72": {
-      "views": 29,
-      "reach": 28,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2541,
-      "fetched_at": 1787062998
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786876323,
    "posted_hour_utc": 10,
    "channel": "news",
@@ -14334,9 +14266,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1112,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798279530
+      "fetched_at": 1798385802
      },
-     "snap72": null,
+     "snap72": {
+      "views": 10,
+      "reach": 6,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 1112,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1798385802
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14668,6 +14611,71 @@
     "instagram": {
      "id": "18121463998838282",
      "posted_at": 1798366594
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798385654,
+   "posted_hour_utc": 15,
+   "channel": "news",
+   "topic": {
+    "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+    "subject": "MacBook Pro open models",
+    "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+    "source": "hn",
+    "keywords": [
+     "ai",
+     "model"
+    ],
+    "viral_score": 10.45,
+    "sources": [
+     "hackernews"
+    ],
+    "display_title": "Laptop open AI matches cloud power",
+    "angle": "Open-weight AI models small enough to run locally on a MacBook Pro are catching up to cloud-hosted frontier models with an 11-month lag.",
+    "insight": "Users running capable open-source AI models on local hardware like a 48GB MacBook Pro can complete advanced coding and reasoning tasks offline, running roughly 11 months behind top cloud models.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:brutal",
+   "format_pack": "motion-explainer",
+   "seed": 1327311506,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SHOCK-STAT",
+   "style_epoch": 35,
+   "scene_count": 5,
+   "video_seconds": 24.9,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "unclassified",
+    "signals": []
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.9,
+    "longest_scene_seconds": 6.167,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-e444c3",
+   "platforms": {
+    "instagram": {
+     "id": "18216571936366112",
+     "posted_at": 1798385798
     }
    },
    "metrics": {

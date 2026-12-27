@@ -3274,5 +3274,17 @@
   ],
   "ts": 1798366598,
   "session": "gh-60c993"
+ },
+ {
+  "id": "51062875",
+  "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+  "norm": "frontier ai arrives in laptop sized open models approximately 11 months later",
+  "subject_norm": "macbook pro open models",
+  "entities": [
+   "apple",
+   "pro"
+  ],
+  "ts": 1798385802,
+  "session": "gh-e444c3"
  }
 ]
