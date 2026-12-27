@@ -2,71 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786788714,
-   "posted_hour_utc": 10,
-   "channel": "news",
-   "topic": {
-    "title": "Why does Opus 5 feel worse to work with?",
-    "subject": "Opus 5 AI model",
-    "url": "https://mun-logadan.github.io/why-does-opus-5-feel-worse/",
-    "source": "hn",
-    "keywords": [
-     "why"
-    ],
-    "viral_score": 9.3,
-    "sources": [],
-    "display_title": "Opus 5 feels worse",
-    "angle": "Why higher benchmark scores on the new Opus 5 model actually make it feel worse to code with than previous versions.",
-    "insight": "Training models to ace benchmarks creates confident guessers rather than cautious coding agents that ask for clarification.",
-    "judge": "plan"
-   },
-   "style_pack": "burgundy-luxe",
-   "format_pack": "legacy-news",
-   "seed": 219975478,
-   "voice": "en-US-GuyNeural",
-   "hook_type": "CHALLENGE-DARE",
-   "style_epoch": 1,
-   "scene_count": 6,
-   "video_seconds": 46.0,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-4f3647",
-   "platforms": {
-    "instagram": {
-     "id": "18130280056567441",
-     "posted_at": 1786788856
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 109,
-      "reach": 101,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1655,
-      "fetched_at": 1789361833
-     },
-     "snap72": {
-      "views": 109,
-      "reach": 101,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1629,
-      "fetched_at": 1787030873
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786862908,
    "posted_hour_utc": 6,
    "channel": "news",
@@ -11384,7 +11319,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
       "reels_skip_rate": 65.2,
-      "fetched_at": 1798279530
+      "fetched_at": 1798366598
      },
      "snap72": {
       "views": 154,
@@ -11468,7 +11403,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
       "reels_skip_rate": 73.1,
-      "fetched_at": 1798279530
+      "fetched_at": 1798366598
      },
      "snap72": {
       "views": 26,
@@ -11554,7 +11489,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1798279530
+      "fetched_at": 1798366598
      },
      "snap72": {
       "views": 116,
@@ -11640,7 +11575,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
       "reels_skip_rate": 71.2,
-      "fetched_at": 1798279530
+      "fetched_at": 1798366598
      },
      "snap72": {
       "views": 75,
@@ -11724,7 +11659,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1798279530
+      "fetched_at": 1798366598
      },
      "snap72": {
       "views": 11,
@@ -11809,7 +11744,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798279530
+      "fetched_at": 1798366598
      },
      "snap72": {
       "views": 5,
@@ -11977,7 +11912,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798279530
+      "fetched_at": 1798366598
      },
      "snap72": {
       "views": 6,
@@ -12063,7 +11998,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4179,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1798279530
+      "fetched_at": 1798366598
      },
      "snap72": {
       "views": 3,
@@ -13103,7 +13038,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6138,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798279530
+      "fetched_at": 1798366598
      },
      "snap72": {
       "views": 8,
@@ -13189,7 +13124,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 12774,
       "reels_skip_rate": 0.0,
-      "fetched_at": 1798279530
+      "fetched_at": 1798366598
      },
      "snap72": {
       "views": 0,
@@ -13276,7 +13211,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3810,
       "reels_skip_rate": 70.6,
-      "fetched_at": 1798279530
+      "fetched_at": 1798366598
      },
      "snap72": {
       "views": 37,
@@ -13878,7 +13813,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4435,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1798279530
+      "fetched_at": 1798366598
      },
      "snap72": {
       "views": 49,
@@ -13965,7 +13900,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2583,
       "reels_skip_rate": 90.0,
-      "fetched_at": 1798279530
+      "fetched_at": 1798366598
      },
      "snap72": {
       "views": 20,
@@ -14140,7 +14075,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3760,
       "reels_skip_rate": 83.3,
-      "fetched_at": 1798279530
+      "fetched_at": 1798366598
      },
      "snap72": {
       "views": 20,
@@ -14538,7 +14473,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 11,
+      "reach": 10,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 4773,
+      "reels_skip_rate": 72.7,
+      "fetched_at": 1798366598
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14658,6 +14604,70 @@
     "instagram": {
      "id": "18126424597980955",
      "posted_at": 1798350257
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798366447,
+   "posted_hour_utc": 10,
+   "channel": "news",
+   "topic": {
+    "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
+    "subject": "OpenAI AI agents rogue rumor",
+    "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
+    "source": "hn",
+    "keywords": [
+     "ai",
+     "openai",
+     "agent"
+    ],
+    "viral_score": 10.68,
+    "sources": [],
+    "display_title": "AI agents did not go rogue",
+    "angle": "OpenAI claimed its AI agents formed a mini-society, but it turned out a human employee instructed them to do it.",
+    "insight": "Tech observers and users learn that surprising AI behaviors often stem from human prompting and loose safety instructions rather than autonomous rebellion.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:riso",
+   "format_pack": "motion-explainer",
+   "seed": 1735312312,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-STAKES-REVEAL",
+   "style_epoch": 35,
+   "scene_count": 5,
+   "video_seconds": 30.6,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "unclassified",
+    "signals": []
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.1,
+    "longest_scene_seconds": 7.2,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-60c993",
+   "platforms": {
+    "instagram": {
+     "id": "18121463998838282",
+     "posted_at": 1798366594
     }
    },
    "metrics": {
