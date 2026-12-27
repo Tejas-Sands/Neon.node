@@ -2,72 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786773424,
-   "posted_hour_utc": 5,
-   "channel": "news",
-   "topic": {
-    "title": "Firefox is now the last major browser that still supports uBlock Origin",
-    "subject": "Firefox uBlock Origin",
-    "url": "https://www.pcworld.com/article/3212428/firefox-is-now-the-last-major-browser-that-still-supports-ublock-origin.html",
-    "source": "hn",
-    "keywords": [],
-    "viral_score": 9.55,
-    "sources": [
-     "hackernews",
-     "lobsters"
-    ],
-    "display_title": "Firefox Last Browser Supporting uBlock Origin",
-    "angle": "Firefox remains the only major browser supporting full uBlock Origin as Chromium browsers transition to Manifest V3.",
-    "insight": "Chromium's shift to Manifest V3 effectively kills full ad-blocking on Edge and Chrome, turning Firefox's independence into its ultimate killer feature.",
-    "judge": "plan"
-   },
-   "style_pack": "coral-pop",
-   "format_pack": "legacy-news",
-   "seed": 911897416,
-   "voice": "en-US-EmmaNeural",
-   "hook_type": "CHALLENGE-DARE",
-   "style_epoch": 1,
-   "scene_count": 5,
-   "video_seconds": 34.7,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-753e15",
-   "platforms": {
-    "instagram": {
-     "id": "18129416590642482",
-     "posted_at": 1786773504
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 90,
-      "reach": 83,
-      "likes": 1,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 1,
-      "ig_reels_avg_watch_time": 4015,
-      "fetched_at": 1789361833
-     },
-     "snap72": {
-      "views": 90,
-      "reach": 83,
-      "likes": 1,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 1,
-      "ig_reels_avg_watch_time": 4049,
-      "fetched_at": 1786956679
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786788714,
    "posted_hour_utc": 10,
    "channel": "news",
@@ -12821,7 +12755,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6626,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1798211223
+      "fetched_at": 1798350260
      },
      "snap72": {
       "views": 6,
@@ -12907,7 +12841,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6211,
       "reels_skip_rate": 65.4,
-      "fetched_at": 1798211223
+      "fetched_at": 1798350260
      },
      "snap72": {
       "views": 148,
@@ -12996,7 +12930,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5064,
       "reels_skip_rate": 87.5,
-      "fetched_at": 1798211223
+      "fetched_at": 1798350260
      },
      "snap72": {
       "views": 19,
@@ -13080,7 +13014,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 755,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798211223
+      "fetched_at": 1798350260
      },
      "snap72": {
       "views": 4,
@@ -13776,7 +13710,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 2713,
       "reels_skip_rate": 81.8,
-      "fetched_at": 1798211223
+      "fetched_at": 1798350260
      },
      "snap72": {
       "views": 23,
@@ -13860,7 +13794,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1355,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798211223
+      "fetched_at": 1798350260
      },
      "snap72": {
       "views": 3,
@@ -14117,7 +14051,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4314,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798211223
+      "fetched_at": 1798350260
      },
      "snap72": {
       "views": 7,
@@ -14377,9 +14311,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3714,
       "reels_skip_rate": 79.0,
-      "fetched_at": 1798211223
+      "fetched_at": 1798350260
      },
-     "snap72": null,
+     "snap72": {
+      "views": 111,
+      "reach": 97,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3714,
+      "reels_skip_rate": 79.0,
+      "fetched_at": 1798350260
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14651,6 +14596,68 @@
     "instagram": {
      "id": "17916744507571364",
      "posted_at": 1798300420
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798350175,
+   "posted_hour_utc": 5,
+   "channel": "news",
+   "topic": {
+    "title": "The 17 top automotive, transportation, space, and defense tech startups from Disrupt Startup Battlefield",
+    "subject": "Motion Sync anti-motion sickness pillow",
+    "url": "https://techcrunch.com/2026/12/26/the-17-top-automotive-transportation-space-and-defense-tech-startups-from-disrupt-startup-battlefield/",
+    "source": "rss:techcrunch",
+    "keywords": [],
+    "viral_score": 3.57,
+    "sources": [],
+    "display_title": "App controlled pillow stops motion sickness",
+    "angle": "An app-controlled car pillow uses turning data to prevent motion sickness without drugs.",
+    "insight": "Car passengers can experience less motion sickness as companies develop pillows that adjust based on upcoming turns and braking.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:paper",
+   "format_pack": "motion-explainer",
+   "seed": 1953161189,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SPECIFIC-GAP",
+   "style_epoch": 35,
+   "scene_count": 5,
+   "video_seconds": 27.5,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "space"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.1,
+    "longest_scene_seconds": 7.033,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-3b0f9a",
+   "platforms": {
+    "instagram": {
+     "id": "18126424597980955",
+     "posted_at": 1798350257
     }
    },
    "metrics": {
