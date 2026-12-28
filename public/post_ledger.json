@@ -2,62 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786956605,
-   "posted_hour_utc": 8,
-   "channel": "news",
-   "topic": {
-    "title": "The federal keyword lists that canceled billions in research funding",
-    "subject": "Federal research keyword censorship",
-    "url": "https://www.highereddive.com/news/inside-the-federal-keyword-lists-that-canceled-billions-in-research-funding/826203/",
-    "source": "hn",
-    "keywords": [
-     "billion",
-     "funding"
-    ],
-    "viral_score": 9.8,
-    "sources": [],
-    "display_title": "NIH grant keyword search censorship",
-    "angle": "Court documents reveal how federal agencies like NIH and NSF used keyword lists to terminate billions in research grants based on political viewpoints.",
-    "insight": "Academic funding is now vulnerable to automated keyword filtering, forcing researchers to self-censor or risk abrupt mid-project termination.",
-    "judge": "plan"
-   },
-   "style_pack": "cherry-blossom",
-   "format_pack": "legacy-news",
-   "seed": 2013458130,
-   "voice": "en-US-AriaNeural",
-   "hook_type": "STOP-SCROLLING TECH",
-   "style_epoch": 2,
-   "scene_count": 6,
-   "video_seconds": 55.0,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-90bb5f",
-   "platforms": {
-    "instagram": {
-     "id": "18174769165431692",
-     "posted_at": 1786956675
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 7,
-      "reach": 7,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 2497,
-      "fetched_at": 1787048454
-     },
-     "snap72": null,
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786973744,
    "posted_hour_utc": 13,
    "channel": "news",
@@ -11116,7 +11060,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
       "reels_skip_rate": 65.2,
-      "fetched_at": 1798366598
+      "fetched_at": 1798469930
      },
      "snap72": {
       "views": 154,
@@ -11200,7 +11144,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
       "reels_skip_rate": 73.1,
-      "fetched_at": 1798366598
+      "fetched_at": 1798469930
      },
      "snap72": {
       "views": 26,
@@ -11286,7 +11230,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1798366598
+      "fetched_at": 1798469930
      },
      "snap72": {
       "views": 116,
@@ -11372,7 +11316,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
       "reels_skip_rate": 71.2,
-      "fetched_at": 1798366598
+      "fetched_at": 1798469930
      },
      "snap72": {
       "views": 75,
@@ -11456,7 +11400,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1798366598
+      "fetched_at": 1798469930
      },
      "snap72": {
       "views": 11,
@@ -11541,7 +11485,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798366598
+      "fetched_at": 1798469930
      },
      "snap72": {
       "views": 5,
@@ -11709,7 +11653,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798366598
+      "fetched_at": 1798469930
      },
      "snap72": {
       "views": 6,
@@ -11795,7 +11739,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4179,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1798366598
+      "fetched_at": 1798469930
      },
      "snap72": {
       "views": 3,
@@ -12835,7 +12779,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6138,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798366598
+      "fetched_at": 1798469930
      },
      "snap72": {
       "views": 8,
@@ -12921,7 +12865,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 12774,
       "reels_skip_rate": 0.0,
-      "fetched_at": 1798366598
+      "fetched_at": 1798469930
      },
      "snap72": {
       "views": 0,
@@ -13008,7 +12952,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3810,
       "reels_skip_rate": 70.6,
-      "fetched_at": 1798366598
+      "fetched_at": 1798469930
      },
      "snap72": {
       "views": 37,
@@ -13610,7 +13554,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4435,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1798366598
+      "fetched_at": 1798469930
      },
      "snap72": {
       "views": 49,
@@ -13697,7 +13641,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2583,
       "reels_skip_rate": 90.0,
-      "fetched_at": 1798366598
+      "fetched_at": 1798469930
      },
      "snap72": {
       "views": 20,
@@ -13872,7 +13816,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3760,
       "reels_skip_rate": 83.3,
-      "fetched_at": 1798366598
+      "fetched_at": 1798469930
      },
      "snap72": {
       "views": 20,
@@ -14513,7 +14457,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 2,
+      "reach": 2,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 608,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1798469930
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14700,6 +14655,69 @@
     "instagram": {
      "id": "18132670315916935",
      "posted_at": 1798448288
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798469713,
+   "posted_hour_utc": 14,
+   "channel": "news",
+   "topic": {
+    "title": "Migrating off Gmail in 14 easy steps",
+    "subject": "Gmail removing SMTP sending feature",
+    "url": "https://leahneukirchen.org/blog/archive/2026/12/migrating-off-gmail-in-14-easy-steps.html",
+    "source": "lobsters",
+    "keywords": [],
+    "viral_score": 4.82,
+    "sources": [],
+    "display_title": "Gmail almost ruined custom email sending",
+    "angle": "A user ditches Gmail after a feature removal threat, proving that independent email hosting and better sync tools offer unexpected peace of mind.",
+    "insight": "Gmail users who rely on foreign SMTP addresses faced losing their setup, proving why independent IMAP hosting and efficient sync tools matter for digital independence.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send",
+    "remake_of": "gh-9de049"
+   },
+   "style_pack": "motion:brutal",
+   "format_pack": "motion-explainer",
+   "seed": 353698795,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-BROKEN-ASSUMPTION",
+   "style_epoch": 35,
+   "scene_count": 5,
+   "video_seconds": 24.1,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "gmail"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.167,
+    "longest_scene_seconds": 5.833,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-666e42",
+   "platforms": {
+    "instagram": {
+     "id": "18125852798079581",
+     "posted_at": 1798469928
     }
    },
    "metrics": {
