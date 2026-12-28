@@ -2,72 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786876323,
-   "posted_hour_utc": 10,
-   "channel": "news",
-   "topic": {
-    "title": "What happens when an LLM never sees material beyond fifth grade?",
-    "subject": "LittleLearner LLM",
-    "url": "https://littlelearner-ll.github.io/",
-    "source": "hn",
-    "keywords": [
-     "llm",
-     "never"
-    ],
-    "viral_score": 9.45,
-    "sources": [],
-    "display_title": "LittleLearner 5B fifth grade limit",
-    "angle": "Researchers trained models exclusively on a K-5 curriculum to test if post-training can push intelligence past pretraining data limits.",
-    "insight": "Post-training and scaling amplify existing skills but cannot create out-of-scope reasoning, proving the pretraining filter sets the absolute capability ceiling.",
-    "judge": "plan"
-   },
-   "style_pack": "lavender-haze",
-   "format_pack": "legacy-news",
-   "seed": 1039238602,
-   "voice": "en-US-GuyNeural",
-   "hook_type": "CHALLENGE-DARE",
-   "style_epoch": 1,
-   "scene_count": 6,
-   "video_seconds": 46.3,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-cf4633",
-   "platforms": {
-    "instagram": {
-     "id": "18112716287074891",
-     "posted_at": 1786876387
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 38,
-      "reach": 40,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 954,
-      "fetched_at": 1789376390
-     },
-     "snap72": {
-      "views": 38,
-      "reach": 40,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 954,
-      "fetched_at": 1787150308
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786947373,
    "posted_hour_utc": 6,
    "channel": "news",
@@ -11164,7 +11098,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
       "reels_skip_rate": 74.6,
-      "fetched_at": 1798300423
+      "fetched_at": 1798436277
      },
      "snap72": {
       "views": 152,
@@ -11761,7 +11695,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798300423
+      "fetched_at": 1798436277
      },
      "snap72": {
       "views": 3,
@@ -12018,7 +11952,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 11837,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798300423
+      "fetched_at": 1798436277
      },
      "snap72": {
       "views": 5,
@@ -12107,7 +12041,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2938,
       "reels_skip_rate": 80.0,
-      "fetched_at": 1798300423
+      "fetched_at": 1798436277
      },
      "snap72": {
       "views": 14,
@@ -12195,7 +12129,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6084,
       "reels_skip_rate": 78.1,
-      "fetched_at": 1798300423
+      "fetched_at": 1798436277
      },
      "snap72": {
       "views": 41,
@@ -12282,7 +12216,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1063,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798300423
+      "fetched_at": 1798436277
      },
      "snap72": {
       "views": 0,
@@ -12366,7 +12300,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6773,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798300423
+      "fetched_at": 1798436277
      },
      "snap72": {
       "views": 8,
@@ -12450,7 +12384,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2422,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798300423
+      "fetched_at": 1798436277
      },
      "snap72": {
       "views": 8,
@@ -12536,7 +12470,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 7896,
       "reels_skip_rate": 60.0,
-      "fetched_at": 1798300423
+      "fetched_at": 1798436277
      },
      "snap72": {
       "views": 12,
@@ -13232,7 +13166,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3991,
       "reels_skip_rate": 81.3,
-      "fetched_at": 1798300423
+      "fetched_at": 1798436277
      },
      "snap72": {
       "views": 21,
@@ -13320,7 +13254,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 717,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798300423
+      "fetched_at": 1798436277
      },
      "snap72": {
       "views": 2,
@@ -13407,7 +13341,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 964,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798300423
+      "fetched_at": 1798436277
      },
      "snap72": {
       "views": 7,
@@ -13491,7 +13425,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1844,
       "reels_skip_rate": 83.3,
-      "fetched_at": 1798300423
+      "fetched_at": 1798436277
      },
      "snap72": {
       "views": 6,
@@ -14094,7 +14028,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5654,
       "reels_skip_rate": 40.0,
-      "fetched_at": 1798300423
+      "fetched_at": 1798436277
      },
      "snap72": {
       "views": 5,
@@ -14489,7 +14423,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 11,
+      "reach": 10,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 1283,
+      "reels_skip_rate": 90.0,
+      "fetched_at": 1798436277
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14676,6 +14621,70 @@
     "instagram": {
      "id": "18216571936366112",
      "posted_at": 1798385798
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798436197,
+   "posted_hour_utc": 5,
+   "channel": "news",
+   "topic": {
+    "title": "M4 Max on Linux: up to 2.8\u00d7 the battery life",
+    "subject": "M4 Max Linux battery life",
+    "url": "https://axxzywastaken.github.io/aurora-feed/",
+    "source": "hn",
+    "keywords": [],
+    "viral_score": 8.38,
+    "sources": [
+     "hackernews"
+    ],
+    "display_title": "Linux battery life triples on Mac",
+    "angle": "Explaining how 18 Linux power fixes dramatically reduced energy waste on the M4 Max MacBook Pro.",
+    "insight": "Developers using Linux on Apple silicon see major power savings, though screen brightness limits total real-world gains.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:blueprint",
+   "format_pack": "motion-explainer",
+   "seed": 7170189,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SHOCK-STAT",
+   "style_epoch": 35,
+   "scene_count": 5,
+   "video_seconds": 30.4,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "battery"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.067,
+    "longest_scene_seconds": 7.033,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-484719",
+   "platforms": {
+    "instagram": {
+     "id": "18089229056380299",
+     "posted_at": 1798436273
     }
    },
    "metrics": {

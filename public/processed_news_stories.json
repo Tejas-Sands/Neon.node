@@ -3286,5 +3286,17 @@
   ],
   "ts": 1798385802,
   "session": "gh-e444c3"
+ },
+ {
+  "id": "51080048",
+  "title": "M4 Max on Linux: up to 2.8\u00d7 the battery life",
+  "norm": "m4 max on linux up to 2 8 the battery life",
+  "subject_norm": "m4 max linux battery life",
+  "entities": [
+   "linux",
+   "max"
+  ],
+  "ts": 1798436277,
+  "session": "gh-484719"
  }
 ]
