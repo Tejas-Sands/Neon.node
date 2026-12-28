@@ -2,75 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786947373,
-   "posted_hour_utc": 6,
-   "channel": "news",
-   "topic": {
-    "title": "Stripe will reportedly acquire OpenRouter for $7B+",
-    "subject": "Stripe OpenRouter acquisition",
-    "url": "https://techcrunch.com/2026/08/16/stripe-will-reportedly-acquire-ai-gateway-startup-openrouter-for-7b/",
-    "source": "hn",
-    "keywords": [
-     "$",
-     "acquire"
-    ],
-    "viral_score": 11.25,
-    "sources": [
-     "hackernews",
-     "rss:techcrunch"
-    ],
-    "display_title": "Stripe Buys OpenRouter For 7B",
-    "angle": "Stripe is buying AI router startup OpenRouter for over $7 billion, transforming payment infrastructure into a multi-model AI gateway.",
-    "insight": "Payments companies are realizing that owning the routing layer between users and foundational AI models is more lucrative than handling the cash.",
-    "judge": "plan"
-   },
-   "style_pack": "coral-pop",
-   "format_pack": "facts-explainer",
-   "seed": 492223304,
-   "voice": "en-US-EmmaNeural",
-   "hook_type": "PACK-FACTS-EXPLAINER",
-   "style_epoch": 2,
-   "scene_count": 4,
-   "video_seconds": 24.8,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-870ba0",
-   "platforms": {
-    "instagram": {
-     "id": "17979795677896249",
-     "posted_at": 1786947444
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 11,
-      "reach": 10,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3478,
-      "fetched_at": 1789459780
-     },
-     "snap72": {
-      "views": 11,
-      "reach": 10,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3478,
-      "fetched_at": 1787218793
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1786956605,
    "posted_hour_utc": 8,
    "channel": "news",
@@ -12556,7 +12487,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6626,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1798350260
+      "fetched_at": 1798448292
      },
      "snap72": {
       "views": 6,
@@ -12642,7 +12573,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6211,
       "reels_skip_rate": 65.4,
-      "fetched_at": 1798350260
+      "fetched_at": 1798448292
      },
      "snap72": {
       "views": 148,
@@ -12731,7 +12662,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5064,
       "reels_skip_rate": 87.5,
-      "fetched_at": 1798350260
+      "fetched_at": 1798448292
      },
      "snap72": {
       "views": 19,
@@ -12815,7 +12746,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 755,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798350260
+      "fetched_at": 1798448292
      },
      "snap72": {
       "views": 4,
@@ -13511,7 +13442,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 2713,
       "reels_skip_rate": 81.8,
-      "fetched_at": 1798350260
+      "fetched_at": 1798448292
      },
      "snap72": {
       "views": 23,
@@ -13595,7 +13526,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1355,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798350260
+      "fetched_at": 1798448292
      },
      "snap72": {
       "views": 3,
@@ -13852,7 +13783,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4314,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798350260
+      "fetched_at": 1798448292
      },
      "snap72": {
       "views": 7,
@@ -14112,7 +14043,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3714,
       "reels_skip_rate": 79.0,
-      "fetched_at": 1798350260
+      "fetched_at": 1798448292
      },
      "snap72": {
       "views": 111,
@@ -14286,9 +14217,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3064,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1798300423
+      "fetched_at": 1798448292
      },
-     "snap72": null,
+     "snap72": {
+      "views": 6,
+      "reach": 6,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 3064,
+      "reels_skip_rate": 50.0,
+      "fetched_at": 1798448292
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14496,7 +14438,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 3,
+      "reach": 3,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 1315,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1798448292
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14685,6 +14638,68 @@
     "instagram": {
      "id": "18089229056380299",
      "posted_at": 1798436273
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798448215,
+   "posted_hour_utc": 8,
+   "channel": "news",
+   "topic": {
+    "title": "APOD: 2026 December 28 \u2013 Moon Corona, Halo, and Arcs over Manitoba",
+    "subject": "Moon Corona and Halo Manitoba",
+    "url": "https://science.nasa.gov/image-article/apod-2026-december-28-moon-corona-halo-and-arcs-over-manitoba/",
+    "source": "rss:nasa",
+    "keywords": [],
+    "viral_score": 4.68,
+    "sources": [],
+    "display_title": "Ice crystals bend moonlight into halos",
+    "angle": "An ordinary drive to work revealed a rare atmospheric display of moon halos and arcs created by falling ice crystals.",
+    "insight": "Atmospheric ice crystals can refract moonlight into complex halos, offering a reminder of how light interacts with our atmosphere before disappearing minutes later.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:comic",
+   "format_pack": "motion-explainer",
+   "seed": 1118835389,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SPECIFIC-GAP",
+   "style_epoch": 35,
+   "scene_count": 5,
+   "video_seconds": 25.1,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "moon"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 2.9,
+    "longest_scene_seconds": 6.033,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-a609ae",
+   "platforms": {
+    "instagram": {
+     "id": "18132670315916935",
+     "posted_at": 1798448288
     }
    },
    "metrics": {
