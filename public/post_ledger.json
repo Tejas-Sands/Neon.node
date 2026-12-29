@@ -2,74 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1786973744,
-   "posted_hour_utc": 13,
-   "channel": "news",
-   "topic": {
-    "title": "Nvidia dramatically reduces amount of OpenAI infra financing it may guarantee",
-    "subject": "Nvidia OpenAI financing reduction",
-    "url": "https://www.reuters.com/business/nvidia-scales-back-250-billion-openai-data-center-guarantee-wsj-reports-2026-08-14/",
-    "source": "hn",
-    "keywords": [
-     "ai",
-     "openai",
-     "drama",
-     "nvidia"
-    ],
-    "viral_score": 10.66,
-    "sources": [],
-    "display_title": "Nvidia cuts OpenAI funding guarantee",
-    "angle": "Nvidia scales back its financial exposure to OpenAI infrastructure guarantees.",
-    "insight": "Hardware giants are managing their financial risk exposure as AI infrastructure costs soar to unsustainable levels.",
-    "judge": "plan"
-   },
-   "style_pack": "cherry-blossom",
-   "format_pack": "quiz-reveal",
-   "seed": 1160027064,
-   "voice": "en-US-AriaNeural",
-   "hook_type": "PACK-QUIZ-REVEAL",
-   "style_epoch": 2,
-   "scene_count": 4,
-   "video_seconds": 21.1,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-989c64",
-   "platforms": {
-    "instagram": {
-     "id": "17888433606438695",
-     "posted_at": 1786973798
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 2,
-      "reach": 2,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1863,
-      "fetched_at": 1789482089
-     },
-     "snap72": {
-      "views": 2,
-      "reach": 2,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1863,
-      "fetched_at": 1787240266
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1787030817,
    "posted_hour_utc": 5,
    "channel": "news",
@@ -10973,7 +10905,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
       "reels_skip_rate": 74.6,
-      "fetched_at": 1798436277
+      "fetched_at": 1798535219
      },
      "snap72": {
       "views": 152,
@@ -11570,7 +11502,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798436277
+      "fetched_at": 1798535219
      },
      "snap72": {
       "views": 3,
@@ -11827,7 +11759,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 11837,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798436277
+      "fetched_at": 1798535219
      },
      "snap72": {
       "views": 5,
@@ -11916,7 +11848,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2938,
       "reels_skip_rate": 80.0,
-      "fetched_at": 1798436277
+      "fetched_at": 1798535219
      },
      "snap72": {
       "views": 14,
@@ -12004,7 +11936,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6084,
       "reels_skip_rate": 78.1,
-      "fetched_at": 1798436277
+      "fetched_at": 1798535219
      },
      "snap72": {
       "views": 41,
@@ -12091,7 +12023,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1063,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798436277
+      "fetched_at": 1798535219
      },
      "snap72": {
       "views": 0,
@@ -12175,7 +12107,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6773,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798436277
+      "fetched_at": 1798535219
      },
      "snap72": {
       "views": 8,
@@ -12259,7 +12191,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2422,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798436277
+      "fetched_at": 1798535219
      },
      "snap72": {
       "views": 8,
@@ -12345,7 +12277,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 7896,
       "reels_skip_rate": 60.0,
-      "fetched_at": 1798436277
+      "fetched_at": 1798535219
      },
      "snap72": {
       "views": 12,
@@ -13041,7 +12973,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3991,
       "reels_skip_rate": 81.3,
-      "fetched_at": 1798436277
+      "fetched_at": 1798535219
      },
      "snap72": {
       "views": 21,
@@ -14075,7 +14007,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1112,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798385802
+      "fetched_at": 1798535219
      },
      "snap72": {
       "views": 10,
@@ -14238,17 +14170,28 @@
     "instagram": {
      "latest": {
       "views": 11,
-      "reach": 10,
+      "reach": 11,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 0,
-      "ig_reels_avg_watch_time": 4773,
-      "reels_skip_rate": 72.7,
-      "fetched_at": 1798366598
+      "ig_reels_avg_watch_time": 4389,
+      "reels_skip_rate": 81.8,
+      "fetched_at": 1798535219
      },
-     "snap72": null,
+     "snap72": {
+      "views": 11,
+      "reach": 11,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 4389,
+      "reels_skip_rate": 81.8,
+      "fetched_at": 1798535219
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14533,7 +14476,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 27,
+      "reach": 18,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 9490,
+      "reels_skip_rate": 56.5,
+      "fetched_at": 1798535219
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14597,7 +14551,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 152,
+      "reach": 126,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 2,
+      "ig_reels_avg_watch_time": 8370,
+      "reels_skip_rate": 58.3,
+      "fetched_at": 1798535219
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14659,7 +14624,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 10,
+      "reach": 10,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 3785,
+      "reels_skip_rate": 70.0,
+      "fetched_at": 1798535219
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14718,6 +14694,70 @@
     "instagram": {
      "id": "18125852798079581",
      "posted_at": 1798469928
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798535150,
+   "posted_hour_utc": 9,
+   "channel": "news",
+   "topic": {
+    "title": "Removing a fraud prevention test from Claude",
+    "subject": "Claude Desktop fraud test",
+    "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+    "source": "hn",
+    "keywords": [
+     "claude"
+    ],
+    "viral_score": 10.09,
+    "sources": [],
+    "display_title": "Claude removed hidden fraud scan",
+    "angle": "Claude removed a fraud prevention test from its desktop app that collected hardware and security data after user confusion.",
+    "insight": "Users of Claude Desktop on personal plans may have had hardware and network data scanned during a December test, which has now been removed.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:terminal",
+   "format_pack": "motion-explainer",
+   "seed": 619666836,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-STAKES-REVEAL",
+   "style_epoch": 35,
+   "scene_count": 6,
+   "video_seconds": 32.5,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "protect-yourself",
+    "signals": [
+     "fraud"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.4,
+    "longest_scene_seconds": 6.333,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-87b0a5",
+   "platforms": {
+    "instagram": {
+     "id": "18163759642502152",
+     "posted_at": 1798535216
     }
    },
    "metrics": {
