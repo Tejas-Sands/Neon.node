@@ -3331,5 +3331,16 @@
   ],
   "ts": 1798535219,
   "session": "gh-87b0a5"
+ },
+ {
+  "id": "51112813",
+  "title": "ChatGPT is not your friend",
+  "norm": "chatgpt is not your friend",
+  "subject_norm": "ai companion relationships",
+  "entities": [
+   "openai"
+  ],
+  "ts": 1798609409,
+  "session": "gh-f21f61"
  }
 ]

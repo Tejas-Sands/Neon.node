@@ -2,77 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1787030817,
-   "posted_hour_utc": 5,
-   "channel": "news",
-   "topic": {
-    "title": "GPT 5.6 Sol is the best \"vision\" model OpenAI ever released",
-    "subject": "GPT 5.6 Sol",
-    "url": "https://blog.roboflow.com/openai-gpt-5-6/",
-    "source": "hn",
-    "keywords": [
-     "ai",
-     "gpt",
-     "openai",
-     "model",
-     "releas"
-    ],
-    "viral_score": 11.24,
-    "sources": [
-     "hackernews"
-    ],
-    "display_title": "GPT 5.6 Sol Vision Jump",
-    "angle": "OpenAI's new GPT-5.6 Sol model massive vision capability jump makes object detection actually usable.",
-    "insight": "Using absolute pixel coordinates instead of normalized ones is required to prevent a 15-point accuracy drop on GPT-5.6.",
-    "judge": "plan"
-   },
-   "style_pack": "desert-dune",
-   "format_pack": "legacy-news",
-   "seed": 460274664,
-   "voice": "en-US-AriaNeural",
-   "hook_type": "WHAT-NOW QUESTION",
-   "style_epoch": 2,
-   "scene_count": 6,
-   "video_seconds": 45.9,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-f8c008",
-   "platforms": {
-    "instagram": {
-     "id": "18001629479991397",
-     "posted_at": 1787030869
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 15,
-      "reach": 14,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 980,
-      "fetched_at": 1789539463
-     },
-     "snap72": {
-      "views": 15,
-      "reach": 14,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 980,
-      "fetched_at": 1787295615
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1787048382,
    "posted_hour_utc": 10,
    "channel": "news",
@@ -12363,7 +12292,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6626,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1798448292
+      "fetched_at": 1798609409
      },
      "snap72": {
       "views": 6,
@@ -12449,7 +12378,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6211,
       "reels_skip_rate": 65.4,
-      "fetched_at": 1798448292
+      "fetched_at": 1798609409
      },
      "snap72": {
       "views": 148,
@@ -12538,7 +12467,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5064,
       "reels_skip_rate": 87.5,
-      "fetched_at": 1798448292
+      "fetched_at": 1798609409
      },
      "snap72": {
       "views": 19,
@@ -12622,7 +12551,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 755,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798448292
+      "fetched_at": 1798609409
      },
      "snap72": {
       "views": 4,
@@ -13061,7 +12990,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 717,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798436277
+      "fetched_at": 1798609409
      },
      "snap72": {
       "views": 2,
@@ -13148,7 +13077,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 964,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798436277
+      "fetched_at": 1798609409
      },
      "snap72": {
       "views": 7,
@@ -13232,7 +13161,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1844,
       "reels_skip_rate": 83.3,
-      "fetched_at": 1798436277
+      "fetched_at": 1798609409
      },
      "snap72": {
       "views": 6,
@@ -13318,7 +13247,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 2713,
       "reels_skip_rate": 81.8,
-      "fetched_at": 1798448292
+      "fetched_at": 1798609409
      },
      "snap72": {
       "views": 23,
@@ -13402,7 +13331,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1355,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798448292
+      "fetched_at": 1798609409
      },
      "snap72": {
       "views": 3,
@@ -13659,7 +13588,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4314,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798448292
+      "fetched_at": 1798609409
      },
      "snap72": {
       "views": 7,
@@ -13835,7 +13764,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5654,
       "reels_skip_rate": 40.0,
-      "fetched_at": 1798436277
+      "fetched_at": 1798609409
      },
      "snap72": {
       "views": 5,
@@ -13919,7 +13848,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3714,
       "reels_skip_rate": 79.0,
-      "fetched_at": 1798448292
+      "fetched_at": 1798609409
      },
      "snap72": {
       "views": 111,
@@ -14093,7 +14022,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3064,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1798448292
+      "fetched_at": 1798609409
      },
      "snap72": {
       "views": 6,
@@ -14262,9 +14191,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1283,
       "reels_skip_rate": 90.0,
-      "fetched_at": 1798436277
+      "fetched_at": 1798609409
      },
-     "snap72": null,
+     "snap72": {
+      "views": 11,
+      "reach": 10,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 1283,
+      "reels_skip_rate": 90.0,
+      "fetched_at": 1798609409
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14698,7 +14638,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 11,
+      "reach": 8,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 8481,
+      "reels_skip_rate": 66.7,
+      "fetched_at": 1798609409
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14758,6 +14709,71 @@
     "instagram": {
      "id": "18163759642502152",
      "posted_at": 1798535216
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798609354,
+   "posted_hour_utc": 5,
+   "channel": "news",
+   "topic": {
+    "title": "ChatGPT is not your friend",
+    "subject": "AI companion relationships",
+    "url": "http://schwitzsplinters.blogspot.com/2026/05/chatgpt-is-not-your-friend-guest-post.html",
+    "source": "hn",
+    "keywords": [
+     "gpt",
+     "chatgpt"
+    ],
+    "viral_score": 11.23,
+    "sources": [],
+    "display_title": "AI boyfriends block real friendship",
+    "angle": "An explainer on why treating ChatGPT like a romantic partner or friend creates an inherent ethical disvalue by blocking human capacity for real friendship.",
+    "insight": "Users falling in love with AI boyfriends or companions miss out on genuine reciprocal friendship.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:transit",
+   "format_pack": "motion-explainer",
+   "seed": 1577612841,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SHOCK-STAT",
+   "style_epoch": 35,
+   "scene_count": 6,
+   "video_seconds": 28.6,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "chatgpt"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 2.767,
+    "longest_scene_seconds": 6.767,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-f21f61",
+   "platforms": {
+    "instagram": {
+     "id": "18123998836800489",
+     "posted_at": 1798609406
     }
    },
    "metrics": {
