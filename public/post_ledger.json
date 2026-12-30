@@ -2,74 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1787048382,
-   "posted_hour_utc": 10,
-   "channel": "news",
-   "topic": {
-    "title": "Quake Shareware, a CD-ROM just a little too full",
-    "subject": "Quake Shareware CD",
-    "url": "https://fabiensanglard.net/quake_shareware_cd/index.html",
-    "source": "hn",
-    "keywords": [
-     "war"
-    ],
-    "viral_score": 9.7,
-    "sources": [
-     "hackernews",
-     "lobsters"
-    ],
-    "display_title": "Quake Shareware CD Encrypted Catalog",
-    "angle": "How id Software used the massive unused space on the Quake shareware CD to hide their entire encrypted game catalog, which was promptly cracked in 39 days.",
-    "insight": "Security through obscurity fails when you ship the decryption key alongside the locked vault on physical media.",
-    "judge": "plan"
-   },
-   "style_pack": "aurora-teal",
-   "format_pack": "legacy-news",
-   "seed": 1980316602,
-   "voice": "en-US-EmmaNeural",
-   "hook_type": "TIMEFRAME-COMPRESSION",
-   "style_epoch": 2,
-   "scene_count": 6,
-   "video_seconds": 41.7,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-3cd056",
-   "platforms": {
-    "instagram": {
-     "id": "18129667663671879",
-     "posted_at": 1787048451
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 9,
-      "reach": 9,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 952,
-      "fetched_at": 1789635375
-     },
-     "snap72": {
-      "views": 9,
-      "reach": 9,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 952,
-      "fetched_at": 1787295615
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1787062936,
    "posted_hour_utc": 14,
    "channel": "news",
@@ -10921,7 +10853,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
       "reels_skip_rate": 65.2,
-      "fetched_at": 1798469930
+      "fetched_at": 1798621184
      },
      "snap72": {
       "views": 154,
@@ -11005,7 +10937,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
       "reels_skip_rate": 73.1,
-      "fetched_at": 1798469930
+      "fetched_at": 1798621184
      },
      "snap72": {
       "views": 26,
@@ -11091,7 +11023,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1798469930
+      "fetched_at": 1798621184
      },
      "snap72": {
       "views": 116,
@@ -11177,7 +11109,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
       "reels_skip_rate": 71.2,
-      "fetched_at": 1798469930
+      "fetched_at": 1798621184
      },
      "snap72": {
       "views": 75,
@@ -11261,7 +11193,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1798469930
+      "fetched_at": 1798621184
      },
      "snap72": {
       "views": 11,
@@ -11346,7 +11278,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798469930
+      "fetched_at": 1798621184
      },
      "snap72": {
       "views": 5,
@@ -11514,7 +11446,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798469930
+      "fetched_at": 1798621184
      },
      "snap72": {
       "views": 6,
@@ -11600,7 +11532,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4179,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1798469930
+      "fetched_at": 1798621184
      },
      "snap72": {
       "views": 3,
@@ -12640,7 +12572,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6138,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798469930
+      "fetched_at": 1798621184
      },
      "snap72": {
       "views": 8,
@@ -12726,7 +12658,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 12774,
       "reels_skip_rate": 0.0,
-      "fetched_at": 1798469930
+      "fetched_at": 1798621184
      },
      "snap72": {
       "views": 0,
@@ -12813,7 +12745,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3810,
       "reels_skip_rate": 70.6,
-      "fetched_at": 1798469930
+      "fetched_at": 1798621184
      },
      "snap72": {
       "views": 37,
@@ -13415,7 +13347,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4435,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1798469930
+      "fetched_at": 1798621184
      },
      "snap72": {
       "views": 49,
@@ -13502,7 +13434,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2583,
       "reels_skip_rate": 90.0,
-      "fetched_at": 1798469930
+      "fetched_at": 1798621184
      },
      "snap72": {
       "views": 20,
@@ -13677,7 +13609,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3760,
       "reels_skip_rate": 83.3,
-      "fetched_at": 1798469930
+      "fetched_at": 1798621184
      },
      "snap72": {
       "views": 20,
@@ -14275,9 +14207,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1315,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798448292
+      "fetched_at": 1798621184
      },
-     "snap72": null,
+     "snap72": {
+      "views": 3,
+      "reach": 3,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 1315,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1798621184
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14774,6 +14717,71 @@
     "instagram": {
      "id": "18123998836800489",
      "posted_at": 1798609406
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798620889,
+   "posted_hour_utc": 8,
+   "channel": "news",
+   "topic": {
+    "title": "A 26-year-old glibc bug that gives you root without a password",
+    "subject": "26 year old glibc bug",
+    "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+    "source": "hn",
+    "keywords": [],
+    "viral_score": 9.58,
+    "sources": [
+     "hackernews",
+     "lobsters"
+    ],
+    "display_title": "Linux root bug hides 26 years",
+    "angle": "A 26-year-old character set bug in Linux glibc allowed root access without a password.",
+    "insight": "Most Linux systems remain vulnerable until updated, affecting anyone running software dependent on standard glibc error reporting.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:studio",
+   "format_pack": "motion-explainer",
+   "seed": 619749533,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-STAKES-REVEAL",
+   "style_epoch": 35,
+   "scene_count": 5,
+   "video_seconds": 26.3,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "protect-yourself",
+    "signals": [
+     "password"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.767,
+    "longest_scene_seconds": 6.667,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-a60c26",
+   "platforms": {
+    "instagram": {
+     "id": "18132697885993098",
+     "posted_at": 1798621181
     }
    },
    "metrics": {
