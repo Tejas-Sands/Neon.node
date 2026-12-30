@@ -2,72 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1787062936,
-   "posted_hour_utc": 14,
-   "channel": "news",
-   "topic": {
-    "title": "Google buys crashed airline Spirit's data at auction, because AI",
-    "subject": "Google buys Spirit data",
-    "url": "https://www.theregister.com/ai-and-ml/2026/08/18/google-buys-crashed-airline-spirits-data-at-auction-because-ai/5288962",
-    "source": "hn",
-    "keywords": [
-     "ai",
-     "google"
-    ],
-    "viral_score": 10.22,
-    "sources": [],
-    "display_title": "Google Bought Dead Airline Data",
-    "angle": "Google paid $10 million for bankrupt Spirit airline's massive data trove to train niche AI models.",
-    "insight": "AI training is shifting from scraping the web to buying proprietary operational data from liquidated companies.",
-    "judge": "plan"
-   },
-   "style_pack": "golden-hour",
-   "format_pack": "legacy-news",
-   "seed": 130740577,
-   "voice": "en-US-AriaNeural",
-   "hook_type": "SENIOR VS JUNIOR",
-   "style_epoch": 2,
-   "scene_count": 6,
-   "video_seconds": 43.4,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-f5fe45",
-   "platforms": {
-    "instagram": {
-     "id": "18192861487387177",
-     "posted_at": 1787062995
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 0,
-      "reach": 1,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 0,
-      "fetched_at": 1788244821
-     },
-     "snap72": {
-      "views": 0,
-      "reach": 1,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 0,
-      "fetched_at": 1787295615
-     },
-     "deleted": true,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1787150225,
    "posted_hour_utc": 14,
    "channel": "news",
@@ -10766,7 +10700,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3921,
       "reels_skip_rate": 74.6,
-      "fetched_at": 1798535219
+      "fetched_at": 1798637833
      },
      "snap72": {
       "views": 152,
@@ -11363,7 +11297,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798535219
+      "fetched_at": 1798637833
      },
      "snap72": {
       "views": 3,
@@ -11620,7 +11554,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 11837,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798535219
+      "fetched_at": 1798637833
      },
      "snap72": {
       "views": 5,
@@ -11709,7 +11643,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2938,
       "reels_skip_rate": 80.0,
-      "fetched_at": 1798535219
+      "fetched_at": 1798637833
      },
      "snap72": {
       "views": 14,
@@ -11797,7 +11731,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6084,
       "reels_skip_rate": 78.1,
-      "fetched_at": 1798535219
+      "fetched_at": 1798637833
      },
      "snap72": {
       "views": 41,
@@ -11884,7 +11818,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1063,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798535219
+      "fetched_at": 1798637833
      },
      "snap72": {
       "views": 0,
@@ -11968,7 +11902,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6773,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798535219
+      "fetched_at": 1798637833
      },
      "snap72": {
       "views": 8,
@@ -12052,7 +11986,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2422,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798535219
+      "fetched_at": 1798637833
      },
      "snap72": {
       "views": 8,
@@ -12138,7 +12072,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 7896,
       "reels_skip_rate": 60.0,
-      "fetched_at": 1798535219
+      "fetched_at": 1798637833
      },
      "snap72": {
       "views": 12,
@@ -12834,7 +12768,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3991,
       "reels_skip_rate": 81.3,
-      "fetched_at": 1798535219
+      "fetched_at": 1798637833
      },
      "snap72": {
       "views": 21,
@@ -13868,7 +13802,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1112,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798535219
+      "fetched_at": 1798637833
      },
      "snap72": {
       "views": 10,
@@ -14039,7 +13973,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4389,
       "reels_skip_rate": 81.8,
-      "fetched_at": 1798535219
+      "fetched_at": 1798637833
      },
      "snap72": {
       "views": 11,
@@ -14293,9 +14227,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 608,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798469930
+      "fetched_at": 1798637833
      },
-     "snap72": null,
+     "snap72": {
+      "views": 2,
+      "reach": 2,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 608,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1798637833
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14369,9 +14314,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 9490,
       "reels_skip_rate": 56.5,
-      "fetched_at": 1798535219
+      "fetched_at": 1798637833
      },
-     "snap72": null,
+     "snap72": {
+      "views": 27,
+      "reach": 18,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 9490,
+      "reels_skip_rate": 56.5,
+      "fetched_at": 1798637833
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14656,7 +14612,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 10,
+      "reach": 8,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 2585,
+      "reels_skip_rate": 77.8,
+      "fetched_at": 1798637833
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14782,6 +14749,70 @@
     "instagram": {
      "id": "18132697885993098",
      "posted_at": 1798621181
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798637757,
+   "posted_hour_utc": 13,
+   "channel": "news",
+   "topic": {
+    "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+    "subject": "PlayStation AI training policy",
+    "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+    "source": "hn",
+    "keywords": [
+     "ai"
+    ],
+    "viral_score": 8.79,
+    "sources": [],
+    "display_title": "Sony takes your game data",
+    "angle": "Sony updated its PlayStation privacy policy to allow training AI models on player voice, text, and gameplay data without an opt-out.",
+    "insight": "All PlayStation users whose accounts fall under the updated global privacy policy cannot opt out of having their voice chats, messages, and gameplay data used for AI training.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:glass",
+   "format_pack": "motion-explainer",
+   "seed": 1666390880,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "MOTION-SHOCK-STAT",
+   "style_epoch": 35,
+   "scene_count": 6,
+   "video_seconds": 28.6,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "protect-yourself",
+    "signals": [
+     "privacy"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.533,
+    "longest_scene_seconds": 6.0,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 65: expected 'opt out of ai training', heard 'optout of ai training send'"
+   },
+   "session": "gh-12c557",
+   "platforms": {
+    "instagram": {
+     "id": "17975581847960206",
+     "posted_at": 1798637829
     }
    },
    "metrics": {

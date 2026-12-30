@@ -3351,5 +3351,16 @@
   "entities": [],
   "ts": 1798621184,
   "session": "gh-a60c26"
+ },
+ {
+  "id": "51102198",
+  "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+  "norm": "sony updates playstation privacy policy with ai rules users can t opt out of",
+  "subject_norm": "playstation ai training policy",
+  "entities": [
+   "playstation"
+  ],
+  "ts": 1798637833,
+  "session": "gh-12c557"
  }
 ]
