@@ -6567,7 +6567,8 @@ def post_to_instagram_official(
     caption: str,
     business_account_id: str,
     access_token: str,
-    session_id: Optional[str] = None
+    session_id: Optional[str] = None,
+    _upload: int = 1
 ) -> str:
     """Uploads a video to Instagram Reels using the official Graph API.
     
@@ -6648,6 +6649,8 @@ def post_to_instagram_official(
         # Instagram stopped recommending unlabeled ones on 2026-12-02.
         "is_ai_generated": "true"
     }
+    if _upload == 3:
+        del form_data["is_ai_generated"]
     
     if is_local_file:
         form_data["upload_type"] = "resumable"
@@ -6758,8 +6761,11 @@ def post_to_instagram_official(
                 print(f"{prefix}[Instagram-Official] Upload response: {up_res.stdout[:150]}")
 
     # Step 2: Poll container status until FINISHED
-    max_polls = 48  # 48 * 15 seconds = 12 minutes max wait
-    print(f"{prefix}[Instagram-Official] Step 2: Polling container status (up to 12 min)...")
+    # [§0 user-approved 2026-12-31] Some containers never leave IN_PROGRESS (2 of
+    # 39 that month; the rest were ready at poll 1), so upload again instead of
+    # waiting. An unpublished container never goes live, so this can't double-post.
+    max_polls = 16  # 16 * 15 seconds = 4 minutes per upload, 3 uploads
+    print(f"{prefix}[Instagram-Official] Step 2: Polling container status (upload {_upload}/3, up to 4 min)...")
     for attempt in range(max_polls):
         time.sleep(15)
         try:
@@ -6784,7 +6790,11 @@ def post_to_instagram_official(
                 raise
             print(f"{prefix}[Instagram-Official] Polling request error (poll {attempt+1}): {ex}")
     else:
-        raise Exception("Timeout waiting for media container processing to finish (12 min).")
+        if _upload < 3:
+            print(f"{prefix}[Instagram-Official] Container {container_id} is stuck; uploading the video again...")
+            return post_to_instagram_official(
+                video_url, caption, business_account_id, access_token, session_id, _upload + 1)
+        raise Exception("Timeout waiting for media container processing to finish (3 uploads, 4 min each).")
         
     # Step 3: Publish container
     publish_url = f"{api_base}/v21.0/{business_account_id}/media_publish"
@@ -6800,6 +6810,11 @@ def post_to_instagram_official(
         
     media_id = data.get("id")
     print(f"{prefix}[Instagram-Official] Published successfully! Media ID: {media_id}")
+    bot_token, chat_id = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if "is_ai_generated" not in form_data and bot_token and chat_id:
+        send_telegram_message(
+            "⚠️ The new Instagram reel went live without the AI label. Please turn the AI label on for it in the app.",
+            bot_token, chat_id, session_id)
     return media_id
 
 

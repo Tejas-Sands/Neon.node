@@ -242,6 +242,78 @@ check("nothing else in the request changes",
       all([f for f in form if f != label] == ["media_type=REELS", "caption=Caption.", "share_to_feed=true",
           "access_token=token", "video_url=https://example.com/v.mp4"] for form in sent), str(sent[:1]))
 
+print("== stuck uploads: Instagram never finishes processing (2 of 39 in Dec 2026) ==")
+import json
+import tempfile
+
+
+def fake_instagram(stuck, final="FINISHED", refuse_label=False):
+    """Post a small local file to a pretend Instagram whose first `stuck` uploads never finish."""
+    log = SimpleNamespace(forms=[], uploads=[], polls=[], published=[], notes=[], error=None, media=None)
+
+    def curl(cmd, **kwargs):
+        url, reply = cmd[-1], {}
+        form = [cmd[i + 1] for i, part in enumerate(cmd) if part == "-F"]
+        if url.endswith("/sendMessage"):
+            log.notes.append(next(part for part in cmd if part.startswith("text=")))
+            reply = {"ok": True}
+        elif url.endswith("/media") and refuse_label and label in form:
+            reply = {"error": {"message": "label refused"}}
+        elif url.endswith("/media"):
+            log.forms.append(form)
+            reply = {"id": f"c{len(log.forms)}", "uri": f"https://rupload.test/c{len(log.forms)}"}
+        elif url.startswith("https://rupload.test/"):
+            log.uploads.append(url[-2:])
+            reply = {"success": True}
+        elif url.endswith("/media_publish"):
+            log.published += [part for part in form if part.startswith("creation_id=")]
+            reply = {"id": "reel"}
+        elif "fields=status_code" in url:
+            log.polls.append(url.split("?")[0][-2:])
+            reply = {"status_code": "IN_PROGRESS" if len(log.forms) <= stuck else final}
+        else:
+            raise AssertionError(f"unexpected request: {url}")
+        return SimpleNamespace(returncode=0, stdout=json.dumps(reply), stderr="")
+
+    keys = {"TELEGRAM_BOT_TOKEN": "bot", "TELEGRAM_CHAT_ID": "chat", "PROXY_WORKER_URL": "",
+            "INSTAGRAM_API_BASE_URL": "https://graph.test"}
+    with tempfile.NamedTemporaryFile(suffix=".mp4") as video, patch.dict(os.environ, keys), \
+            patch("subprocess.run", side_effect=curl), patch("time.sleep"):
+        video.write(b"video")
+        video.flush()
+        try:
+            log.media = main.post_to_instagram_official(video.name, "Caption.", "123", "token")
+        except Exception as error:
+            log.error = str(error)
+    return log
+
+
+ok = fake_instagram(0)
+check("a normal post is one upload, one check, one reel, no note",
+      (ok.media, ok.uploads, ok.polls, ok.published, ok.notes) == ("reel", ["c1"], ["c1"], ["creation_id=c1"], []), str(ok))
+once = fake_instagram(1)
+check("stuck once: uploads again after 16 checks (4 min) and publishes only the new one",
+      (once.media, once.uploads, once.polls, once.published)
+      == ("reel", ["c1", "c2"], ["c1"] * 16 + ["c2"], ["creation_id=c2"]), str(once))
+check("stuck once: the second upload is the same post, label included, no note",
+      len(once.forms) == 2 and once.forms[0] == once.forms[1] and label in once.forms[1] and once.notes == [], str(once.forms))
+twice = fake_instagram(2)
+check("stuck twice: the third upload drops only the label",
+      len(twice.forms) == 3 and label in twice.forms[1]
+      and twice.forms[2] == [f for f in twice.forms[0] if f != label], str(twice.forms))
+check("stuck twice: one reel goes live and Telegram asks for the label by hand",
+      twice.published == ["creation_id=c3"] and len(twice.notes) == 1 and "AI label" in twice.notes[0], str(twice.notes))
+always = fake_instagram(3)
+check("always stuck: stops after 3 uploads (12 min), publishes nothing, fails loudly",
+      (always.media, len(always.uploads), len(always.polls), always.published, always.notes) == (None, 3, 48, [], [])
+      and "Timeout" in (always.error or ""), str(always.error))
+bad = fake_instagram(0, final="ERROR")
+check("a video Instagram rejects is not uploaded again",
+      len(bad.uploads) == 1 and bad.published == [] and "processing failed" in (bad.error or ""), str(bad.error))
+unlabeled = fake_instagram(0, refuse_label=True)
+check("a refused label also ends in a live reel and a Telegram note",
+      unlabeled.media == "reel" and len(unlabeled.notes) == 1, str(unlabeled.notes))
+
 print()
 if FAILS:
     print(f"{len(FAILS)} FAILED: {FAILS}")
