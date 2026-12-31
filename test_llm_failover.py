@@ -68,7 +68,7 @@ class LLMFailoverTests(unittest.TestCase):
         with patch.object(main.requests, 'post', side_effect=respond):
             main.query_llm_with_failover('JSON only', 'Plan', **video)
             self.assertGreaterEqual(sent.pop('generativelanguage.googleapis.com'), 800 + 2400)
-            # Publishing copy (captions, YouTube metadata) keeps its exact request.
+            # Callers that did not opt in (YouTube metadata) keep their exact request.
             main.query_llm_with_failover('Caption', 'Caption', json_format=False, max_tokens=1000, session_id='video-a')
             self.assertEqual(sent.pop('generativelanguage.googleapis.com'), 1000)
             main.query_llm_with_failover('JSON only', 'Metadata', max_tokens=500, session_id='video-a')
@@ -77,6 +77,23 @@ class LLMFailoverTests(unittest.TestCase):
             with patch.dict(os.environ, {'GROQ_API_KEY': 'test'}, clear=True):
                 main.query_llm_with_failover('JSON only', 'Plan', **dict(video, session_id='video-b'))
             self.assertEqual(sent, {'api.groq.com': 800})
+
+    def test_caption_requests_leave_gemini_room_to_think(self):
+        # 37 captions in 95 production runs came back unfinished at 1,000 tokens.
+        sent = []
+
+        def respond(url, **kwargs):
+            sent.append((url.split('/')[2], kwargs['json']['max_tokens']))
+            return completion('This caption stops in the middle of', 'length')
+
+        script = {'scenes': story(), '_sourcePrompt': ''}
+        with patch.object(main.requests, 'post', side_effect=respond):
+            main.generate_instagram_caption(script, '', session_id='video-a')
+            with patch.dict(os.environ, {'GROQ_API_KEY': 'test'}, clear=True):
+                main.generate_instagram_caption(script, '', session_id='video-b')
+        gemini = [n for host, n in sent if host == 'generativelanguage.googleapis.com']
+        self.assertEqual(gemini, [5000, 5000])  # first try and its one retry
+        self.assertEqual({n for host, n in sent if host == 'api.groq.com'}, {1000})
 
     def test_preference_does_not_change_captions_or_other_sessions(self):
         tried = []

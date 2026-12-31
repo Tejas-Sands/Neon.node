@@ -2735,7 +2735,8 @@ def query_llm_with_failover(
     json_format: bool = True,
     session_id: Optional[str] = None,
     reuse_session_model: bool = False,
-    validate_response: Optional[Callable[[str], Any]] = None
+    validate_response: Optional[Callable[[str], Any]] = None,
+    room_to_think: bool = False
 ) -> str:
     """Query OpenAI-compatible LLM endpoints with classified, adaptive failover.
 
@@ -2859,8 +2860,8 @@ def query_llm_with_failover(
     preferred = _LLM_JSON_PREFERRED.get(session_id) if remember_model else None
     # Gemini counts its hidden thinking (1,000-2,400 tokens measured) against
     # max_tokens, so short answers were cut off and the weaker model that stepped
-    # in then wrote the whole video. Publishing copy keeps its exact request.
-    thinking_room = 4000 if remember_model else 0
+    # in then wrote the whole video. Other callers opt in with room_to_think.
+    thinking_room = 4000 if remember_model or room_to_think else 0
     if preferred:
         providers.sort(key=lambda p: p['name'] != preferred[0])
 
@@ -6338,7 +6339,8 @@ Output exactly ONE finished caption and nothing else. Do not write drafts, optio
             user_prompt=prompt,
             max_tokens=1000,
             json_format=False,
-            session_id=session_id or "Instagram"
+            session_id=session_id or "Instagram",
+            room_to_think=True
         )
         caption = _sanitize_caption(caption, session_id or "Instagram", rejections,
                                     question_cap=5 if is_quiz_caption else 3)
@@ -6361,7 +6363,8 @@ Output exactly ONE finished caption and nothing else. Do not write drafts, optio
                 user_prompt=retry_prompt,
                 max_tokens=1000,
                 json_format=False,
-                session_id=session_id or "Instagram"
+                session_id=session_id or "Instagram",
+                room_to_think=True
             )
             caption = _sanitize_caption(caption, session_id or "Instagram",
                                         question_cap=5 if is_quiz_caption else 3)
