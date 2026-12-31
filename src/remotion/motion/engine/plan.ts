@@ -355,6 +355,8 @@ export function planBeats(scenes: SceneData[], opts: PlanOptions): Beat[] {
       leaderLabel,
       withholdUntil,
       answerLetter: kind === "reveal" ? letter : "",
+      ...(!legacy && clean(s.moveHint) ? { hint: clean(s.moveHint) } : {}),
+      ...(!legacy && clean(s.keyWord) ? { keyWord: clean(s.keyWord) } : {}),
     });
   });
   return out;

@@ -70,6 +70,11 @@ export const SceneSchema = z.object({
   rightLabel: z.string().optional(),
   // List scene fields
   listItems: z.array(z.string()).optional(),
+  /** From script_form.py: a one-word hint for the scene's big move (a plain
+   * string, so an unknown word can never fail a render) and the spoken word
+   * it should land on. */
+  moveHint: z.string().optional(),
+  keyWord: z.string().optional(),
   /**
    * Quiz packs (backend-set by apply_pack_postprocess, never LLM-authored):
    * which listItems row is the verified correct answer. Render-side quiz

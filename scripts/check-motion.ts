@@ -1042,6 +1042,30 @@ async function moves() {
   const quiz = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/fixtures/motion-quiz.json"), "utf8"));
   const qp = quiz.props ?? quiz;
   const qb = scenes(qp.scenes, qp.theme.formatPack);
+  // The script's one-word hint leans the odds; it never breaks a rule.
+  {
+    const hinted = (hint: string | undefined, keyWord?: string) => full.map((b: any) => ({ ...b, ...(hint ? { hint } : {}), ...(keyWord ? { keyWord } : {}) }));
+    const count = (hint: string | undefined, test: (m: any) => boolean) => {
+      let c = 0;
+      for (let s = 0; s < 300; s++) c += A.planMoves(hinted(hint), fs0, talk, 30, s * 7919, ALL).filter(test).length;
+      return c;
+    };
+    for (const [hint, acts] of Object.entries(A.HINTS) as [string, string[]][]) {
+      const wants = (m: any) => m.act && acts.includes(m.act.kind);
+      ok(count(hint, wants) > count(undefined, wants) * 1.2, `"${hint}" brings its own moves out more often`);
+    }
+    eq(count("calm", (m) => m.act && !["depth", "orbit"].includes(m.act.kind)), 0, "calm never covers the scene");
+    for (let s = 0; s < 40; s++) {
+      eq(A.planMoves(hinted("banana"), fs0, talk, 30, s, ALL), A.planMoves(full, fs0, talk, 30, s, ALL), "an unknown hint changes nothing");
+      const kinds = A.planMoves(hinted("explode"), fs0, talk, 30, s, ALL).flatMap((m: any) => (m.act ? [m.act.kind] : []));
+      eq(new Set(kinds).size, kinds.length, "one hint for every scene still never repeats a move");
+    }
+    const b1 = planBeats([{ type: "hero", title: "Cover" }, { type: "split", title: "Same key", text: "One shared password", durationInFrames: 200, moveHint: "reveal", keyWord: "botnet" }] as any, { salt: 1 })[1];
+    eq([b1.hint, b1.keyWord], ["reveal", "botnet"], "the script's hint and key word reach the beat");
+    const said = ["Attackers", "add", "your", "password", "to", "a", "botnet."].map((text, i) => ({ text, start: 2 + i * 0.4, end: 2.3 + i * 0.4 }));
+    eq(M.spokenKeys(b1, said, 0, 30)[0], { f: Math.round(4.4 * 30), word: "botnet" }, "the key word leads, even when only spoken");
+    eq(M.spokenKeys({ ...b1, keyWord: "banana" }, said, 0, 30)[0].word, "password", "a key word nobody says is ignored");
+  }
   for (let s = 0; s < 60; s++) ok(A.planMoves(qb, startsOf(qb), qp.subtitles ?? [], 30, s, ALL).slice(1).every((m: any) => !m.act && !m.cut), "a quiz's options, countdown and answer are left alone");
   for (let f = -5; f < 60; f++) {
     const k = A.actAt(10, 34, f);

@@ -79,6 +79,10 @@ export interface Beat {
   withholdUntil: number;
   /** reveal under quiz-reveal: "A".."D"; else "". Never set on options. */
   answerLetter: string;
+  /** The script's one-word hint for the big move (moves/acts HINTS), if any. */
+  hint?: string;
+  /** The spoken word the script calls most important, if any. */
+  keyWord?: string;
 }
 
 export interface SceneCtx<L> {

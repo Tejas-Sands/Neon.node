@@ -26,6 +26,22 @@ export const ACTS: readonly Act[] = [...TYPE, ...FACT, ...OBJECT, ...CAMERA];
 export type Cut = "grow" | "morph" | "whip" | "world" | "match" | "flood" | "curl" | "burn";
 export const CUTS: readonly Cut[] = ["grow", "morph", "whip", "world", "match", "flood", "curl", "burn"];
 
+/** The script's one-word hint per scene (script_form.py ACTIONS) and the moves
+ * it leans toward. It only weights moves that already fit; an unknown or
+ * missing word leaves the seeded pick alone. */
+export const HINTS: Readonly<Record<string, readonly (Act | Cut | Opener)[]>> = {
+  explode: ["exploded", "swarm", "shatter", "burst", "burn"],
+  grow: ["crowd", "fill", "scale", "heavy", "slam", "grow", "flood"],
+  reveal: ["assemble", "texture", "burst", "crash", "curl", "morph"],
+  compare: ["scale", "cylinder", "orbit", "match", "whip"],
+  collapse: ["exploded", "heavy", "shatter", "crash", "burn", "world"],
+  calm: ["depth", "orbit"],
+};
+const HINT_WEIGHT = 5;
+/** How often a hinted opener wins outright. */
+const HINT_SHARE = 0.75;
+const hintsOf = (beat: Beat): readonly (Act | Cut | Opener)[] => (beat.hint && Object.hasOwn(HINTS, beat.hint) ? HINTS[beat.hint] : []);
+
 const familyOf = (a: Act): readonly Act[] => [TYPE, FACT, OBJECT, CAMERA].find((f) => (f as readonly Act[]).includes(a))!;
 const isCamera = (a: Act) => (CAMERA as readonly Act[]).includes(a);
 
@@ -177,18 +193,21 @@ export function planMoves(beats: Beat[], starts: number[], words: Word[], fps: n
   return beats.map((beat, i) => {
     const r = (k: number) => hash(salt, 9100 + i * 10 + k);
     const keys = spokenKeys(beat, words, starts[i], fps);
+    const hinted = hintsOf(beat);
+    const lean = (m: Act | Cut) => (hinted.includes(m) ? HINT_WEIGHT : 1);
     const options = actsFor(beat, allow)
-      .filter((a) => !used.has(a))
+      .filter((a) => !used.has(a) && (beat.hint !== "calm" || isCamera(a)))
       .flatMap((a) => timeAct(a, beat, keys, r(1)) ?? []);
-    const worth = (p: ActPlan) => ((FACT as readonly Act[]).includes(p.kind) ? 6 : isCamera(p.kind) ? 0.6 : 1) * (last && familyOf(last).includes(p.kind) ? 0.2 : 1);
+    const worth = (p: ActPlan) => ((FACT as readonly Act[]).includes(p.kind) ? 6 : isCamera(p.kind) ? 0.6 : 1) * (last && familyOf(last).includes(p.kind) ? 0.2 : 1) * lean(p.kind);
     const act = weighted(options, worth, r(0));
     if (act) used.add((last = act.kind));
     const next = beats[i + 1];
     const cuts = next && r(2) < CUT_SHARE ? cutsFor(beat, next, allow).filter((c) => !used.has(c)) : [];
-    const cut = weighted(cuts, (c) => (c === "grow" ? 8 : c === "morph" ? 2 : 1), r(3));
+    const cut = weighted(cuts, (c) => (c === "grow" ? 8 : c === "morph" ? 2 : 1) * lean(c), r(3));
     if (cut) used.add(cut);
+    const wanted = allow.openers.filter((o) => hinted.includes(o));
     return {
-      opener: pickOpener(beat, salt, allow.openers),
+      opener: (hash(salt, 9002) < HINT_SHARE ? pickOpener(beat, salt, wanted) : null) ?? pickOpener(beat, salt, allow.openers),
       act,
       hit: spokenHit(beat, words, starts[i], fps, act ? [act.at - KICK, act.at + lenOf(act.kind) + KICK] : undefined),
       cut,
