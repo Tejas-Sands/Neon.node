@@ -8,11 +8,12 @@ class RetentionError(ValueError):
     """A bounded repair could not produce a compliant narration."""
 
 
-def preserves_claim(original, rewritten):
+def preserves_claim(original, rewritten, may_drop_quantities=False):
     """Conservative compression guard, not a semantic fact checker.
 
     Word overlap alone accepts reversed claims. Preserve polarity, modality,
     quantities, units and scope/attribution clauses; reject uncertain rewrites.
+    `may_drop_quantities`: a shorter line may leave a figure out, never change one.
     """
     def normalize(text):
         text = text.lower().replace('’', "'").replace('−', '-')
@@ -29,8 +30,11 @@ def preserves_claim(original, rewritten):
         r'trillion|once|twice|percent|bits?|bytes?|seconds?|milliseconds?|nanoseconds?|dollars?)\b',
         r'\b(?:only|unless|without|if|when|except|according to|per the)\b[^.!?;]*',
     )
-    return all(Counter(re.findall(pattern, original)) == Counter(re.findall(pattern, rewritten))
-               for pattern in patterns)
+    for i, pattern in enumerate(patterns):
+        before, after = Counter(re.findall(pattern, original)), Counter(re.findall(pattern, rewritten))
+        if after - before or (before != after and not (may_drop_quantities and i in (1, 2))):
+            return False
+    return True
 
 
 def repair_targets(scenes, *, measured=False, max_seconds=None):

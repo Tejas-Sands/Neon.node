@@ -650,6 +650,10 @@ def main():
                 prompt=prompt,
                 format_pack=format_pack,
                 pack_brief=pack_brief,
+                story_brief=(
+                    {"title": title, "body": body, "plan": plan, "send_to": share_closer}
+                    if format_pack == "motion-explainer" and best is not None and plan and body else None
+                ),
                 topic_meta=(
                     {
                         "title": best.get("title", ""),

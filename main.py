@@ -80,6 +80,7 @@ import threading
 import requests
 from growth_strategy import audience_directive, growth_metadata, prefer_audience_candidates, active_strategy, classify_topic
 from editorial_evidence import verified_excerpt, excerpt_matches, news_alert
+import script_form
 from retention import RetentionError, repair_targets, preserves_claim
 from fastapi import FastAPI, HTTPException, BackgroundTasks, Security, Depends, Query
 from fastapi.security import APIKeyHeader, HTTPBearer, HTTPAuthorizationCredentials
@@ -584,6 +585,9 @@ class RenderRequest(BaseModel):
     # series). Grounded upstream against the source article; the pack
     # post-processor injects it verbatim into the script. None = no brief.
     pack_brief: Optional[Dict[str, Any]] = None
+    # The story itself (title, body, plan, send_to) for script_form.py, the
+    # fill-in form asked before the full script prompt. None = prompt only.
+    story_brief: Optional[Dict[str, Any]] = None
 
 
 class BatchRenderRequest(BaseModel):
@@ -1294,6 +1298,7 @@ def _motion_hook_directive(seed: int, meta_out: Optional[dict] = None) -> str:
     label = "MOTION-" + hook.split(":")[0].strip()
     if meta_out is not None:
         meta_out["hook_type"] = label
+        meta_out["hook_brief"] = hook
     if hook_mode != "cold":
         print(f"[variety] hook='{label}' mode={hook_mode}")
     return f"""
@@ -3766,6 +3771,21 @@ def _script_vagueness_reasons(script: dict, source_prompt: str = "",
     return hard, soft
 
 
+def _ask_script_form(story: dict, hook: str, problems: list, session_id: str) -> tuple:
+    """(script JSON, per-scene notes) from the fill-in form. Raises when no
+    model returns a usable form; the caller then uses the full script prompt."""
+    def parse(raw):
+        return script_form.check_form(_coerce_llm_json(raw, session_id, quiet=True))
+
+    raw = query_llm_with_failover(
+        system_prompt=script_form.SYSTEM,
+        user_prompt=script_form.form_prompt(story, hook, problems),
+        max_tokens=2500, json_format=True, session_id=session_id,
+        reuse_session_model=True, validate_response=parse)
+    script, notes = script_form.build_script(parse(raw), story, _ground_facts)
+    return json.dumps(script), notes
+
+
 def _execute_render(req: RenderRequest, session_id: str) -> dict:
     """Execute the full render pipeline with a global sequential lock."""
     with render_lock:
@@ -3874,11 +3894,15 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
     llm_error = None
     attempt = 0
     max_attempts = 1 + SCRIPT_EXPAND_RETRIES
+    # The form gets the first two attempts; kill switch: SCRIPT_FORM=false.
+    story_brief = req.story_brief if os.environ.get("SCRIPT_FORM", "true").strip().lower() != "false" else None
     # Extra attempts reserved for insight-gate failures only, so a vague-but-
     # well-timed script still gets its own corrective re-ask even when the
     # runtime retries are used up.
     gate_extension_left = SCRIPT_GATE_RETRIES if ENABLE_SCRIPT_GATE else 0
     while attempt < max_attempts:
+        if story_brief and attempt == 2 and best_key and best_key[:2] == (0, 0.0):
+            break  # only minor notes left on a form script: the full prompt does worse
         prompt_for_attempt = user_prompt
         if attempt > 0:
             if last_est_sec is None:
@@ -3909,15 +3933,28 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
                     "and end with why it matters and who is affected. Never give generic advice like "
                     "\"do this\" or \"you should\"."
                 )
+        form_notes = None
+        if story_brief and attempt < 2:
+            problems = list(last_gate_reasons)
+            if last_est_sec is not None and not min_spoken_sec <= last_est_sec <= max_spoken_sec:
+                problems.append(f"the spoken lines ran {last_est_sec:.0f} seconds in total, aim for "
+                                f"{min_spoken_sec:.0f} to {max_spoken_sec:.0f}")
+            try:
+                raw_text, form_notes = _ask_script_form(
+                    story_brief, variety_meta.get("hook_brief", ""), problems, session_id)
+            except Exception as ex:
+                print(f"[{session_id}] [ScriptForm] No usable form ({ex}); using the full script prompt")
+                story_brief = None
         try:
-            raw_text = query_llm_with_failover(
-                system_prompt=SYSTEM_PROMPT,
-                user_prompt=prompt_for_attempt,
-                max_tokens=3500,
-                json_format=True,
-                session_id=session_id,
-                reuse_session_model=True
-            )
+            if form_notes is None:
+                raw_text = query_llm_with_failover(
+                    system_prompt=SYSTEM_PROMPT,
+                    user_prompt=prompt_for_attempt,
+                    max_tokens=3500,
+                    json_format=True,
+                    session_id=session_id,
+                    reuse_session_model=True
+                )
         except Exception as ex:
             llm_error = ex
             break  # the whole provider chain is down — retrying immediately won't help
@@ -3939,6 +3976,9 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
             last_gate_reasons = []
             attempt += 1
             continue
+        candidate["_scriptSource"] = "form" if form_notes else "prompt"
+        if form_notes:
+            script_form.attach_notes(candidate["scenes"], form_notes)
         est_sec = _estimate_spoken_seconds(candidate.get("scenes", []),
                                            rate=pipeline_cfg.voiceRate, voice=pipeline_cfg.voice)
         last_est_sec = est_sec
@@ -4833,7 +4873,7 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
         }
         
         # Pass through scene-type-specific fields
-        for field in ["leftLabel", "rightLabel", "listItems", "countFrom", "countTo", "countSuffix", "ctaText", "chartData", "ratingValue", "ratingMax", "correctIndex"]:
+        for field in ["leftLabel", "rightLabel", "listItems", "countFrom", "countTo", "countSuffix", "ctaText", "chartData", "ratingValue", "ratingMax", "correctIndex", "moveHint", "keyWord", "_lines"]:
             if scene.get(field) is not None:
                 scene_data[field] = scene[field]
 
@@ -5160,6 +5200,9 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
 
     voiceover_url = f"{base_url}/{voiceover_filename}" if voiceover_filename else None
 
+    for scene_data in scenes_with_images:
+        scene_data.pop("_lines", None)  # only the length check needs these
+
     final_input_props = {
         "scenes": scenes_with_images,
         "theme": parsed_script["theme"],
@@ -5409,6 +5452,7 @@ def _execute_render_unlocked(req: RenderRequest, session_id: str, sync_delivery:
             "seed": video_seed,
             "voice": render_status_store[session_id].get("resolved_voice"),
             "hook_type": variety_meta.get("hook_type"),
+            "script_source": parsed_script.get("_scriptSource"),
             "style_epoch": current_style_epoch(),
             "scene_count": len(parsed_script.get("scenes", [])),
             # ACTUAL runtime: scenes_with_images carries the post-TTS
@@ -7924,6 +7968,9 @@ def _revise_retention_copy(scenes, targets, source_prompt, session_id,
                       else max(brief['series'], key=lambda p: p['value'])['label'])
             if any(str(answer).lower() in str(candidate[0].get(k) or '').lower() for k in fields if k != 'type'):
                 raise RetentionError('retention: repair revealed the withheld answer')
+        return accept(candidate)
+
+    def accept(candidate):
         _prune_redundant_scene_text(candidate, session_id)
         hard, _ = _script_vagueness_reasons(
             {'scenes': candidate}, source_prompt, topic_meta, format_pack=format_pack)
@@ -7934,12 +7981,31 @@ def _revise_retention_copy(scenes, targets, source_prompt, session_id,
             raise RetentionError('retention: repair introduced repetition in another scene')
         return candidate
 
-    raw = query_llm_with_failover(
-        system_prompt='You edit source-grounded video narration. Return strict JSON only.',
-        user_prompt=prompt, max_tokens=1200, json_format=True, session_id=session_id,
-        reuse_session_model=True,
-        validate_response=validate_repair)
-    candidate = validate_repair(raw)
+    # A form-written scene carries shorter versions of its own line: use one
+    # before asking a model to rewrite (12 of 39 lost slots were such rewrites).
+    ready = {i: next((line for line in scenes[i].get('_lines') or []
+                      if len(line.split()) <= targets[i]
+                      and preserves_claim(scenes[i]['voiceover'], line, may_drop_quantities=True)
+                      and _scrub_fabricated_people(_fix_placeholder_values(line), source_prompt, session_id,
+                                                   'retention.voiceover') == line), None)
+             for i in targets if editable[i] == ['voiceover']}
+    candidate = None
+    if len(ready) == len(targets) and all(ready.values()):
+        candidate = copy.deepcopy(scenes)
+        for i, line in ready.items():
+            candidate[i]['voiceover'] = line
+        try:
+            candidate = accept(candidate)
+            print(f'[{session_id}] [Retention] Swapped in shorter lines already written for scenes {list(ready)}')
+        except RetentionError as error:
+            print(f'[{session_id}] [Retention] Shorter lines did not pass ({error}); asking for a rewrite')
+            candidate = None
+    if candidate is None:
+        candidate = validate_repair(query_llm_with_failover(
+            system_prompt='You edit source-grounded video narration. Return strict JSON only.',
+            user_prompt=prompt, max_tokens=1200, json_format=True, session_id=session_id,
+            reuse_session_model=True,
+            validate_response=validate_repair))
     for index in targets:
         for field in ('voiceover', 'title', 'text', 'subtitle'):
             if field in candidate[index]:
