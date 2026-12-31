@@ -44,10 +44,10 @@
 - `partAt(opener, f): number` 0 at rest, 1 fully apart
 - `kickAt(f: number, hit: number): number`
 
-- [ ] Write the `moves` section: the Review Focus cases above, every opener reached over 200 salts, `partAt` = 0 outside `(OPEN_AT, OPEN_END)`, shard areas summing to 1080*1920 within 0.5%, determinism.
-- [ ] Run `npx tsx@latest scripts/check-motion.ts moves`; it fails (module missing).
-- [ ] Implement `plan.ts`; the section passes.
-- [ ] Commit.
+- [x] Write the `moves` section: the Review Focus cases above, every opener reached over 200 salts, `partAt` = 0 outside `(OPEN_AT, OPEN_END)`, shard areas summing to 1080*1920 within 0.5%, determinism.
+- [x] Run `npx tsx@latest scripts/check-motion.ts moves`; it fails (module missing).
+- [x] Implement `plan.ts`; the section passes.
+- [x] Commit.
 
 ### Task 2: The wrapper
 
@@ -64,20 +64,20 @@ export interface StyleMoves<L> {
 ```
 `useHeadline(ref, head): { x, y, w, h, hole: {x, y, r} } | null` measures the largest text of the hook under `delayRender`.
 
-- [ ] Implement; `MotionVideo` wraps scenes only when `style.moves && !legacyPlan`, and adds the opener's and hit's sound cues to the style's own.
-- [ ] Type-check; `check-motion` (all sections) and `check-text-safety` pass.
-- [ ] Commit.
+- [x] Implement; `MotionVideo` wraps scenes only when `style.moves && !legacyPlan`, and adds the opener's and hit's sound cues to the style's own.
+- [x] Type-check; `check-motion` (all sections) and `check-text-safety` pass.
+- [x] Commit.
 
 ### Task 3: Neon and Brutal paint
 
 **Files:** Create `styles/neon/moves.tsx`, `styles/brutal/moves.tsx`; modify both `index.ts`; `scripts/check-motion.ts` (each `moves` style has a unique, known opener list).
 
-- [ ] Implement both; `dev/DevComp.tsx` accepts `theme.opener` to force one for review.
-- [ ] Look at stills of all four openers in both styles (frames 0-44), the stress fixture, and a scene's spoken hit. Fix what looks wrong.
-- [ ] Frame 0 equals the pre-change frame 0 in both styles; legacy baseline `0 differ`.
-- [ ] Commit.
+- [x] Implement both. (Dropped: a `theme.opener` switch to force one for review; a seed already selects each.)
+- [x] Look at stills of all four openers in both styles (frames 0-44), the stress fixture, and a scene's spoken hit. Fix what looks wrong.
+- [x] Frame 0 equals the pre-change frame 0 in both styles; legacy baseline `0 differ`.
+- [x] Commit.
 
 ### Task 4: Samples
 
-- [ ] Render narrated samples at production scale: each opener once in each style. Measure near-still share against the December samples and render time against the same video without moves.
-- [ ] Update `AI_CONTEXT.md` (local) and memory. Hand over for viewing. No push.
+- [x] Render narrated samples at production scale: each opener once in each style. Measure near-still share against the December samples and render time against the same video without moves.
+- [x] Update `AI_CONTEXT.md` (local) and memory. Hand over for viewing. No push.

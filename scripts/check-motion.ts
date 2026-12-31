@@ -988,6 +988,15 @@ async function moves() {
     eq(list, M.shards(salt, 540, 780), `shards are deterministic (salt ${salt})`);
   }
 
+  // Every style with big moves lists real openers once each, and is wired in.
+  for (const id of fs.readdirSync(path.join(MOTION, "styles"))) {
+    const file = path.join(MOTION, "styles", id, "moves.tsx");
+    if (!fs.existsSync(file)) continue;
+    const list = (fs.readFileSync(file, "utf8").match(/openers: \[([^\]]*)\]/)?.[1].match(/\w+/g) ?? []) as string[];
+    ok(list.length > 0 && new Set(list).size === list.length && list.every((k) => M.OPENERS.includes(k)), `${id}: openers are known and unique (${list})`);
+    ok(/^\s*moves,/m.test(fs.readFileSync(path.join(MOTION, "styles", id, "index.ts"), "utf8")), `${id}: index.ts plays its moves`);
+  }
+
   const dir = path.join(MOTION, "engine/moves");
   for (const file of fs.readdirSync(dir)) {
     const src = fs.readFileSync(path.join(dir, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
