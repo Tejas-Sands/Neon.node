@@ -215,6 +215,33 @@ check("unknown strategy falls back, never sent raw",
 for k in ("IG_TRIAL_REELS", "IG_TRIAL_GRADUATION"):
     os.environ.pop(k, None)
 
+print("== posting container: AI label (every reel has an AI voice) ==")
+# Instagram stopped recommending unlabeled realistic AI audio on 2026-12-02.
+# curl is replaced, so nothing here can reach Instagram.
+from types import SimpleNamespace
+from unittest.mock import patch
+sent = []
+
+
+def refuse(cmd, **kwargs):
+    sent.append([cmd[i + 1] for i, part in enumerate(cmd) if part == "-F"])
+    return SimpleNamespace(returncode=0, stdout='{"error": {"message": "test refusal"}}', stderr="")
+
+
+with patch("subprocess.run", side_effect=refuse), patch("time.sleep"):
+    try:
+        main.post_to_instagram_official("https://example.com/v.mp4", "Caption.", "123", "token")
+    except Exception as error:
+        check("the test refusal ends the post", "after 3 attempts" in str(error), str(error))
+label = "is_ai_generated=true"
+check("the label is sent, and kept for the first retry",
+      [label in form for form in sent[:2]] == [True, True], str(sent[:1]))
+check("the last try drops it, so a label can never cost the slot",
+      len(sent) == 3 and label not in sent[2])
+check("nothing else in the request changes",
+      all([f for f in form if f != label] == ["media_type=REELS", "caption=Caption.", "share_to_feed=true",
+          "access_token=token", "video_url=https://example.com/v.mp4"] for form in sent), str(sent[:1]))
+
 print()
 if FAILS:
     print(f"{len(FAILS)} FAILED: {FAILS}")

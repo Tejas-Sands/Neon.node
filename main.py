@@ -6599,7 +6599,10 @@ def post_to_instagram_official(
         "media_type": "REELS",
         "caption": caption,
         "share_to_feed": "true",
-        "access_token": access_token
+        "access_token": access_token,
+        # [§0 user-approved 2026-12-31] Every reel has a realistic AI voice, and
+        # Instagram stopped recommending unlabeled ones on 2026-12-02.
+        "is_ai_generated": "true"
     }
     
     if is_local_file:
@@ -6645,6 +6648,9 @@ def post_to_instagram_official(
         if attempt > 1 and form_data.pop("trial_params", None) is not None:
             print(f"{prefix}[Instagram-Official] Dropping trial_params for retry "
                   f"{attempt} — posting as a normal reel; a trial must never cost the slot.")
+        if attempt == 3 and form_data.pop("is_ai_generated", None) is not None:
+            print(f"{prefix}[Instagram-Official] Dropping is_ai_generated for the last "
+                  f"try — add the AI label to this reel by hand in the app.")
         try:
             data = curl_post(container_url, form_data, timeout=120)
             if "error" in data:
