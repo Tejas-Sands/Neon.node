@@ -17,7 +17,7 @@ import { VoiceProvider } from "./fx/voice";
 import { CutStage } from "./moves/Cuts";
 import { Moves } from "./moves/Moves";
 import { face } from "./fonts";
-import { actCues, planMoves } from "./moves/acts";
+import { actCues, cutCues, planMoves } from "./moves/acts";
 import { moveCues } from "./moves/plan";
 import { planBeats } from "./plan";
 import { SAFE } from "./safe";
@@ -128,7 +128,7 @@ export const MotionVideo: React.FC<MotionVideoProps> = ({
     <AbsoluteFill>
       {audio && voiceoverSrc && <Audio src={voiceoverSrc} volume={1} />}
       {audio && musicSrc && <Audio src={musicSrc} volume={0.18} loop />}
-      {audio && <SfxTrack beats={beats} starts={starts} cuesFor={(b) => [...style.sfxFor(b, look), ...(moves ? [...moveCues(moves[b.index].opener, moves[b.index].hit), ...actCues(moves[b.index].act)] : [])]} />}
+      {audio && <SfxTrack beats={beats} starts={starts} cuesFor={(b) => [...style.sfxFor(b, look), ...(moves ? [...moveCues(moves[b.index].opener, moves[b.index].hit), ...actCues(moves[b.index].act), ...cutCues(moves[b.index - 1]?.cut ?? null, moves[b.index].cut, b.dur)] : [])]} />}
 
       <CurrentPlanContext.Provider value={!legacyPlan}>
       <BigCutsContext.Provider value={bigCuts}>

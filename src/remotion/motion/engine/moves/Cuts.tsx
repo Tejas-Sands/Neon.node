@@ -32,7 +32,9 @@ interface CutProps extends Painted {
   old: React.ReactNode;
 }
 
-/** Two waves of paint race up the frame, one behind the other. */
+/** Waves of paint race up the frame, one behind the other; between them they
+ * cover it only at the change itself. */
+const WAVES = [-9, -6, -3.5, -1, 1];
 const Flood: React.FC<CutProps> = ({ paint, look, t, salt, live }) => {
   const side = hash(salt, 1) < 0.5 ? 1 : -1;
   const edge = (at: number, lag: number) => {
@@ -42,13 +44,12 @@ const Flood: React.FC<CutProps> = ({ paint, look, t, salt, live }) => {
       return [x, y + side * (x - CX) * 0.22 + Math.sin(x / 130 + t * 0.7 + lag) * 46 + Math.sin(x / 57 - t * 0.5 + lag) * 18];
     });
   };
-  const band = (a: number, b: number, lag: number) => poly([...edge(a, lag), ...edge(b, lag + 1).reverse()]);
+  const band = (a: number, b: number, k: number) => poly([...edge(a, k), ...edge(b, k + 1).reverse()]);
   return (
     <>
       {live}
       <Layer>
-        <Shape s={{ ...paint.shape(look, 1), drop: undefined }} d={band(-9, 5, 0)} />
-        <Shape s={{ ...paint.shape(look, 0), drop: undefined }} d={band(-7, 3, 2)} />
+        {WAVES.slice(1).map((end, i) => <Shape key={i} s={{ ...paint.shape(look, i % 2 ? 0 : 1), drop: undefined }} d={band(WAVES[i], end, i)} />)}
       </Layer>
     </>
   );
@@ -68,7 +69,7 @@ const Grow: React.FC<CutProps> = ({ paint, look, t, from, live }) => {
           const lag = i * 0.8;
           const tall = 1180 * (d.value / max) * prog(t, -14 + lag, -7 + lag, cubicOut);
           const top = H + 40 - tall - (H + 140 - tall) * prog(t, -6 + lag * 0.5, -0.5, EASE.in);
-          const foot = H + 80 - (H + 260) * prog(t, 2 + lag, 9 + lag, EASE.in);
+          const foot = H + 80 - (H + 260) * prog(t, 0.2 + lag, 8 + lag, (x) => x * x);
           return foot > top && <Shape key={i} s={{ ...paint.shape(look, i === from.leader ? 0 : 1), drop: undefined }} d={`M${(i * w - 2).toFixed(1)} ${top.toFixed(1)}h${(w + 4).toFixed(1)}V${foot.toFixed(1)}h${(-w - 4).toFixed(1)}Z`} />;
         })}
       </Layer>
@@ -154,7 +155,9 @@ const Burn: React.FC<CutProps> = ({ paint, look, t, salt, live, old }) => {
 /** The old frame is a page that rolls off from a corner. */
 const Curl: React.FC<CutProps> = ({ paint, look, t, salt, live, old }) => {
   const side = hash(salt, 7) < 0.5 ? 1 : -1;
-  const s = paint.shard(look);
+  const shard = paint.shard(look);
+  // The back of the page is the colour behind it, where there is one.
+  const s = { ...shard, fill: paint.behind?.(look) ?? shard.fill };
   // The fold runs across the frame, square to (side * 0.62, 0.785).
   const nx = side * 0.62;
   const ny = 0.785;
@@ -246,14 +249,15 @@ export const CutStage: React.FC<Painted & { beats: Beat[]; starts: number[]; mov
   if (i < 0) return <>{stage(captions)}</>;
   const change = starts[i + 1];
   const Move = CUT[moves[i].cut!];
+  // Isolated: a scene's own z-index must not reach over the cut.
   const old = (
-    <AbsoluteFill>
+    <AbsoluteFill style={{ isolation: "isolate" }}>
       <Freeze frame={change - 1}>{stage(null)}</Freeze>
     </AbsoluteFill>
   );
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
-      <Move paint={paint} look={look} from={beats[i]} to={beats[i + 1]} salt={Math.floor(hash(kindSalt, 800 + i) * 0x7fffffff)} t={F - change} live={<AbsoluteFill>{stage(null)}</AbsoluteFill>} old={old} />
+      <Move paint={paint} look={look} from={beats[i]} to={beats[i + 1]} salt={Math.floor(hash(kindSalt, 800 + i) * 0x7fffffff)} t={F - change} live={<AbsoluteFill style={{ isolation: "isolate" }}>{stage(null)}</AbsoluteFill>} old={old} />
       <AbsoluteFill style={{ pointerEvents: "none" }}>{captions}</AbsoluteFill>
     </AbsoluteFill>
   );

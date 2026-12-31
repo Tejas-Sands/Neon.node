@@ -200,6 +200,14 @@ export function planMoves(beats: Beat[], starts: number[], words: Word[], fps: n
  * it cover the frame by 0 and uncover it after. */
 export const CUT_SPAN: Readonly<Record<Cut, [number, number]>> = { grow: [-14, 13], morph: [-9, 17], whip: [0, 11], world: [0, 21], match: [0, 14], flood: [-8, 14], curl: [0, 15], burn: [0, 17] };
 
+/** The sounds of the cuts into and out of a scene, scene-local. The style's own
+ * whoosh already marks the change: these add the paint arriving, and the
+ * landing. */
+export const cutCues = (into: Cut | null, out: Cut | null, dur: number): SfxCue[] => [
+  ...(into ? [{ file: into === "morph" ? ("pop" as const) : ("impact" as const), at: CUT_SPAN[into][1] - 5, volume: 0.2 }] : []),
+  ...(out && CUT_SPAN[out][0] < 0 ? [{ file: "whoosh" as const, at: dur + CUT_SPAN[out][0], volume: 0.24 }] : []),
+];
+
 /** How far an act is in at scene frame f: 0 outside its window, 1 through its
  * middle, with `edge` frames each way. */
 export const actAt = (at: number, len: number, f: number, edge = 7): number => clamp(Math.min(f - at, at + len - 1 - f) / edge);

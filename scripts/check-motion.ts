@@ -1018,6 +1018,14 @@ async function moves() {
     plan.forEach((m: any, i: number) => {
       const b = full[i];
       if (m.cut) { cuts.add(m.cut); ok(A.cutsFor(b, full[i + 1], ALL).includes(m.cut), `${m.cut} fits scene ${i}`); }
+      // The frames the cuts on either side leave alone.
+      const lo = i && plan[i - 1].cut ? A.CUT_SPAN[plan[i - 1].cut][1] : 0;
+      const hi = b.dur + (m.cut ? Math.min(0, A.CUT_SPAN[m.cut][0]) : 0);
+      ok(lo <= b.dur / 2 && b.dur - hi <= b.dur / 2, `scene ${i} outlasts its cuts (${lo}..${hi} of ${b.dur})`);
+      if (m.act) ok(m.act.at >= lo && m.act.at + A.lenOf(m.act.kind) <= hi, `${m.act.kind} keeps clear of the cuts (${m.act.at} in ${lo}..${hi})`);
+      if (m.hit >= 0) ok(m.hit >= lo && m.hit + M.KICK <= hi, `the hit keeps clear of the cuts (${m.hit} in ${lo}..${hi})`);
+      for (const c of A.cutCues(plan[i - 1]?.cut ?? null, m.cut, b.dur)) ok(c.at >= 0 && c.at < b.dur && (c.at < lo || c.at >= hi), `a cut's sound plays during it (${c.file} at ${c.at})`);
+      if (m.cut && A.CUT_SPAN[m.cut][0] < 0) ok(A.cutCues(null, m.cut, b.dur).length > 0, `${m.cut} is heard as it starts`);
       if (!m.act) return;
       acts.add(m.act.kind);
       const camera = A.CAMERA.includes(m.act.kind);

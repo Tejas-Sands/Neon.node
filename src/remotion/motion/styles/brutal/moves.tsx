@@ -52,6 +52,7 @@ export const moves: StyleMoves<BrutalLook> = {
       css: voice === 0 ? { color: INK, textShadow: `${dx}px ${d}px 0 ${WHITE}` } : { color: WHITE, WebkitTextStroke: `${Math.max(6, Math.round(size * 0.07))}px ${INK}`, paintOrder: "stroke fill", textShadow: `${dx}px ${d}px 0 ${INK}` },
     };
   },
-  shape: (look, i) => ({ fill: i === 0 ? WHITE : INK, edge: INK, width: LINE, drop: i === 0 ? { dx: look.shadow.dx, dy: look.shadow.dy, color: INK } : undefined }),
+  // Field v uses fill (v + 2) % 3: the outline keeps a shape clear of its twin.
+  shape: (look, i) => ({ fill: i === 0 ? look.fills[0] : WHITE, edge: INK, width: LINE, drop: { dx: look.shadow.dx, dy: look.shadow.dy, color: INK } }),
   on: () => INK,
 };
