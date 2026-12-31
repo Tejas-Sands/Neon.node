@@ -3383,5 +3383,16 @@
   ],
   "ts": 1798708851,
   "session": "gh-002e17"
+ },
+ {
+  "id": "51129195",
+  "title": "WhatsApp's metadata collection undermines end-to-end encryption",
+  "norm": "whatsapp s metadata collection undermines end to end encryption",
+  "subject_norm": "whatsapp metadata tracking",
+  "entities": [
+   "meta"
+  ],
+  "ts": 1798727268,
+  "session": "gh-c01e01"
  }
 ]

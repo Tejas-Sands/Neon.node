@@ -11164,7 +11164,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798637833
+      "fetched_at": 1798727268
      },
      "snap72": {
       "views": 3,
@@ -11421,7 +11421,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 11837,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798637833
+      "fetched_at": 1798727268
      },
      "snap72": {
       "views": 5,
@@ -11510,7 +11510,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2938,
       "reels_skip_rate": 80.0,
-      "fetched_at": 1798637833
+      "fetched_at": 1798727268
      },
      "snap72": {
       "views": 14,
@@ -11598,7 +11598,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6084,
       "reels_skip_rate": 78.1,
-      "fetched_at": 1798637833
+      "fetched_at": 1798727268
      },
      "snap72": {
       "views": 41,
@@ -11685,7 +11685,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1063,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798637833
+      "fetched_at": 1798727268
      },
      "snap72": {
       "views": 0,
@@ -11769,7 +11769,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6773,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798637833
+      "fetched_at": 1798727268
      },
      "snap72": {
       "views": 8,
@@ -11853,7 +11853,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2422,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798637833
+      "fetched_at": 1798727268
      },
      "snap72": {
       "views": 8,
@@ -11939,7 +11939,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 7896,
       "reels_skip_rate": 60.0,
-      "fetched_at": 1798637833
+      "fetched_at": 1798727268
      },
      "snap72": {
       "views": 12,
@@ -12635,7 +12635,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3991,
       "reels_skip_rate": 81.3,
-      "fetched_at": 1798637833
+      "fetched_at": 1798727268
      },
      "snap72": {
       "views": 21,
@@ -13148,7 +13148,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4435,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1798621184
+      "fetched_at": 1798727268
      },
      "snap72": {
       "views": 49,
@@ -13235,7 +13235,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2583,
       "reels_skip_rate": 90.0,
-      "fetched_at": 1798621184
+      "fetched_at": 1798727268
      },
      "snap72": {
       "views": 20,
@@ -13410,7 +13410,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3760,
       "reels_skip_rate": 83.3,
-      "fetched_at": 1798621184
+      "fetched_at": 1798727268
      },
      "snap72": {
       "views": 20,
@@ -13669,7 +13669,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1112,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798637833
+      "fetched_at": 1798727268
      },
      "snap72": {
       "views": 10,
@@ -14008,7 +14008,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1315,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798621184
+      "fetched_at": 1798727268
      },
      "snap72": {
       "views": 3,
@@ -14739,7 +14739,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 27,
+      "reach": 13,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 2578,
+      "reels_skip_rate": 66.7,
+      "fetched_at": 1798727268
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
