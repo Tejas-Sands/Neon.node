@@ -280,6 +280,12 @@ export const glowOn = (p: GlassPalette, ground: string, c: string, strength = 1)
 export const HALO = 0.12;
 export const BEAD_HALO = 0.04;
 
+/** White a big move's lenses, panes and flutes add at most (moves.tsx):
+ * barely any where the type is light. */
+export const lensOf = (p: GlassPalette) => (p.dark ? 0.02 : 0.1);
+/** One solid pane of the scene, broken off or hung as a card (moves.tsx). */
+export const slabOf = (p: GlassPalette) => (p.dark ? mix(p.base, p.fields[0], 0.22) : mix(p.base, "#ffffff", 0.5));
+
 /** Stops of the accent gradient, light to dark irrelevant: [from, to]. */
 export const accentStops = (p: GlassPalette): [string, string] => [p.accent, p.accent2];
 
@@ -328,6 +334,11 @@ export const contrastPairs = (look: GlassLook): ContrastPair[] => {
     out.push({ fg: p.accent, bg: ground, min: 3, what: `gradient stop 1 on ${where}` });
     out.push({ fg: p.accent2, bg: ground, min: 3, what: `gradient stop 2 on ${where}` });
   }
+  // The big moves: giant type through a lens, and copy on a broken-off pane.
+  const lens = over(rgba("#ffffff", lensOf(p)), g.lightest);
+  for (const [fg, what] of [[p.ink, "ink"], [p.accent, "accent"], [p.accent2, "accent2"]] as const) out.push({ fg, bg: lens, min: 3, what: `giant ${what} type through a lens` });
+  out.push({ fg: p.ink, bg: paneOn(p, slabOf(p)), min: 7, what: "ink on glass over a broken-off pane" });
+  out.push({ fg: p.mute, bg: paneOn(p, slabOf(p)), min: 7, what: "mute on glass over a broken-off pane" });
   // Labels on the solid accent gradient (the call-to-action pill, ordinals).
   out.push({ fg: p.onAccent, bg: p.accent, min: 7, what: "label on accent" });
   out.push({ fg: p.onAccent, bg: p.accent2, min: 7, what: "label on accent2" });

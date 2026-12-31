@@ -161,6 +161,9 @@ export interface StyleArt<L> {
  * offset copy (a hard shadow) or wider soft strokes (a glow). */
 export interface ShapePaint {
   fill: string;
+  /** Tones from the shape's top to its bottom ([0..1, colour]) in place of the
+   * flat fill; type set on the shape reads on every one. */
+  sheen?: [number, string][];
   edge: string;
   width: number;
   drop?: { dx: number; dy: number; color: string };
@@ -183,8 +186,8 @@ export interface StyleMoves<L> {
   /** Hook openers and scene cuts this style may play. */
   openers: readonly Opener[];
   cuts: readonly Cut[];
-  /** A broken-off piece of the scene, or the scene as a card. */
-  shard: (look: L) => ShapePaint;
+  /** A broken-off piece of scene number `scene`, or that scene as a card. */
+  shard: (look: L, scene: number) => ShapePaint;
   /** What shows through the gaps; absent = the stage. */
   behind?: (look: L) => string;
   /** One piece of debris in a size x size box, pointing right. Never words. */
@@ -199,6 +202,9 @@ export interface StyleMoves<L> {
   shape: (look: L, i: 0 | 1) => ShapePaint;
   /** Type on the first shape's fill. */
   on: (look: L) => string;
+  /** The style's object as it stands on Field or `behind`; absent = as in a
+   * scene. */
+  Object?: React.FC<ObjectArtProps<L>>;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

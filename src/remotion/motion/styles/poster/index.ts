@@ -4,6 +4,7 @@ import type { Beat, MotionStyle, SfxCue } from "../../engine/types";
 import { art } from "./art";
 import { Captions } from "./captions";
 import { CHROME_WORDS, HOOK_ENTER, STAG, contrastPairs, deriveLook, dialSteps, invertsAt, schemeFor, type PosterLook } from "./look";
+import { moves } from "./moves";
 import { LOGO_AT, SCENES, SEAL_AT, tickerLockAt } from "./scenes";
 import { Stage } from "./stage";
 
@@ -57,6 +58,7 @@ export const poster: MotionStyle<PosterLook> = {
   kindSalt: (look) => look.kindSalt,
   hookEnter: HOOK_ENTER,
   art,
+  moves,
   Stage,
   scenes: SCENES,
   Captions,

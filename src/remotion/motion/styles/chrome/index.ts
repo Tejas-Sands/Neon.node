@@ -10,6 +10,7 @@ import { art } from "./art";
 import { Captions } from "./captions";
 import { STAG, U, arrived } from "./kit";
 import { CHROME_WORDS, contrastPairs, deriveLook, type ChromeLook } from "./look";
+import { moves } from "./moves";
 import { SCENES, dialPace, gatesPace, logoName, revealLand, stampLand, tickerLock, versusSecond } from "./scenes";
 import { Stage } from "./stage";
 
@@ -95,6 +96,7 @@ export const chrome: MotionStyle<ChromeLook> = {
   kindSalt: (look) => look.kindSalt,
   hookEnter: HOOK_ENTER,
   art,
+  moves,
   Stage,
   scenes: SCENES,
   Captions,

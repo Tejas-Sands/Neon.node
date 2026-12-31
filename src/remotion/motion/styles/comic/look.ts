@@ -205,6 +205,7 @@ export const contrastPairs = (look: ComicLook): ContrastPair[] => [
   ...look.tints.map((t, i) => ({ fg: INK, bg: t.tint, min: 7, what: `ink on panel tint ${i}` })),
   ...look.tints.map((t, i) => ({ fg: INK, bg: t.dot, min: 7, what: `ink over the dots of tint ${i}` })),
   ...look.tints.map((t, i) => ({ fg: look.accent, bg: t.tint, min: 3, what: `ink-outlined accent lettering on tint ${i}` })),
+  { fg: WHITE, bg: look.accent, min: 3, what: "a giant number on a solid accent shape (moves)" },
   { fg: WHITE, bg: INK, min: 7, what: "white on solid ink (ordinals, VS)" },
   { fg: INK, bg: WHITE, min: 7, what: "ink on a white box (option letters, quote box)" },
 ];

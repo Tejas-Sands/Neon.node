@@ -266,6 +266,16 @@ export const schemeFor = (look: PosterLook, index: number): Scheme => {
   return look.schemes[(((look.offset + index) % n) + n) % n];
 };
 
+/** The colours of the big moves' own backdrop (moves.tsx): never the hook's
+ * ground, never changing within a video, and the palette's bold pair (a third
+ * colour for the pattern, not a tint) when it has one. */
+export function takeover(look: PosterLook): Scheme {
+  const others = look.schemes.map((_, i) => schemeFor(look, i)).filter((s) => s.ground !== schemeFor(look, 0).ground);
+  return others.find((s) => s.ghost !== "" && s.ghost === s.accent) ?? others[0];
+}
+/** The second colour of that backdrop's pattern: ink reads on it. */
+export const tileOf = (s: Scheme) => s.ghost || mix(s.ground, s.ink, 0.05);
+
 // --- Scene state shared by the scenes, the stage and the captions -----------
 /** Frames at which a dial shows each of its values, and whether the field is
  * inverted while it does. Inversions are full-frame colour changes, so they
@@ -355,6 +365,8 @@ export const contrastPairs = (look: PosterLook): ContrastPair[] => {
     out.push({ fg: s.accentInk, bg: s.ground, min: ACCENT_TEXT, what: "accent-coloured text on ground" });
     out.push({ fg: s.onShape, bg: s.shape, min: DISPLAY, what: "display type (80px+) on a seal" });
     if (s.ghost) out.push({ fg: s.ink, bg: s.ghost, min: BODY, what: "ink over the oversized background element" });
+    out.push({ fg: s.ink, bg: tileOf(s), min: ACCENT_TEXT, what: "giant type on the takeover's pattern" });
+    out.push({ fg: s.accentInk, bg: tileOf(s), min: DISPLAY, what: "second-voice type on the takeover's pattern" });
     // The caption block is ink with ground text; its active word is a ground
     // block with ink text. Both are the first two pairs.
   }

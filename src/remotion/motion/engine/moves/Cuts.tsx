@@ -13,7 +13,7 @@ import { AbsoluteFill, Freeze, useCurrentFrame } from "remotion";
 import { IconMorph } from "../fx/IconMorph";
 import { hash } from "../rng";
 import { EASE, prog } from "../timeline";
-import type { Beat } from "../types";
+import type { Beat, ShapePaint } from "../types";
 import { CUT_SPAN, type BeatMoves, type Cut } from "./acts";
 import { CX, CY, Cover, H, Layer, OVER, Shape, W, circle, px, type Painted } from "./parts";
 
@@ -153,9 +153,9 @@ const Burn: React.FC<CutProps> = ({ paint, look, t, salt, live, old }) => {
 };
 
 /** The old frame is a page that rolls off from a corner. */
-const Curl: React.FC<CutProps> = ({ paint, look, t, salt, live, old }) => {
+const Curl: React.FC<CutProps> = ({ paint, look, t, from, salt, live, old }) => {
   const side = hash(salt, 7) < 0.5 ? 1 : -1;
-  const shard = paint.shard(look);
+  const shard = paint.shard(look, from.index);
   // The back of the page is the colour behind it, where there is one.
   const s = { ...shard, fill: paint.behind?.(look) ?? shard.fill };
   // The fold runs across the frame, square to (side * 0.62, 0.785).
@@ -224,15 +224,14 @@ const Whip: React.FC<CutProps> = ({ t, salt, live, old }) => {
 
 /** The camera pulls back until both scenes hang in one world, crosses, and
  * drops into the next. */
-const World: React.FC<CutProps> = ({ paint, look, t, salt, live, old }) => {
+const World: React.FC<CutProps> = ({ paint, look, t, from, to, salt, live, old }) => {
   const Field = paint.Field;
   const len = CUT_SPAN.world[1];
   const p = prog(t, 0, len - 1, smooth);
   const z = 1 - 0.6 * Math.sin(p * Math.PI) ** 0.9;
   const dx = (hash(salt, 8) < 0.5 ? -1 : 1) * 1240;
   const dy = (hash(salt, 9) < 0.5 ? -1 : 1) * 620;
-  const s = paint.shard(look);
-  const card = (x: number, y: number, tilt: number, node: React.ReactNode) => (
+  const card = (x: number, y: number, tilt: number, s: ShapePaint, node: React.ReactNode) => (
     <div style={{ position: "absolute", inset: 0, transform: `translate(${px((x - dx * p) * z)}, ${px((y - dy * p) * z)}) rotate(${tilt.toFixed(2)}deg) scale(${z.toFixed(4)})` }}>
       <Layer><Shape s={{ ...s, width: s.width * 3 }} d={`M0 0H${W}V${H}H0Z`} /></Layer>
       <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>{node}</div>
@@ -241,8 +240,8 @@ const World: React.FC<CutProps> = ({ paint, look, t, salt, live, old }) => {
   return (
     <>
       <div style={{ position: "absolute", inset: -OVER }}><Field look={look} v={1} /></div>
-      {card(0, 0, -7 * p, old)}
-      {card(dx, dy, 7 * (1 - p), live)}
+      {card(0, 0, -7 * p, paint.shard(look, from.index), old)}
+      {card(dx, dy, 7 * (1 - p), paint.shard(look, to.index), live)}
     </>
   );
 };

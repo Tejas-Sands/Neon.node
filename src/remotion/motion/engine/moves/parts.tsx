@@ -23,6 +23,9 @@ export interface Painted {
   look: unknown;
 }
 
+/** Undoes a style's own fill (gradient, halo) where a move recolours a word. */
+export const FLAT: React.CSSProperties = { textShadow: "none", backgroundImage: "none", filter: "none", WebkitTextFillColor: "currentcolor" };
+
 export const caseOf = (p: Painted, voice: 0 | 1, text: string) => (p.paint.type(p.look, voice, 100).upper ? text.toUpperCase() : text);
 export const faceOf = (p: Painted, voice: 0 | 1): Face => face(p.paint.type(p.look, voice, 100).face);
 
@@ -43,13 +46,22 @@ export const Word: React.FC<Painted & { text: string; voice?: 0 | 1; size: numbe
 };
 
 /** A closed path painted the style's way, in frame px. */
-export const Shape: React.FC<{ s: ShapePaint; d: string; opacity?: number }> = ({ s, d, opacity }) => (
-  <g opacity={opacity}>
-    {s.drop && <path d={d} fill={s.drop.color} stroke={s.drop.color} strokeWidth={s.width} transform={`translate(${s.drop.dx} ${s.drop.dy})`} />}
-    {s.halo?.map((h, i) => <path key={i} d={d} fill="none" stroke={h.color} strokeWidth={h.width} strokeLinejoin="round" />)}
-    <path d={d} fill={s.fill} stroke={s.edge} strokeWidth={s.width} strokeLinejoin="round" />
-  </g>
-);
+export const Shape: React.FC<{ s: ShapePaint; d: string; opacity?: number }> = ({ s, d, opacity }) => {
+  // Named by its tones: the same sheen defined twice on a page is the same.
+  const id = s.sheen && `sheen-${s.sheen.join("-").replace(/[^\w-]/g, "_")}`;
+  return (
+    <g opacity={opacity}>
+      {s.sheen && (
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          {s.sheen.map(([at, tone]) => <stop key={at} offset={at} stopColor={tone} />)}
+        </linearGradient>
+      )}
+      {s.drop && <path d={d} fill={s.drop.color} stroke={s.drop.color} strokeWidth={s.width} transform={`translate(${s.drop.dx} ${s.drop.dy})`} />}
+      {s.halo?.map((h, i) => <path key={i} d={d} fill="none" stroke={h.color} strokeWidth={h.width} strokeLinejoin="round" />)}
+      <path d={d} fill={id ? `url(#${id})` : s.fill} stroke={s.edge} strokeWidth={s.width} strokeLinejoin="round" />
+    </g>
+  );
+};
 
 /** A frame-sized SVG layer; shapes may run past the frame. */
 export const Layer: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -108,7 +120,7 @@ export const Cover: React.FC<Painted & { e: number; salt: number; v: number; chi
     </>
   );
   if (e >= 1) return <AbsoluteFill style={{ isolation: "isolate" }}>{body}</AbsoluteFill>;
-  const s = paint.shard(look);
+  const s = paint.shard(look, 0);
   return (
     <>
       <div style={{ position: "absolute", inset: 0, clipPath: aperture(kind, e, CX, CY, s.width * 2.5), background: s.edge }} />

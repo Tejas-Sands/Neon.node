@@ -21,7 +21,7 @@ import { EASE, prog } from "../timeline";
 import type { Beat, MotionStyle } from "../types";
 import { CAMERA, LEAD, actAt, drumLines, lenOf, pairOf, shareOf, statOf, type Act, type ActPlan } from "./acts";
 import { shards } from "./plan";
-import { CX, CY, Cover, H, Layer, OVER, Shape, Strokes, W, Word, circle, faceOf, pathsOf, px, sizeFor, type Painted } from "./parts";
+import { CX, CY, Cover, FLAT, H, Layer, OVER, Shape, Strokes, W, Word, circle, faceOf, pathsOf, px, sizeFor, type Painted } from "./parts";
 
 interface ActProps extends Painted {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -143,7 +143,7 @@ const Texture: React.FC<ActProps> = (p) => {
         })}
       </div>
       {/* The letters' own edge on top, so the pattern never eats their shape. */}
-      <Word {...p} text={plan.word} size={size} css={{ color: "transparent", textShadow: "none", WebkitTextStroke: `${Math.max(4, size * 0.028).toFixed(1)}px ${paint.shape(look, 0).edge}` }} />
+      <Word {...p} text={plan.word} size={size} css={{ ...FLAT, color: "transparent", WebkitTextStroke: `${Math.max(4, size * 0.028).toFixed(1)}px ${paint.shape(look, 0).edge}` }} />
     </AbsoluteFill>
   );
 };
@@ -261,7 +261,7 @@ const Fill: React.FC<ActProps> = (p) => {
         })}
       </Layer>
       <div style={{ position: "absolute", inset: 0, clipPath: clip }}>
-        <Word {...p} text={text} size={size} css={{ color: paint.on(look), textShadow: "none", WebkitTextStroke: "0px transparent" }} />
+        <Word {...p} text={text} size={size} css={{ ...FLAT, color: paint.on(look), WebkitTextStroke: "0px transparent" }} />
       </div>
     </>
   );
@@ -271,8 +271,8 @@ const Fill: React.FC<ActProps> = (p) => {
 // Objects
 // ---------------------------------------------------------------------------
 /** The scene's object at `size`, centred, in the treatment the scene drew. */
-const Obj: React.FC<ActProps & { size: number; x?: number; y?: number }> = ({ style, look, beat, size, x = CX, y = CY }) => {
-  const Art = style.art!.Object;
+const Obj: React.FC<ActProps & { size: number; x?: number; y?: number }> = ({ style, paint, look, beat, size, x = CX, y = CY }) => {
+  const Art = paint.Object ?? style.art!.Object;
   const slot = slotSalt(style.kindSalt(look), beat.index, SLOT_MAIN);
   return (
     <div style={{ position: "absolute", left: x - size / 2, top: y - size / 2, width: size, height: size }}>
@@ -406,7 +406,7 @@ const Camera: React.FC<ActProps & { children: React.ReactNode }> = (p) => {
   const ry = side * (orbit ? 30 * sweep : -17 - 7 * sweep) * k;
   const rx = (orbit ? 4 : 11 + 4 * sweep) * k;
   const scale = 1 - (orbit ? 0.24 : 0.27) * k;
-  const s = paint.shard(look);
+  const s = paint.shard(look, p.beat.index);
   const box = `M0 0H${W}V${H}H0Z`;
   const pose = (back: number) => `perspective(2200px) translate(${px(side * back * 46 * k)}, ${px(-back * 40 * k)}) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) scale(${(scale - back * 0.035 * k).toFixed(4)})`;
   const origin = `${px(CX)} ${px(CY + 90)}`;

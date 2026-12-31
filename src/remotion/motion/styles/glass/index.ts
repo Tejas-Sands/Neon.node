@@ -5,6 +5,7 @@ import type { Beat, MotionStyle, SfxCue } from "../../engine/types";
 import { art } from "./art";
 import { Captions } from "./captions";
 import { CHROME_WORDS, contrastPairs, deriveLook, type GlassLook } from "./look";
+import { moves } from "./moves";
 import { SCENES, dialPace, gatesPace, logoName, stampLand, tickerSettle, versusSecond } from "./scenes";
 import { Stage } from "./stage";
 
@@ -92,6 +93,7 @@ export const glass: MotionStyle<GlassLook> = {
   kindSalt: (look) => look.kindSalt,
   hookEnter: HOOK_ENTER,
   art,
+  moves,
   Stage,
   scenes: SCENES,
   Captions,

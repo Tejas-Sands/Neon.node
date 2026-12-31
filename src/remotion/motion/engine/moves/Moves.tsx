@@ -62,7 +62,7 @@ const Debris: React.FC<{ paint: StyleMoves<unknown>; look: unknown; salt: number
 
 /** One piece of the scene: its polygon, on the style's shard, moved. */
 const Piece: React.FC<{ paint: StyleMoves<unknown>; look: unknown; pts: [number, number][]; open: number; transform: string; origin: string; children: React.ReactNode }> = ({ paint, look, pts, open, transform, origin, children }) => {
-  const s = paint.shard(look);
+  const s = paint.shard(look, 0); // only the hook breaks
   const list = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
   const seen = clamp(open * 5);
   return (
@@ -124,7 +124,7 @@ const Burst: React.FC<Open> = ({ style, paint, look, beat, at, salt, p, children
   const f = useCurrentFrame();
   // A torn line across the frame through the headline.
   const tear = React.useMemo(() => Array.from({ length: 14 }, (_, i): [number, number] => [-300 + (1680 * i) / 13, at.y + (hash(salt, i + 7) - 0.5) * 110]), [salt, at.y]);
-  const Obj = style.art?.Object;
+  const Obj = paint.Object ?? style.art?.Object;
   const id = beat.objects.main;
   const slot = slotSalt(style.kindSalt(look), beat.index, SLOT_MAIN);
   const grow = prog(f, OPEN_AT, OPEN_AT + 9, EASE.back);

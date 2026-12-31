@@ -1091,10 +1091,39 @@ async function moves() {
     ok(/^\s*moves,/m.test(fs.readFileSync(path.join(MOTION, "styles", id, "index.ts"), "utf8")), `${id}: index.ts plays its moves`);
   }
 
+  // Their paint, over many seeds: type on a filled shape reads, a scene's card
+  // is solid, and a style that repaints its ground per scene cuts each scene's
+  // card from that scene's own ground.
+  const { contrastRatio, parseColor } = await import(path.join(MOTION, "engine/color.ts"));
+  const { schemeFor, takeover } = await import(path.join(MOTION, "styles/poster/look.ts"));
+  for (const [id, style] of Object.entries(await loadStyles()) as [string, any][]) {
+    if (!style?.moves) continue;
+    for (let seed = 1; seed <= 200; seed++) {
+      const look = style.deriveLook(seed);
+      if (id === "poster") {
+        eq(style.moves.Object?.({ look }).props.scheme, takeover(look), `poster seed ${seed}: an object in a big move wears the backdrop's colours`);
+        ok(takeover(look).ground !== schemeFor(look, 0).ground, `poster seed ${seed}: the backdrop isn't the hook's ground`);
+        ok(contrastRatio(takeover(look).shape, style.moves.behind(look)) >= 2.5, `poster seed ${seed}: the object shows in a torn page's gap`);
+      }
+      const ratio = contrastRatio(style.moves.on(look), style.moves.shape(look, 0).fill);
+      ok(ratio >= 3, `${id} seed ${seed}: type on a filled shape reads (${ratio.toFixed(2)})`);
+      const sheen: [number, string][] = style.moves.shape(look, 0).sheen ?? [];
+      for (const [at, tone] of sheen) ok(contrastRatio(style.moves.on(look), tone) >= 3, `${id} seed ${seed}: type reads on the sheen at ${at} (${tone})`);
+      if (id === "chrome") ok(sheen.length > 2, `chrome seed ${seed}: a filled shape is metal, not a flat colour`);
+      for (let scene = 0; scene < 6; scene++) {
+        const { fill } = style.moves.shard(look, scene);
+        ok(parseColor(fill)[3] === 1, `${id} seed ${seed}: scene ${scene}'s card is solid (${fill})`);
+        if (id === "poster") eq(fill, schemeFor(look, scene).ground, `poster seed ${seed}: scene ${scene}'s card is its own ground`);
+      }
+    }
+  }
+  for (const id of ["neon", "brutal", "comic", "chrome", "glass", "poster"]) ok(fs.existsSync(path.join(MOTION, "styles", id, "moves.tsx")), `${id} has the big moves`);
+
   const dir = path.join(MOTION, "engine/moves");
   for (const file of fs.readdirSync(dir)) {
     const src = fs.readFileSync(path.join(dir, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
     for (const [re, what] of FORBIDDEN) ok(!re.test(src), `moves/${file}: no ${what}`);
+    ok(!/(?<!paint\.Object \?\? )style\.art[!?]?\.Object/.test(src), `moves/${file}: objects ask the style's big-move paint first`);
   }
 }
 

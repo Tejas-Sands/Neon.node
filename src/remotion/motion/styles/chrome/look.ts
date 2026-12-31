@@ -36,6 +36,7 @@
 import type { FaceKey } from "../../engine/faces";
 import { STREAM, lookRng, pickOf } from "../../engine/rng";
 import type { ContrastPair } from "../../engine/types";
+import { mix } from "../../engine/color";
 
 /** Dark type on a metal plate. */
 export const INK = "#11141b";
@@ -163,6 +164,9 @@ export function deriveLook(seed: number): ChromeLook {
 // ---------------------------------------------------------------------------
 export const CHROME_WORDS: readonly string[] = ["VIA", "VS"];
 
+/** The lightest tone of a big move's machined backdrop (moves.tsx). */
+export const darkMetal = (look: ChromeLook) => mix(look.studio.center, look.metal.stops[2], 0.12);
+
 /** Text/background pairs this style paints. The studio is measured at its
  * spotlit centre (its lightest point). */
 export const contrastPairs = (look: ChromeLook): ContrastPair[] => [
@@ -171,4 +175,6 @@ export const contrastPairs = (look: ChromeLook): ContrastPair[] => [
   { fg: INK, bg: look.metal.plate[1], min: 7, what: "dark type on a metal plate (labels, letters, the caption bar)" },
   { fg: INK, bg: look.metal.stops[2], min: 4.5, what: "dark type on a metal coin's darkest band (icons, the reveal mark)" },
   { fg: look.accent.deep, bg: look.metal.plate[1], min: 4.5, what: "the spoken word on the chrome bar" },
+  { fg: look.metal.stops[2], bg: darkMetal(look), min: 3, what: "the metal's darkest reflection on a machined backdrop (giant type)" },
+  { fg: look.accent.hex, bg: darkMetal(look), min: 3, what: "giant accent type on a machined backdrop" },
 ];
