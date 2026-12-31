@@ -13,7 +13,8 @@ rather than by weakening the script gate (the gate still runs on the draft;
 main.apply_pack_postprocess then replaces the scenes with this brief).
 
 Budgets the gate enforces on a hook, pinned by test_people_types.py:
-  hook voiceover <= 12 words  -> every `adj` is at most 2 words
+  hook voiceover <= 4 words   -> every `adj` is at most 2 words, and the
+                                 virtue is spoken without its adverb
   hook title     <= 4 words   -> "The <name> <noun>"
   hook text      <= 8 words
 """
@@ -255,7 +256,7 @@ def build_people_brief(virtue_id, flaw_id):
         "flaw": flaw_id,
         "type_name": type_name,
         "series": SERIES_LABEL,
-        "hook_vo": f"A rare kind of person is both {v['adj']} and {f['adj']}.",
+        "hook_vo": f"{v['adj'].split()[-1].capitalize()}, but {f['adj']}.",
         "hook_text": f"{v['adj'].capitalize()}. Also {f['adj']}.",
         "virtue_vo": v["tell"], "virtue_label": v["label"], "virtue_query": v["query"],
         "flaw_vo": f["tell"], "flaw_label": f["label"], "flaw_query": f["query"],

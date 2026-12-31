@@ -53,6 +53,31 @@ class LLMFailoverTests(unittest.TestCase):
                 self.assertEqual(tried, ['gemini-3.5-flash-lite'])
                 self.assertNotIn(('Gemini', 'gemini-3.5-flash'), main._LLM_DEAD_MODELS)
 
+    def test_gemini_thinking_does_not_eat_the_answer_of_a_video_step(self):
+        # Gemini counts hidden thinking against max_tokens. The 800-token story
+        # judge was cut off in 57 of 95 production runs, and the weaker model
+        # that answered instead then wrote the whole video.
+        sent = {}
+
+        def respond(url, **kwargs):
+            payload = kwargs['json']
+            sent[url.split('/')[2]] = payload['max_tokens']
+            return completion('{"ok":true}' if 'response_format' in payload else 'Finished caption.')
+
+        video = dict(session_id='video-a', reuse_session_model=True, max_tokens=800)
+        with patch.object(main.requests, 'post', side_effect=respond):
+            main.query_llm_with_failover('JSON only', 'Plan', **video)
+            self.assertGreaterEqual(sent.pop('generativelanguage.googleapis.com'), 800 + 2400)
+            # Publishing copy (captions, YouTube metadata) keeps its exact request.
+            main.query_llm_with_failover('Caption', 'Caption', json_format=False, max_tokens=1000, session_id='video-a')
+            self.assertEqual(sent.pop('generativelanguage.googleapis.com'), 1000)
+            main.query_llm_with_failover('JSON only', 'Metadata', max_tokens=500, session_id='video-a')
+            self.assertEqual(sent.pop('generativelanguage.googleapis.com'), 500)
+            # Groq's small per-minute allowance counts max_tokens, so it gets no extra.
+            with patch.dict(os.environ, {'GROQ_API_KEY': 'test'}, clear=True):
+                main.query_llm_with_failover('JSON only', 'Plan', **dict(video, session_id='video-b'))
+            self.assertEqual(sent, {'api.groq.com': 800})
+
     def test_preference_does_not_change_captions_or_other_sessions(self):
         tried = []
         primary_busy = True

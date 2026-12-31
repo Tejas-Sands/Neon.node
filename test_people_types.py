@@ -28,8 +28,10 @@ print("== people-types: curated pool budgets ==")
 pairs = pt.all_pairs()
 check("pool is large enough to run for years", len(pairs) >= 100, str(len(pairs)))
 check("excluded pairs never offered", not (set(pairs) & set(pt._EXCLUDED)))
+# The opening has 4 s. The channel voice took 4.5-5.3 s over the old 12-word
+# line, and 3.8 s over "A rare mix: thoughtful and relentlessly sarcastic."
 worst_hook = max(len(pt.build_people_brief(*p)["hook_vo"].split()) for p in pairs)
-check("every hook voiceover <= 12 words", worst_hook <= 12, str(worst_hook))
+check("every hook voiceover <= 4 words, so it fits the 4 s opening", worst_hook <= 4, str(worst_hook))
 check("every type name <= 4 words",
       all(len(pt.build_people_brief(*p)["type_name"].split()) <= 4 for p in pairs))
 check("every hook text <= 8 words",
@@ -49,6 +51,21 @@ for p in pairs:
     if hard:
         bad.append((p, hard))
 check("no hard gate reason on any curated episode", not bad, str(bad[:2]))
+
+print("== people-types: the length repair never rewrites hand-written copy ==")
+asked = []
+real_llm, main.query_llm_with_failover = main.query_llm_with_failover, lambda **kw: asked.append(kw) or "{}"
+brief = pt.build_people_brief("calm", "late")
+scenes = pt.people_scenes(brief)
+try:
+    main._revise_retention_copy(scenes, {0: 3}, "", "people-test", pt.PEOPLE_PACK, brief=brief)
+    reason = "accepted"
+except Exception as error:
+    reason = f"{type(error).__name__}: {error}"
+main.query_llm_with_failover = real_llm
+check("no model is asked", not asked)
+check("it says why", reason.startswith("RetentionError") and "hand-written" in reason, reason)
+check("the copy is untouched", scenes == pt.people_scenes(brief))
 
 print("== people-types: no fabrication surface ==")
 import re

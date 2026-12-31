@@ -2857,6 +2857,10 @@ def query_llm_with_failover(
 
     remember_model = json_format and reuse_session_model and bool(session_id)
     preferred = _LLM_JSON_PREFERRED.get(session_id) if remember_model else None
+    # Gemini counts its hidden thinking (1,000-2,400 tokens measured) against
+    # max_tokens, so short answers were cut off and the weaker model that stepped
+    # in then wrote the whole video. Publishing copy keeps its exact request.
+    thinking_room = 4000 if remember_model else 0
     if preferred:
         providers.sort(key=lambda p: p['name'] != preferred[0])
 
@@ -2883,7 +2887,7 @@ def query_llm_with_failover(
                 {"role": "user", "content": user_prompt}
             ],
             "temperature": 0.3,
-            "max_tokens": mt
+            "max_tokens": mt + thinking_room if "googleapis.com" in url else mt
         }
         if use_json:
             payload["response_format"] = {"type": "json_object"}
@@ -7824,6 +7828,8 @@ def _revise_retention_copy(scenes, targets, source_prompt, session_id,
     visible = [dict(scene=i, max_voiceover_words=targets[i],
                     editable_fields=editable[i],
                     **{k: scenes[i].get(k, '') for k in fields}) for i in targets]
+    if brief and brief.get('kind') == 'people':
+        raise RetentionError('retention: people copy is hand-written, never model-edited; shorten the line in people_types.py')
     if brief and any(i != 0 for i in targets):
         raise RetentionError('retention: verified quiz/ranking body needs a shorter source brief')
     prompt = (
