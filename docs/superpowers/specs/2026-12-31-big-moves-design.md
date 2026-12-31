@@ -49,8 +49,9 @@ hint from the simple llm is enough".
 ## Rules
 
 - **Cover:** frames 0-4 are the exact settled layout (AI_CONTEXT 4.19).
-- **Readable:** an opener is over by frame 40 and leaves at least 45 frames of
-  still headline, else the hook gets none. (mine)
+- **Readable:** an opener is over by frame 40 and leaves at least 30 frames of
+  still headline, else the hook gets none. (mine; 94% of the last 36 live motion
+  hooks are long enough)
 - **Truthful:** `slam` prints only the script's own number with its unit and
   scale word, whole, never cropped while it holds. (mine)
 - **At rest, nothing changes:** outside its window a move renders the plain

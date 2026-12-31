@@ -918,7 +918,7 @@ async function moves() {
   const hook = (title: string, text = "", dur = 110) => planBeats([sc("hero", { title, text, durationInFrames: dur }), sc("split", { text: "b" }), sc("split", { text: "c" })], { salt: 5 })[0];
 
   eq([...M.OPENERS], ["shatter", "burst", "crash", "slam"], "opener vocabulary");
-  ok(M.OPEN_AT === 5 && M.OPEN_END === 40 && M.READ_MIN === 45, "opener window: cover held to frame 5, over by 40, 45 left to read");
+  ok(M.OPEN_AT === 5 && M.OPEN_END === 40 && M.READ_MIN === 30, "opener window: cover held to frame 5, over by 40, 30 left to read");
 
   // What a hook's own words allow.
   eq(M.heroNumber(hook("Router Backdoor", "9 million routers exposed")), ["9", "million"], "a scale word stays with its number");
@@ -932,7 +932,8 @@ async function moves() {
   eq(M.openersFor(hook("Why this ???", "")).includes("shatter"), true, "a hook that fits nothing else still shatters");
   eq(M.openersFor(hook("Fly")), ["shatter"].concat(hook("Fly").objects.main ? ["burst"] : []), "no closed letter: no crash");
   ok(M.openersFor(hook("Robot vacuums now grow arms")).includes("burst"), "a robot story can burst its robot through");
-  eq(M.openersFor(hook("Router Backdoor", "9 million routers exposed", 84)), [], "a hook too short to read afterwards gets no opener");
+  eq(M.openersFor(hook("Router Backdoor", "9 million routers exposed", 69)), [], "a hook too short to read afterwards gets no opener");
+  ok(M.openersFor(hook("Router Backdoor", "", 70)).length > 0, "a 70-frame hook is long enough");
   const rich = hook("Robot vacuums got 40% cheaper");
   eq(M.openersFor(rich), ["shatter", "burst", "crash", "slam"], "a rich hook fits all four");
   const seen = new Set<string>();
@@ -970,6 +971,11 @@ async function moves() {
   const hk = hook("Router Backdoor");
   eq(M.spokenHit(hk, [at("backdoor", 1)], 0, 30), -1, "the hook's hit waits for its opener");
   eq(M.spokenHit(hk, [at("backdoor", 2)], 0, 30), 60, "and plays after it");
+  const landings = Object.values(M.OPEN_LAND) as number[];
+  for (let f = 0; f < 92; f++) {
+    const h = M.spokenHit(hk, [at("backdoor", f / 30)], 0, 30);
+    ok(h < 0 || landings.every((l) => h >= l + M.KICK), `the hook's hit never overlaps a landing kick (${h})`);
+  }
   eq([M.kickAt(9, 10), M.kickAt(10, 10), M.kickAt(10 + M.KICK, 10), M.kickAt(50, -1)], [0, 1, 0, 0], "a kick starts full, ends at rest, and -1 never kicks");
 
   // Shards tile the frame exactly.

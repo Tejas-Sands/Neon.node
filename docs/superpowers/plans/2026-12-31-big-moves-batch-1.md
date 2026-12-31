@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Frames 0-4 of the hook are the exact settled layout; an opener ends by frame 40 and needs `beat.dur >= 85`.
+- Frames 0-4 of the hook are the exact settled layout; an opener ends by frame 40 and needs `beat.dur >= 70`.
 - Legacy plans and styles without `moves` render exactly as before.
 - Outside its window a move renders the plain scene, once.
 - No `Math.random`, `Date.now`, CSS animation, WebGL or per-letter spans.
@@ -35,7 +35,7 @@
 
 **Produces:**
 - `type Opener = "shatter" | "burst" | "crash" | "slam"`, `OPENERS`
-- `OPEN_AT = 5`, `OPEN_END = 40`, `READ_MIN = 45`
+- `OPEN_AT = 5`, `OPEN_END = 40`, `READ_MIN = 30`
 - `heroNumber(beat: Beat): string[] | null` (one or two lines)
 - `openersFor(beat: Beat): Opener[]`
 - `pickOpener(beat: Beat, salt: number, allowed: readonly Opener[]): Opener | null`

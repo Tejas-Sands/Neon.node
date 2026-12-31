@@ -24,8 +24,9 @@ export const OPENERS: readonly Opener[] = ["shatter", "burst", "crash", "slam"];
 export const OPEN_AT = 5;
 /** Every opener is over by this frame... */
 export const OPEN_END = 40;
-/** ...and leaves at least this many to read the headline. */
-export const READ_MIN = 45;
+/** ...and leaves at least this many to read the headline. Live hooks run 60 to
+ * 119 frames (median 95, 36 posts to 2026-12-30): 94% are long enough. */
+export const READ_MIN = 30;
 /** The frame the slammed number starts to drop into the type, and how far
  * past open every opener has drifted by the time it closes. */
 export const SLAM_DROP = 26;
@@ -106,7 +107,8 @@ export function spokenHit(beat: Beat, words: Word[], startFrame: number, fps: nu
   const c = beat.content;
   const shown = [c.head, c.badge, c.num?.rest, ...c.items, c.left.body, c.right.body, ...c.data.map((d) => d.label), c.sub, c.kicker];
   const keys = [...new Set(shown.flatMap((s) => (s ?? "").split(/\s+/)).map(bareWord))].filter((w) => w.length >= 4).sort((a, b) => b.length - a.length);
-  const from = beat.kind === "hook" ? OPEN_END + 6 : ARRIVED;
+  // The hook waits until its opener and the landing kick are over.
+  const from = beat.kind === "hook" ? OPEN_END + KICK : ARRIVED;
   for (const key of keys) {
     for (const w of words) {
       const f = Math.round(w.start * fps) - startFrame;
