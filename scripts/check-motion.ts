@@ -925,7 +925,7 @@ async function moves() {
   eq(M.heroNumber(hook("Coffee machine used 1TB data")), ["1TB"], "a unit stays with its number");
   eq(M.heroNumber(hook("Batteries got 40% cheaper")), ["40%"], "a percentage is whole");
   eq(M.heroNumber(hook("They raised $2.5B overnight")), ["$2.5B"], "currency stays with its number");
-  for (const t of ["GPT-5 is here", "iPhone 17 is late", "It happened in 2027", "Linux battery life triples", "The best 3 phones"]) {
+  for (const t of ["GPT-5 is here", "They run 24/7", "Open from 10-12 daily", "It broke at 10:30", "Took 30–50 days", "iPhone 17 is late", "It happened in 2027", "Linux battery life triples", "The best 3 phones"]) {
     eq(M.heroNumber(hook(t)), null, `"${t}" has no number worth slamming`);
     ok(!M.openersFor(hook(t)).includes("slam"), `"${t}" never slams`);
   }
@@ -977,6 +977,68 @@ async function moves() {
     ok(h < 0 || landings.every((l) => h >= l + M.KICK), `the hook's hit never overlaps a landing kick (${h})`);
   }
   eq([M.kickAt(9, 10), M.kickAt(10, 10), M.kickAt(10 + M.KICK, 10), M.kickAt(50, -1)], [0, 1, 0, 0], "a kick starts full, ends at rest, and -1 never kicks");
+
+  // The other scenes: acts and cuts (engine/moves/acts.ts).
+  const A = await import(path.join(MOTION, "engine/moves/acts.ts"));
+  const ALL = { openers: M.OPENERS, cuts: A.CUTS, flex: true };
+  const scenes = (xs: any[], formatPack?: string) => planBeats(xs, { salt: 5, formatPack });
+  const startsOf = (bs: any[]) => bs.reduce((l: number[], b: any) => [...l, l[l.length - 1] + b.dur], [0]);
+  const one = (type: string, o: any) => scenes([sc("hero", { title: "Router Backdoor", text: "" }), sc(type, { durationInFrames: 170, ...o }), sc("split", { text: "The end is near" })])[1];
+  eq(A.statOf(one("metric", { text: "9,000,000 routers" })), ["9,000,000", "routers"], "a stat keeps its noun");
+  eq(A.shareOf(one("metric", { text: "73% of homes" })), 73, "a share of a whole");
+  for (const t of ["40% faster", "40% cheaper", "up 40%", "140% of plan", "0% change"]) eq(A.shareOf(one("metric", { text: t })), null, `"${t}" is not a share to fill`);
+  const bars = one("bar-chart", { text: "Watt-hours", chartData: [{ label: "Lead-acid", value: 40 }, { label: "Solid-state", value: 420 }] });
+  eq(bars.kind, "bars", "the bars sample is a bars beat");
+  ok(A.actsFor(bars, ALL).includes("scale"), "two values far apart can be compared in size");
+  const near = { ...bars, content: { ...bars.content, data: [{ label: "A", value: 40 }, { label: "B", value: 50 }] } };
+  ok(!A.actsFor(near, ALL).includes("scale"), "values close together cannot");
+  const held = { ...bars, withholdUntil: 100, leaderLabel: "Solid-state" };
+  eq(A.actsFor(held, ALL), [], "a withheld leader is never covered or compared");
+  ok(!A.cutsFor(held, one("split", { text: "b" }), ALL).includes("grow"), "nor given away by its cut");
+  for (const kind of ["hook", "options", "reveal", "dial", "logo"]) eq(A.actsFor({ ...bars, kind }, ALL), [], `${kind} gets no act`);
+  ok(!A.actsFor(one("split", { text: "One shared admin password" }), { ...ALL, flex: false }).includes("heavy"), "no stretchable face: no heavy");
+
+  const full = scenes([
+    sc("hero", { title: "Robot vacuums got 40% cheaper", text: "Every robot on sale", durationInFrames: 110 }),
+    sc("metric", { text: "73% of routers", secondaryText: "Found in a single scan", durationInFrames: 170 }),
+    sc("split", { text: "One shared admin password for every phone", durationInFrames: 190 }),
+    sc("bar-chart", { text: "Battery hours", chartData: [{ label: "Lead-acid", value: 40 }, { label: "Lithium-ion", value: 270 }, { label: "Solid-state", value: 420 }], durationInFrames: 190 }),
+    sc("split", { text: "The battery catches fire in a hacked car", durationInFrames: 170 }),
+    sc("split", { text: "Update your router tonight please", durationInFrames: 150 }),
+  ]);
+  const fs0 = startsOf(full);
+  // Every shown word spoken in order, twice a second.
+  const talk = full.flatMap((b: any, i: number) => [b.content.head, b.content.sub, ...b.content.data.map((d: any) => d.label)].join(" ").split(/\s+/).filter(Boolean).flatMap((w: string, k: number) => [0, 1, 2].map((r) => at(w, (fs0[i] + 20 + k * 14 + r * 60) / 30))));
+  const acts = new Set<string>(), cuts = new Set<string>();
+  for (let s = 0; s < 1500; s++) {
+    const plan = A.planMoves(full, fs0, talk, 30, s * 7919, ALL);
+    if (s < 40) eq(plan, A.planMoves(full, fs0, talk, 30, s * 7919, ALL), `the plan is deterministic (${s})`);
+    const kinds = plan.flatMap((m: any) => [m.act?.kind, m.cut].filter(Boolean));
+    ok(new Set(kinds).size === kinds.length, `no move repeats in a video (${s}): ${kinds}`);
+    plan.forEach((m: any, i: number) => {
+      const b = full[i];
+      if (m.cut) { cuts.add(m.cut); ok(A.cutsFor(b, full[i + 1], ALL).includes(m.cut), `${m.cut} fits scene ${i}`); }
+      if (!m.act) return;
+      acts.add(m.act.kind);
+      const camera = A.CAMERA.includes(m.act.kind);
+      const len = A.lenOf(m.act.kind);
+      ok(m.act.at >= (camera ? 26 : 48), `${m.act.kind} waits until the scene is read (${m.act.at})`);
+      ok(m.act.at + len <= b.dur - (camera ? 16 : 24), `${m.act.kind} gives the scene back before it ends`);
+      ok(m.hit < 0 || m.hit >= m.act.at + len + M.KICK || m.hit + M.KICK <= m.act.at, `the hit keeps clear of ${m.act.kind}`);
+      if (A.TYPE.includes(m.act.kind) && m.act.kind !== "cylinder") ok(m.act.word && talk.some((w: any) => w.text.replace(/[^\w-]/g, "") === m.act.word), `${m.act.kind} shows a word the narrator says: "${m.act.word}"`);
+    });
+    ok(!plan[plan.length - 1].cut, "nothing to cut to after the last scene");
+  }
+  eq([...acts].sort(), [...A.ACTS].sort(), "every act turns up");
+  eq([...cuts].sort(), [...A.CUTS].sort(), "every cut turns up");
+  const quiz = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/fixtures/motion-quiz.json"), "utf8"));
+  const qp = quiz.props ?? quiz;
+  const qb = scenes(qp.scenes, qp.theme.formatPack);
+  for (let s = 0; s < 60; s++) ok(A.planMoves(qb, startsOf(qb), qp.subtitles ?? [], 30, s, ALL).slice(1).every((m: any) => !m.act && !m.cut), "a quiz's options, countdown and answer are left alone");
+  for (let f = -5; f < 60; f++) {
+    const k = A.actAt(10, 34, f);
+    ok(k >= 0 && k <= 1 && (f > 10 && f < 43 ? k > 0 : k === 0), `an act is at rest outside its window (${f}: ${k})`);
+  }
 
   // Shards tile the frame exactly.
   for (const salt of [1, 77, 123456]) {

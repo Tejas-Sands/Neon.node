@@ -101,21 +101,26 @@ export const kickAt = (f: number, hit: number): number => (hit < 0 || f < hit ? 
 
 const bareWord = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
-/** The scene-local frame the narrator says the beat's key word: the longest
- * word the beat shows that is spoken once the scene has arrived. -1 = none. */
-export function spokenHit(beat: Beat, words: Word[], startFrame: number, fps: number): number {
+/** Every moment the narrator says a word this beat shows (4 letters or more):
+ * its scene-local frame and the word as spoken, bare of punctuation. Longest
+ * words first. */
+export function spokenKeys(beat: Beat, words: Word[], startFrame: number, fps: number): { f: number; word: string }[] {
   const c = beat.content;
   const shown = [c.head, c.badge, c.num?.rest, ...c.items, c.left.body, c.right.body, ...c.data.map((d) => d.label), c.sub, c.kicker];
   const keys = [...new Set(shown.flatMap((s) => (s ?? "").split(/\s+/)).map(bareWord))].filter((w) => w.length >= 4).sort((a, b) => b.length - a.length);
+  return keys.flatMap((key) =>
+    words.filter((w) => bareWord(w.text) === key).map((w) => ({ f: Math.round(w.start * fps) - startFrame, word: w.text.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "") })),
+  );
+}
+
+/** The scene-local frame the narrator says the beat's key word: the longest
+ * word the beat shows that is spoken once the scene has arrived, outside
+ * [busy[0], busy[1]). -1 = none. */
+export function spokenHit(beat: Beat, words: Word[], startFrame: number, fps: number, busy: [number, number] = [0, 0]): number {
   // The hook waits until its opener and the landing kick are over.
   const from = beat.kind === "hook" ? OPEN_END + KICK : ARRIVED;
-  for (const key of keys) {
-    for (const w of words) {
-      const f = Math.round(w.start * fps) - startFrame;
-      if (f >= from && f <= beat.dur - CUT && bareWord(w.text) === key) return f;
-    }
-  }
-  return -1;
+  const key = spokenKeys(beat, words, startFrame, fps).find(({ f }) => f >= from && f <= beat.dur - CUT && (f < busy[0] || f >= busy[1]));
+  return key ? key.f : -1;
 }
 
 const CUES: Readonly<Record<Opener, SfxCue[]>> = {
