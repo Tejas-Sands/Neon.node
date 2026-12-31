@@ -2,74 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1787203332,
-   "posted_hour_utc": 5,
-   "channel": "news",
-   "topic": {
-    "title": "A joke domain purchase turned in geopolitical warfare",
-    "subject": "SondeHub",
-    "url": "https://sprocketfox.io/xssfox/2026/08/19/sondehub-and-war/",
-    "source": "hn",
-    "keywords": [
-     "ai",
-     "war"
-    ],
-    "viral_score": 10.11,
-    "sources": [
-     "hackernews"
-    ],
-    "display_title": "SondeHub Joke Domain Becomes War Tracker",
-    "angle": "How a simple joke domain redirect for weather balloons accidentally scaled into a global tracking infrastructure used by government agencies.",
-    "insight": "Toy side projects built on cloud infrastructure can rapidly scale into critical public utilities that even government agencies rely on.",
-    "judge": "plan"
-   },
-   "style_pack": "burgundy-luxe",
-   "format_pack": "legacy-news",
-   "seed": 788410996,
-   "voice": "en-US-GuyNeural",
-   "hook_type": "TWO-WORD COLD OPEN",
-   "style_epoch": 2,
-   "scene_count": 6,
-   "video_seconds": 42.8,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-7d5b21",
-   "platforms": {
-    "instagram": {
-     "id": "18089997500402491",
-     "posted_at": 1787203385
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 5,
-      "reach": 5,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1296,
-      "fetched_at": 1789720261
-     },
-     "snap72": {
-      "views": 5,
-      "reach": 5,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1296,
-      "fetched_at": 1787404650
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1787218732,
    "posted_hour_utc": 9,
    "channel": "news",
@@ -10722,7 +10654,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
       "reels_skip_rate": 65.2,
-      "fetched_at": 1798621184
+      "fetched_at": 1798708851
      },
      "snap72": {
       "views": 154,
@@ -10806,7 +10738,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
       "reels_skip_rate": 73.1,
-      "fetched_at": 1798621184
+      "fetched_at": 1798708851
      },
      "snap72": {
       "views": 26,
@@ -10892,7 +10824,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1798621184
+      "fetched_at": 1798708851
      },
      "snap72": {
       "views": 116,
@@ -10978,7 +10910,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
       "reels_skip_rate": 71.2,
-      "fetched_at": 1798621184
+      "fetched_at": 1798708851
      },
      "snap72": {
       "views": 75,
@@ -11062,7 +10994,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1798621184
+      "fetched_at": 1798708851
      },
      "snap72": {
       "views": 11,
@@ -11147,7 +11079,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798621184
+      "fetched_at": 1798708851
      },
      "snap72": {
       "views": 5,
@@ -11315,7 +11247,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798621184
+      "fetched_at": 1798708851
      },
      "snap72": {
       "views": 6,
@@ -11401,7 +11333,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4179,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1798621184
+      "fetched_at": 1798708851
      },
      "snap72": {
       "views": 3,
@@ -12441,7 +12373,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6138,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798621184
+      "fetched_at": 1798708851
      },
      "snap72": {
       "views": 8,
@@ -12527,7 +12459,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 12774,
       "reels_skip_rate": 0.0,
-      "fetched_at": 1798621184
+      "fetched_at": 1798708851
      },
      "snap72": {
       "views": 0,
@@ -12614,7 +12546,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3810,
       "reels_skip_rate": 70.6,
-      "fetched_at": 1798621184
+      "fetched_at": 1798708851
      },
      "snap72": {
       "views": 37,
@@ -13823,7 +13755,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3064,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1798609409
+      "fetched_at": 1798708851
      },
      "snap72": {
       "views": 6,
@@ -13992,7 +13924,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1283,
       "reels_skip_rate": 90.0,
-      "fetched_at": 1798609409
+      "fetched_at": 1798708851
      },
      "snap72": {
       "views": 11,
@@ -14504,9 +14436,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 8481,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798609409
+      "fetched_at": 1798708851
      },
-     "snap72": null,
+     "snap72": {
+      "views": 11,
+      "reach": 8,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 8481,
+      "reels_skip_rate": 66.7,
+      "fetched_at": 1798708851
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14721,7 +14664,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 13,
+      "reach": 7,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 4280,
+      "reels_skip_rate": 63.6,
+      "fetched_at": 1798708851
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14844,6 +14798,68 @@
     "instagram": {
      "id": "18116970473188413",
      "posted_at": 1798697933
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798708576,
+   "posted_hour_utc": 9,
+   "channel": "news",
+   "topic": {
+    "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+    "subject": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+    "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
+    "source": "hn",
+    "keywords": [
+     "claude"
+    ],
+    "viral_score": 10.19,
+    "sources": [],
+    "display_title": "",
+    "angle": "",
+    "insight": "",
+    "source_excerpt": "",
+    "judge": "none",
+    "closer": "send"
+   },
+   "style_pack": "motion:neon",
+   "format_pack": "motion-explainer",
+   "seed": 116720352,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SHOCK-STAT",
+   "style_epoch": 36,
+   "scene_count": 5,
+   "video_seconds": 24.1,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "unclassified",
+    "signals": []
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 3.267,
+    "longest_scene_seconds": 6.0,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-002e17",
+   "platforms": {
+    "instagram": {
+     "id": "17998998249119412",
+     "posted_at": 1798708848
     }
    },
    "metrics": {

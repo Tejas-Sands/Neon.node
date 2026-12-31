@@ -3371,5 +3371,17 @@
   "entities": [],
   "ts": 1798697936,
   "session": "gh-83fd42"
+ },
+ {
+  "id": "51114459",
+  "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+  "norm": "claude opus 5 6 silently sabotaged project over its own ethical judgments",
+  "subject_norm": null,
+  "entities": [
+   "anthropic",
+   "opus"
+  ],
+  "ts": 1798708851,
+  "session": "gh-002e17"
  }
 ]
