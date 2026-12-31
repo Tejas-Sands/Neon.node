@@ -3,11 +3,11 @@
 // and slams its number in as a sign at the end of a tunnel of tubes.
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { mix, rgba } from "../../engine/color";
+import { rgba } from "../../engine/color";
 import { SAFE } from "../../engine/safe";
 import type { StyleMoves } from "../../engine/types";
 import { fitOne, kitOf, tubeCss, typeCss } from "./kit";
-import { coreOf, plateOf, tubesOf, type NeonLook } from "./look";
+import { coreOf, paneOf, plateOf, signOf, tubesOf, type NeonLook } from "./look";
 
 /** The sign reaches this far past the frame, so a jolt never shows its edge. */
 const OVER = 60;
@@ -26,7 +26,7 @@ const Giant: React.FC<{ look: NeonLook; lines: string[]; pops: number[] }> = ({ 
   const [t1, t2, t3] = tubesOf(look, 0);
   const plate = plateOf(k.pal);
   return (
-    <div style={{ position: "absolute", inset: -OVER, overflow: "hidden", background: `radial-gradient(ellipse 800px 800px at 50% 42%, ${mix(plate, t2, 0.14)}, ${plate})`, boxShadow: `inset 0 0 0 10px ${coreOf(t2)}, inset 0 0 70px ${rgba(t2, 0.7)}` }}>
+    <div style={{ position: "absolute", inset: -OVER, overflow: "hidden", background: `radial-gradient(ellipse 800px 800px at 50% 42%, ${signOf(k.pal, t2)}, ${plate})`, boxShadow: `inset 0 0 0 10px ${coreOf(t2)}, inset 0 0 70px ${rgba(t2, 0.7)}` }}>
       {Array.from({ length: RINGS }, (_, i) => {
         // Rings run toward the camera, dim while they cross the type.
         const z = (i / RINGS + f / 48) % 1;
@@ -53,7 +53,7 @@ export const moves: StyleMoves<NeonLook> = {
   openers: ["shatter", "burst", "crash", "slam"],
   shard: (look) => {
     const tube = tubesOf(look, 0)[1];
-    return { fill: mix(look.palette.wall2, tube, 0.05), edge: coreOf(tube), width: 4, halo: [{ color: rgba(tube, 0.16), width: 34 }, { color: rgba(tube, 0.4), width: 14 }] };
+    return { fill: paneOf(look.palette, tube), edge: coreOf(tube), width: 4, halo: [{ color: rgba(tube, 0.16), width: 34 }, { color: rgba(tube, 0.4), width: 14 }] };
   },
   Bit,
   Giant,

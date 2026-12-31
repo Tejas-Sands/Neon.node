@@ -29,6 +29,7 @@
 //
 // This file is loaded by Node scripts: pure data only.
 // ============================================================================
+import { mix } from "../../engine/color";
 import type { FaceKey } from "../../engine/faces";
 import { STREAM, lookRng, pickOf } from "../../engine/rng";
 import type { ContrastPair } from "../../engine/types";
@@ -161,6 +162,9 @@ export function deriveLook(seed: number): BrutalLook {
 // ---------------------------------------------------------------------------
 export const CHROME_WORDS: readonly string[] = ["VIA", "VS"];
 
+/** The pale rays behind the giant number (moves.tsx). */
+export const rayOf = (look: BrutalLook) => mix(look.fills[2], WHITE, 0.45);
+
 /** Text/background pairs this style paints: ink type on the ground, on the
  * white card and on every fill; white type on solid ink (ordinal tiles,
  * the VS sticker, an alert sticker). */
@@ -168,6 +172,7 @@ export const contrastPairs = (look: BrutalLook): ContrastPair[] => [
   { fg: INK, bg: look.ground.bg, min: 7, what: "ink on the ground" },
   { fg: INK, bg: WHITE, min: 7, what: "ink on a white card (and the caption card)" },
   ...look.fills.map((bg, i) => ({ fg: INK, bg, min: 7, what: `ink on fill ${i}` })),
+  { fg: INK, bg: rayOf(look), min: 7, what: "the giant number on its pale rays" },
   { fg: WHITE, bg: INK, min: 7, what: "white on solid ink (ordinals, VS, alert)" },
   { fg: INK, bg: look.fills[0], min: 7, what: "the spoken word on its fill block" },
 ];

@@ -4,11 +4,10 @@
 // a turning sunburst.
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { mix } from "../../engine/color";
 import { SAFE } from "../../engine/safe";
 import type { StyleMoves } from "../../engine/types";
 import { INK, LINE, WHITE, fitOne, kitOf, typeCss } from "./kit";
-import type { BrutalLook } from "./look";
+import { rayOf, type BrutalLook } from "./look";
 
 /** The card reaches this far past the frame, so a jolt never shows its edge. */
 const OVER = 60;
@@ -22,7 +21,7 @@ const Giant: React.FC<{ look: BrutalLook; lines: string[]; pops: number[] }> = (
   const turn = useCurrentFrame() * 0.9;
   const fill = look.fills[2];
   // Rays in the fill and a paler tint of it: ink reads on both.
-  const rays = `repeating-conic-gradient(from ${turn.toFixed(2)}deg at 50% 42%, ${fill} 0deg 11.25deg, ${mix(fill, WHITE, 0.45)} 11.25deg 22.5deg)`;
+  const rays = `repeating-conic-gradient(from ${turn.toFixed(2)}deg at 50% 42%, ${fill} 0deg 11.25deg, ${rayOf(look)} 11.25deg 22.5deg)`;
   return (
     <div style={{ position: "absolute", inset: -OVER, background: rays, border: `${LINE * 3}px solid ${INK}`, boxSizing: "border-box" }}>
       <div style={{ position: "absolute", left: 0, right: 0, top: SAFE.H * SAFE.top + OVER - LINE * 3, height: SAFE.H * (1 - SAFE.top - SAFE.bottom), display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10 }}>

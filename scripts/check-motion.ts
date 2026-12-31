@@ -987,6 +987,12 @@ async function moves() {
     ok(list.every((s: any) => s.pts.length >= 3), "every shard is a polygon");
     eq(list, M.shards(salt, 540, 780), `shards are deterministic (salt ${salt})`);
   }
+
+  const dir = path.join(MOTION, "engine/moves");
+  for (const file of fs.readdirSync(dir)) {
+    const src = fs.readFileSync(path.join(dir, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
+    for (const [re, what] of FORBIDDEN) ok(!re.test(src), `moves/${file}: no ${what}`);
+  }
 }
 
 const SECTIONS: Record<string, () => Promise<void>> = { plan, text, resolve, styles, fx, library, moves };

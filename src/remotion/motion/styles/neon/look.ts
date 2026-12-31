@@ -288,6 +288,10 @@ export const washOn = (p: NeonPalette, base: string, tube: string, wash: number)
  * a reflection. */
 export const PLATE_ALPHA = 0.9;
 export const plateOf = (p: NeonPalette) => mix(p.wall, "#000000", 0.45);
+/** The brightest point of the giant number's sign, lit by `tube`. */
+export const signOf = (p: NeonPalette, tube: string) => mix(plateOf(p), tube, 0.14);
+/** A broken-off pane of the scene. */
+export const paneOf = (p: NeonPalette, tube: string) => mix(p.wall2, tube, 0.05);
 /** Strongest a reflected core can be under the plate (reflection x core). */
 export const REFLECT_PEAK = 0.56;
 
@@ -331,6 +335,12 @@ export const contrastPairs = (look: NeonLook): ContrastPair[] => {
           what: `${t2} core on ${where} in ${t} light`,
         });
     }
+  }
+  // The big moves (moves.tsx): the giant number on its sign, and copy on a
+  // broken-off pane.
+  for (const t of p.tubes) {
+    for (const t2 of p.tubes) out.push({ fg: coreOf(t), bg: signOf(p, t2), min: 4.5, what: `${t} core on the giant sign lit ${t2}` });
+    out.push({ fg: p.paint, bg: paneOf(p, t), min: 7, what: `paint on a pane tinted ${t}` });
   }
   // Caption plate and lightbox panels over the brightest thing beneath them:
   // a reflected core on the floor, or a washed wall.
