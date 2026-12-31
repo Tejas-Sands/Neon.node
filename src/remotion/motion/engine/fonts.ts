@@ -217,6 +217,10 @@ export function face(key: FaceKey): Face {
   return out;
 }
 
+/** Resolves once every face asked for so far is loaded: DOM text can then be
+ * measured. */
+export const facesReady = (): Promise<unknown> => Promise.all([...cache.values()].map((f) => f.ready));
+
 /** CSS for a face: family, weight and style in one spread. */
 export const faceCss = (f: Face): { fontFamily: string; fontWeight: number; fontStyle: "normal" | "italic" } => ({
   fontFamily: f.family,

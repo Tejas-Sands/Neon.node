@@ -14,6 +14,8 @@ import React from "react";
 import { AbsoluteFill, Audio, useCurrentFrame, useVideoConfig } from "remotion";
 import { activePhrase, buildPhrases } from "./captions";
 import { VoiceProvider } from "./fx/voice";
+import { Moves } from "./moves/Moves";
+import { moveCues, pickOpener, spokenHit } from "./moves/plan";
 import { planBeats } from "./plan";
 import { SAFE } from "./safe";
 import { CurrentPlanContext, SceneTrack } from "./SceneTrack";
@@ -62,6 +64,18 @@ export const MotionVideo: React.FC<MotionVideoProps> = ({
   const starts = React.useMemo(() => buildStarts(beats.map((b) => b.dur)), [beats]);
   const phrases = React.useMemo(() => buildPhrases(subtitles ?? []), [subtitles]);
 
+  // Big moves: never on a legacy plan (its renders are a frozen baseline).
+  const paint = legacyPlan ? undefined : style.moves;
+  const moves = React.useMemo(
+    () =>
+      paint &&
+      beats.map((b, i) => ({
+        opener: pickOpener(b, style.kindSalt(look), paint.openers),
+        hit: spokenHit(b, subtitles ?? [], starts[i], fps),
+      })),
+    [paint, beats, starts, style, look, subtitles, fps],
+  );
+
   const t = f / fps;
   const phrase = activePhrase(phrases, t);
   const Captions = style.Captions;
@@ -69,14 +83,20 @@ export const MotionVideo: React.FC<MotionVideoProps> = ({
 
   const renderScene = (i: number) => {
     const Scene = style.scenes[beats[i].kind];
-    return <Scene beat={beats[i]} look={look} enterAt={i === 0 ? style.hookEnter : 0} beatFrames={beatFrames} />;
+    const scene = <Scene beat={beats[i]} look={look} enterAt={i === 0 ? style.hookEnter : 0} beatFrames={beatFrames} />;
+    if (!moves) return scene;
+    return (
+      <Moves style={style} look={look} beat={beats[i]} {...moves[i]}>
+        {scene}
+      </Moves>
+    );
   };
 
   return (
     <AbsoluteFill>
       {audio && voiceoverSrc && <Audio src={voiceoverSrc} volume={1} />}
       {audio && musicSrc && <Audio src={musicSrc} volume={0.18} loop />}
-      {audio && <SfxTrack beats={beats} starts={starts} cuesFor={(b) => style.sfxFor(b, look)} />}
+      {audio && <SfxTrack beats={beats} starts={starts} cuesFor={(b) => [...style.sfxFor(b, look), ...(moves ? moveCues(moves[b.index].opener, moves[b.index].hit) : [])]} />}
 
       <CurrentPlanContext.Provider value={!legacyPlan}>
       <VoiceProvider src={style.usesVoice && audio ? voiceoverSrc : undefined}>

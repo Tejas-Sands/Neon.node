@@ -36,13 +36,18 @@ export function findCounter(ch: string, face: FaceKey, size: number): CounterTar
   const key = `${ch}|${face}|${size}`;
   if (found.has(key)) return found.get(key)!;
   const fc = loadFace(face);
-  const font = `${fc.style} ${fc.weight} ${size}px "${fc.family}"`;
+  const out = counterIn(ch, `${fc.style} ${fc.weight} ${size}px "${fc.family}"`, size, fc.m.asc * size, fc.m.desc * size);
+  found.set(key, out);
+  return out;
+}
+
+/** findCounter for any loaded CSS font; `asc` and `desc` in px. */
+export function counterIn(ch: string, font: string, size: number, asc: number, desc: number): CounterTarget | null {
   const pad = Math.ceil(size * 0.25);
   const probe = document.createElement("canvas").getContext("2d")!;
   probe.font = font;
   const w = Math.ceil(probe.measureText(ch).width) + 2 * pad;
-  const asc = fc.m.asc * size;
-  const h = Math.ceil(asc + fc.m.desc * size) + 2 * pad;
+  const h = Math.ceil(asc + desc) + 2 * pad;
   const cv = document.createElement("canvas");
   cv.width = w;
   cv.height = h;
@@ -56,9 +61,7 @@ export function findCounter(ch: string, face: FaceKey, size: number): CounterTar
   for (let i = 0; i < w * h; i++) ink[i] = alpha[i * 4 + 3] > 127 ? 1 : 0;
   const hole = enclosedHole(ink, w, h);
   // Too small to dive through cleanly (a hairline face): no counter.
-  const out = hole && hole.r >= size * 0.03 ? { x: hole.x + 0.5 - pad, y: hole.y + 0.5 - pad - asc, r: hole.r } : null;
-  found.set(key, out);
-  return out;
+  return hole && hole.r >= size * 0.03 ? { x: hole.x + 0.5 - pad, y: hole.y + 0.5 - pad - asc, r: hole.r } : null;
 }
 
 export interface CounterSpec {

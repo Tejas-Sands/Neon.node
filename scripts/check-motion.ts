@@ -977,7 +977,7 @@ async function moves() {
     const list = M.shards(salt, 540, 780);
     const area = list.reduce((sum: number, s: any) => sum + Math.abs(s.pts.reduce((a: number, [x, y]: number[], i: number) => a + x * s.pts[(i + 1) % s.pts.length][1] - s.pts[(i + 1) % s.pts.length][0] * y, 0)) / 2, 0);
     ok(Math.abs(area / (1080 * 1920) - 1) < 0.005, `shards tile the frame (salt ${salt}): ${(area / (1080 * 1920)).toFixed(4)}`);
-    ok(list.length >= 12 && list.length <= 20, `a sane number of shards: ${list.length}`);
+    ok(list.length >= 14 && list.length <= 24, `a sane number of shards: ${list.length}`);
     ok(list.every((s: any) => s.pts.length >= 3), "every shard is a polygon");
     eq(list, M.shards(salt, 540, 780), `shards are deterministic (salt ${salt})`);
   }

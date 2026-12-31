@@ -10,6 +10,7 @@ import type { z } from "zod";
 import type { SceneSchema } from "../../../../types/constants";
 import type { Entrance, Idle } from "./library/motion";
 import type { OrnamentRole } from "./library/ornaments";
+import type { Opener } from "./moves/plan";
 
 export type SceneData = z.infer<typeof SceneSchema>;
 
@@ -150,6 +151,22 @@ export interface StyleArt<L> {
   Ornament: React.FC<OrnamentArtProps<L>>;
 }
 
+/** A style's paint for the engine's big moves (engine/moves). */
+export interface StyleMoves<L> {
+  /** Hook openers this style may draw. */
+  openers: readonly Opener[];
+  /** A broken-off piece of the scene: its opaque body and its edge, over an
+   * offset copy (a hard shadow) or wider soft strokes (a glow). */
+  shard: (look: L) => { fill: string; edge: string; width: number; drop?: { dx: number; dy: number; color: string }; halo?: { color: string; width: number }[] };
+  /** What shows through the gaps; absent = the stage. */
+  behind?: (look: L) => string;
+  /** One piece of debris in a size x size box, pointing right. Never words. */
+  Bit: React.FC<{ look: L; i: number; size: number }>;
+  /** The hook's number (one or two lines) over the whole frame and a margin
+   * round it. `pops`: each line's scale as it lands (0 = not yet). */
+  Giant: React.FC<{ look: L; lines: string[]; pops: number[] }>;
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export interface MotionStyle<L = any> {
   id: StyleId;
@@ -170,4 +187,6 @@ export interface MotionStyle<L = any> {
   usesVoice?: boolean;
   /** The style's object library; absent until the style adopts it. */
   art?: StyleArt<L>;
+  /** Paint for the big moves; absent = the style never plays one. */
+  moves?: StyleMoves<L>;
 }

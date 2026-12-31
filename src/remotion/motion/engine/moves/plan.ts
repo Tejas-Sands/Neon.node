@@ -11,7 +11,7 @@ import { findNumber } from "../parse";
 import { clamp, hash } from "../rng";
 import { SAFE } from "../safe";
 import { EASE, prog } from "../timeline";
-import type { Beat, Word } from "../types";
+import type { Beat, SfxCue, Word } from "../types";
 
 /** shatter: the scene breaks into shards, hangs, and snaps back together.
  *  burst: the story's object flies out through the type, which parts for it.
@@ -26,8 +26,12 @@ export const OPEN_AT = 5;
 export const OPEN_END = 40;
 /** ...and leaves at least this many to read the headline. */
 export const READ_MIN = 45;
+/** The frame the slammed number starts to drop into the type, and how far
+ * past open every opener has drifted by the time it closes. */
+export const SLAM_DROP = 26;
+export const HANG = 0.16;
 /** The frame each opener's scene is whole again (its landing kick). */
-export const OPEN_LAND: Readonly<Record<Opener, number>> = { shatter: 37, burst: 31, crash: 30, slam: 35 };
+export const OPEN_LAND: Readonly<Record<Opener, number>> = { shatter: 37, burst: 31, crash: 33, slam: 35 };
 
 const SCALE_WORD = /^\s*(hundred|thousand|million|billion|trillion)\b/i;
 
@@ -64,16 +68,21 @@ export function pickOpener(beat: Beat, salt: number, allowed: readonly Opener[])
   return list.length ? list[Math.min(list.length - 1, Math.floor(hash(salt, 9001) * list.length))] : null;
 }
 
+// Gentler than EASE.out/in, whose moves are over in two frames: a big move
+// has to be seen moving.
+const cubicOut = (t: number) => 1 - (1 - t) ** 3;
+const squareIn = (t: number) => t * t;
+
 /** How far an opener is from rest at frame f: 0 at rest, 1 fully open, a
  * little past 1 while it hangs. */
 export function partAt(kind: Opener, f: number): number {
   const land = OPEN_LAND[kind];
   if (f < OPEN_AT || f >= land) return 0;
   // [frames to open, frame it starts to close]
-  const [open, close] = { shatter: [7, 25], burst: [7, 23], crash: [9, 15], slam: [5, 26] }[kind];
-  const out = prog(f, OPEN_AT - 1, OPEN_AT - 1 + open, kind === "crash" || kind === "slam" ? EASE.in : EASE.out);
-  const hang = 0.12 * prog(f, OPEN_AT + open, close, EASE.linear);
-  const back = 1 - prog(f, close, land, kind === "crash" ? EASE.out : EASE.in);
+  const [open, close] = { shatter: [7, 22], burst: [7, 22], crash: [9, 15], slam: [5, SLAM_DROP] }[kind];
+  const out = prog(f, OPEN_AT - 1, OPEN_AT - 1 + open, kind === "crash" || kind === "slam" ? EASE.in : cubicOut);
+  const hang = HANG * prog(f, OPEN_AT + open, close, EASE.linear);
+  const back = 1 - prog(f, close, land, kind === "crash" ? cubicOut : squareIn);
   return (out + (kind === "crash" ? 0 : hang)) * back;
 }
 
@@ -107,6 +116,16 @@ export function spokenHit(beat: Beat, words: Word[], startFrame: number, fps: nu
   return -1;
 }
 
+const CUES: Readonly<Record<Opener, SfxCue[]>> = {
+  shatter: [{ file: "impact", at: OPEN_AT, volume: 0.36 }, { file: "whoosh", at: 25, volume: 0.24 }, { file: "impact", at: OPEN_LAND.shatter, volume: 0.28 }],
+  burst: [{ file: "whoosh", at: OPEN_AT, volume: 0.3 }, { file: "pop", at: OPEN_AT + 4, volume: 0.26 }, { file: "impact", at: OPEN_LAND.burst, volume: 0.28 }],
+  crash: [{ file: "whoosh", at: OPEN_AT, volume: 0.3 }, { file: "impact", at: 15, volume: 0.34 }],
+  slam: [{ file: "impact", at: OPEN_AT + 4, volume: 0.42 }, { file: "pop", at: OPEN_LAND.slam, volume: 0.26 }],
+};
+
+/** The moves' sounds for one beat, on top of the style's own. */
+export const moveCues = (opener: Opener | null, hit: number): SfxCue[] => [...(opener ? CUES[opener] : []), ...(hit >= 0 ? [{ file: "tick" as const, at: hit, volume: 0.16 }] : [])];
+
 // ---------------------------------------------------------------------------
 // Shards
 // ---------------------------------------------------------------------------
@@ -123,9 +142,14 @@ export interface Shard {
   rx: number;
   ry: number;
   scale: number;
+  /** Degrees a frame it keeps turning while it hangs. */
+  spin: number;
+  /** Frames it leaves after the first shard, and is home before the last. */
+  lag: number;
+  lead: number;
 }
 
-const COUNT = 15;
+const COUNT = 20;
 
 /** The frame broken about (cx, cy): Voronoi cells of seeded points, denser
  * near the break, thrown outward from it. The cells tile the frame. */
@@ -134,7 +158,7 @@ export function shards(salt: number, cx: number, cy: number): Shard[] {
   const seeds = Array.from({ length: COUNT }, (_, i): [number, number] => {
     // Golden-angle spiral with jitter: even spread, never two alike.
     const a = i * 2.39996 + hash(salt, i) * 0.9;
-    const r = 90 + 1050 * ((i + 0.5) / COUNT) ** 0.9;
+    const r = 70 + 1080 * ((i + 0.5) / COUNT) ** 1.25;
     return [clamp(cx + Math.cos(a) * r * 0.72, 10, W - 10) + hash(salt, i + 50), clamp(cy + Math.sin(a) * r, 10, H - 10) + hash(salt, i + 90)];
   });
   const out: Shard[] = [];
@@ -156,9 +180,9 @@ export function shards(salt: number, cx: number, cy: number): Shard[] {
     const mx = poly.reduce((s, p) => s + p[0], 0) / poly.length;
     const my = poly.reduce((s, p) => s + p[1], 0) / poly.length;
     const d = Math.max(1, Math.hypot(mx - cx, my - cy));
-    const push = 130 + 210 * hash(salt, i + 130);
+    const push = 50 + 130 * hash(salt, i + 130) + d * 0.12;
     const turn = (k: number, deg: number) => (hash(salt, i + k) - 0.5) * 2 * deg;
-    out.push({ pts: poly, cx: mx, cy: my, dx: ((mx - cx) / d) * push, dy: ((my - cy) / d) * push, rot: turn(170, 26), rx: turn(210, 46), ry: turn(250, 46), scale: 0.86 + 0.42 * hash(salt, i + 290) });
+    out.push({ pts: poly, cx: mx, cy: my, dx: ((mx - cx) / d) * push, dy: ((my - cy) / d) * push, rot: turn(170, 15), rx: turn(210, 42), ry: turn(250, 42), scale: 0.92 + 0.3 * hash(salt, i + 290), spin: turn(330, 1.1), lag: Math.min(3, Math.floor(d / 330)), lead: Math.floor(hash(salt, i + 370) * 7) });
   });
   return out;
 }

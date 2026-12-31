@@ -8,6 +8,7 @@ import { art } from "./art";
 import { Captions } from "./captions";
 import { SLAM, STAG, U } from "./kit";
 import { CHROME_WORDS, contrastPairs, deriveLook, type BrutalLook } from "./look";
+import { moves } from "./moves";
 import { SCENES, dialPace, gatesPace, logoName, revealLand, stampLand, tickerSettle, versusSecond } from "./scenes";
 import { Stage } from "./stage";
 
@@ -93,6 +94,7 @@ export const brutal: MotionStyle<BrutalLook> = {
   kindSalt: (look) => look.kindSalt,
   hookEnter: HOOK_ENTER,
   art,
+  moves,
   Stage,
   scenes: SCENES,
   Captions,
