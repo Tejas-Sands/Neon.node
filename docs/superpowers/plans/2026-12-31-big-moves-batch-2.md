@@ -59,22 +59,25 @@ engine now draws the giant number itself, so `Giant` goes away.
 ## Tasks
 
 ### 1. Planner (`moves/acts.ts`)
-- [ ] Failing checks: fit table, share rule, timing windows, no repeats, quiz and
+- [x] Failing checks: fit table, share rule, timing windows, no repeats, quiz and
       withheld bars excluded, deterministic, every move reachable over seeds.
-- [ ] `planMoves(beats, starts, words, fps, salt, allow)` returns per beat
+- [x] `planMoves(beats, starts, words, fps, salt, allow)` returns per beat
       `{ opener, act: { kind, at, len, word } | null, hit, cut }`. Commit.
 
 ### 2. Paint interface
-- [ ] `Field`, `inks`, `type` for Neon and Brutal; engine `Giant`; slam looks as
-      it did. `moves/flex.ts` loads a face's whole weight range from the file it
-      already uses. Contrast pairs for every ink on Field. Commit.
+- [x] `Field`, `shape`, `type` for Neon and Brutal; `flexFamily` in `fonts.ts`
+      loads a face's whole weight range from the file it already uses. Contrast
+      pairs for every ink on Field. Commit. (As built: shapes and type replaced
+      `inks` and `Giant`; slam's second line now uses the style's second voice.
+      Brutal's display faces have one weight, so it never plays `heavy`.)
 
 ### 3. Type acts. ### 4. Fact acts. ### 5. Object acts. ### 6. Camera acts.
-- [ ] Each: draw, look at stills in both styles, fix, commit.
+- [x] Each: draw, look at stills in both styles, fix, commit.
 
 ### 7. Cuts
-- [ ] `SceneTrack` skips the style's own cut where the engine plays one;
-      `Cuts.tsx` lays the frozen old frame over the live one. Stills, commit.
+- [x] `SceneTrack` skips the style's own cut where the engine plays one;
+      `Cuts.tsx` lays the frozen old frame over the live one. Each cut has its
+      sound and keeps clear of the act and the spoken hit. Stills, commit.
 
 ### 8. Checkpoint: Neon and Brutal
 - [ ] Every check section, text safety, `tsc`, legacy baseline 0 differ, stress,

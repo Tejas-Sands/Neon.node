@@ -199,18 +199,25 @@ const Whip: React.FC<CutProps> = ({ t, salt, live, old }) => {
   const p = at(t);
   const blur = Math.min(60, Math.abs(at(t + 0.5) - at(t - 0.5)) * 190);
   const id = `mv-whip-${Math.round(t)}`;
-  const frame = (x: number, node: React.ReactNode) => <div style={{ position: "absolute", inset: 0, transform: `translateX(${px(x)})`, filter: blur > 1 ? `url(#${id})` : undefined }}>{node}</div>;
+  const place = (x: number, node: React.ReactNode) => <div style={{ position: "absolute", left: x, top: 0, width: W, height: H, overflow: "hidden" }}>{node}</div>;
+  // One strip, so the blur crosses the seam; its outer edges are made solid
+  // again, or they would fade to black.
   return (
     <>
       <svg width={0} height={0} style={{ position: "absolute" }}>
         <defs>
-          <filter id={id} x="-15%" y="0" width="130%" height="100%">
-            <feGaussianBlur stdDeviation={`${blur.toFixed(1)} 0`} edgeMode="duplicate" />
+          <filter id={id} x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB">
+            <feGaussianBlur stdDeviation={`${blur.toFixed(1)} 0`} />
+            <feComponentTransfer>
+              <feFuncA type="linear" slope="0" intercept="1" />
+            </feComponentTransfer>
           </filter>
         </defs>
       </svg>
-      {frame(-side * W * p, old)}
-      {frame(side * W * (1 - p), live)}
+      <div style={{ position: "absolute", left: side > 0 ? 0 : -W, top: 0, width: W * 2, height: H, transform: `translateX(${px(-side * W * p)})`, filter: blur > 1 ? `url(#${id})` : undefined }}>
+        {place(side > 0 ? 0 : W, old)}
+        {place(side > 0 ? W : 0, live)}
+      </div>
     </>
   );
 };
