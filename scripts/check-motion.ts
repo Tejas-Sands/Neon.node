@@ -6,7 +6,8 @@
 //
 // Sections: plan (scene -> beat planner), text (measured-font fitter),
 // resolve (style id fallback), styles (looks: determinism, contrast, streams,
-// chrome words), fx (shared effects: pure helpers + forbidden patterns).
+// chrome words), fx (shared effects: pure helpers + forbidden patterns),
+// library (objects, motion, ornaments), moves (big moves: fit, timing, shards).
 // Exit code 1 on any failure.
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createHash } from "node:crypto";
@@ -908,7 +909,81 @@ async function library() {
   }
 }
 
-const SECTIONS: Record<string, () => Promise<void>> = { plan, text, resolve, styles, fx, library };
+// ---------------------------------------------------------------------------
+// moves: the big moves (engine/moves) — what fits, when, and the geometry.
+// ---------------------------------------------------------------------------
+async function moves() {
+  const { planBeats } = await import(path.join(MOTION, "engine/plan.ts"));
+  const M = await import(path.join(MOTION, "engine/moves/plan.ts"));
+  const hook = (title: string, text = "", dur = 110) => planBeats([sc("hero", { title, text, durationInFrames: dur }), sc("split", { text: "b" }), sc("split", { text: "c" })], { salt: 5 })[0];
+
+  eq([...M.OPENERS], ["shatter", "burst", "crash", "slam"], "opener vocabulary");
+  ok(M.OPEN_AT === 5 && M.OPEN_END === 40 && M.READ_MIN === 45, "opener window: cover held to frame 5, over by 40, 45 left to read");
+
+  // What a hook's own words allow.
+  eq(M.heroNumber(hook("Router Backdoor", "9 million routers exposed")), ["9", "million"], "a scale word stays with its number");
+  eq(M.heroNumber(hook("Coffee machine used 1TB data")), ["1TB"], "a unit stays with its number");
+  eq(M.heroNumber(hook("Batteries got 40% cheaper")), ["40%"], "a percentage is whole");
+  eq(M.heroNumber(hook("They raised $2.5B overnight")), ["$2.5B"], "currency stays with its number");
+  for (const t of ["GPT-5 is here", "iPhone 17 is late", "It happened in 2027", "Linux battery life triples", "The best 3 phones"]) {
+    eq(M.heroNumber(hook(t)), null, `"${t}" has no number worth slamming`);
+    ok(!M.openersFor(hook(t)).includes("slam"), `"${t}" never slams`);
+  }
+  eq(M.openersFor(hook("Why this ???", "")).includes("shatter"), true, "a hook that fits nothing else still shatters");
+  eq(M.openersFor(hook("Fly")), ["shatter"].concat(hook("Fly").objects.main ? ["burst"] : []), "no closed letter: no crash");
+  ok(M.openersFor(hook("Robot vacuums now grow arms")).includes("burst"), "a robot story can burst its robot through");
+  eq(M.openersFor(hook("Router Backdoor", "9 million routers exposed", 84)), [], "a hook too short to read afterwards gets no opener");
+  const rich = hook("Robot vacuums got 40% cheaper");
+  eq(M.openersFor(rich), ["shatter", "burst", "crash", "slam"], "a rich hook fits all four");
+  const seen = new Set<string>();
+  for (let s = 0; s < 200; s++) {
+    const k = M.pickOpener(rich, s * 7919, M.OPENERS);
+    seen.add(k);
+    ok(k === M.pickOpener(rich, s * 7919, M.OPENERS), `the pick is deterministic (salt ${s})`);
+    ok(M.pickOpener(rich, s, ["crash"]) === "crash", "a style's own list limits the pick");
+  }
+  eq([...seen].sort(), ["burst", "crash", "shatter", "slam"], "every opener turns up");
+  eq(M.pickOpener(rich, 3, []), null, "nothing allowed: no opener");
+  eq(M.pickOpener({ ...rich, kind: "card" }, 3, M.OPENERS), null, "only the hook opens");
+
+  // Timing: the cover is untouched and every opener lands whole.
+  for (const k of M.OPENERS) {
+    for (let f = -40; f < 160; f++) {
+      const p = M.partAt(k, f);
+      ok(Number.isFinite(p) && p >= 0 && p <= 1.2, `${k} is a sane amount at ${f}: ${p}`);
+      if (f < M.OPEN_AT || f >= M.OPEN_LAND[k]) ok(p === 0, `${k} is at rest at frame ${f}: ${p}`);
+    }
+    ok(M.OPEN_LAND[k] <= M.OPEN_END, `${k} lands by frame ${M.OPEN_END}`);
+    ok(Math.max(...Array.from({ length: 40 }, (_, f) => M.partAt(k, f))) >= 1, `${k} opens fully`);
+  }
+
+  // The spoken hit.
+  const beat = planBeats([sc("hero", { title: "a" }), sc("split", { text: "One shared admin password", durationInFrames: 120 }), sc("split", { text: "c" })], { salt: 5 })[1];
+  const at = (text: string, start: number) => ({ text, start, end: start + 0.3 });
+  eq(M.spokenHit(beat, [at("password,", 6)], 120, 30), 60, "the key word's frame, scene-local, punctuation ignored");
+  eq(M.spokenHit(beat, [at("shared", 5.5), at("PASSWORD", 6)], 120, 30), 60, "the longest spoken word wins");
+  eq(M.spokenHit(beat, [], 120, 30), -1, "no subtitles: no hit");
+  eq(M.spokenHit(beat, [at("nothing", 6)], 120, 30), -1, "a word that is never spoken: no hit");
+  eq(M.spokenHit(beat, [at("password", 4.1)], 120, 30), -1, "not while the scene is still arriving");
+  eq(M.spokenHit(beat, [at("password", 7.8)], 120, 30), -1, "not into the cut");
+  eq(M.spokenHit(beat, [at("password", 20)], 120, 30), -1, "not a word from another scene");
+  const hk = hook("Router Backdoor");
+  eq(M.spokenHit(hk, [at("backdoor", 1)], 0, 30), -1, "the hook's hit waits for its opener");
+  eq(M.spokenHit(hk, [at("backdoor", 2)], 0, 30), 60, "and plays after it");
+  eq([M.kickAt(9, 10), M.kickAt(10, 10), M.kickAt(10 + M.KICK, 10), M.kickAt(50, -1)], [0, 1, 0, 0], "a kick starts full, ends at rest, and -1 never kicks");
+
+  // Shards tile the frame exactly.
+  for (const salt of [1, 77, 123456]) {
+    const list = M.shards(salt, 540, 780);
+    const area = list.reduce((sum: number, s: any) => sum + Math.abs(s.pts.reduce((a: number, [x, y]: number[], i: number) => a + x * s.pts[(i + 1) % s.pts.length][1] - s.pts[(i + 1) % s.pts.length][0] * y, 0)) / 2, 0);
+    ok(Math.abs(area / (1080 * 1920) - 1) < 0.005, `shards tile the frame (salt ${salt}): ${(area / (1080 * 1920)).toFixed(4)}`);
+    ok(list.length >= 12 && list.length <= 20, `a sane number of shards: ${list.length}`);
+    ok(list.every((s: any) => s.pts.length >= 3), "every shard is a polygon");
+    eq(list, M.shards(salt, 540, 780), `shards are deterministic (salt ${salt})`);
+  }
+}
+
+const SECTIONS: Record<string, () => Promise<void>> = { plan, text, resolve, styles, fx, library, moves };
 
 async function main() {
   const want = process.argv.slice(2);
