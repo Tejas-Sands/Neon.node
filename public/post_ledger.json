@@ -2,71 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1787150225,
-   "posted_hour_utc": 14,
-   "channel": "news",
-   "topic": {
-    "title": "GrapheneOS in 2027 available on high-end Motorola phones",
-    "subject": "GrapheneOS on Motorola",
-    "url": "https://grapheneos.social/@GrapheneOS/117078064184215730",
-    "source": "hn",
-    "keywords": [
-     "ai"
-    ],
-    "viral_score": 9.67,
-    "sources": [],
-    "display_title": "GrapheneOS Coming To Motorola",
-    "angle": "GrapheneOS is expanding beyond Pixel to support high-end Motorola hardware in 2027.",
-    "insight": "By expanding to Motorola hardware, GrapheneOS reduces the privacy community's total dependence on Pixel devices for hardware-backed security.",
-    "judge": "plan"
-   },
-   "style_pack": "aurora-teal",
-   "format_pack": "legacy-news",
-   "seed": 437257196,
-   "voice": "en-US-EmmaNeural",
-   "hook_type": "TIMEFRAME-COMPRESSION",
-   "style_epoch": 2,
-   "scene_count": 5,
-   "video_seconds": 40.7,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-667b4f",
-   "platforms": {
-    "instagram": {
-     "id": "18084367376682709",
-     "posted_at": 1787150304
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 8,
-      "reach": 7,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 3060,
-      "fetched_at": 1789736894
-     },
-     "snap72": {
-      "views": 7,
-      "reach": 6,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1580,
-      "fetched_at": 1787392024
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1787203332,
    "posted_hour_utc": 5,
    "channel": "news",
@@ -12158,7 +12093,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6626,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1798609409
+      "fetched_at": 1798697936
      },
      "snap72": {
       "views": 6,
@@ -12244,7 +12179,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6211,
       "reels_skip_rate": 65.4,
-      "fetched_at": 1798609409
+      "fetched_at": 1798697936
      },
      "snap72": {
       "views": 148,
@@ -12333,7 +12268,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5064,
       "reels_skip_rate": 87.5,
-      "fetched_at": 1798609409
+      "fetched_at": 1798697936
      },
      "snap72": {
       "views": 19,
@@ -12417,7 +12352,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 755,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798609409
+      "fetched_at": 1798697936
      },
      "snap72": {
       "views": 4,
@@ -12856,7 +12791,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 717,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798609409
+      "fetched_at": 1798697936
      },
      "snap72": {
       "views": 2,
@@ -12943,7 +12878,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 964,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798609409
+      "fetched_at": 1798697936
      },
      "snap72": {
       "views": 7,
@@ -13027,7 +12962,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1844,
       "reels_skip_rate": 83.3,
-      "fetched_at": 1798609409
+      "fetched_at": 1798697936
      },
      "snap72": {
       "views": 6,
@@ -13113,7 +13048,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 2713,
       "reels_skip_rate": 81.8,
-      "fetched_at": 1798609409
+      "fetched_at": 1798697936
      },
      "snap72": {
       "views": 23,
@@ -13197,7 +13132,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1355,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798609409
+      "fetched_at": 1798697936
      },
      "snap72": {
       "views": 3,
@@ -13454,7 +13389,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4314,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798609409
+      "fetched_at": 1798697936
      },
      "snap72": {
       "views": 7,
@@ -13630,7 +13565,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5654,
       "reels_skip_rate": 40.0,
-      "fetched_at": 1798609409
+      "fetched_at": 1798697936
      },
      "snap72": {
       "views": 5,
@@ -13714,7 +13649,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3714,
       "reels_skip_rate": 79.0,
-      "fetched_at": 1798609409
+      "fetched_at": 1798697936
      },
      "snap72": {
       "views": 111,
@@ -14400,9 +14335,20 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8370,
       "reels_skip_rate": 58.3,
-      "fetched_at": 1798535219
+      "fetched_at": 1798697936
      },
-     "snap72": null,
+     "snap72": {
+      "views": 152,
+      "reach": 126,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 2,
+      "ig_reels_avg_watch_time": 8370,
+      "reels_skip_rate": 58.3,
+      "fetched_at": 1798697936
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14473,9 +14419,20 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3785,
       "reels_skip_rate": 70.0,
-      "fetched_at": 1798535219
+      "fetched_at": 1798697936
      },
-     "snap72": null,
+     "snap72": {
+      "views": 10,
+      "reach": 10,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 3785,
+      "reels_skip_rate": 70.0,
+      "fetched_at": 1798697936
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14688,7 +14645,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 8,
+      "reach": 5,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 1837,
+      "reels_skip_rate": 85.7,
+      "fetched_at": 1798697936
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14813,6 +14781,69 @@
     "instagram": {
      "id": "17975581847960206",
      "posted_at": 1798637829
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798697861,
+   "posted_hour_utc": 6,
+   "channel": "news",
+   "topic": {
+    "title": "Why is everyone making the same game?",
+    "subject": "AI subscription browser games",
+    "url": "https://hkattelu.com/blog/why-is-everyone-making-the-same-game/",
+    "source": "hn",
+    "keywords": [
+     "why",
+     "everyone"
+    ],
+    "viral_score": 9.2,
+    "sources": [],
+    "display_title": "AI subscriptions flood feeds with browser",
+    "angle": "AI coding quotas expiring daily are causing a massive wave of identical browser games.",
+    "insight": "People with unused daily AI coding quotas are burning them on three.js browser games to maximize subscriptions, resulting in identical projects across feeds.",
+    "source_excerpt": "",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:instrument",
+   "format_pack": "motion-explainer",
+   "seed": 366912759,
+   "voice": "en-US-AvaNeural",
+   "hook_type": "MOTION-SPECIFIC-GAP",
+   "style_epoch": 36,
+   "scene_count": 6,
+   "video_seconds": 31.4,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "unclassified",
+    "signals": []
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 2.333,
+    "longest_scene_seconds": 7.1,
+    "voice": "en-US-AvaNeural",
+    "fallback_reason": "Expressive speech transcript differs from the script at word 23: expected 'gptsix point three astra usage', heard 'gpt six point three astra'"
+   },
+   "session": "gh-83fd42",
+   "platforms": {
+    "instagram": {
+     "id": "18116970473188413",
+     "posted_at": 1798697933
     }
    },
    "metrics": {
