@@ -25,7 +25,7 @@ class ExpressiveVoiceTests(unittest.TestCase):
     def recognizer(self, texts):
         def transcribe(path, **settings):
             text = next(texts)
-            words = [SimpleNamespace(word=t, start=.1 + i * .5, end=.4 + i * .5)
+            words = [SimpleNamespace(word=' ' + t, start=.1 + i * .5, end=.4 + i * .5)
                      for i, t in enumerate(text.split())]
             return [SimpleNamespace(words=words)], None
         return SimpleNamespace(transcribe=transcribe)
@@ -150,6 +150,101 @@ class ExpressiveVoiceTests(unittest.TestCase):
                 voice.align_script(script, [dict(text=heard, start=0., end=.5)], 1.)
         with self.assertRaises(ValueError):
             voice.align_script('Your model is now here.', [dict(text='Your model is nowhere.', start=0., end=1.)], 2.)
+
+    def heard(self, script, pieces):
+        """Align against recognizer pieces, split the way faster-whisper splits
+        them: a piece without a leading space belongs to the word before it."""
+        words = [dict(text=p.strip(), start=i * .5, end=i * .5 + .4, glued=not p.startswith(' ')) for i, p in enumerate(pieces)]
+        return voice.align_script(script, words, len(pieces) * .5)
+
+    def test_the_same_speech_spelled_differently_is_accepted(self):
+        # Real mismatches that cost runs the main voice, September to December 2026.
+        for script, pieces in [
+            ('six hundred fifty light-years away', [' 650', ' light', ' years', ' away']),
+            ('five hundred and forty-five pages', [' 545', ' pages']),
+            ('five hundred seventy-eight million dollar probe', [' $578', ' million', ' probe']),
+            ('In twenty twenty-seven every app', [' In', ' 2027', ' every', ' app']),
+            ('In two thousand twenty-seven every app', [' In', ' 2027', ' every', ' app']),
+            ('forty thousand EU websites', [' 40', ',000', ' EU', ' websites']),
+            ('a hundred minutes', [' 100', ' minutes']),
+            ('one-point-five trillion observations', [' 1', '.5', ' trillion', ' observations']),
+            ('one point two five trillion', [' 1', '.25', ' trillion']),
+            ('9,000,000 routers', [' 9', ' million', ' routers']),
+            ('the twenty-ninth of December', [' the', ' 29th', ' of', ' December']),
+            ('December fifth', [' December', ' 5th']),
+            ('GPT-Six Astra', [' GPT', '-6', ' Astra']),
+            ('SHA-256 verified', [' SHA', '-256', ' verified']),
+            ('SHA 256 verified', [' SHA', '-256', ' verified']),
+            ('vision-language models', [' vision', ' language', ' models']),
+            ('opt out of training', [' opt', '-out', ' of', ' training']),
+            ('ten-billion-pixel image', [' 10', ' billion', ' pixel', ' image']),
+            ('ChatGPT and OpenAI', [' Chat', ' GPT', ' and', ' Open', ' AI']),
+            ('US stores', [' U', '.S.', ' stores']),
+            ('×365 fakes', [' ×', ' 365', ' fakes']),
+        ]:
+            with self.subTest(script=script):
+                aligned = self.heard(script, pieces)
+                self.assertEqual(' '.join(w['text'] for w in aligned), script)
+                self.assertEqual((aligned[0]['start'], aligned[-1]['end']), (0., len(pieces) * .5 - .1))
+
+    def test_a_different_word_number_or_name_is_still_refused(self):
+        for script, pieces in [
+            ('six hundred fifty pages', [' 615', ' pages']),
+            ('six hundred fifty pages', [' 650', ',000', ' pages']),
+            ('twenty-five-fifty packs', [' 2050', ' packs']),
+            ('zero point five', [' 0', '.05']),
+            ('forty thousand sites', [' 14', ',000', ' sites']),
+            ('one point two million accounts', [' $1', '.2', ' million', ' accounts']),
+            ('five million dollars', [' 5', ' million', ' euros']),
+            ('at 3:30 today', [' at', ' 330', ' today']),
+            ('minus 256 degrees', [' 256', ' degrees']),
+            ('now here', [' nowhere']),
+            ('nowhere', [' now', ' here']),
+            ('Neon Node', [' Neon', ' Note']),
+            ('RTINGS found it', [' Writings', ' found', ' it']),
+            ('flybys succeeded', [' flyby', ' succeeded']),
+            ('It may stop', [' It', ' stop']),
+            ('Between one hundred and five hundred', [' Between', ' 100', ' and', ' 600']),
+        ]:
+            with self.subTest(script=script, heard=pieces), self.assertRaises(voice.SpeechPerformanceError):
+                self.heard(script, pieces)
+
+    def test_two_numbers_side_by_side_stay_two_numbers(self):
+        for script, pieces in [
+            ('Between one hundred and five hundred people', [' Between', ' 100', ' and', ' 500', ' people']),
+            ('It opens in twenty twenty-nine. Thirty-six wheels turn it.',
+             [' It', ' opens', ' in', ' 2029', '.', ' 36', ' wheels', ' turn', ' it', '.']),
+            ('It took one hundred. Twenty people watched.', [' It', ' took', ' 100', '.', ' 20', ' people', ' watched', '.']),
+        ]:
+            with self.subTest(script=script):
+                self.assertEqual(' '.join(w['text'] for w in self.heard(script, pieces)), script)
+
+    def test_captions_keep_their_timing_around_a_spelled_number(self):
+        aligned = self.heard('It ran five hundred and forty-five pages.', [' It', ' ran', ' 545', ' pages', '.'])
+        self.assertEqual(aligned, [dict(text='It', start=0., end=.4), dict(text='ran', start=.5, end=.9),
+                                   dict(text='five hundred and forty-five', start=1., end=1.4),
+                                   dict(text='pages.', start=1.5, end=1.9)])
+
+    def test_a_number_heard_word_for_word_keeps_each_word_timing(self):
+        for script in ('It turned one hundred eighty degrees', 'It opens in twenty twenty-seven here', 'It is two point two six now'):
+            with self.subTest(script=script):
+                aligned = self.heard(script, [' ' + token for token in script.split()])
+                self.assertEqual([w['text'] for w in aligned], script.split())
+                self.assertEqual([w['start'] for w in aligned], [i * .5 for i in range(len(aligned))])
+
+    def test_the_recognizer_spacing_reaches_the_matcher(self):
+        def transcribe(path, **settings):
+            return [SimpleNamespace(words=[SimpleNamespace(word=w, start=.1 + i * .4, end=.4 + i * .4)
+                                           for i, w in enumerate((' SHA', '-256', ' checked', ' 40', ',000', ' files'))])], None
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {'GEMINI_API_KEY': 'test'}), \
+             patch.object(voice.urllib.request, 'urlopen', return_value=self.response()) as api, \
+             patch.object(voice, '_alignment_model', return_value=SimpleNamespace(transcribe=transcribe)):
+            batch = [dict(idx=i, text=t, out_path=str(Path(directory) / f'{i}.wav'))
+                     for i, t in enumerate(('SHA-256 checked', 'forty thousand files'))]
+            result = voice.synthesize_scenes(batch)
+            self.assertEqual([w['text'] for i in (0, 1) for w in result[i]['words']],
+                             ['SHA-256', 'checked', 'forty thousand', 'files'])
+            self.assertEqual(api.call_count, 1)
 
     def test_quota_failure_stops_requests_and_cleans_audio(self):
         import main
