@@ -89,6 +89,7 @@ import { loadFont as ComicNeue } from "@remotion/google-fonts/ComicNeue";
 import { loadFont as BowlbyOne } from "@remotion/google-fonts/BowlbyOne";
 import { loadFont as Michroma } from "@remotion/google-fonts/Michroma";
 import { loadFont as KronaOne } from "@remotion/google-fonts/KronaOne";
+import { cancelRender, continueRender, delayRender } from "remotion";
 import { FACES, type FaceKey } from "./faces";
 import { metricsOf, type FaceMetrics } from "./text";
 
@@ -97,7 +98,7 @@ export type { FaceKey } from "./faces";
 type Loader = (
   style: "normal" | "italic",
   options: { weights: string[]; subsets: string[] },
-) => { fontFamily: string; waitUntilDone: () => Promise<unknown> };
+) => { fontFamily: string; fonts: Record<string, Record<string, Record<string, string>>>; waitUntilDone: () => Promise<unknown> };
 
 const LOADERS = {
   BarlowCondensed,
@@ -196,6 +197,15 @@ export interface Face {
    * fails the render through the loader itself). Canvas effects wait on it
    * before measuring or drawing text: CSS text needs no wait. */
   ready: Promise<void>;
+  /** The face's whole weight range, when one file holds every weight. */
+  range: { url: string; min: number; max: number } | null;
+}
+
+/** The weights of a family that ships them all in the file already loaded. */
+function rangeOf(files: Record<string, Record<string, string>>, weight: number): Face["range"] {
+  const all = Object.keys(files).map(Number).sort((a, b) => a - b);
+  const url = files[String(weight)]?.latin;
+  return url && all.length > 1 && all.every((w) => files[String(w)].latin === url) ? { url, min: all[0], max: all[all.length - 1] } : null;
 }
 
 const cache = new Map<FaceKey, Face>();
@@ -207,14 +217,36 @@ export function face(key: FaceKey): Face {
   const load = LOADERS[spec.module];
   if (!load) throw new Error(`fonts.ts has no loader for "${spec.module}"`);
   const style = spec.italic ? "italic" : "normal";
-  const { fontFamily, waitUntilDone } = load(style, { weights: [String(spec.weight)], subsets: ["latin"] });
+  const { fontFamily, fonts, waitUntilDone } = load(style, { weights: [String(spec.weight)], subsets: ["latin"] });
   const ready = waitUntilDone().then(
     () => undefined,
     () => undefined,
   );
-  const out: Face = { key, family: fontFamily, weight: spec.weight, style, m: metricsOf(key), ready };
+  const out: Face = { key, family: fontFamily, weight: spec.weight, style, m: metricsOf(key), ready, range: rangeOf(fonts[style], spec.weight) };
   cache.set(key, out);
   return out;
+}
+
+const stretched = new Map<FaceKey, string>();
+
+/** The CSS family of a face registered over its whole weight range, so its
+ * weight can be animated. Holds the render until it is loaded. Only for a
+ * face whose `range` is not null. */
+export function flexFamily(f: Face): string {
+  const hit = stretched.get(f.key);
+  if (hit) return hit;
+  const { url, min, max } = f.range!;
+  const family = `${f.family} Flex`;
+  stretched.set(f.key, family);
+  const handle = delayRender(`stretchable ${f.key}`);
+  new FontFace(family, `url(${url}) format("woff2")`, { weight: `${min} ${max}`, style: f.style })
+    .load()
+    .then((loaded) => {
+      document.fonts.add(loaded);
+      continueRender(handle);
+    })
+    .catch((e) => cancelRender(e));
+  return family;
 }
 
 /** Resolves once every face asked for so far is loaded: DOM text can then be

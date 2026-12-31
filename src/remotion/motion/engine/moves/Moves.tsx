@@ -12,14 +12,14 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { SLOT_MAIN, slotSalt, treatmentPick } from "../library/picks";
 import { clamp, hash } from "../rng";
-import { SAFE } from "../safe";
 import { EASE, prog } from "../timeline";
 import type { Beat, MotionStyle, StyleMoves } from "../types";
+import { ActView } from "./Acts";
+import { lenOf, type ActPlan } from "./acts";
 import { useHeadline, type Headline } from "./headline";
+import { CY, H, OVER, W, Word, px, sizeFor } from "./parts";
 import { HANG, KICK, OPEN_AT, OPEN_LAND, SLAM_DROP, heroNumber, kickAt, partAt, shards, type Opener } from "./plan";
 
-const { W, H } = SAFE;
-const px = (v: number) => `${v.toFixed(2)}px`;
 
 export interface MovesProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -28,6 +28,7 @@ export interface MovesProps {
   look: any;
   beat: Beat;
   opener: Opener | null;
+  act: ActPlan | null;
   /** Scene-local frame of the spoken hit, -1 for none. */
   hit: number;
   children: React.ReactNode;
@@ -82,7 +83,7 @@ const Piece: React.FC<{ paint: StyleMoves<unknown>; look: unknown; pts: [number,
 
 const Behind: React.FC<{ color?: string }> = ({ color }) => (color ? <AbsoluteFill style={{ backgroundColor: color }} /> : null);
 
-type Open = Omit<MovesProps, "hit" | "opener"> & { paint: StyleMoves<unknown>; at: Headline; salt: number; p: number };
+type Open = Omit<MovesProps, "hit" | "opener" | "act"> & { paint: StyleMoves<unknown>; at: Headline; salt: number; p: number };
 
 const Shatter: React.FC<Open> = ({ paint, look, at, salt, children }) => {
   const f = useCurrentFrame();
@@ -170,9 +171,25 @@ const Crash: React.FC<Open> = ({ paint, look, at, salt, p, children }) => {
   );
 };
 
+/** A number over the frame, its word under it. `pop`: the word's scale as it
+ * lands, 0 = not yet. */
+export const Stat: React.FC<{ paint: StyleMoves<unknown>; look: unknown; lines: string[]; pop: number }> = ({ paint, look, lines, pop }) => {
+  const p = { paint, look };
+  const a = sizeFor(p, 0, lines[0], 880, lines.length > 1 ? 620 : 720);
+  if (lines.length < 2) return <Word {...p} text={lines[0]} size={a} />;
+  const b = sizeFor(p, 1, lines[1], 860, 250);
+  // The pair is centred on the column as one block.
+  const top = CY - (a * 0.8 + b) / 2;
+  return (
+    <>
+      <Word {...p} text={lines[0]} size={a} y={top + a * 0.4} />
+      {pop > 0 && <Word {...p} voice={1} text={lines[1]} size={b} y={top + a * 0.8 + b * 0.6} transform={pop === 1 ? "" : `scale(${pop.toFixed(4)})`} />}
+    </>
+  );
+};
+
 const Slam: React.FC<Open> = ({ paint, look, beat, at, p, children }) => {
   const f = useCurrentFrame();
-  const Giant = paint.Giant;
   const landed = OPEN_AT + 4;
   const lines = heroNumber(beat) ?? [];
   // A second line lands on its own, with its own jolt.
@@ -187,7 +204,10 @@ const Slam: React.FC<Open> = ({ paint, look, beat, at, p, children }) => {
     <>
       <AbsoluteFill style={{ isolation: "isolate" }}>{children}</AbsoluteFill>
       <AbsoluteFill style={{ transformOrigin: !drop ? "50% 41%" : `${px(at.x)} ${px(at.y)}`, transform: `translate(${px(jolt)}, ${px(-jolt * 0.6)}) scale(${scale.toFixed(4)}) rotate(${drop ? ((1 - q) * -14).toFixed(2) : 0}deg)` }}>
-        <Giant look={look} lines={lines} pops={lines.map((_, i) => (i === 0 ? 1 : f < second - 3 ? 0 : 1 + 1.4 * (1 - prog(f, second - 3, second, EASE.in))))} />
+        <div style={{ position: "absolute", inset: -OVER }}>
+          <paint.Field look={look} v={0} />
+        </div>
+        <Stat paint={paint} look={look} lines={lines} pop={f < second - 3 ? 0 : 1 + 1.4 * (1 - prog(f, second - 3, second, EASE.in))} />
       </AbsoluteFill>
     </>
   );
@@ -225,11 +245,18 @@ const Opening: React.FC<MovesProps & { paint: StyleMoves<unknown>; opener: Opene
 };
 
 export const Moves: React.FC<MovesProps> = (props) => {
-  const { style, look, beat, opener, hit, children } = props;
+  const { style, look, beat, opener, act, hit, children } = props;
+  const f = useCurrentFrame();
   const paint = style.moves as StyleMoves<unknown> | undefined;
   if (!paint) return <>{children}</>;
   const salt = Math.floor(hash(style.kindSalt(look), 700 + beat.index) * 0x7fffffff);
   if (opener) return <Opening {...props} paint={paint} opener={opener} salt={salt} />;
+  if (act && f >= act.at && f < act.at + lenOf(act.kind))
+    return (
+      <ActView style={style} paint={paint} look={look} beat={beat} plan={act} salt={salt}>
+        {children}
+      </ActView>
+    );
   return (
     <Kicked paint={paint} look={look} salt={salt} at={hit} x={W / 2} y={H * 0.41}>
       {children}

@@ -341,6 +341,7 @@ export const contrastPairs = (look: NeonLook): ContrastPair[] => {
   for (const t of p.tubes) {
     for (const t2 of p.tubes) out.push({ fg: coreOf(t), bg: signOf(p, t2), min: 4.5, what: `${t} core on the giant sign lit ${t2}` });
     out.push({ fg: p.paint, bg: paneOf(p, t), min: 7, what: `paint on a pane tinted ${t}` });
+    out.push({ fg: plateOf(p), bg: coreOf(t), min: 4.5, what: `dark type on a solid ${t} shape` });
   }
   // Caption plate and lightbox panels over the brightest thing beneath them:
   // a reflected core on the floor, or a washed wall.

@@ -196,6 +196,10 @@ export function planMoves(beats: Beat[], starts: number[], words: Word[], fps: n
   });
 }
 
+/** Each cut's window, in frames from the scene change. Those that start before
+ * it cover the frame by 0 and uncover it after. */
+export const CUT_SPAN: Readonly<Record<Cut, [number, number]>> = { grow: [-14, 13], morph: [-9, 17], whip: [0, 11], world: [0, 21], match: [0, 14], flood: [-8, 14], curl: [0, 15], burn: [0, 17] };
+
 /** How far an act is in at scene frame f: 0 outside its window, 1 through its
  * middle, with `edge` frames each way. */
 export const actAt = (at: number, len: number, f: number, edge = 7): number => clamp(Math.min(f - at, at + len - 1 - f) / edge);

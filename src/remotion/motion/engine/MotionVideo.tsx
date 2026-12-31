@@ -14,11 +14,14 @@ import React from "react";
 import { AbsoluteFill, Audio, useCurrentFrame, useVideoConfig } from "remotion";
 import { activePhrase, buildPhrases } from "./captions";
 import { VoiceProvider } from "./fx/voice";
+import { CutStage } from "./moves/Cuts";
 import { Moves } from "./moves/Moves";
-import { moveCues, pickOpener, spokenHit } from "./moves/plan";
+import { face } from "./fonts";
+import { actCues, planMoves } from "./moves/acts";
+import { moveCues } from "./moves/plan";
 import { planBeats } from "./plan";
 import { SAFE } from "./safe";
-import { CurrentPlanContext, SceneTrack } from "./SceneTrack";
+import { BigCutsContext, CurrentPlanContext, SceneTrack } from "./SceneTrack";
 import { SfxTrack } from "./Sfx";
 import { buildStarts } from "./timeline";
 import type { MotionStyle, SceneData, Word } from "./types";
@@ -69,12 +72,11 @@ export const MotionVideo: React.FC<MotionVideoProps> = ({
   const moves = React.useMemo(
     () =>
       paint &&
-      beats.map((b, i) => ({
-        opener: pickOpener(b, style.kindSalt(look), paint.openers),
-        hit: spokenHit(b, subtitles ?? [], starts[i], fps),
-      })),
+      planMoves(beats, starts, subtitles ?? [], fps, style.kindSalt(look), { openers: paint.openers, cuts: paint.cuts, flex: face(paint.type(look, 0, 100).face).range !== null }),
     [paint, beats, starts, style, look, subtitles, fps],
   );
+
+  const bigCuts = React.useMemo(() => new Set((moves ?? []).flatMap((m, i) => (m.cut ? [i] : []))), [moves]);
 
   const t = f / fps;
   const phrase = activePhrase(phrases, t);
@@ -86,48 +88,58 @@ export const MotionVideo: React.FC<MotionVideoProps> = ({
     const scene = <Scene beat={beats[i]} look={look} enterAt={i === 0 ? style.hookEnter : 0} beatFrames={beatFrames} />;
     if (!moves) return scene;
     return (
-      <Moves style={style} look={look} beat={beats[i]} {...moves[i]}>
+      <Moves style={style} look={look} beat={beats[i]} opener={moves[i].opener} act={moves[i].act} hit={moves[i].hit}>
         {scene}
       </Moves>
     );
   };
 
+  const captions = phrase ? (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        right: 0,
+        bottom: `${SAFE.captionBottom * 100}%`,
+        display: "flex",
+        justifyContent: "center",
+        pointerEvents: "none",
+        zIndex: 60,
+      }}
+    >
+      <Captions look={look} phrase={phrase} t={t} />
+    </div>
+  ) : null;
+
+  const stage = (words: React.ReactNode) => (
+    <Stage
+      look={look}
+      seed={seed}
+      beats={beats}
+      starts={starts}
+      beatFrames={beatFrames}
+      renderScene={renderScene}
+      track={<SceneTrack beats={beats} starts={starts} renderScene={renderScene} />}
+      captions={words}
+    />
+  );
+
   return (
     <AbsoluteFill>
       {audio && voiceoverSrc && <Audio src={voiceoverSrc} volume={1} />}
       {audio && musicSrc && <Audio src={musicSrc} volume={0.18} loop />}
-      {audio && <SfxTrack beats={beats} starts={starts} cuesFor={(b) => [...style.sfxFor(b, look), ...(moves ? moveCues(moves[b.index].opener, moves[b.index].hit) : [])]} />}
+      {audio && <SfxTrack beats={beats} starts={starts} cuesFor={(b) => [...style.sfxFor(b, look), ...(moves ? [...moveCues(moves[b.index].opener, moves[b.index].hit), ...actCues(moves[b.index].act)] : [])]} />}
 
       <CurrentPlanContext.Provider value={!legacyPlan}>
+      <BigCutsContext.Provider value={bigCuts}>
       <VoiceProvider src={style.usesVoice && audio ? voiceoverSrc : undefined}>
-        <Stage
-          look={look}
-          seed={seed}
-          beats={beats}
-          starts={starts}
-          beatFrames={beatFrames}
-          renderScene={renderScene}
-          track={<SceneTrack beats={beats} starts={starts} renderScene={renderScene} />}
-          captions={
-            phrase ? (
-              <div
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  right: 0,
-                  bottom: `${SAFE.captionBottom * 100}%`,
-                  display: "flex",
-                  justifyContent: "center",
-                  pointerEvents: "none",
-                  zIndex: 60,
-                }}
-              >
-                <Captions look={look} phrase={phrase} t={t} />
-              </div>
-            ) : null
-          }
-        />
+        {paint && moves ? (
+          <CutStage paint={paint} look={look} beats={beats} starts={starts} moves={moves} kindSalt={style.kindSalt(look)} stage={stage} captions={captions} />
+        ) : (
+          stage(captions)
+        )}
       </VoiceProvider>
+      </BigCutsContext.Provider>
       </CurrentPlanContext.Provider>
 
       {overlay}

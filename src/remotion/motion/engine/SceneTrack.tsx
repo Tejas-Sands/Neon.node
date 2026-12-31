@@ -29,6 +29,11 @@ import type { Beat } from "./types";
  * marks only when it is on: legacy-plan renders are a frozen baseline. */
 export const CurrentPlanContext = React.createContext(false);
 
+/** Scenes whose way out is a big cut (engine/moves/Cuts). The track then keeps
+ * no tail and drops the style's own cut on both sides of that boundary: the
+ * engine lays the old frame over the new one itself. */
+export const BigCutsContext = React.createContext<ReadonlySet<number>>(new Set());
+
 /** Scale the push reaches. 4% moves an edge ~18 px at the column side:
  * visible, and still inside the side and rail margins. */
 export const HOOK_PUSH = 0.04;
@@ -54,6 +59,12 @@ export interface SceneWrapProps {
   children: React.ReactNode;
 }
 
+/** The style's Wrap, except in the half of the scene next to a big cut. */
+const HalfWrap: React.FC<SceneWrapProps & { Wrap: React.FC<SceneWrapProps>; bareIn: boolean; bareOut: boolean }> = ({ Wrap, bareIn, bareOut, ...props }) => {
+  const f = useCurrentFrame();
+  return (f < props.beat.dur / 2 ? bareIn : bareOut) ? <>{props.children}</> : <Wrap {...props} />;
+};
+
 export const SceneTrack: React.FC<{
   beats: Beat[];
   starts: number[];
@@ -62,14 +73,19 @@ export const SceneTrack: React.FC<{
   Wrap?: React.FC<SceneWrapProps>;
 }> = ({ beats, starts, renderScene, tail = 0, Wrap }) => {
   const push = React.useContext(CurrentPlanContext);
+  const big = React.useContext(BigCutsContext);
   return (
   <>
     {beats.map((beat, i) => {
       const last = i === beats.length - 1;
       const scene = push && i === 0 ? <HookPush dur={beat.dur}>{renderScene(i)}</HookPush> : <AbsoluteFill>{renderScene(i)}</AbsoluteFill>;
       return (
-        <Sequence key={i} from={starts[i]} durationInFrames={beat.dur + (last ? 0 : Math.max(0, tail))} layout="none">
-          {Wrap ? (
+        <Sequence key={i} from={starts[i]} durationInFrames={beat.dur + (last || big.has(i) ? 0 : Math.max(0, tail))} layout="none">
+          {Wrap && (big.has(i - 1) || big.has(i)) ? (
+            <HalfWrap Wrap={Wrap} bareIn={big.has(i - 1)} bareOut={big.has(i)} index={i} beat={beat} last={last}>
+              {scene}
+            </HalfWrap>
+          ) : Wrap ? (
             <Wrap index={i} beat={beat} last={last}>
               {scene}
             </Wrap>

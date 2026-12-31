@@ -1,0 +1,604 @@
+{
+ "scenes": [
+  {
+   "type": "hero",
+   "durationInFrames": 90,
+   "imageUrl": "",
+   "title": "Robot vacuums got 40% cheaper",
+   "text": "Every robot on sale"
+  },
+  {
+   "type": "metric",
+   "durationInFrames": 180,
+   "imageUrl": "",
+   "text": "73% of homes",
+   "secondaryText": "Counted in one survey"
+  },
+  {
+   "type": "bar-chart",
+   "durationInFrames": 190,
+   "imageUrl": "",
+   "text": "Hours of battery",
+   "chartData": [
+    {
+     "label": "Phone",
+     "value": 12
+    },
+    {
+     "label": "Laptop",
+     "value": 30
+    },
+    {
+     "label": "Robot",
+     "value": 190
+    }
+   ]
+  },
+  {
+   "type": "split",
+   "durationInFrames": 200,
+   "imageUrl": "",
+   "title": "The battery",
+   "text": "The battery catches fire in a hacked car",
+   "secondaryText": "Found by one student"
+  },
+  {
+   "type": "metric",
+   "durationInFrames": 180,
+   "imageUrl": "",
+   "text": "9,000,000 routers",
+   "secondaryText": "Found in a single scan"
+  },
+  {
+   "type": "split",
+   "durationInFrames": 180,
+   "imageUrl": "",
+   "title": "Update tonight",
+   "text": "Update your router before you sleep",
+   "secondaryText": "Three taps in the app"
+  },
+  {
+   "type": "split",
+   "durationInFrames": 150,
+   "imageUrl": "",
+   "text": "Your phone is a camera too"
+  }
+ ],
+ "theme": {
+  "primaryColor": "#2dd4bf",
+  "secondaryColor": "#c084fc",
+  "overlayType": "clean",
+  "fontFamilyName": "Inter",
+  "musicTrack": "none",
+  "transitionStyle": "crossfade",
+  "aspectRatio": "9:16",
+  "seed": 11,
+  "formatPack": "motion-explainer",
+  "loopEnding": true,
+  "followHandle": "neon.node.tech",
+  "seriesLabel": "STAY SAFE"
+ },
+ "subtitles": [
+  {
+   "text": "Robot",
+   "start": 0.25,
+   "end": 0.57
+  },
+  {
+   "text": "vacuums",
+   "start": 0.61,
+   "end": 0.93
+  },
+  {
+   "text": "got",
+   "start": 0.97,
+   "end": 1.29
+  },
+  {
+   "text": "forty",
+   "start": 1.33,
+   "end": 1.65
+  },
+  {
+   "text": "percent",
+   "start": 1.69,
+   "end": 2.01
+  },
+  {
+   "text": "cheaper.",
+   "start": 2.05,
+   "end": 2.37
+  },
+  {
+   "text": "Seventy",
+   "start": 3.25,
+   "end": 3.57
+  },
+  {
+   "text": "three",
+   "start": 3.61,
+   "end": 3.93
+  },
+  {
+   "text": "percent",
+   "start": 3.97,
+   "end": 4.29
+  },
+  {
+   "text": "of",
+   "start": 4.33,
+   "end": 4.65
+  },
+  {
+   "text": "homes.",
+   "start": 4.69,
+   "end": 5.01
+  },
+  {
+   "text": "That",
+   "start": 5.05,
+   "end": 5.37
+  },
+  {
+   "text": "survey",
+   "start": 5.41,
+   "end": 5.73
+  },
+  {
+   "text": "counted",
+   "start": 5.77,
+   "end": 6.09
+  },
+  {
+   "text": "every",
+   "start": 6.13,
+   "end": 6.45
+  },
+  {
+   "text": "robot",
+   "start": 6.49,
+   "end": 6.81
+  },
+  {
+   "text": "in",
+   "start": 6.85,
+   "end": 7.17
+  },
+  {
+   "text": "all",
+   "start": 7.21,
+   "end": 7.53
+  },
+  {
+   "text": "those",
+   "start": 7.57,
+   "end": 7.89
+  },
+  {
+   "text": "homes.",
+   "start": 7.93,
+   "end": 8.25
+  },
+  {
+   "text": "The",
+   "start": 9.25,
+   "end": 9.57
+  },
+  {
+   "text": "battery",
+   "start": 9.61,
+   "end": 9.93
+  },
+  {
+   "text": "lasts",
+   "start": 9.97,
+   "end": 10.29
+  },
+  {
+   "text": "for",
+   "start": 10.33,
+   "end": 10.65
+  },
+  {
+   "text": "hours.",
+   "start": 10.69,
+   "end": 11.01
+  },
+  {
+   "text": "A",
+   "start": 11.05,
+   "end": 11.37
+  },
+  {
+   "text": "phone",
+   "start": 11.41,
+   "end": 11.73
+  },
+  {
+   "text": "lasts",
+   "start": 11.77,
+   "end": 12.09
+  },
+  {
+   "text": "twelve,",
+   "start": 12.13,
+   "end": 12.45
+  },
+  {
+   "text": "a",
+   "start": 12.49,
+   "end": 12.81
+  },
+  {
+   "text": "laptop",
+   "start": 12.85,
+   "end": 13.17
+  },
+  {
+   "text": "thirty,",
+   "start": 13.21,
+   "end": 13.53
+  },
+  {
+   "text": "but",
+   "start": 13.57,
+   "end": 13.89
+  },
+  {
+   "text": "the",
+   "start": 13.93,
+   "end": 14.25
+  },
+  {
+   "text": "robot",
+   "start": 14.29,
+   "end": 14.61
+  },
+  {
+   "text": "keeps",
+   "start": 14.65,
+   "end": 14.97
+  },
+  {
+   "text": "going",
+   "start": 15.01,
+   "end": 15.33
+  },
+  {
+   "text": "for",
+   "start": 15.37,
+   "end": 15.69
+  },
+  {
+   "text": "days",
+   "start": 15.73,
+   "end": 16.05
+  },
+  {
+   "text": "and",
+   "start": 16.09,
+   "end": 16.41
+  },
+  {
+   "text": "days.",
+   "start": 16.45,
+   "end": 16.77
+  },
+  {
+   "text": "The",
+   "start": 15.58,
+   "end": 15.9
+  },
+  {
+   "text": "battery",
+   "start": 15.94,
+   "end": 16.26
+  },
+  {
+   "text": "catches",
+   "start": 16.3,
+   "end": 16.62
+  },
+  {
+   "text": "fire.",
+   "start": 16.66,
+   "end": 16.98
+  },
+  {
+   "text": "A",
+   "start": 17.02,
+   "end": 17.34
+  },
+  {
+   "text": "student",
+   "start": 17.38,
+   "end": 17.7
+  },
+  {
+   "text": "found",
+   "start": 17.74,
+   "end": 18.06
+  },
+  {
+   "text": "it",
+   "start": 18.1,
+   "end": 18.42
+  },
+  {
+   "text": "in",
+   "start": 18.46,
+   "end": 18.78
+  },
+  {
+   "text": "a",
+   "start": 18.82,
+   "end": 19.14
+  },
+  {
+   "text": "hacked",
+   "start": 19.18,
+   "end": 19.5
+  },
+  {
+   "text": "car,",
+   "start": 19.54,
+   "end": 19.86
+  },
+  {
+   "text": "and",
+   "start": 19.9,
+   "end": 20.22
+  },
+  {
+   "text": "that",
+   "start": 20.26,
+   "end": 20.58
+  },
+  {
+   "text": "battery",
+   "start": 20.62,
+   "end": 20.94
+  },
+  {
+   "text": "keeps",
+   "start": 20.98,
+   "end": 21.3
+  },
+  {
+   "text": "burning",
+   "start": 21.34,
+   "end": 21.66
+  },
+  {
+   "text": "for",
+   "start": 21.7,
+   "end": 22.02
+  },
+  {
+   "text": "hours.",
+   "start": 22.06,
+   "end": 22.38
+  },
+  {
+   "text": "Nine",
+   "start": 22.25,
+   "end": 22.57
+  },
+  {
+   "text": "million",
+   "start": 22.61,
+   "end": 22.93
+  },
+  {
+   "text": "routers.",
+   "start": 22.97,
+   "end": 23.29
+  },
+  {
+   "text": "They",
+   "start": 23.33,
+   "end": 23.65
+  },
+  {
+   "text": "were",
+   "start": 23.69,
+   "end": 24.01
+  },
+  {
+   "text": "all",
+   "start": 24.05,
+   "end": 24.37
+  },
+  {
+   "text": "found",
+   "start": 24.41,
+   "end": 24.73
+  },
+  {
+   "text": "in",
+   "start": 24.77,
+   "end": 25.09
+  },
+  {
+   "text": "a",
+   "start": 25.13,
+   "end": 25.45
+  },
+  {
+   "text": "single",
+   "start": 25.49,
+   "end": 25.81
+  },
+  {
+   "text": "scan",
+   "start": 25.85,
+   "end": 26.17
+  },
+  {
+   "text": "of",
+   "start": 26.21,
+   "end": 26.53
+  },
+  {
+   "text": "the",
+   "start": 26.57,
+   "end": 26.89
+  },
+  {
+   "text": "open",
+   "start": 26.93,
+   "end": 27.25
+  },
+  {
+   "text": "routers",
+   "start": 27.29,
+   "end": 27.61
+  },
+  {
+   "text": "online.",
+   "start": 27.65,
+   "end": 27.97
+  },
+  {
+   "text": "Update",
+   "start": 28.25,
+   "end": 28.57
+  },
+  {
+   "text": "your",
+   "start": 28.61,
+   "end": 28.93
+  },
+  {
+   "text": "router",
+   "start": 28.97,
+   "end": 29.29
+  },
+  {
+   "text": "before",
+   "start": 29.33,
+   "end": 29.65
+  },
+  {
+   "text": "you",
+   "start": 29.69,
+   "end": 30.01
+  },
+  {
+   "text": "sleep.",
+   "start": 30.05,
+   "end": 30.37
+  },
+  {
+   "text": "It",
+   "start": 30.41,
+   "end": 30.73
+  },
+  {
+   "text": "takes",
+   "start": 30.77,
+   "end": 31.09
+  },
+  {
+   "text": "three",
+   "start": 31.13,
+   "end": 31.45
+  },
+  {
+   "text": "taps",
+   "start": 31.49,
+   "end": 31.81
+  },
+  {
+   "text": "in",
+   "start": 31.85,
+   "end": 32.17
+  },
+  {
+   "text": "the",
+   "start": 32.21,
+   "end": 32.53
+  },
+  {
+   "text": "app",
+   "start": 32.57,
+   "end": 32.89
+  },
+  {
+   "text": "and",
+   "start": 32.93,
+   "end": 33.25
+  },
+  {
+   "text": "the",
+   "start": 33.29,
+   "end": 33.61
+  },
+  {
+   "text": "router",
+   "start": 33.65,
+   "end": 33.97
+  },
+  {
+   "text": "restarts",
+   "start": 34.01,
+   "end": 34.33
+  },
+  {
+   "text": "itself.",
+   "start": 34.37,
+   "end": 34.69
+  },
+  {
+   "text": "Your",
+   "start": 34.25,
+   "end": 34.57
+  },
+  {
+   "text": "phone",
+   "start": 34.61,
+   "end": 34.93
+  },
+  {
+   "text": "is",
+   "start": 34.97,
+   "end": 35.29
+  },
+  {
+   "text": "a",
+   "start": 35.33,
+   "end": 35.65
+  },
+  {
+   "text": "camera",
+   "start": 35.69,
+   "end": 36.01
+  },
+  {
+   "text": "too,",
+   "start": 36.05,
+   "end": 36.37
+  },
+  {
+   "text": "so",
+   "start": 36.41,
+   "end": 36.73
+  },
+  {
+   "text": "cover",
+   "start": 36.77,
+   "end": 37.09
+  },
+  {
+   "text": "that",
+   "start": 37.13,
+   "end": 37.45
+  },
+  {
+   "text": "camera.",
+   "start": 37.49,
+   "end": 37.81
+  }
+ ],
+ "voiceoverUrl": ""
+}
