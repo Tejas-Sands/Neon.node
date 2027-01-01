@@ -2,74 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1787240206,
-   "posted_hour_utc": 15,
-   "channel": "news",
-   "topic": {
-    "title": "AliExpress runs silent WebAudio fingerprinting that breaks Bluetooth multipoint",
-    "subject": "AliExpress WebAudio fingerprinting",
-    "url": "https://blog.laserphile.com/2026/08/aliexpress-webpage-keeping-multipoint.html",
-    "source": "hn",
-    "keywords": [
-     "ipo"
-    ],
-    "viral_score": 9.98,
-    "sources": [
-     "hackernews",
-     "lobsters"
-    ],
-    "display_title": "AliExpress Silent Audio Tracking",
-    "angle": "An investigation reveals that AliExpress uses hidden WebAudio scripts for fingerprinting that hijack system audio and break Bluetooth multipoint connections.",
-    "insight": "WebAudio scripts can hijack system audio routing even with zero volume, proving that browser muting controls fail against advanced silent fingerprinting.",
-    "judge": "plan"
-   },
-   "style_pack": "ice-electric",
-   "format_pack": "facts-explainer",
-   "seed": 1394655757,
-   "voice": "en-US-JennyNeural",
-   "hook_type": "PACK-FACTS-EXPLAINER",
-   "style_epoch": 2,
-   "scene_count": 5,
-   "video_seconds": 26.3,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-4f5038",
-   "platforms": {
-    "instagram": {
-     "id": "18127264438672465",
-     "posted_at": 1787240263
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 7,
-      "reach": 6,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 5297,
-      "fetched_at": 1789736894
-     },
-     "snap72": {
-      "views": 7,
-      "reach": 6,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 5297,
-      "fetched_at": 1787495295
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1787295559,
    "posted_hour_utc": 6,
    "channel": "news",
@@ -11959,7 +11891,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6626,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1798697936
+      "fetched_at": 1798791570
      },
      "snap72": {
       "views": 6,
@@ -12045,7 +11977,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6211,
       "reels_skip_rate": 65.4,
-      "fetched_at": 1798697936
+      "fetched_at": 1798791570
      },
      "snap72": {
       "views": 148,
@@ -12134,7 +12066,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5064,
       "reels_skip_rate": 87.5,
-      "fetched_at": 1798697936
+      "fetched_at": 1798791570
      },
      "snap72": {
       "views": 19,
@@ -12218,7 +12150,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 755,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798697936
+      "fetched_at": 1798791570
      },
      "snap72": {
       "views": 4,
@@ -12657,7 +12589,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 717,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798697936
+      "fetched_at": 1798791570
      },
      "snap72": {
       "views": 2,
@@ -12744,7 +12676,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 964,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798697936
+      "fetched_at": 1798791570
      },
      "snap72": {
       "views": 7,
@@ -12828,7 +12760,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1844,
       "reels_skip_rate": 83.3,
-      "fetched_at": 1798697936
+      "fetched_at": 1798791570
      },
      "snap72": {
       "views": 6,
@@ -12914,7 +12846,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 2713,
       "reels_skip_rate": 81.8,
-      "fetched_at": 1798697936
+      "fetched_at": 1798791570
      },
      "snap72": {
       "views": 23,
@@ -12998,7 +12930,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1355,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798697936
+      "fetched_at": 1798791570
      },
      "snap72": {
       "views": 3,
@@ -13255,7 +13187,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4314,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798697936
+      "fetched_at": 1798791570
      },
      "snap72": {
       "views": 7,
@@ -13431,7 +13363,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5654,
       "reels_skip_rate": 40.0,
-      "fetched_at": 1798697936
+      "fetched_at": 1798791570
      },
      "snap72": {
       "views": 5,
@@ -13515,7 +13447,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3714,
       "reels_skip_rate": 79.0,
-      "fetched_at": 1798697936
+      "fetched_at": 1798791570
      },
      "snap72": {
       "views": 111,
@@ -14201,7 +14133,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8370,
       "reels_skip_rate": 58.3,
-      "fetched_at": 1798697936
+      "fetched_at": 1798791570
      },
      "snap72": {
       "views": 152,
@@ -14285,7 +14217,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3785,
       "reels_skip_rate": 70.0,
-      "fetched_at": 1798697936
+      "fetched_at": 1798791570
      },
      "snap72": {
       "views": 10,
@@ -14758,7 +14690,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 0,
+      "reels_skip_rate": 0.0,
+      "fetched_at": 1798791570
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14879,6 +14822,72 @@
     "instagram": {
      "id": "18144095257708644",
      "posted_at": 1798781066
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798791411,
+   "posted_hour_utc": 8,
+   "channel": "news",
+   "topic": {
+    "title": "M4 Max on Linux: up to 2.8\u00d7 the battery life",
+    "subject": "Linux M4 MacBook battery fixes",
+    "url": "https://axxzywastaken.github.io/aurora-feed/",
+    "source": "hn",
+    "keywords": [],
+    "viral_score": 8.38,
+    "sources": [
+     "hackernews"
+    ],
+    "display_title": "Linux update boosts M4 MacBook battery",
+    "angle": "Developers cut M4 MacBook power usage on Linux by fixing idle hardware and bypassing the GPU during video playback.",
+    "insight": "Linux users running Apple Silicon can get massive battery gains because software fixes now let idle hardware and the GPU stay asleep.",
+    "source_excerpt": "It now uses 32% to 64% less power, depending on what you are doing.",
+    "judge": "plan",
+    "closer": "send",
+    "remake_of": "gh-484719"
+   },
+   "style_pack": "motion:poster",
+   "format_pack": "motion-explainer",
+   "seed": 1789052116,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-STAKES-REVEAL",
+   "script_source": "form",
+   "style_epoch": 36,
+   "scene_count": 6,
+   "video_seconds": 30.0,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "battery"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 1,
+    "hook_seconds": 2.833,
+    "longest_scene_seconds": 6.867,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-b2b49c",
+   "platforms": {
+    "instagram": {
+     "id": "18152944504593099",
+     "posted_at": 1798791567
     }
    },
    "metrics": {

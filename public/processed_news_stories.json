@@ -3403,5 +3403,18 @@
   "entities": [],
   "ts": 1798781069,
   "session": "gh-e130b6"
+ },
+ {
+  "id": null,
+  "title": "M4 Max on Linux: up to 2.8\u00d7 the battery life",
+  "norm": "m4 max on linux up to 2 8 the battery life",
+  "subject_norm": "linux m4 macbook battery fixes",
+  "entities": [
+   "linux",
+   "apple",
+   "max"
+  ],
+  "ts": 1798791570,
+  "session": "gh-b2b49c"
  }
 ]
