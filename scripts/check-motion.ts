@@ -508,6 +508,22 @@ async function styles() {
     ok(typeof art.Object === "function" && typeof art.Ornament === "function", `${id}: art draws objects and ornaments`);
     ok(typeof art.ground === "function" && typeof art.ground(style.deriveLook(11)) === "string", `${id}: art.ground gives a CSS background`);
   }
+  // Dither: no number in a face that misdraws it, and quiz options all one size.
+  {
+    const { kitOf, fitRole, fitOne, fitSame, roleOf } = await import(path.join(MOTION, "styles/dither/kit.tsx"));
+    const { deriveLook } = await import(path.join(MOTION, "styles/dither/look.ts"));
+    const long = "Electroencephalographic imaging of distant spiral galaxies";
+    const o = { maxW: 760, base: 68, min: 28, maxLines: 2 };
+    for (let seed = 1; seed <= 12; seed++) {
+      const k = kitOf(deriveLook(seed));
+      const used = [roleOf(k, "num"), ...["40% faster", "GPT-4", "#1", "@neon"].flatMap((t) => [fitRole(k, "display", t, o).spec, fitOne(k, "kicker", t, 760, 32).spec])];
+      for (const s of used) ok(!/^(Silkscreen|PixelifySans)/.test(s.face.key), `dither seed ${seed}: a number is never set in ${s.face.key}`);
+      for (const texts of [[long, "Saturn", "Uranus"], ["48 moons", "Saturn", long]]) {
+        const fits = fitSame(k, "display", texts, o);
+        eq(new Set(fits.map((x: { size: number; spec: { face: { key: string } } }) => `${x.size} ${x.spec.face.key}`)).size, 1, `dither seed ${seed}: options share one size and face`);
+      }
+    }
+  }
   // The Gallery's sample columns all resolve (vocabulary or legacy icon).
   const { GALLERY_OBJECTS } = await import(path.join(MOTION, "dev/Gallery.tsx"));
   const { ICONS } = await import(path.join(MOTION, "engine/icons.ts"));

@@ -56,6 +56,7 @@ import {
   inverted,
   keyWordIndex,
   numShape,
+  fitSame,
   roleOf,
   stepP,
   two,
@@ -405,7 +406,7 @@ const Versus: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const bAt = both ? versusSecond(beat.dur, at) : at;
   const vsH = both ? 130 : 0;
   const sideMaxH = both ? Math.floor((COL.h - (c.kicker ? KICK_H + 20 : 0) - vsH) / 2) - KICK_H : COL.h - (c.kicker ? KICK_H + 20 : 0) - KICK_H - 40;
-  const fitSide = (s: { label: string; body: string }, w = COL.w) => (s.body ? fitBlock(k, "display", s.body, { maxW: w, base: Math.round(84 * look.typeScale), min: 36, maxLines: 4 }, sideMaxH) : null);
+  const fitSide = (s: { label: string; body: string }, w = COL.w) => (s.body ? fitBlock(k, "display", s.body, { maxW: w, base: Math.round(84 * look.typeScale), min: 36, maxLines: 4, group: [c.left.body, c.right.body] }, sideMaxH) : null);
   // V: each side's object at its right end (left of the rail), when both
   // sides keep their size and line count beside it; one size, one treatment.
   const sideIds = React.useContext(CurrentPlanContext) && both ? beat.objects.sides : null;
@@ -463,7 +464,7 @@ const Gates: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const ord = Math.round((T * 0.5 * (spec.grow ?? 1)) / 4) * 4;
   // L: an object at each row's right end (left of the rail) when every row
   // keeps its size and line count beside it; one size, one treatment.
-  const fitRow = (it: string, w: number) => fitBlock(k, "display", it, { maxW: w, base, min: 30, maxLines: n <= 2 ? 4 : 2 }, rowMaxH);
+  const fitRow = (it: string, w: number) => fitBlock(k, "display", it, { maxW: w, base, min: 30, maxLines: n <= 2 ? 4 : 2, group: items }, rowMaxH);
   const ids = React.useContext(CurrentPlanContext) && beat.objects.items && beat.objects.items.length === n ? beat.objects.items : null;
   const RS = clamp(Math.round((base * 1.15) / CELL) * CELL, 72, 112);
   const fits0 = items.map((it) => fitRow(it, textW));
@@ -502,18 +503,16 @@ const Options: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const T = 80;
   const textW = COL.w - T - 30;
   const want = Math.round((n <= 2 ? 84 : n === 3 ? 76 : 68) * look.typeScale);
-  const sizeAt = (w: number) => Math.min(...items.map((it) => fitRole(k, "display", it, { maxW: w, base: want, min: 28, maxLines: 2 }).size), want);
-  const fitsAt = (w: number, sz: number) => items.map((it) => fitRole(k, "display", it, { maxW: w, base: sz, min: sz, maxLines: 2 }));
-  const size = sizeAt(textW);
-  const fits0 = fitsAt(textW, size);
+  const fitsAt = (w: number) => fitSame(k, "display", items, { maxW: w, base: want, min: 28, maxLines: 2 });
+  const fits0 = fitsAt(textW);
   // L: an object at each option's right end only when the options keep
   // their one size and every line count beside it. NEUTRAL: every option's
   // object is drawn the same way (one salt, one size, the rows' stagger).
   const ids = React.useContext(CurrentPlanContext) && beat.objects.items && beat.objects.items.length === n ? beat.objects.items : null;
   const OS = 88;
   const optW = RIGHT - COL.x - T - 30 - OS - 24;
-  const fits1 = ids && sizeAt(optW) === size ? fitsAt(optW, size) : null;
-  const rows = ids && fits1 && fits1.every((ft, j) => ft.lines.length === fits0[j].lines.length) ? ids : null;
+  const fits1 = ids ? fitsAt(optW) : null;
+  const rows = ids && fits1 && fits1.every((ft, j) => ft.size === fits0[j].size && ft.lines.length === fits0[j].lines.length) ? ids : null;
   const fits = rows && fits1 ? fits1 : fits0;
   const rowSalt = saltFor(look, beat, slotItem(0));
   const h = Math.max(T, ...fits.map((x) => Math.round(x.height)));
@@ -621,7 +620,7 @@ const Bars: React.FC<Ctx> = ({ beat, look, enterAt }) => {
         : n === 4
           ? { bh: 44, label: 44, val: 48, gap: 32 }
           : { bh: 36, label: 38, val: 40, gap: 22 };
-  const m = { ...rows, val: rows.val * (spec.grow ?? 1) };
+  const m = { ...rows, val: Math.floor((rows.val * (spec.grow ?? 1)) / 4) * 4 };
   const valW = valuePx(m.val) + 30;
   const reach = Math.floor((COL.w - valW) / CELL) * CELL;
   return (

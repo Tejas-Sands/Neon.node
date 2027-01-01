@@ -176,8 +176,19 @@ export interface RoleSpec {
   grow?: number;
 }
 
-export const roleOf = (k: Kit, role: Role): RoleSpec => {
+const NUMERIC = /[\d%#@]/;
+
+/** A role's type. `text` is what it will set: a pairing with a number face
+ * gives it every text that holds a number. */
+export const roleOf = (k: Kit, role: Role, text = ""): RoleSpec => {
   const p = k.look.pairing;
+  if (p.num && role !== "copy" && (role === "num" || NUMERIC.test(text))) {
+    const { face: key, grow } = p.num;
+    if (role === "num") return { face: face(key), track: 0, lh: 1, upper: false, tabular: true, snap: p.snap, grow };
+    // In capitals, and on the same line height, as the words around it.
+    const words = roleOf(k, role);
+    return { ...words, face: face(key), upper: true, lh: words.lh / grow, grow };
+  }
   if (role === "display") return { face: k.display, track: 0, lh: p.lh, upper: false, tabular: false, snap: p.snap, grow: p.grow };
   if (role === "num") return { face: k.display, track: 0, lh: 1, upper: false, tabular: true, snap: p.snap, grow: p.grow };
   if (role === "kicker") return { face: k.kick, track: 0.04, lh: 1.3, upper: true, tabular: false, snap: 2 };
@@ -191,6 +202,8 @@ export interface FitOpts {
   base: number;
   min?: number;
   maxLines: number;
+  /** The texts this one sits among: one number anywhere, one face for all. */
+  group?: string[];
 }
 
 export interface Fitted extends Fit {
@@ -205,18 +218,25 @@ const fitCache = new Map<string, Fit>();
 /** Fit `text` in a role with the engine's whole-word fitter, lines balanced;
  * the size then snaps DOWN to the role's pixel grid (the lines still fit). */
 export function fitRole(k: Kit, role: Role, text: string, o: FitOpts): Fitted {
-  const spec = roleOf(k, role);
+  const spec = roleOf(k, role, o.group?.join(" ") ?? text);
   const str = spec.upper ? text.toUpperCase() : text;
   const key = `${spec.face.key}|${spec.track}|${spec.tabular ? 1 : 0}|${o.maxW}|${o.base}|${o.min ?? ""}|${o.maxLines}|${str}`;
   let fit = fitCache.get(key);
   if (!fit) {
-    fit = fitLines(str, spec.face.m, { maxW: o.maxW, base: o.base * (spec.grow ?? 1), min: o.min, maxLines: o.maxLines, trackingEm: spec.track, tabular: spec.tabular, balance: true });
+    fit = fitLines(str, spec.face.m, { maxW: o.maxW, base: Math.round(o.base * (spec.grow ?? 1)), min: o.min, maxLines: o.maxLines, trackingEm: spec.track, tabular: spec.tabular, balance: true });
     if (fitCache.size > 4000) fitCache.clear();
     fitCache.set(key, fit);
   }
   const size = snapDown(fit.size, spec.snap);
   const widths = fit.lines.map((ln) => textWidth(ln, spec.face.m, size, spec.track, spec.tabular));
   return { ...fit, size, spec, widths, width: Math.max(0, ...widths), height: fit.lines.length * size * spec.lh };
+}
+
+/** Several texts in one face at one size: the largest that suits them all. */
+export function fitSame(k: Kit, role: Role, texts: string[], o: FitOpts): Fitted[] {
+  const all = texts.map((t) => fitRole(k, role, t, { ...o, group: texts }));
+  const size = Math.min(...all.map((x) => x.size));
+  return texts.map((t, i) => fitRole(k, role, t, { ...o, group: texts, base: size / (all[i].spec.grow ?? 1), min: size }));
 }
 
 /** fitRole under a height budget: the base steps down until the block fits. */
@@ -234,7 +254,7 @@ export function fitBlock(k: Kit, role: Role, text: string, o: FitOpts, maxH?: nu
 
 /** One-line fit in a role, snapped. */
 export function fitOne(k: Kit, role: Role, text: string, maxW: number, base: number): { size: number; text: string; width: number; spec: RoleSpec } {
-  const spec = roleOf(k, role);
+  const spec = roleOf(k, role, text);
   const str = (spec.upper ? text.toUpperCase() : text).trim().split(/\s+/).filter(Boolean).join(" ");
   const size = snapDown(fitOneLine(str, spec.face.m, { maxW, base: base * (spec.grow ?? 1), trackingEm: spec.track, tabular: spec.tabular }), spec.snap);
   return { size, text: str, width: textWidth(str, spec.face.m, size, spec.track, spec.tabular), spec };

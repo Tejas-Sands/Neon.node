@@ -91,10 +91,13 @@ export interface DitherPairing {
   snap: number;
   /** Times every base size, for a display face drawn small in its em. */
   grow?: number;
+  /** Sets the numbers, and any headline or label with one in it. */
+  num?: { face: FaceKey; grow: number };
 }
 
 export const PAIRINGS: DitherPairing[] = [
-  { name: "silk", display: "Silkscreen-700", label: "GeistMono-500", kicker: "Silkscreen-700", lh: 1.12, snap: 4 },
+  // Silkscreen's bold fills in 4, %, # and @ ("40%" is solid blocks), so it sets words only.
+  { name: "silk", display: "Silkscreen-700", label: "GeistMono-500", kicker: "Silkscreen-700", lh: 1.12, snap: 4, num: { face: "Jersey10-400", grow: 1.2 } },
   // Was Pixelify Sans, whose 2 reads as 8 and B as G (21 looked like 81).
   { name: "jersey", display: "Jersey10-400", label: "GeistMono-500", kicker: "PressStart2P-400", lh: 0.92, snap: 4, grow: 1.2 },
   { name: "tiny", display: "Tiny5-400", label: "GeistMono-400", kicker: "Tiny5-400", lh: 1.06, snap: 4 },
