@@ -34,6 +34,7 @@ export const STREAM = {
   liquid: 0x550c7dc3,
   papercut: 0x72be5d74,
   deco: 0x80deb1fe,
+  desktop: 0x9bdc06a7,
 } as const;
 
 /** Seeded generator for a style's look. */
