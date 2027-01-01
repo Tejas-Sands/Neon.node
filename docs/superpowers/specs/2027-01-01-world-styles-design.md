@@ -33,7 +33,7 @@ All five have the big moves, the object library and every beat kind.
   a contrast pair in the style's `look.ts`.
 - Pixelify Sans is not used in Desktop: at label size 21 reads as 81 and B as
   G. Jersey 10 and Tektur keep them apart. (Terminal already avoids it for the
-  same reason. Dither still offers it as one of its display faces.)
+  same reason. Dither used it too, and moved to Jersey 10 the same day.)
 - Papercut shows no landscape and Desktop no real system's look.
 
 ## In the rotation

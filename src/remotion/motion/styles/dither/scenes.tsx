@@ -460,7 +460,7 @@ const Gates: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const textW = COL.w - T - 30;
   const rowMaxH = Math.floor((COL.h - (c.kicker ? KICK_H + 10 : 0) - (n - 1) * gap) / Math.max(1, n)) - 6;
   const spec = roleOf(k, "num");
-  const ord = Math.round(T * 0.5 / 4) * 4;
+  const ord = Math.round((T * 0.5 * (spec.grow ?? 1)) / 4) * 4;
   // L: an object at each row's right end (left of the rail) when every row
   // keeps its size and line count beside it; one size, one treatment.
   const fitRow = (it: string, w: number) => fitBlock(k, "display", it, { maxW: w, base, min: 30, maxLines: n <= 2 ? 4 : 2 }, rowMaxH);
@@ -529,7 +529,7 @@ const Options: React.FC<Ctx> = ({ beat, look, enterAt }) => {
         const t0 = first + j * U;
         return (
           <div key={j} style={{ position: rows ? "relative" : undefined, alignSelf: "stretch", height: h, display: "flex", alignItems: "center", gap: 30 }}>
-            <div style={{ width: T, height: T, flexShrink: 0, boxSizing: "border-box", border: `${BORDER}px solid ${k.ink}`, display: "flex", alignItems: "center", justifyContent: "center", ...typeCss(spec, 40), color: k.ink, ...ditherIn(k, t0) }}>{LETTERS[j]}</div>
+            <div style={{ width: T, height: T, flexShrink: 0, boxSizing: "border-box", border: `${BORDER}px solid ${k.ink}`, display: "flex", alignItems: "center", justifyContent: "center", ...typeCss(spec, 40 * (spec.grow ?? 1)), color: k.ink, ...ditherIn(k, t0) }}>{LETTERS[j]}</div>
             <Lines k={k} fit={fits[j]} color={k.ink} at={t0 + 2} />
             {rows && <Thing look={look} beat={beat} id={rows[j]} size={OS} at={t0 + 6} slot={slotItem(j)} salt={rowSalt} style={{ position: "absolute", right: RAIL_GAP, top: (h - OS) / 2 }} />}
           </div>
@@ -576,7 +576,7 @@ const Bars: React.FC<Ctx> = ({ beat, look, enterAt }) => {
   const valueOf = (v: number, g: number) => (g >= 1 ? formatValue(v) : formatLike(v * g, { decimals: decimalsOf(v), grouped: true }));
 
   if (columns) {
-    const valSize = Math.floor(Math.min(n <= 3 ? 52 : 44, ((P - 12) * 44) / Math.max(1, valuePx(44))) / 4) * 4;
+    const valSize = Math.floor(Math.min((n <= 3 ? 52 : 44) * (spec.grow ?? 1), ((P - 12) * 44) / Math.max(1, valuePx(44))) / 4) * 4;
     const cw = Math.min(150, Math.floor((P * 0.62) / CELL) * CELL);
     const labelH = Math.ceil(colLabel * 1.32) + 28;
     const valH = Math.ceil(valSize * 1.1) + 14;
@@ -613,7 +613,7 @@ const Bars: React.FC<Ctx> = ({ beat, look, enterAt }) => {
     );
   }
 
-  const m =
+  const rows =
     n <= 2
       ? { bh: 56, label: 52, val: 56, gap: 48 }
       : n === 3
@@ -621,6 +621,7 @@ const Bars: React.FC<Ctx> = ({ beat, look, enterAt }) => {
         : n === 4
           ? { bh: 44, label: 44, val: 48, gap: 32 }
           : { bh: 36, label: 38, val: 40, gap: 22 };
+  const m = { ...rows, val: rows.val * (spec.grow ?? 1) };
   const valW = valuePx(m.val) + 30;
   const reach = Math.floor((COL.w - valW) / CELL) * CELL;
   return (

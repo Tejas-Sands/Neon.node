@@ -172,12 +172,14 @@ export interface RoleSpec {
   tabular: boolean;
   /** Sizes snap down to a multiple of this. */
   snap: number;
+  /** Times the base size asked for. */
+  grow?: number;
 }
 
 export const roleOf = (k: Kit, role: Role): RoleSpec => {
   const p = k.look.pairing;
-  if (role === "display") return { face: k.display, track: 0, lh: p.lh, upper: false, tabular: false, snap: p.snap };
-  if (role === "num") return { face: k.display, track: 0, lh: 1, upper: false, tabular: true, snap: p.snap };
+  if (role === "display") return { face: k.display, track: 0, lh: p.lh, upper: false, tabular: false, snap: p.snap, grow: p.grow };
+  if (role === "num") return { face: k.display, track: 0, lh: 1, upper: false, tabular: true, snap: p.snap, grow: p.grow };
   if (role === "kicker") return { face: k.kick, track: 0.04, lh: 1.3, upper: true, tabular: false, snap: 2 };
   return { face: k.label, track: 0, lh: 1.32, upper: false, tabular: false, snap: 1 };
 };
@@ -208,7 +210,7 @@ export function fitRole(k: Kit, role: Role, text: string, o: FitOpts): Fitted {
   const key = `${spec.face.key}|${spec.track}|${spec.tabular ? 1 : 0}|${o.maxW}|${o.base}|${o.min ?? ""}|${o.maxLines}|${str}`;
   let fit = fitCache.get(key);
   if (!fit) {
-    fit = fitLines(str, spec.face.m, { maxW: o.maxW, base: o.base, min: o.min, maxLines: o.maxLines, trackingEm: spec.track, tabular: spec.tabular, balance: true });
+    fit = fitLines(str, spec.face.m, { maxW: o.maxW, base: o.base * (spec.grow ?? 1), min: o.min, maxLines: o.maxLines, trackingEm: spec.track, tabular: spec.tabular, balance: true });
     if (fitCache.size > 4000) fitCache.clear();
     fitCache.set(key, fit);
   }
@@ -222,7 +224,7 @@ export function fitBlock(k: Kit, role: Role, text: string, o: FitOpts, maxH?: nu
   let fit = fitRole(k, role, text, o);
   if (maxH === undefined) return fit;
   const floor = o.min ?? 1;
-  let base = Math.min(o.base, fit.size);
+  let base = Math.min(o.base, fit.size / (fit.spec.grow ?? 1));
   for (let i = 0; i < 10 && fit.height > maxH && base > floor; i++) {
     base = Math.max(floor, Math.floor(base * Math.min(0.94, maxH / fit.height)));
     fit = fitRole(k, role, text, { ...o, base });
@@ -234,7 +236,7 @@ export function fitBlock(k: Kit, role: Role, text: string, o: FitOpts, maxH?: nu
 export function fitOne(k: Kit, role: Role, text: string, maxW: number, base: number): { size: number; text: string; width: number; spec: RoleSpec } {
   const spec = roleOf(k, role);
   const str = (spec.upper ? text.toUpperCase() : text).trim().split(/\s+/).filter(Boolean).join(" ");
-  const size = snapDown(fitOneLine(str, spec.face.m, { maxW, base, trackingEm: spec.track, tabular: spec.tabular }), spec.snap);
+  const size = snapDown(fitOneLine(str, spec.face.m, { maxW, base: base * (spec.grow ?? 1), trackingEm: spec.track, tabular: spec.tabular }), spec.snap);
   return { size, text: str, width: textWidth(str, spec.face.m, size, spec.track, spec.tabular), spec };
 }
 

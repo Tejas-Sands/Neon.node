@@ -89,11 +89,14 @@ export interface DitherPairing {
   lh: number;
   /** Display sizes snap down to a multiple of this (crisp pixels). */
   snap: number;
+  /** Times every base size, for a display face drawn small in its em. */
+  grow?: number;
 }
 
 export const PAIRINGS: DitherPairing[] = [
   { name: "silk", display: "Silkscreen-700", label: "GeistMono-500", kicker: "Silkscreen-700", lh: 1.12, snap: 4 },
-  { name: "pixelify", display: "PixelifySans-700", label: "GeistMono-500", kicker: "PressStart2P-400", lh: 1.1, snap: 4 },
+  // Was Pixelify Sans, whose 2 reads as 8 and B as G (21 looked like 81).
+  { name: "jersey", display: "Jersey10-400", label: "GeistMono-500", kicker: "PressStart2P-400", lh: 0.92, snap: 4, grow: 1.2 },
   { name: "tiny", display: "Tiny5-400", label: "GeistMono-400", kicker: "Tiny5-400", lh: 1.06, snap: 4 },
 ];
 
