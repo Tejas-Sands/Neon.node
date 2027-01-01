@@ -248,7 +248,7 @@ export function makeScenes<L extends WorldLook>(W: World<L>, art: StyleArt<L>): 
             </>
           ),
         })
-      : { h: head.height, gap: tagGap(tag), at: t0, focus: true, draw: (b) => <div style={abs(b)}>{headNode(s.ink)}</div> };
+      : { h: head.height, gap: tagGap(tag), at: t0, focus: kind !== "hook" || !s.main, draw: (b) => <div style={abs(b)}>{headNode(s.ink)}</div> };
     let blocks: Block[] = [...tag, body];
     if (sub && !subIn) {
       // A payoff's line follows an arrow when the two fit side by side.
