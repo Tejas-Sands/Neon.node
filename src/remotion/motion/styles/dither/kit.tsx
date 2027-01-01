@@ -183,11 +183,11 @@ const NUMERIC = /[\d%#@]/;
 export const roleOf = (k: Kit, role: Role, text = ""): RoleSpec => {
   const p = k.look.pairing;
   if (p.num && role !== "copy" && (role === "num" || NUMERIC.test(text))) {
-    const { face: key, grow } = p.num;
+    const { face: key, grow, upper } = p.num;
     if (role === "num") return { face: face(key), track: 0, lh: 1, upper: false, tabular: true, snap: p.snap, grow };
-    // In capitals, and on the same line height, as the words around it.
+    // Cased like the pairing's own words, on the same line height.
     const words = roleOf(k, role);
-    return { ...words, face: face(key), upper: true, lh: words.lh / grow, grow };
+    return { ...words, face: face(key), upper: upper || words.upper, lh: words.lh / grow, grow };
   }
   if (role === "display") return { face: k.display, track: 0, lh: p.lh, upper: false, tabular: false, snap: p.snap, grow: p.grow };
   if (role === "num") return { face: k.display, track: 0, lh: 1, upper: false, tabular: true, snap: p.snap, grow: p.grow };

@@ -517,7 +517,7 @@ async function styles() {
     for (let seed = 1; seed <= 12; seed++) {
       const k = kitOf(deriveLook(seed));
       const used = [roleOf(k, "num"), ...["40% faster", "GPT-4", "#1", "@neon"].flatMap((t) => [fitRole(k, "display", t, o).spec, fitOne(k, "kicker", t, 760, 32).spec])];
-      for (const s of used) ok(!/^(Silkscreen|PixelifySans)/.test(s.face.key), `dither seed ${seed}: a number is never set in ${s.face.key}`);
+      for (const s of used) ok(!/^(Silkscreen|PixelifySans|Tiny5)/.test(s.face.key), `dither seed ${seed}: a number is never set in ${s.face.key}`);
       for (const texts of [[long, "Saturn", "Uranus"], ["48 moons", "Saturn", long]]) {
         const fits = fitSame(k, "display", texts, o);
         eq(new Set(fits.map((x: { size: number; spec: { face: { key: string } } }) => `${x.size} ${x.spec.face.key}`)).size, 1, `dither seed ${seed}: options share one size and face`);
