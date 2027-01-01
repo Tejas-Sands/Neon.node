@@ -1,8 +1,7 @@
 # Five more motion styles on a shared world base
 
 Date: 2027-01-01. Branch `wild-styles`. Asked for as "go wild with more
-animation styles". Not live: no style posts until it is added to
-`motion_styles.py`, and that waits for the user to watch the samples.
+animation styles". Live since 2027-01-01, on the user's "check and push".
 
 ## Why a shared base
 
@@ -37,13 +36,12 @@ All five have the big moves, the object library and every beat kind.
   same reason. Dither still offers it as one of its display faces.)
 - Papercut shows no landscape and Desktop no real system's look.
 
-## To go live
+## In the rotation
 
-1. The user watches `out/motion-styles/{tiles,liquid,papercut,deco,desktop}.mp4`.
-2. Append the approved ids to `STYLES` in `motion_styles.py` (append-only),
-   with topic leanings and a decision on people-types; update
-   `test_motion_styles.py`.
-3. `git pull --rebase`, push.
+- All five are in `motion_styles.STYLES`. people-types may use tiles, liquid
+  and papercut; deco and desktop are too formal or too technical for it.
+- Leanings: desktop to security (1.5) and builders (1.4), papercut to science
+  (1.4), deco to money (1.5), liquid to consumer (1.5), tiles to nothing.
 
 ## Left out
 

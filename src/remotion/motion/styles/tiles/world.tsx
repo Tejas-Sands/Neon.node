@@ -1,6 +1,7 @@
 // styles/tiles/world.tsx — Tiles' surfaces: colour blocks wiped in by a second
 // colour, one huge round corner each; bars stacked from the wall's shapes.
 import React from "react";
+import { mix } from "../../engine/color";
 import { clamp, hash } from "../../engine/rng";
 import { EASE, prog } from "../../engine/timeline";
 import { typeCss, type BarProps, type PanelProps, type World } from "../../engine/world";
@@ -39,10 +40,10 @@ const Panel: React.FC<PanelProps<TilesLook>> = ({ look, w, h, tone, i, j, f, at,
 };
 
 const Bar: React.FC<BarProps<TilesLook>> = ({ look, w, h, g, f, i, j, vertical, leader, track }) => {
-  const ground = groundOf(look, i);
   const fills = fillsOf(look, i);
   const base = leader ? fills[0] : fills[1 % fills.length];
-  const fig = leader ? fills.find((c) => c !== base && c !== ground) ?? ground : ground;
+  // A shade of the bar itself: in the ground's colour the bar lost its edges.
+  const fig = mix(base, onOf(look, base), 0.3);
   const side = vertical ? w : h;
   const len = (vertical ? h : w) * g;
   const n = Math.ceil((vertical ? h : w) / side);

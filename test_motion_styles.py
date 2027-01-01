@@ -45,7 +45,9 @@ N = len(ALL)
 ROUND1 = ("instrument", "blueprint", "paper", "poster", "terminal", "glass")
 BATCH1 = ("neon", "sketch", "transit", "isometric", "dither")
 BATCH2 = ("brutal", "comic", "riso", "chrome", "studio")
-WARM = ("paper", "poster", "glass", "neon", "sketch", "brutal", "comic", "riso")
+WORLDS = ("tiles", "liquid", "papercut", "deco", "desktop")
+WARM = ("paper", "poster", "glass", "neon", "sketch", "brutal", "comic", "riso",
+        "tiles", "liquid", "papercut")
 KW = dict(enabled=ALL, epsilon=0.2, min_bucket=3)
 
 
@@ -63,7 +65,9 @@ def draw(n, pack="motion-explainer", topic=None, recent=(), stats=None, seed0=10
 
 # --- The registry ------------------------------------------------------------
 check("append-only: the round-1 six keep their places", ALL[:6] == ROUND1, f"{ALL}")
-check("sixteen styles: batch 1 then batch 2 appended in order", ALL == ROUND1 + BATCH1 + BATCH2, f"{ALL}")
+check("twenty-one styles: each batch appended in order", ALL == ROUND1 + BATCH1 + BATCH2 + WORLDS, f"{ALL}")
+_ids = re.search(r"STYLE_IDS = \[([^\]]+)\]", open("src/remotion/motion/engine/types.ts", encoding="utf-8").read())
+check("the render side has exactly these styles", set(re.findall(r'"(\w+)"', _ids.group(1))) == set(ALL))
 check("people-types is limited to the warm styles",
       ms.PACK_STYLES == {"people-types": WARM}, f"{ms.PACK_STYLES}")
 check("ledger label", ms.ledger_label("paper") == "motion:paper")
@@ -73,7 +77,7 @@ check("enabled: unset means all", ms.enabled_styles(None) == ALL)
 check("enabled: empty means all", ms.enabled_styles("  ") == ALL)
 check("enabled: unknown ids are dropped", ms.enabled_styles("paper,bogus") == ("paper",),
       f"{ms.enabled_styles('paper,bogus')}")
-check("enabled: all-invalid means all sixteen", ms.enabled_styles("bogus") == ALL and len(ALL) == 16)
+check("enabled: all-invalid means all twenty-one", ms.enabled_styles("bogus") == ALL and len(ALL) == 21)
 check("enabled: registry order, case and spaces forgiven",
       ms.enabled_styles(" Glass , instrument,glass ") == ("instrument", "glass"),
       f"{ms.enabled_styles(' Glass , instrument,glass ')}")
@@ -109,7 +113,7 @@ check("unknown recent names are harmless", set(picks) == set(ALL), f"{picks}")
 # --- Pack eligibility --------------------------------------------------------
 warm = set(WARM)
 picks, _ = draw(2000, pack="people-types")
-check("people-types only gets the warm eight", set(picks) == warm, f"{picks}")
+check("people-types only gets the warm eleven", set(picks) == warm, f"{picks}")
 picks, _ = draw(2000, pack="people-types", enabled=("instrument", "terminal", "blueprint"))
 check("people-types stays warm even when those styles are disabled", set(picks) <= warm and picks,
       f"{picks}")
@@ -204,8 +208,10 @@ check("batch 2 leans: money brutal 1.4, paper still on top",
       money["brutal"] == 1.4 and money["paper"] > money["brutal"], f"{money}")
 check("batch 2 leans: consumer chrome 1.5, glass still on top",
       phone["chrome"] == 1.5 and phone["glass"] > phone["chrome"], f"{phone}")
-check("comic and riso have no lean anywhere",
-      all(w.get(st, 1.0) == 1.0 for w in (sec, space, money, phone, dev) for st in ("comic", "riso")))
+check("world leans: desktop security 1.5 and builders 1.4, papercut science 1.4, deco money 1.5, liquid consumer 1.5",
+      (sec["desktop"], dev["desktop"], space["papercut"], money["deco"], phone["liquid"]) == (1.5, 1.4, 1.4, 1.5, 1.5))
+check("comic, riso and tiles have no lean anywhere",
+      all(w.get(st, 1.0) == 1.0 for w in (sec, space, money, phone, dev) for st in ("comic", "riso", "tiles")))
 check("sketch has no lean anywhere", all(w.get("sketch", 1.0) == 1.0 for w in (sec, space, money, phone, dev)))
 check("every affinity weight is a known style inside [1.0, 1.8]",
       all(st in ALL and 1.0 <= w <= 1.8 for _, ws, _ in ms._AFFINITY for st, w in ws.items()))
