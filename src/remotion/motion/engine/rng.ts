@@ -31,6 +31,7 @@ export const STREAM = {
   chrome: 0xd807aa98,
   studio: 0x12835b01,
   tiles: 0x243185be,
+  liquid: 0x550c7dc3,
 } as const;
 
 /** Seeded generator for a style's look. */

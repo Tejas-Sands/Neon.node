@@ -125,7 +125,7 @@ export function makeScenes<L extends WorldLook>(W: World<L>, art: StyleArt<L>): 
       saltOf,
       /** Type on the ground. */
       words: (ft: Fitted, t: number, color: string, extra: { keyWord?: number; keyAt?: number } = {}) => (
-        <Lines fit={ft} color={color} align={align} line={(li) => W.line(look, f, t + li * STAG, li)} keyWord={extra.keyWord} keyCss={extra.keyAt !== undefined && f < extra.keyAt ? undefined : W.keyCss(look, ft.size, i)} />
+        <Lines fit={ft} color={color} align={align} css={ft.role === "display" && color === W.ink(look, i) ? W.big?.(look, ft.size, i) : undefined} line={(li) => W.line(look, f, t + li * STAG, li)} keyWord={extra.keyWord} keyCss={extra.keyAt !== undefined && f < extra.keyAt ? undefined : W.keyCss(look, ft.size, i)} />
       ),
     };
   };

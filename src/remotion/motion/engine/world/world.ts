@@ -89,6 +89,8 @@ export interface World<L extends WorldLook> {
   enter: (look: L, f: number, at: number, j: number) => React.CSSProperties;
   /** CSS of one line of type arriving. */
   line: (look: L, f: number, at: number, j: number) => React.CSSProperties;
+  /** Paint on display type that stands on the ground (never its size). */
+  big?: (look: L, size: number, i: number) => React.CSSProperties;
   /** Paint behind or on a key word. */
   keyCss: (look: L, size: number, i: number) => React.CSSProperties;
   Tag: React.FC<{ look: L; label: Fitted; i: number; f: number; at: number; alert: boolean }>;

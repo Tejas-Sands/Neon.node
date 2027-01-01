@@ -109,14 +109,15 @@ export interface LinesProps {
 export const Lines: React.FC<LinesProps> = ({ fit: ft, color, align = "left", line, keyWord = -1, keyCss, css }) => {
   let seen = 0;
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: align === "center" ? "center" : "flex-start", ...typeCss(ft.spec, ft.size, ft.role), color, ...css }}>
+    <div style={{ isolation: "isolate", display: "flex", flexDirection: "column", alignItems: align === "center" ? "center" : "flex-start", ...typeCss(ft.spec, ft.size, ft.role), color, ...css }}>
       {ft.lines.map((text, li) => {
         const words = text.split(" ");
         const hit = keyWord - seen;
         seen += words.length;
         const keyed = keyCss && hit >= 0 && hit < words.length;
         return (
-          <div key={li} style={line?.(li)}>
+          // A key word's block lies under the lines around it.
+          <div key={li} style={{ position: "relative", zIndex: keyed ? 0 : 1, ...line?.(li) }}>
             {keyed ? (
               <>
                 {words.slice(0, hit).map((w) => `${w} `).join("")}
