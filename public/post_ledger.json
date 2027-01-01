@@ -2,72 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1787218732,
-   "posted_hour_utc": 9,
-   "channel": "news",
-   "topic": {
-    "title": "Go 1.27",
-    "subject": "Go 1.27",
-    "url": "https://go.dev/blog/go1.27",
-    "source": "hn",
-    "keywords": [],
-    "viral_score": 8.42,
-    "sources": [
-     "hackernews",
-     "lobsters"
-    ],
-    "display_title": "Go 1.27 Released",
-    "angle": "Go 1.27 launches with major upgrades including generic methods and nested struct literal initialization.",
-    "insight": "Adding generic methods and nested struct initialization removes boilerplate code without sacrificing Go's trademark simplicity.",
-    "judge": "plan"
-   },
-   "style_pack": "matrix-green",
-   "format_pack": "legacy-news",
-   "seed": 68811535,
-   "voice": "en-US-JennyNeural",
-   "hook_type": "PROVOCATIVE QUESTION",
-   "style_epoch": 2,
-   "scene_count": 5,
-   "video_seconds": 42.2,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-599886",
-   "platforms": {
-    "instagram": {
-     "id": "17956343510997896",
-     "posted_at": 1787218790
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 42,
-      "reach": 39,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1276,
-      "fetched_at": 1789720261
-     },
-     "snap72": {
-      "views": 42,
-      "reach": 39,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1276,
-      "fetched_at": 1787461714
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1787240206,
    "posted_hour_utc": 15,
    "channel": "news",
@@ -13840,7 +13774,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4389,
       "reels_skip_rate": 81.8,
-      "fetched_at": 1798637833
+      "fetched_at": 1798781069
      },
      "snap72": {
       "views": 11,
@@ -14094,7 +14028,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 608,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798637833
+      "fetched_at": 1798781069
      },
      "snap72": {
       "views": 2,
@@ -14181,7 +14115,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 9490,
       "reels_skip_rate": 56.5,
-      "fetched_at": 1798637833
+      "fetched_at": 1798781069
      },
      "snap72": {
       "views": 27,
@@ -14522,9 +14456,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2585,
       "reels_skip_rate": 77.8,
-      "fetched_at": 1798637833
+      "fetched_at": 1798781069
      },
-     "snap72": null,
+     "snap72": {
+      "views": 10,
+      "reach": 8,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 2585,
+      "reels_skip_rate": 77.8,
+      "fetched_at": 1798781069
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14871,6 +14816,69 @@
     "instagram": {
      "id": "17998998249119412",
      "posted_at": 1798708848
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798781014,
+   "posted_hour_utc": 5,
+   "channel": "news",
+   "topic": {
+    "title": "Most frontier labs are tracking you, and you cannot stop them",
+    "subject": "AI coding tool privacy tracking",
+    "url": "https://awfulaitools.com/blog",
+    "source": "hn",
+    "keywords": [],
+    "viral_score": 8.17,
+    "sources": [],
+    "display_title": "AI coding tools track users anyway",
+    "angle": "AI coding tools like Claude Code and Codex CLI keep sending tracking identifiers even after users opt out of telemetry.",
+    "insight": "AI coding assistants can continue embedding stable machine identifiers in prompts and telemetry, even when privacy settings or analytics opt-outs are turned on.",
+    "source_excerpt": "Google's Antigravity IDE kept a machine ID on events marked as redacted.",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:chrome",
+   "format_pack": "motion-explainer",
+   "seed": 983356811,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-BROKEN-ASSUMPTION",
+   "script_source": "form",
+   "style_epoch": 36,
+   "scene_count": 6,
+   "video_seconds": 31.1,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "protect-yourself",
+    "signals": [
+     "tracking"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 2.9,
+    "longest_scene_seconds": 6.233,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-e130b6",
+   "platforms": {
+    "instagram": {
+     "id": "18144095257708644",
+     "posted_at": 1798781066
     }
    },
    "metrics": {
