@@ -161,6 +161,32 @@ export const FACES = {
   // Unbounded-900 above)
   "Michroma-400": f("Michroma", "Michroma", 400),
   "KronaOne-400": f("KronaOne", "Krona One", 400),
+
+  // --- Tiles: geometric sans faces (+ Unbounded-900 above)
+  "LeagueSpartan-800": f("LeagueSpartan", "League Spartan", 800),
+  "Jost-700": f("Jost", "Jost", 700),
+  "Jost-500": f("Jost", "Jost", 500),
+
+  // --- Liquid: swollen display faces (+ Fredoka-700/500 above)
+  "BagelFatOne-400": f("BagelFatOne", "Bagel Fat One", 400),
+  "DynaPuff-700": f("DynaPuff", "DynaPuff", 700),
+
+  // --- Papercut: soft heavy display faces + a friendly geometric copy face
+  "TitanOne-400": f("TitanOne", "Titan One", 400),
+  "LilitaOne-400": f("LilitaOne", "Lilita One", 400),
+  "Gabarito-900": f("Gabarito", "Gabarito", 900),
+  "Gabarito-600": f("Gabarito", "Gabarito", 600),
+
+  // --- Deco: 1920s display faces + a geometric copy face
+  "Limelight-400": f("Limelight", "Limelight", 400),
+  "Righteous-400": f("Righteous", "Righteous", 400),
+  "JosefinSans-700": f("JosefinSans", "Josefin Sans", 700),
+  "JosefinSans-600": f("JosefinSans", "Josefin Sans", 600),
+
+  // --- Desktop: system-font display (+ Jersey10-400, PixelifySans-700 above)
+  "Tektur-800": f("Tektur", "Tektur", 800),
+  "IBMPlexSans-500": f("IBMPlexSans", "IBM Plex Sans", 500),
+  "IBMPlexSans-700": f("IBMPlexSans", "IBM Plex Sans", 700),
 } as const satisfies Record<string, FaceSpec>;
 
 export type FaceKey = keyof typeof FACES;

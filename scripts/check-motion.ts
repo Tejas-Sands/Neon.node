@@ -376,7 +376,7 @@ const FORBIDDEN: [RegExp, string][] = [
 // Styles whose object library (styles/<id>/art.tsx) is built, in adoption
 // order. A style joins this list in the same commit that gives it `art`;
 // every other style must carry none, so a half-built art never ships.
-const ADOPTED: readonly string[] = ["paper", "sketch", "studio", "neon", "comic", "riso", "brutal", "isometric", "poster", "glass", "chrome", "transit", "dither", "blueprint", "terminal", "instrument"];
+const ADOPTED: readonly string[] = ["paper", "sketch", "studio", "neon", "comic", "riso", "brutal", "isometric", "poster", "glass", "chrome", "transit", "dither", "blueprint", "terminal", "instrument", "tiles"];
 
 /** The style registry, as production builds it. three's CommonJS build
  * warns once when loaded; that one warning is dropped so the check output
@@ -473,6 +473,11 @@ async function styles() {
     }
   }
   ok(built >= 1, "at least one style is built");
+  const world = path.join(MOTION, "engine/world");
+  for (const file of fs.readdirSync(world)) {
+    const src = fs.readFileSync(path.join(world, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
+    for (const [re, what] of FORBIDDEN) ok(!re.test(src), `world/${file}: no ${what}`);
+  }
 
   // The object library contract (types.ts StyleArt): an adopted style draws
   // at least 3 treatments, 3 variants of every ornament role, 3 entrances and

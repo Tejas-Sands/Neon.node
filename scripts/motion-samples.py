@@ -93,6 +93,7 @@ SAMPLES["comic"] = ("motion-allbeats", "lofi-chill", 11, SAMPLES["instrument"][3
 SAMPLES["riso"] = ("motion-explainer", "ambient-tech", 11, SAMPLES["terminal"][3])
 SAMPLES["chrome"] = ("motion-legacy-outro", "cosmic-synth", 11, SAMPLES["blueprint"][3])
 SAMPLES["studio"] = ("motion-rankings", "ambient-tech", 11, SAMPLES["poster"][3])
+SAMPLES["tiles"] = ("motion-allbeats", "lofi-chill", 11, SAMPLES["instrument"][3])
 
 # Styles that draw with WebGL (three.js) render with --gl=swangle, as in
 # production (main.py WEBGL_MOTION_STYLES).

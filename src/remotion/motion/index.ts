@@ -17,6 +17,7 @@ import { comic } from "./styles/comic";
 import { riso } from "./styles/riso";
 import { chrome } from "./styles/chrome";
 import { studio } from "./styles/studio";
+import { tiles } from "./styles/tiles";
 
 export { MotionVideo } from "./engine/MotionVideo";
 export { MOTION_EXPLAINER_PACK, resolveStyleId } from "./engine/resolve";
@@ -39,4 +40,5 @@ export const STYLES: Record<StyleId, MotionStyle> = {
   riso,
   chrome,
   studio,
+  tiles,
 };

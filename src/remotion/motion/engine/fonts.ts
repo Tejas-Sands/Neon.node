@@ -89,6 +89,18 @@ import { loadFont as ComicNeue } from "@remotion/google-fonts/ComicNeue";
 import { loadFont as BowlbyOne } from "@remotion/google-fonts/BowlbyOne";
 import { loadFont as Michroma } from "@remotion/google-fonts/Michroma";
 import { loadFont as KronaOne } from "@remotion/google-fonts/KronaOne";
+import { loadFont as LeagueSpartan } from "@remotion/google-fonts/LeagueSpartan";
+import { loadFont as Jost } from "@remotion/google-fonts/Jost";
+import { loadFont as BagelFatOne } from "@remotion/google-fonts/BagelFatOne";
+import { loadFont as DynaPuff } from "@remotion/google-fonts/DynaPuff";
+import { loadFont as TitanOne } from "@remotion/google-fonts/TitanOne";
+import { loadFont as LilitaOne } from "@remotion/google-fonts/LilitaOne";
+import { loadFont as Gabarito } from "@remotion/google-fonts/Gabarito";
+import { loadFont as Limelight } from "@remotion/google-fonts/Limelight";
+import { loadFont as Righteous } from "@remotion/google-fonts/Righteous";
+import { loadFont as JosefinSans } from "@remotion/google-fonts/JosefinSans";
+import { loadFont as Tektur } from "@remotion/google-fonts/Tektur";
+import { loadFont as IBMPlexSans } from "@remotion/google-fonts/IBMPlexSans";
 import { cancelRender, continueRender, delayRender } from "remotion";
 import { FACES, type FaceKey } from "./faces";
 import { metricsOf, type FaceMetrics } from "./text";
@@ -182,6 +194,18 @@ const LOADERS = {
   BowlbyOne,
   Michroma,
   KronaOne,
+  LeagueSpartan,
+  Jost,
+  BagelFatOne,
+  DynaPuff,
+  TitanOne,
+  LilitaOne,
+  Gabarito,
+  Limelight,
+  Righteous,
+  JosefinSans,
+  Tektur,
+  IBMPlexSans,
 } as unknown as Record<string, Loader>;
 
 export interface Face {

@@ -30,6 +30,7 @@ export const STREAM = {
   riso: 0xab1c5ed5,
   chrome: 0xd807aa98,
   studio: 0x12835b01,
+  tiles: 0x243185be,
 } as const;
 
 /** Seeded generator for a style's look. */
