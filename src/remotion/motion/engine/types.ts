@@ -16,7 +16,7 @@ import type { Opener } from "./moves/plan";
 
 export type SceneData = z.infer<typeof SceneSchema>;
 
-export const STYLE_IDS = ["instrument", "blueprint", "paper", "poster", "terminal", "glass", "neon", "sketch", "transit", "isometric", "dither", "brutal", "comic", "riso", "chrome", "studio", "tiles", "liquid", "papercut"] as const;
+export const STYLE_IDS = ["instrument", "blueprint", "paper", "poster", "terminal", "glass", "neon", "sketch", "transit", "isometric", "dither", "brutal", "comic", "riso", "chrome", "studio", "tiles", "liquid", "papercut", "deco"] as const;
 export type StyleId = (typeof STYLE_IDS)[number];
 
 export type BeatKind =

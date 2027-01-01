@@ -33,6 +33,7 @@ export const STREAM = {
   tiles: 0x243185be,
   liquid: 0x550c7dc3,
   papercut: 0x72be5d74,
+  deco: 0x80deb1fe,
 } as const;
 
 /** Seeded generator for a style's look. */

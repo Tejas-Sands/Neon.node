@@ -20,6 +20,7 @@ import { studio } from "./styles/studio";
 import { tiles } from "./styles/tiles";
 import { liquid } from "./styles/liquid";
 import { papercut } from "./styles/papercut";
+import { deco } from "./styles/deco";
 
 export { MotionVideo } from "./engine/MotionVideo";
 export { MOTION_EXPLAINER_PACK, resolveStyleId } from "./engine/resolve";
@@ -45,4 +46,5 @@ export const STYLES: Record<StyleId, MotionStyle> = {
   tiles,
   liquid,
   papercut,
+  deco,
 };
