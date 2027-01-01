@@ -2,74 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1787295559,
-   "posted_hour_utc": 6,
-   "channel": "news",
-   "topic": {
-    "title": "Aaron Swartz was prosecuted for scraping, while Meta does it without consequence",
-    "subject": "Aaron Swartz vs Meta scraping",
-    "url": "https://blog.curiousquail.com/im-upset-again-about-a-co-creator-of-rss-being-prosecuted-for-something-meta-is-doing-with-little-consequence/",
-    "source": "hn",
-    "keywords": [
-     "war",
-     "meta"
-    ],
-    "viral_score": 10.94,
-    "sources": [
-     "hackernews"
-    ],
-    "display_title": "Meta Scrapes 80 Terabytes",
-    "angle": "Aaron Swartz faced decades in prison for downloading academic articles, while Meta faces zero real consequences for scraping 80 terabytes of books to train AI.",
-    "insight": "Data scraping is treated as a capital crime or a minor business expense depending entirely on your net worth.",
-    "judge": "plan"
-   },
-   "style_pack": "burgundy-luxe",
-   "format_pack": "legacy-news",
-   "seed": 719312036,
-   "voice": "en-US-GuyNeural",
-   "hook_type": "COST-OF-NOT-KNOWING",
-   "style_epoch": 3,
-   "scene_count": 5,
-   "video_seconds": 38.2,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-d9a423",
-   "platforms": {
-    "instagram": {
-     "id": "17888896125433930",
-     "posted_at": 1787295612
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 1,
-      "reach": 1,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1568,
-      "fetched_at": 1789825030
-     },
-     "snap72": {
-      "views": 1,
-      "reach": 1,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1568,
-      "fetched_at": 1787550368
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1787323711,
    "posted_hour_utc": 14,
    "channel": "news",
@@ -10520,7 +10452,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
       "reels_skip_rate": 65.2,
-      "fetched_at": 1798708851
+      "fetched_at": 1798811005
      },
      "snap72": {
       "views": 154,
@@ -10604,7 +10536,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
       "reels_skip_rate": 73.1,
-      "fetched_at": 1798708851
+      "fetched_at": 1798811005
      },
      "snap72": {
       "views": 26,
@@ -10690,7 +10622,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1798708851
+      "fetched_at": 1798811005
      },
      "snap72": {
       "views": 116,
@@ -10776,7 +10708,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
       "reels_skip_rate": 71.2,
-      "fetched_at": 1798708851
+      "fetched_at": 1798811005
      },
      "snap72": {
       "views": 75,
@@ -10860,7 +10792,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1798708851
+      "fetched_at": 1798811005
      },
      "snap72": {
       "views": 11,
@@ -10945,7 +10877,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798708851
+      "fetched_at": 1798811005
      },
      "snap72": {
       "views": 5,
@@ -11113,7 +11045,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3149,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798708851
+      "fetched_at": 1798811005
      },
      "snap72": {
       "views": 6,
@@ -11199,7 +11131,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4179,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1798708851
+      "fetched_at": 1798811005
      },
      "snap72": {
       "views": 3,
@@ -12239,7 +12171,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6138,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798708851
+      "fetched_at": 1798811005
      },
      "snap72": {
       "views": 8,
@@ -12325,7 +12257,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 12774,
       "reels_skip_rate": 0.0,
-      "fetched_at": 1798708851
+      "fetched_at": 1798811005
      },
      "snap72": {
       "views": 0,
@@ -12412,7 +12344,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3810,
       "reels_skip_rate": 70.6,
-      "fetched_at": 1798708851
+      "fetched_at": 1798811005
      },
      "snap72": {
       "views": 37,
@@ -13621,7 +13553,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3064,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1798708851
+      "fetched_at": 1798811005
      },
      "snap72": {
       "views": 6,
@@ -13790,7 +13722,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1283,
       "reels_skip_rate": 90.0,
-      "fetched_at": 1798708851
+      "fetched_at": 1798811005
      },
      "snap72": {
       "views": 11,
@@ -14475,9 +14407,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1837,
       "reels_skip_rate": 85.7,
-      "fetched_at": 1798697936
+      "fetched_at": 1798811005
      },
-     "snap72": null,
+     "snap72": {
+      "views": 8,
+      "reach": 5,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 1837,
+      "reels_skip_rate": 85.7,
+      "fetched_at": 1798811005
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14763,7 +14706,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 12,
+      "reach": 10,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 1,
+      "ig_reels_avg_watch_time": 3686,
+      "reels_skip_rate": 70.0,
+      "fetched_at": 1798811005
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14888,6 +14842,71 @@
     "instagram": {
      "id": "18152944504593099",
      "posted_at": 1798791567
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798810945,
+   "posted_hour_utc": 13,
+   "channel": "news",
+   "topic": {
+    "title": "The Late Truth-Teller",
+    "subject": "The Late Truth-Teller",
+    "url": "",
+    "source": "people",
+    "keywords": [],
+    "viral_score": 0.0,
+    "sources": [],
+    "display_title": "The Late Truth-Teller",
+    "angle": "",
+    "insight": "",
+    "source_excerpt": "",
+    "judge": "none",
+    "people": {
+     "virtue": "honest",
+     "flaw": "late"
+    },
+    "closer": "send"
+   },
+   "style_pack": "motion:riso",
+   "format_pack": "people-types",
+   "seed": 26565745,
+   "voice": "gemini:Leda",
+   "hook_type": "PACK-PEOPLE-TYPES",
+   "script_source": "prompt",
+   "style_epoch": 36,
+   "scene_count": 5,
+   "video_seconds": 18.5,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "unclassified",
+    "signals": []
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 2.267,
+    "longest_scene_seconds": 4.367,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-17f93b",
+   "platforms": {
+    "instagram": {
+     "id": "18103457798404820",
+     "posted_at": 1798811003
     }
    },
    "metrics": {
