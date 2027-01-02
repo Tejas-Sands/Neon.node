@@ -2,71 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1787377909,
-   "posted_hour_utc": 5,
-   "channel": "news",
-   "topic": {
-    "title": "There's no reason for software to be slow anymore",
-    "subject": "FRE regex engine",
-    "url": "https://danluu.com/perf-opt/",
-    "source": "hn",
-    "keywords": [
-     "war"
-    ],
-    "viral_score": 8.86,
-    "sources": [],
-    "display_title": "AI rewrites slow software",
-    "angle": "How AI lowers the barrier to build hyper-specialized software like custom JIT compilers and regex engines.",
-    "insight": "AI makes writing complex optimizations like JIT compilers cheap enough for anyone, shifting performance work from rare human skill to automated workload-fitting.",
-    "judge": "plan"
-   },
-   "style_pack": "royal-violet",
-   "format_pack": "legacy-news",
-   "seed": 1778337098,
-   "voice": "en-US-JennyNeural",
-   "hook_type": "CONTRARIAN CLAIM",
-   "style_epoch": 3,
-   "scene_count": 6,
-   "video_seconds": 49.2,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-139ec5",
-   "platforms": {
-    "instagram": {
-     "id": "18455618299141265",
-     "posted_at": 1787377971
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 7,
-      "reach": 7,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1063,
-      "fetched_at": 1789886035
-     },
-     "snap72": {
-      "views": 7,
-      "reach": 7,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 1063,
-      "fetched_at": 1787582271
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1787391967,
    "posted_hour_utc": 9,
    "channel": "news",
@@ -11756,7 +11691,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6626,
       "reels_skip_rate": 33.3,
-      "fetched_at": 1798791570
+      "fetched_at": 1798880170
      },
      "snap72": {
       "views": 6,
@@ -11842,7 +11777,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6211,
       "reels_skip_rate": 65.4,
-      "fetched_at": 1798791570
+      "fetched_at": 1798880170
      },
      "snap72": {
       "views": 148,
@@ -11931,7 +11866,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5064,
       "reels_skip_rate": 87.5,
-      "fetched_at": 1798791570
+      "fetched_at": 1798880170
      },
      "snap72": {
       "views": 19,
@@ -12015,7 +11950,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 755,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798791570
+      "fetched_at": 1798880170
      },
      "snap72": {
       "views": 4,
@@ -12454,7 +12389,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 717,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798791570
+      "fetched_at": 1798880170
      },
      "snap72": {
       "views": 2,
@@ -12541,7 +12476,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 964,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798791570
+      "fetched_at": 1798880170
      },
      "snap72": {
       "views": 7,
@@ -12625,7 +12560,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1844,
       "reels_skip_rate": 83.3,
-      "fetched_at": 1798791570
+      "fetched_at": 1798880170
      },
      "snap72": {
       "views": 6,
@@ -13571,7 +13506,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4389,
       "reels_skip_rate": 81.8,
-      "fetched_at": 1798781069
+      "fetched_at": 1798880170
      },
      "snap72": {
       "views": 11,
@@ -13739,7 +13674,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1315,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798727268
+      "fetched_at": 1798880170
      },
      "snap72": {
       "views": 3,
@@ -13825,7 +13760,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 608,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798781069
+      "fetched_at": 1798880170
      },
      "snap72": {
       "views": 2,
@@ -13912,7 +13847,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 9490,
       "reels_skip_rate": 56.5,
-      "fetched_at": 1798781069
+      "fetched_at": 1798880170
      },
      "snap72": {
       "views": 27,
@@ -14253,7 +14188,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2585,
       "reels_skip_rate": 77.8,
-      "fetched_at": 1798781069
+      "fetched_at": 1798880170
      },
      "snap72": {
       "views": 10,
@@ -14513,9 +14448,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2578,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798727268
+      "fetched_at": 1798880170
      },
-     "snap72": null,
+     "snap72": {
+      "views": 27,
+      "reach": 13,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 2578,
+      "reels_skip_rate": 66.7,
+      "fetched_at": 1798880170
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14724,7 +14670,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 11,
+      "reach": 9,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 836,
+      "reels_skip_rate": 100.0,
+      "fetched_at": 1798880170
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14790,7 +14747,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 144,
+      "reach": 111,
+      "likes": 3,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 3,
+      "ig_reels_avg_watch_time": 6634,
+      "reels_skip_rate": 63.2,
+      "fetched_at": 1798880170
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14914,6 +14882,70 @@
     "instagram": {
      "id": "17911370739350179",
      "posted_at": 1798863828
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798880072,
+   "posted_hour_utc": 8,
+   "channel": "news",
+   "topic": {
+    "title": "APOD: 2027 January 2 \u2013 Galaxies in Space",
+    "subject": "ISS long exposure space photography",
+    "url": "https://science.nasa.gov/image-article/apod-2027-january-2-galaxies-in-space/",
+    "source": "rss:nasa",
+    "keywords": [],
+    "viral_score": 4.68,
+    "sources": [],
+    "display_title": "Astronaut photo captures Earth atmospheric glow",
+    "angle": "Astronaut Don Pettit used long-exposure camera settings aboard the International Space Station to photograph satellite galaxies alongside Earth's atmospheric airglow.",
+    "insight": "Long-exposure orbital photography enables astronauts to capture faint satellite galaxies and atmospheric airglow invisible in daylight.",
+    "source_excerpt": "Fans of southern skies can also spot the Southern Cross.",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:chrome",
+   "format_pack": "motion-explainer",
+   "seed": 1312315231,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-STAKES-REVEAL",
+   "script_source": "form",
+   "style_epoch": 36,
+   "scene_count": 6,
+   "video_seconds": 29.8,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "world-explained",
+    "signals": [
+     "space",
+     "galaxies"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.367,
+    "longest_scene_seconds": 6.7,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-7965c2",
+   "platforms": {
+    "instagram": {
+     "id": "18132715000918677",
+     "posted_at": 1798880166
     }
    },
    "metrics": {
