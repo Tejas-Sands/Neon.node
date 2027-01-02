@@ -2,73 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1787323711,
-   "posted_hour_utc": 14,
-   "channel": "news",
-   "topic": {
-    "title": "The August 17 outage",
-    "subject": "GitHub August 17 Outage",
-    "url": "https://github.blog/news-insights/company-news/the-august-17-outage-and-the-work-ahead/",
-    "source": "hn",
-    "keywords": [
-     "outage"
-    ],
-    "viral_score": 10.12,
-    "sources": [
-     "hackernews"
-    ],
-    "display_title": "GitHub 7 Hour Outage",
-    "angle": "GitHub suffered a massive 7-hour outage due to a capacity failure caused by record-breaking traffic growth, forcing them to accelerate infrastructure upgrades.",
-    "insight": "Rapid platform growth can outpace core infrastructure faster than hardware can be physically installed, making architecture bottlenecks an existential threat to high-scale developer tools.",
-    "judge": "plan"
-   },
-   "style_pack": "cyber-neon",
-   "format_pack": "legacy-news",
-   "seed": 1582097593,
-   "voice": "en-US-JennyNeural",
-   "hook_type": "PATTERN-INTERRUPT",
-   "style_epoch": 3,
-   "scene_count": 6,
-   "video_seconds": 45.6,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-932631",
-   "platforms": {
-    "instagram": {
-     "id": "17908728501467084",
-     "posted_at": 1787323768
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 10,
-      "reach": 9,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 5887,
-      "fetched_at": 1789825030
-     },
-     "snap72": {
-      "views": 10,
-      "reach": 9,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 5887,
-      "fetched_at": 1787572514
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1787377909,
    "posted_hour_utc": 5,
    "channel": "news",
@@ -10962,7 +10895,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 960,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798727268
+      "fetched_at": 1798863831
      },
      "snap72": {
       "views": 3,
@@ -11219,7 +11152,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 11837,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798727268
+      "fetched_at": 1798863831
      },
      "snap72": {
       "views": 5,
@@ -11308,7 +11241,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2938,
       "reels_skip_rate": 80.0,
-      "fetched_at": 1798727268
+      "fetched_at": 1798863831
      },
      "snap72": {
       "views": 14,
@@ -11396,7 +11329,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6084,
       "reels_skip_rate": 78.1,
-      "fetched_at": 1798727268
+      "fetched_at": 1798863831
      },
      "snap72": {
       "views": 41,
@@ -11483,7 +11416,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1063,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798727268
+      "fetched_at": 1798863831
      },
      "snap72": {
       "views": 0,
@@ -11567,7 +11500,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 6773,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798727268
+      "fetched_at": 1798863831
      },
      "snap72": {
       "views": 8,
@@ -11651,7 +11584,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2422,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798727268
+      "fetched_at": 1798863831
      },
      "snap72": {
       "views": 8,
@@ -11737,7 +11670,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 7896,
       "reels_skip_rate": 60.0,
-      "fetched_at": 1798727268
+      "fetched_at": 1798863831
      },
      "snap72": {
       "views": 12,
@@ -12433,7 +12366,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3991,
       "reels_skip_rate": 81.3,
-      "fetched_at": 1798727268
+      "fetched_at": 1798863831
      },
      "snap72": {
       "views": 21,
@@ -12946,7 +12879,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4435,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1798727268
+      "fetched_at": 1798863831
      },
      "snap72": {
       "views": 49,
@@ -13033,7 +12966,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2583,
       "reels_skip_rate": 90.0,
-      "fetched_at": 1798727268
+      "fetched_at": 1798863831
      },
      "snap72": {
       "views": 20,
@@ -13208,7 +13141,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3760,
       "reels_skip_rate": 83.3,
-      "fetched_at": 1798727268
+      "fetched_at": 1798863831
      },
      "snap72": {
       "views": 20,
@@ -13467,7 +13400,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1112,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798727268
+      "fetched_at": 1798863831
      },
      "snap72": {
       "views": 10,
@@ -14234,7 +14167,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 8481,
       "reels_skip_rate": 66.7,
-      "fetched_at": 1798708851
+      "fetched_at": 1798863831
      },
      "snap72": {
       "views": 11,
@@ -14494,9 +14427,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4280,
       "reels_skip_rate": 63.6,
-      "fetched_at": 1798708851
+      "fetched_at": 1798863831
      },
-     "snap72": null,
+     "snap72": {
+      "views": 13,
+      "reach": 7,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 4280,
+      "reels_skip_rate": 63.6,
+      "fetched_at": 1798863831
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14907,6 +14851,69 @@
     "instagram": {
      "id": "18103457798404820",
      "posted_at": 1798811003
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798863765,
+   "posted_hour_utc": 4,
+   "channel": "news",
+   "topic": {
+    "title": "The 1931 Joy of Cooking\u2019s ePub is ready for your phone or e-reader",
+    "subject": "1931 Joy of Cooking EPUB",
+    "url": "https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/",
+    "source": "hn",
+    "keywords": [],
+    "viral_score": 7.19,
+    "sources": [],
+    "display_title": "1931 Joy of Cooking hits ereaders",
+    "angle": "The Internet Archive released fifty curated public-domain EPUB files, making classic 1931 books like The Joy of Cooking accessible on modern phones and e-readers for free.",
+    "insight": "Anyone with a smartphone or e-reader can download DRM-free public domain books equipped with modern accessibility features like resizable text and clickable indexes.",
+    "source_excerpt": "The EPUB files across our collections are also seeing improvements.",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:sketch",
+   "format_pack": "motion-explainer",
+   "seed": 494042849,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-SPECIFIC-GAP",
+   "script_source": "form",
+   "style_epoch": 36,
+   "scene_count": 6,
+   "video_seconds": 27.2,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "phone"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 3.1,
+    "longest_scene_seconds": 5.4,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-2c383c",
+   "platforms": {
+    "instagram": {
+     "id": "17911370739350179",
+     "posted_at": 1798863828
     }
    },
    "metrics": {

@@ -3416,5 +3416,18 @@
   ],
   "ts": 1798791570,
   "session": "gh-b2b49c"
+ },
+ {
+  "id": "51151577",
+  "title": "The 1931 Joy of Cooking\u2019s ePub is ready for your phone or e-reader",
+  "norm": "the 1931 joy of cooking s epub is ready for your phone or e reader",
+  "subject_norm": "1931 joy of cooking epub",
+  "entities": [
+   "joy",
+   "cooking",
+   "epub"
+  ],
+  "ts": 1798863831,
+  "session": "gh-2c383c"
  }
 ]
