@@ -2,71 +2,6 @@
  "version": 1,
  "entries": [
   {
-   "ts": 1787391967,
-   "posted_hour_utc": 9,
-   "channel": "news",
-   "topic": {
-    "title": "DeepSeek-v4-flash-vision-exp",
-    "subject": "DeepSeek v4 flash vision exp",
-    "url": "https://api-docs.deepseek.com/guides/vision/",
-    "source": "hn",
-    "keywords": [
-     "deepseek"
-    ],
-    "viral_score": 8.7,
-    "sources": [],
-    "display_title": "DeepSeek v4 Flash Vision",
-    "angle": "DeepSeek launched v4-flash-vision-exp, supporting image inputs via base64, URLs, and a Files API with a 384 token cap per image.",
-    "insight": "By capping every image at 384 tokens regardless of resolution, DeepSeek makes high-res chart and screenshot processing much cheaper.",
-    "judge": "plan"
-   },
-   "style_pack": "rosewood-vintage",
-   "format_pack": "legacy-news",
-   "seed": 2045165816,
-   "voice": "en-US-GuyNeural",
-   "hook_type": "MISTAKE CALLOUT",
-   "style_epoch": 3,
-   "scene_count": 5,
-   "video_seconds": 38.0,
-   "experiment": null,
-   "ledger_rev": 2,
-   "session": "gh-130a8c",
-   "platforms": {
-    "instagram": {
-     "id": "17900211267356147",
-     "posted_at": 1787392020
-    }
-   },
-   "metrics": {
-    "instagram": {
-     "latest": {
-      "views": 12,
-      "reach": 10,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 5193,
-      "fetched_at": 1789982211
-     },
-     "snap72": {
-      "views": 12,
-      "reach": 10,
-      "likes": 0,
-      "comments": 0,
-      "shares": 0,
-      "saved": 0,
-      "total_interactions": 0,
-      "ig_reels_avg_watch_time": 5193,
-      "fetched_at": 1787637713
-     },
-     "deleted": false,
-     "fetch_errors": 0
-    }
-   }
-  },
-  {
    "ts": 1787404565,
    "posted_hour_utc": 13,
    "channel": "news",
@@ -10320,7 +10255,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 6843,
       "reels_skip_rate": 65.2,
-      "fetched_at": 1798811005
+      "fetched_at": 1798897574
      },
      "snap72": {
       "views": 154,
@@ -10404,7 +10339,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3477,
       "reels_skip_rate": 73.1,
-      "fetched_at": 1798811005
+      "fetched_at": 1798897574
      },
      "snap72": {
       "views": 26,
@@ -10490,7 +10425,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3792,
       "reels_skip_rate": 71.4,
-      "fetched_at": 1798811005
+      "fetched_at": 1798897574
      },
      "snap72": {
       "views": 116,
@@ -10576,7 +10511,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8027,
       "reels_skip_rate": 71.2,
-      "fetched_at": 1798811005
+      "fetched_at": 1798897574
      },
      "snap72": {
       "views": 75,
@@ -10660,7 +10595,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 10393,
       "reels_skip_rate": 50.0,
-      "fetched_at": 1798811005
+      "fetched_at": 1798897574
      },
      "snap72": {
       "views": 11,
@@ -10745,7 +10680,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 2137,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798811005
+      "fetched_at": 1798897574
      },
      "snap72": {
       "views": 5,
@@ -12646,7 +12581,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 2713,
       "reels_skip_rate": 81.8,
-      "fetched_at": 1798791570
+      "fetched_at": 1798897574
      },
      "snap72": {
       "views": 23,
@@ -12730,7 +12665,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 1355,
       "reels_skip_rate": 100.0,
-      "fetched_at": 1798791570
+      "fetched_at": 1798897574
      },
      "snap72": {
       "views": 3,
@@ -12987,7 +12922,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 4314,
       "reels_skip_rate": 75.0,
-      "fetched_at": 1798791570
+      "fetched_at": 1798897574
      },
      "snap72": {
       "views": 7,
@@ -13163,7 +13098,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 5654,
       "reels_skip_rate": 40.0,
-      "fetched_at": 1798791570
+      "fetched_at": 1798897574
      },
      "snap72": {
       "views": 5,
@@ -13247,7 +13182,7 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 3714,
       "reels_skip_rate": 79.0,
-      "fetched_at": 1798791570
+      "fetched_at": 1798897574
      },
      "snap72": {
       "views": 111,
@@ -13933,7 +13868,7 @@
       "total_interactions": 2,
       "ig_reels_avg_watch_time": 8370,
       "reels_skip_rate": 58.3,
-      "fetched_at": 1798791570
+      "fetched_at": 1798897574
      },
      "snap72": {
       "views": 152,
@@ -14017,7 +13952,7 @@
       "total_interactions": 1,
       "ig_reels_avg_watch_time": 3785,
       "reels_skip_rate": 70.0,
-      "fetched_at": 1798791570
+      "fetched_at": 1798897574
      },
      "snap72": {
       "views": 10,
@@ -14533,9 +14468,20 @@
       "total_interactions": 0,
       "ig_reels_avg_watch_time": 0,
       "reels_skip_rate": 0.0,
-      "fetched_at": 1798791570
+      "fetched_at": 1798897574
      },
-     "snap72": null,
+     "snap72": {
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 0,
+      "reels_skip_rate": 0.0,
+      "fetched_at": 1798897574
+     },
      "deleted": false,
      "fetch_errors": 0
     }
@@ -14823,7 +14769,18 @@
    },
    "metrics": {
     "instagram": {
-     "latest": null,
+     "latest": {
+      "views": 4,
+      "reach": 3,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 4450,
+      "reels_skip_rate": 75.0,
+      "fetched_at": 1798897574
+     },
      "snap72": null,
      "deleted": false,
      "fetch_errors": 0
@@ -14946,6 +14903,72 @@
     "instagram": {
      "id": "18132715000918677",
      "posted_at": 1798880166
+    }
+   },
+   "metrics": {
+    "instagram": {
+     "latest": null,
+     "snap72": null,
+     "deleted": false,
+     "fetch_errors": 0
+    }
+   }
+  },
+  {
+   "ts": 1798897418,
+   "posted_hour_utc": 13,
+   "channel": "news",
+   "topic": {
+    "title": "A toy phone sold on Amazon had a hidden program in it to check in and send texts",
+    "subject": "Amazon toy phone hidden code",
+    "url": "https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home",
+    "source": "hn",
+    "keywords": [
+     "hidden",
+     "amazon"
+    ],
+    "viral_score": 8.41,
+    "sources": [],
+    "display_title": "Amazon toy phone contained hidden code",
+    "angle": "A security analysis of a kids' toy phone bought on Amazon revealed hidden code designed to exfiltrate SIM data and send text messages.",
+    "insight": "Code from real cell phones can end up reused in cheap electronics, carrying inactive software routines into devices without cellular hardware.",
+    "source_excerpt": "Claude and I found a hidden program in the firmware.",
+    "judge": "plan",
+    "closer": "send"
+   },
+   "style_pack": "motion:poster",
+   "format_pack": "motion-explainer",
+   "seed": 1009228216,
+   "voice": "gemini:Leda",
+   "hook_type": "MOTION-BROKEN-ASSUMPTION",
+   "script_source": "form",
+   "style_epoch": 36,
+   "scene_count": 6,
+   "video_seconds": 26.9,
+   "experiment": null,
+   "ledger_rev": 2,
+   "growth": {
+    "strategy": "everyday-v1",
+    "audience": "curious everyday people using technology and following science",
+    "classification": "title-keyword-proxy",
+    "pillar": "daily-life",
+    "signals": [
+     "phone"
+    ]
+   },
+   "retention": {
+    "revision": "opening-v1",
+    "repairs": 0,
+    "hook_seconds": 2.9,
+    "longest_scene_seconds": 5.167,
+    "voice": "gemini:Leda",
+    "fallback_reason": null
+   },
+   "session": "gh-bfd383",
+   "platforms": {
+    "instagram": {
+     "id": "18114609911346493",
+     "posted_at": 1798897571
     }
    },
    "metrics": {
